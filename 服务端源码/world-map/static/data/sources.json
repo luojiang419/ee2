@@ -1,0 +1,105 @@
+[
+  {
+    "file": "vendor/three.module.js",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "bytes": 1314681,
+    "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  {
+    "file": "vendor/OrbitControls.js",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js",
+    "bytes": 32134,
+    "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+    "localModification": "仅将 three 导入路径改为 ./three.module.js",
+    "localSha256": "a6f978dc907dbd5814023bd00a8b97feebd97e72d09ab921ccb49ee401ce9066"
+  },
+  {
+    "file": "vendor/THREE-LICENSE.txt",
+    "url": "https://cdn.jsdelivr.net/npm/three@0.170.0/LICENSE",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "file": "data/earth.jpg",
+    "url": "https://cdn.jsdelivr.net/npm/three-globe@2.41.12/example/img/earth-blue-marble.jpg",
+    "bytes": 1461877,
+    "sha256": "228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01",
+    "attribution": "NASA Blue Marble / three-globe example"
+  },
+  {
+    "file": "data/countries.geojson",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+    "bytes": 838726,
+    "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+    "license": "Natural Earth public domain"
+  },
+  {
+    "file": "data/china-provinces.json",
+    "url": "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json",
+    "bytes": 582522,
+    "sha256": "99adfeded5223848bbe37a0a12f8023e11ee12161c7800521c27db42fdeac275",
+    "attribution": "阿里云 DataV 行政区划公开数据"
+  },
+  {
+    "file": "data/china-areas.json",
+    "url": "https://geo.datav.aliyun.com/areas_v3/bound/all.json",
+    "bytes": 340902,
+    "sha256": "bc41efe39693f3eaa1705ecc599a0c53797e186f4a39f30d522c594084a296a8",
+    "attribution": "阿里云 DataV 行政区划公开数据"
+  },
+  {
+    "file": "data/cities.json",
+    "derivedFrom": "data/china-areas.json",
+    "purpose": "仅保留省份和地级行政城市中心；不含区县位置",
+    "sha256": "f3271b9c55c2b296d1acf82fb789c138b47ac7d272fa02e2772b51c99955489e"
+  },
+  {
+    "file": "data/earth-hd.json",
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg",
+    "sourcePage": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+    "sourceSha256": "d225f1f35a6448a4d1d8f6de6e48f3433e470085b70a35800e64f384f269a7b0",
+    "sourceSize": [
+      21600,
+      10800
+    ],
+    "attribution": "NASA Earth Observatory / Blue Marble Next Generation, July 2004",
+    "tiles": 72,
+    "tileSize": [
+      1800,
+      1800
+    ],
+    "note": "使用原始像素切片，无AI生成或放大；单块SHA见earth-hd.json",
+    "sha256": "bd92f0868535041ab2f270cd9c8f60dddd5231b7ab37b83db8a3faf12b668682"
+  },
+  {
+    "file": "data/earth-night.jpg",
+    "url": "https://cdn.jsdelivr.net/npm/three-globe@2.41.12/example/img/earth-night.jpg",
+    "bytes": 715000,
+    "size": [
+      4096,
+      2048
+    ],
+    "sha256": "355ab23dd1323315b393d7b91dd2d7ee223a1cbaaba2b48dc72ba90d371ced24",
+    "attribution": "NASA Earth at Night / three-globe example",
+    "note": "静态夜间城市灯光合成影像，非实时灯光；与昼间影像共用等距圆柱经纬映射。"
+  },
+  {
+    "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg",
+    "sourcePage": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+    "sourceSha256": "230aac448ae68c358be433dd518888cccb3a85ccf66f7b44326441c324ad6725",
+    "sourceSize": [
+      13500,
+      6750
+    ],
+    "attribution": "NASA Earth Observatory / Black Marble 2016 / Suomi NPP VIIRS",
+    "file": "data/earth-night-hd.json",
+    "tiles": 18,
+    "tilePixels": [
+      2250,
+      2250
+    ],
+    "borderPixels": 2,
+    "sha256": "bcb278958e841892e03e437a427cd4479f43224026511c06b829f2528a235767",
+    "note": "原像素切片；4096×2048快速底图同源降采样；暖色发光由GPU材质实时计算，不生成虚构城市。"
+  }
+]

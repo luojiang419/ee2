@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+output/
+qa-output/
+*.local
+engine/build/
+engine/build-spec/
+engine/__pycache__/
+# 由build-engine.py从docs和scripts重建的运行资源。
+src-tauri/resources/

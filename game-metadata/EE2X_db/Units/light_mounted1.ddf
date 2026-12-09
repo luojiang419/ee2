@@ -660,7 +660,7 @@ UnitModel LightMounted1_08e
 	States		= [
 		{	StateName = Attack1	AnimName = sh_caribineer_e_attack01.kf
 			TextKeys = [
-					{ Name = PLAY_SOUND Data = fx_musket_fire KeyTime = 0.8 } 
+					{ Name = PLAY_SOUND Data = fx_musket_fire KeyTime = 0.8 } ]
                  }
 			]
 }
@@ -704,7 +704,7 @@ UnitModel LightMounted1_10e
 	States		= [
 		{	StateName = Attack1	AnimName = sh_dragoon_e_attack01.kf
 			TextKeys = [
-					{ Name = PLAY_SOUND Data = fx_musket_fire KeyTime = 0.8 } 
+					{ Name = PLAY_SOUND Data = fx_musket_fire KeyTime = 0.8 } ]
                  }
 			]
 }
@@ -775,7 +775,7 @@ UnitModel LightMounted1_12
 //------------------------------------------------
 UnitModel LightMounted1_13
 {
-	DefaultModel 	= AsianAPC.nif
+	DefaultModel 	= LightMounted13.nif
 	ForceScale      = 0.15
 	DefaultState 	= Idle
 	States = [
@@ -869,3 +869,31 @@ UnitModel LightMounted1_15
 //		angle = 45.00
 //	}
 //}
+
+UnitModel LightMounted1_14
+{
+	DefaultModel 	= AsianAPC.nif
+	ForceScale      = 0.15
+	DefaultState 	= Idle
+	States = [
+			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+
+			{ StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ] 
+			}
+			{ StateName= Attack1	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_grenade_pistoleer_fire KeyTime = 0.2 }
+					   ] 
+				}
+			{ StateName= Death }//AnimName = lhm13_MainBattleTank_death.KF	}
+		]
+	ChildNames 	= [ Muzzle_Musketeer TheHealthBar SelectCircleMedium DustHeavyMonted FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}

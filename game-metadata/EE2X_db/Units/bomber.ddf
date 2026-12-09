@@ -408,7 +408,7 @@ UnitModel Bomber_15
 				TextKeys = [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_01 KeyTime = 0}]}
 		{ 	StateName = Death	AnimName = ab15_orbital_death.kf }
 			]
-	ChildNames 	= [VaporTrail5 VaporTrail6 EngineTrail1 EngineTrail2 TheAmmoBar BomberShadow5 Orbital_FlyingParts expl_heli_Tandrill ]
+	ChildNames 	= [VaporTrail5 VaporTrail6 EngineTrail1 EngineTrail2 TheAmmoBar fighterBomberShadow_05 Orbital_FlyingParts expl_heli_Tandrill ]
 	UIRenderingParams {
 		xOffset = 0.01
 		yOffset = 1.45

@@ -1,0 +1,2 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+fn main() { ee2x_update_studio_lib::run(); }

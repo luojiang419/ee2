@@ -1,0 +1,83 @@
+{
+  "repoId": "jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51",
+  "releases": [
+    {
+      "version": "0.0.1",
+      "baseVersion": "0.0.0",
+      "publishedAt": "2026-11-15T00:49:40.543410Z",
+      "notes": "第1次合成测试更新，不含真实游戏资源。",
+      "fileCount": 5,
+      "deleteCount": 0,
+      "packageSize": 2097882,
+      "packageSha256": "072253dc8705d3d68246e0d3130d8d63b7d9bbee1a48ceb45b6415879457a396",
+      "manifestSha256": "dc501d171308affc56df2b597c81e817b7fde43b10e472611afecb9ce2e5c15b",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.1%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.1%2Fmanifest.json&View=False"
+    },
+    {
+      "version": "0.0.2",
+      "baseVersion": "0.0.1",
+      "publishedAt": "2026-11-15T00:49:40.567409Z",
+      "notes": "第2次合成测试更新，不含真实游戏资源。",
+      "fileCount": 3,
+      "deleteCount": 0,
+      "packageSize": 444,
+      "packageSha256": "5aae9d263c81e1a132b7853c53996ada551d3b950be8488038089fb539e089db",
+      "manifestSha256": "87d35fc311e30a0d4a56f5c34e05a922c8ca7280233d45e634a30b260856ff8a",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.2%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.2%2Fmanifest.json&View=False"
+    },
+    {
+      "version": "0.0.3",
+      "baseVersion": "0.0.2",
+      "publishedAt": "2026-11-15T00:49:40.585979Z",
+      "notes": "第3次合成测试更新，不含真实游戏资源。",
+      "fileCount": 2,
+      "deleteCount": 1,
+      "packageSize": 316,
+      "packageSha256": "0078c2a1bda3011456f6b749e7b6c372d2dbd73c26e16c893e7009404e8355b6",
+      "manifestSha256": "c5453b7e1744f72b3af037eca631451166f5804db4e1402137a6902610ff2f3d",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.3%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.3%2Fmanifest.json&View=False"
+    },
+    {
+      "version": "0.0.4",
+      "baseVersion": "0.0.3",
+      "publishedAt": "2026-11-15T00:49:40.603989Z",
+      "notes": "第4次合成测试更新，不含真实游戏资源。",
+      "fileCount": 2,
+      "deleteCount": 2,
+      "packageSize": 303,
+      "packageSha256": "a91cbce448f00cca88f8ec7a6e43ed041067f344faf6eaee534c909f4a350c7e",
+      "manifestSha256": "0ef70b996924a039d9e30b33c73a82868c8fc0972502a047ec3006fe7fb317d5",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.4%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.4%2Fmanifest.json&View=False"
+    },
+    {
+      "version": "0.0.5",
+      "baseVersion": "0.0.4",
+      "publishedAt": "2026-11-15T00:49:40.623133Z",
+      "notes": "第5次合成测试更新，不含真实游戏资源。",
+      "fileCount": 1,
+      "deleteCount": 1,
+      "packageSize": 185,
+      "packageSha256": "0e3c7a23c4edd6dc887c00f2f40fc2aff500a06a9817c1faa90692478eea7ae7",
+      "manifestSha256": "59f7aa7ef841eb00c18c2c611336dc999134ad415caf70d3d2022074fa54c263",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.5%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.5%2Fmanifest.json&View=False"
+    },
+    {
+      "version": "0.0.6",
+      "baseVersion": "0.0.5",
+      "publishedAt": "2026-11-15T00:49:40.644182Z",
+      "notes": "第6次合成测试更新，不含真实游戏资源。",
+      "fileCount": 4,
+      "deleteCount": 1,
+      "packageSize": 565,
+      "packageSha256": "088ea2a02bcf814eb7d6db4852f10b0871e50f0efbfe00d58d14727052fb0bf7",
+      "manifestSha256": "0710f3c1b005daf2ff030fc98430f76fb2b6e06b9c86914abcb2ec0e61052cf7",
+      "packageUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.6%2Fgame-update.zip&View=False",
+      "manifestUrl": "https://www.modelscope.cn/api/v1/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51/repo?Source=SDK&Revision=master&FilePath=game-v2%2Freleases%2F0.0.6%2Fmanifest.json&View=False"
+    }
+  ]
+}

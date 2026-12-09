@@ -193,7 +193,7 @@ UnitModel LightArtillery1Hero_12
 UnitModel LightArtillery1Hero_13
 {
 	Parent		= LightArtillery1_13
-	ScaleType	= kScaleHeroVehicle
+	//ScaleType	= kScaleHeroVehicle
 	ChildNames 	= [ TheHeroArmyFlag ]
 }
 
@@ -287,5 +287,12 @@ UnitModel LightArtillery2Hero_15
 {
 	Parent		= LightArtillery2_15
 	ScaleType	= kScaleHeroVehicle
+	ChildNames 	= [ TheHeroArmyFlag ]
+}
+
+UnitModel LightArtillery1Hero_14
+{
+	Parent		= LightArtillery1_14
+	//ScaleType	= kScaleHeroVehicle
 	ChildNames 	= [ TheHeroArmyFlag ]
 }

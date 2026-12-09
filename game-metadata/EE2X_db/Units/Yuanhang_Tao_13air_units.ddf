@@ -2486,8 +2486,9 @@ UnitModel vulcan_12
 UnitModel vulcan_13
 {
 	Parent		= BaseAircraft
-	DefaultModel 	= FMk4_English.nif
-	ForceScale = 0.13
+	//DefaultModel 	= FMk4_English.nif
+	DefaultModel 	= Victor13.nif
+	ForceScale = 0.10
 	DefaultState 	= Idle
 	States 		= [
 		{	StateName = Idle	AnimName = ab13_jetenginebomber_idle.kf
@@ -2515,7 +2516,7 @@ UnitModel vulcan_13
 UnitModel vulcan_14
 {
 	Parent		= BaseAircraft
-	DefaultModel 	= vulcan.nif
+	DefaultModel 	= vulcan14.nif
 	ForceScale = 0.15
 	DefaultState 	= Idle
 	States 		= [
@@ -2531,7 +2532,7 @@ UnitModel vulcan_14
 				TextKeys = [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_01 KeyTime = 0}]}
 		{ 	StateName = Death	AnimName = ab13_jetenginebomber_death.kf }
 			]
-	ChildNames 	= [VaporTrail5 VaporTrail6 EngineTrail1 EngineTrail2 TheAmmoBar BomberShadow3 JetEngineBomber_FlyingParts expl_heli_Tandrill ]
+	ChildNames 	= [VaporTrail5 VaporTrail6 EngineTrail1 EngineTrail2 TheAmmoBar BomberShadow5 JetEngineBomber_FlyingParts expl_heli_Tandrill ]
 	UIRenderingParams {
 		xOffset = 0.01
 		yOffset = 0.17
@@ -5473,6 +5474,227 @@ UnitModel FC1_15
 		yOffset = 0.50
 		zOffset = 0.70
 		scale = 2.05
+		angle = 18.95
+	}
+}
+
+UnitModel IndiaSu30_13
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= IndiaMig21.nif
+	ForceScale = 0.2
+	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2 TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
+		angle = 18.95
+	}
+}
+
+UnitModel IndiaSu30_14
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= IndiaSu30MK.nif
+	ForceScale = 0.23
+	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2 TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
+		angle = 18.95
+	}
+}
+
+UnitType Tejas
+{
+	parent = Aircraft
+	properties {
+		rps = Animal
+		SizeX = 1
+		SizeY = 1
+		mass = 0
+		HitPoints = 2000
+		displayName = tx_utn_IndiaSu30_name
+		verboseTooltip = vtt_unit_IndiaSu30
+		popCount = 2
+	}
+	sounds = {
+	}
+	abilities = [
+		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
+		Attack { damage = 750; range = 15; reloadTime = 1; angularRange = 120; applyDamageTime =0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	LOS { range = 17 }
+	SpecialPower { 		
+			effects = [ Air_anti_missle ]
+		}
+	]
+attributes [
+		GoesOnAirMissions
+	]
+icon = icon_unit_IndiaSu30
+}
+
+UnitModel Tejas_13
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= IndiaSu7B.nif
+	ForceScale = 0.21
+	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2 TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
+		angle = 18.95
+	}
+}
+
+UnitModel Tejas_14
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= Tejas.nif
+	ForceScale = 0.20
+	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2 TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
+		angle = 18.95
+	}
+}
+
+UnitModel IndiaMirage2000_13
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= IndiaLighting13.nif
+	ForceScale = 0.2
+	ChildNames 	= [  VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
+		angle = 18.95
+	}
+}
+
+UnitModel IndiaMirage2000_14
+{
+	Parent	= BaseAircraft
+	DefaultModel 	= IndiaMirage2000C.nif
+	ForceScale = 0.22
+	ChildNames 	= [  VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
+		States 		= [
+		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = AF13_JetFighter_walk.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = AF13_JetFighter_attack.kf		
+				TextKeys = [{ Name = START_SOUND Data = fx_move_jet_03 KeyTime = 0}
+               				    { Name = PLAY_SOUND Data = fx_rocket_launch KeyTime = 0}]}
+		{ 	StateName = Takeoff	AnimName = AF13_JetFighter_takeoff.kf		
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_jet_takeoff_03 KeyTime = 0}]}
+
+		{ 	StateName = Death	AnimName = AF13_JetFighter_death.kf	
+			TextKeys = [ 
+				{ Name = STOP_SOUND Data = fx_move_jet_03 KeyTime = 0}
+				]
+			}
+	]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = -0.44
+		zOffset = -1.11
+		scale = 2.43
 		angle = 18.95
 	}
 }

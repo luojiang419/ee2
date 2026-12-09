@@ -978,7 +978,7 @@ UnitModel HeavyInfantry1_15e
 	States 		= [
 		{ 	StateName = Attack1	AnimName = sh_ObjectiveForceWarrior_e_attack01.kf 
 			TextKeys = [
-					{ Name = PLAY_SOUND Data = fx_battle_objforce_fire KeyTime = 0.16 }
+					{ Name = PLAY_SOUND Data = fx_battle_objforce_fire KeyTime = 0.16 }]
 		}
 		{	StateName = Pack	AnimName = sh_ObjectiveForceWarrior_e_pack01.kf
 		}

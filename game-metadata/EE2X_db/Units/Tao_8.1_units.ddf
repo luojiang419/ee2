@@ -187,18 +187,20 @@ UnitModel Tracked_Antiaircraft
       ForceScale = 0.18
       States = [
 			{ StateName = Idle	AnimName = Fkl03_Idle.kf
-				TextKeys = [ { Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				TextKeys = [ 
+				//{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 				]
 				 AnimVariants = [
 						Fkl03_Idle2.kf   Fkl03_Idle3.kf ]
                               AnimVariantsWeights = [ 0.1 0.1 ]
 				 }
 			    {   StateName = UnpackedIdle  AnimName = Fkl03_Attack.kf  
-				TextKeys = [ { Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				TextKeys = [ 
+				//{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 								]}
             { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
 				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
-				{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				//{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 					   ]
 				}
 			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
@@ -267,18 +269,20 @@ UnitModel AITracked_Antiaircraft
       ForceScale = 0.18
       States = [
 			{ StateName = Idle	AnimName = Fkl03_Idle.kf
-				TextKeys = [ { Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				TextKeys = [ 
+				 //{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 				]
 				 AnimVariants = [
 						Fkl03_Idle2.kf   Fkl03_Idle3.kf ]
                               AnimVariantsWeights = [ 0.1 0.1 ]
 				 }
 			    {   StateName = UnpackedIdle  AnimName = Fkl03_Attack.kf  
-				TextKeys = [ { Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				TextKeys = [ 
+				 //{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 								]}
             { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
 				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
-				{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
+				//{ Name = STOP_SOUND Data = fx_battle_machgun KeyTime = 0 }
 					   ]
 				}
 			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
@@ -1058,8 +1062,8 @@ UnitModel MK4_12
 UnitModel MK4_13
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= M60A.NIF
-	ForceScale      = 0.095
+	DefaultModel 	= M60_samo.NIF
+	ForceScale      = 0.115
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -1094,7 +1098,7 @@ UnitModel MK4_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= MK4.NIF
-	ForceScale      = 0.1
+	ForceScale      = 0.11
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 

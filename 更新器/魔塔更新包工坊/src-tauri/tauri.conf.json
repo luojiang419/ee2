@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "远航更新工坊",
+  "version": "0.1.2",
+  "identifier": "com.ee2x.mod-update-studio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1438",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "远航更新工坊 · 仅正式V1 · 无签名校验",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 1000,
+        "minHeight": 700,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost; connect-src ipc: http://ipc.localhost https://www.modelscope.cn https://*.modelscope.cn"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "nsis",
+    "icon": [
+      "icons/EE2X.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese"
+        ],
+        "installerIcon": "icons/EE2X.ico"
+      }
+    },
+    "resources": [
+      "resources/studio-engine.exe",
+      "resources/API配置与使用说明.md",
+      "resources/智能体API文档.md",
+      "resources/agent-api.openapi.json",
+      "resources/agent-api-client.py",
+      "resources/api.example.json",
+      "resources/api-key.example.txt"
+    ]
+  }
+}

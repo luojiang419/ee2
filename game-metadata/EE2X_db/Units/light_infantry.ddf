@@ -464,6 +464,7 @@ UnitModel LightInfantry_01v
 				     { Name = SHOW_NODE Data = arrow KeyTime = 0.3 }
 				     { Name = HIDE_NODE Data = arrow KeyTime = 1.56  }] 
                 }
+		]
 }
 
 // elite version

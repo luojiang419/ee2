@@ -1147,7 +1147,8 @@ UnitModel Z20
 {
 	Parent		= BaseHelicopter
 	ScaleType 	= kScaleVehicle
-	DefaultModel 	=CH_Z20.nif
+	//DefaultModel 	=CH_Z20.nif
+	DefaultModel 	=Z20A.nif
 	ForceScale      = 0.2
       ChildNames 	= [ SelectCircleHelicopter Muzzle_MissHelicopter expl_heli_Tandrill MissileHelicopter_FlyingParts missileHelicopterShadow_03 ]
 	States 		= 

@@ -1,0 +1,7 @@
+.map-modes{position:absolute;right:24px;top:13px;z-index:4;display:flex;gap:3px;padding:3px;border:1px solid #403f3e;background:#1c1b19e8;border-radius:9px}
+.map-modes button{font-size:11px;line-height:18px;padding:4px 12px;border:1px solid transparent;background:transparent;color:#9b9a98;border-radius:6px;white-space:nowrap}
+.map-modes button:hover{color:#e0dfdd}
+.map-modes button[aria-pressed=true]{color:#bbb9b5;background:#2c2b29;border-color:#454442}
+.map-controls button:disabled{opacity:.25;cursor:default;border-color:#353432;color:#868584}
+.globe-panel[data-mode=flat] #viewport canvas{cursor:grab}
+@media(max-width:700px){.map-modes{right:16px;top:12px}.map-modes button{font-size:10px;padding:3px 10px}.stats{top:58px}.globe-panel #viewport{top:96px}.map-message{top:83px}}

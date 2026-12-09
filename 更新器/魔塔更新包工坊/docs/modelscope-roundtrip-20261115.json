@@ -1,0 +1,422 @@
+{
+  "repoId": "jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51",
+  "repoUrl": "https://www.modelscope.cn/datasets/jiangjiang419/ee2x-update-studio-test-20261115-084321-9e51",
+  "runRoot": "G:\\EE2XYH\\临时验收\\20261115-魔塔多版本往返\\20261115-084321-9e51",
+  "cases": [
+    {
+      "name": "六版差异包构建与排除规则",
+      "passed": true,
+      "versions": [
+        "0.0.1",
+        "0.0.2",
+        "0.0.3",
+        "0.0.4",
+        "0.0.5",
+        "0.0.6"
+      ],
+      "sameSizeSameMtimeDetected": true,
+      "excludedFilesNotPackaged": true
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.1",
+      "passed": true,
+      "version": "0.0.1",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 2097882,
+        "sha256": "072253dc8705d3d68246e0d3130d8d63b7d9bbee1a48ceb45b6415879457a396",
+        "attempts": 1
+      },
+      "indexCommit": "0ee79d58c86b9bc8d5531c5bf40f26d1f6690135",
+      "indexVerified": true
+    },
+    {
+      "name": "魔塔LFS断点分段下载",
+      "passed": true,
+      "httpStatus": 206,
+      "contentRange": "bytes 0-1023/2097882",
+      "bytesRead": 1024
+    },
+    {
+      "name": "损坏ZIP在写入前拒绝",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "更新包SHA256校验失败",
+      "clientUnchanged": true
+    },
+    {
+      "name": "清单越界路径拒绝",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "更新路径越界或不规范",
+      "clientUnchanged": true
+    },
+    {
+      "name": "本地逐版应用 0.0.1",
+      "passed": true,
+      "version": "0.0.1",
+      "applied": [
+        "0.0.1"
+      ],
+      "noOp": false,
+      "managedFiles": 5,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.2",
+      "passed": true,
+      "version": "0.0.2",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 444,
+        "sha256": "5aae9d263c81e1a132b7853c53996ada551d3b950be8488038089fb539e089db",
+        "attempts": 1
+      },
+      "indexCommit": "d050d6a9aee8736f3682d833d0740a0dd9463357",
+      "indexVerified": true
+    },
+    {
+      "name": "本地逐版应用 0.0.2",
+      "passed": true,
+      "version": "0.0.2",
+      "applied": [
+        "0.0.2"
+      ],
+      "noOp": false,
+      "managedFiles": 7,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.3",
+      "passed": true,
+      "version": "0.0.3",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 316,
+        "sha256": "0078c2a1bda3011456f6b749e7b6c372d2dbd73c26e16c893e7009404e8355b6",
+        "attempts": 1
+      },
+      "indexCommit": "dca11d9b2653a9ea792c40a68538fc639843448d",
+      "indexVerified": true
+    },
+    {
+      "name": "本地逐版应用 0.0.3",
+      "passed": true,
+      "version": "0.0.3",
+      "applied": [
+        "0.0.3"
+      ],
+      "noOp": false,
+      "managedFiles": 7,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "资源上传后中断不会切换latest",
+      "passed": true,
+      "rejected": "InterruptedError",
+      "reason": "测试故障：资源验证后中断，未切换版本索引",
+      "latestRemains": "0.0.3"
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.4",
+      "passed": true,
+      "version": "0.0.4",
+      "assetReused": true,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 303,
+        "sha256": "a91cbce448f00cca88f8ec7a6e43ed041067f344faf6eaee534c909f4a350c7e",
+        "attempts": 1
+      },
+      "indexCommit": "f43186fae1ed6ac7c6f14c5ce3b51baa1a659b4b",
+      "indexVerified": true
+    },
+    {
+      "name": "本地逐版应用 0.0.4",
+      "passed": true,
+      "version": "0.0.4",
+      "applied": [
+        "0.0.4"
+      ],
+      "noOp": false,
+      "managedFiles": 6,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.5",
+      "passed": true,
+      "version": "0.0.5",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 185,
+        "sha256": "0e3c7a23c4edd6dc887c00f2f40fc2aff500a06a9817c1faa90692478eea7ae7",
+        "attempts": 1
+      },
+      "indexCommit": "8385e1e7d81a961aa9e33830b06c762086eea013",
+      "indexVerified": true
+    },
+    {
+      "name": "文件写入中断恢复原文件及版本",
+      "passed": true,
+      "rejected": "InterruptedError",
+      "reason": "测试故障：写入文件后模拟应用中断",
+      "treeAndStateRestored": true
+    },
+    {
+      "name": "恢复后重新更新成功",
+      "passed": true,
+      "version": "0.0.5",
+      "applied": [
+        "0.0.5"
+      ],
+      "noOp": false,
+      "managedFiles": 6,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "本地逐版应用 0.0.5",
+      "passed": true,
+      "version": "0.0.5",
+      "applied": [
+        "0.0.5"
+      ],
+      "noOp": false,
+      "managedFiles": 6,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "真实发布并匿名完整校验 0.0.6",
+      "passed": true,
+      "version": "0.0.6",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 565,
+        "sha256": "088ea2a02bcf814eb7d6db4852f10b0871e50f0efbfe00d58d14727052fb0bf7",
+        "attempts": 1
+      },
+      "indexCommit": "33c79341989598d28cb25b715c7dce503403ee61",
+      "indexVerified": true
+    },
+    {
+      "name": "目录转换保留未声明用户文件",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "目录含未声明的用户文件，拒绝替换为文件",
+      "clientUnchanged": true
+    },
+    {
+      "name": "本地逐版应用 0.0.6",
+      "passed": true,
+      "version": "0.0.6",
+      "applied": [
+        "0.0.6"
+      ],
+      "noOp": false,
+      "managedFiles": 8,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "跨全部六版",
+      "passed": true,
+      "version": "0.0.6",
+      "applied": [
+        "0.0.1",
+        "0.0.2",
+        "0.0.3",
+        "0.0.4",
+        "0.0.5",
+        "0.0.6"
+      ],
+      "noOp": false,
+      "managedFiles": 8,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "从第二版跳到第六版",
+      "passed": true,
+      "version": "0.0.6",
+      "applied": [
+        "0.0.3",
+        "0.0.4",
+        "0.0.5",
+        "0.0.6"
+      ],
+      "noOp": false,
+      "managedFiles": 8,
+      "allFileHashesMatch": true,
+      "userFilesPreserved": true
+    },
+    {
+      "name": "已是最新版时重复执行不改文件",
+      "passed": true,
+      "version": "0.0.6",
+      "applied": [],
+      "noOp": true
+    },
+    {
+      "name": "禁止覆盖已发布版本",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "该版本已经发布，禁止重复覆盖"
+    },
+    {
+      "name": "增量基准不符时拒绝应用",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "本地版本与增量包基准不匹配",
+      "clientUnchanged": true
+    },
+    {
+      "name": "缺失中间版本时下载前拒绝",
+      "passed": true,
+      "rejected": "ValueError",
+      "reason": "增量链缺失，停止更新",
+      "clientUnchanged": true
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.0.1",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 2097882,
+        "sha256": "072253dc8705d3d68246e0d3130d8d63b7d9bbee1a48ceb45b6415879457a396",
+        "attempts": 1
+      },
+      "indexCommit": "0ee79d58c86b9bc8d5531c5bf40f26d1f6690135",
+      "indexVerified": true
+    },
+    {
+      "version": "0.0.2",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 444,
+        "sha256": "5aae9d263c81e1a132b7853c53996ada551d3b950be8488038089fb539e089db",
+        "attempts": 1
+      },
+      "indexCommit": "d050d6a9aee8736f3682d833d0740a0dd9463357",
+      "indexVerified": true
+    },
+    {
+      "version": "0.0.3",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 316,
+        "sha256": "0078c2a1bda3011456f6b749e7b6c372d2dbd73c26e16c893e7009404e8355b6",
+        "attempts": 1
+      },
+      "indexCommit": "dca11d9b2653a9ea792c40a68538fc639843448d",
+      "indexVerified": true
+    },
+    {
+      "version": "0.0.4",
+      "assetReused": true,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 303,
+        "sha256": "a91cbce448f00cca88f8ec7a6e43ed041067f344faf6eaee534c909f4a350c7e",
+        "attempts": 1
+      },
+      "indexCommit": "f43186fae1ed6ac7c6f14c5ce3b51baa1a659b4b",
+      "indexVerified": true
+    },
+    {
+      "version": "0.0.5",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 185,
+        "sha256": "0e3c7a23c4edd6dc887c00f2f40fc2aff500a06a9817c1faa90692478eea7ae7",
+        "attempts": 1
+      },
+      "indexCommit": "8385e1e7d81a961aa9e33830b06c762086eea013",
+      "indexVerified": true
+    },
+    {
+      "version": "0.0.6",
+      "assetReused": false,
+      "anonymousDownload": {
+        "status": 200,
+        "bytes": 565,
+        "sha256": "088ea2a02bcf814eb7d6db4852f10b0871e50f0efbfe00d58d14727052fb0bf7",
+        "attempts": 1
+      },
+      "indexCommit": "33c79341989598d28cb25b715c7dce503403ee61",
+      "indexVerified": true
+    }
+  ],
+  "scope": "真实魔塔写入、匿名下载与隔离协议接收端；尚未接入页面和正式启动器",
+  "passed": true,
+  "passedCount": 26,
+  "latestVersion": "0.0.6",
+  "publishedVersions": 6,
+  "repositoryPreserved": true,
+  "limitations": [
+    "本次验证对象为独立协议测试流水线，网页真实发布与正式Tauri接收端尚未接入",
+    "应用失败恢复验证针对本进程内抛错；断电/强杀后的持久事务恢复尚未实现",
+    "更新元数据仍未添加发布者数字签名，只有哈希与HTTPS验证"
+  ],
+  "frontendDiffVerification": {
+    "passed": true,
+    "versions": [
+      {
+        "version": "0.0.1",
+        "passed": true,
+        "changed": 5,
+        "deleted": 0,
+        "fileHashesMatchPublishedManifest": true
+      },
+      {
+        "version": "0.0.2",
+        "passed": true,
+        "changed": 3,
+        "deleted": 0,
+        "fileHashesMatchPublishedManifest": true
+      },
+      {
+        "version": "0.0.3",
+        "passed": true,
+        "changed": 2,
+        "deleted": 1,
+        "fileHashesMatchPublishedManifest": true
+      },
+      {
+        "version": "0.0.4",
+        "passed": true,
+        "changed": 2,
+        "deleted": 2,
+        "fileHashesMatchPublishedManifest": true
+      },
+      {
+        "version": "0.0.5",
+        "passed": true,
+        "changed": 1,
+        "deleted": 1,
+        "fileHashesMatchPublishedManifest": true
+      },
+      {
+        "version": "0.0.6",
+        "passed": true,
+        "changed": 4,
+        "deleted": 1,
+        "fileHashesMatchPublishedManifest": true
+      }
+    ]
+  }
+}

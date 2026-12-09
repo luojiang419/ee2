@@ -1401,7 +1401,8 @@ UnitModel ResourceGold
 {
 	Parent 				= ResourceNotTreeBaseModel
 	ChildNames	 		= [BuildingShadow UnderGold]
-	DefaultModel 	= res_gold2.nif
+	DefaultModelList 	= [res_gold3.nif res_gold2.nif]
+	//DefaultModel 	= res_gold3.nif
 	DefaultState 	= Idle
 		States = [
 		{ StateName="Idle" }
@@ -1443,7 +1444,8 @@ UnitModel ResourceStone
 {
 	Parent 				= ResourceNotTreeBaseModel
 	ChildNames	 		= [BuildingShadow UnderStone]
-	DefaultModel 	= res_stone3.nif
+	DefaultModelList 	= [res_stone3.nif res_stone4.nif]
+	//DefaultModel 	= res_stone3.nif
 	DefaultState 	= Idle
 	States = [
 		{ StateName="Idle" }

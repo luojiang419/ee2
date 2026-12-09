@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EE2X 容灾镜像中心</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main>
+      <section id="login-view" class="login-shell">
+        <div class="login-visual">
+          <div class="brand-mark">E2</div>
+          <p class="eyebrow">EMPIRE EARTH II · DISASTER RECOVERY</p>
+          <h1>让每一次征程<br />都有安全的退路。</h1>
+          <p class="intro">受限只读通道、在线一致性快照、原子切换与自动回滚，共同守护用户数据和荣耀天梯。</p>
+          <div class="security-points">
+            <span>受限密钥</span><span>SHA-256</span><span>SQLite 完整性</span>
+          </div>
+        </div>
+        <form id="login-form" class="login-card">
+          <div class="card-sigil">镜</div>
+          <p class="eyebrow">LOCAL MIRROR CONTROL</p>
+          <h2>进入镜像中心</h2>
+          <p class="muted">仅限授权管理员访问</p>
+          <label>管理员账号<input id="username" name="username" autocomplete="username" required value="admin" /></label>
+          <label>管理密码<input id="password" name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="primary wide" type="submit"><span>安全登录</span><b>→</b></button>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="dashboard hidden">
+        <header class="topbar">
+          <div class="brand-lockup"><div class="brand-mark small">E2</div><div><p class="eyebrow">EE2X INFRASTRUCTURE</p><h1>容灾镜像中心</h1></div></div>
+          <div class="topbar-actions"><span id="clock" class="clock"></span><button id="logout" class="ghost">退出登录</button></div>
+        </header>
+
+        <section class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-copy">
+              <div class="status-line"><span id="global-dot" class="pulse-dot"></span><span id="global-status">正在检查镜像链路</span></div>
+              <p class="eyebrow">MIRROR CONTROL PLANE</p>
+              <h2>云端战况，<br /><em>本地守护。</em></h2>
+              <p id="hero-message" class="muted">读取同步状态与备份历史…</p>
+              <div class="hero-actions">
+                <button id="sync-data" class="primary"><span>立即同步数据</span><b>↗</b></button>
+              </div>
+            </div>
+            <div class="channel-map" aria-label="镜像数据通道">
+              <div class="node cloud"><span class="node-icon">☁</span><small>SOURCE</small><strong>云服务器</strong><code>115.231.35.105</code></div>
+              <div class="channel"><div class="channel-line"><i></i><i></i><i></i></div><span>SSH · RESTRICTED</span></div>
+              <div class="node local"><span class="node-icon">◆</span><small>VAULT</small><strong>本地镜像</strong><code>192.168.238.128</code></div>
+            </div>
+          </article>
+
+          <article class="schedule-card">
+            <div class="section-heading"><div><p class="eyebrow">AUTOMATION</p><h3>自动备份计划</h3></div><span id="timer-badge" class="badge">检查中</span></div>
+            <div class="schedule-time"><strong>03:30</strong><span>每日 · Asia/Shanghai</span></div>
+            <div class="schedule-rule"><span>数据快照</span><b>保留 30 天</b></div>
+            <div class="schedule-rule"><span>备份方式</span><b>增量数据镜像</b></div>
+            <div class="next-run"><span>下次自动执行</span><strong id="next-run">—</strong></div>
+          </article>
+        </section>
+
+        <section class="metrics-grid">
+          <article class="metric"><span class="metric-icon cyan">◉</span><div><small>镜像通道</small><strong id="channel-health">检查中</strong><p id="channel-detail">受限 SSH 通道</p></div></article>
+          <article class="metric"><span class="metric-icon green">✓</span><div><small>最近操作</small><strong id="last-sync">尚无记录</strong><p id="last-sync-detail">等待首次自动任务</p></div></article>
+          <article class="metric"><span class="metric-icon amber">♜</span><div><small>用户数据</small><strong id="user-count">—</strong><p id="profile-count">玩家资料 —</p></div></article>
+          <article class="metric"><span class="metric-icon violet">▰</span><div><small>可用空间</small><strong id="disk-free">—</strong><p id="disk-detail">本地镜像磁盘</p></div></article>
+        </section>
+
+        <section id="progress-panel" class="progress-panel hidden">
+          <div class="section-heading"><div><p class="eyebrow">LIVE OPERATION</p><h3 id="progress-title">同步任务执行中</h3></div><span id="progress-percent">0%</span></div>
+          <div class="progress-track"><i id="progress-bar"></i></div>
+          <div class="progress-meta"><span id="progress-phase">准备</span><span id="progress-message">正在建立安全连接</span></div>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel services-panel">
+            <div class="section-heading"><div><p class="eyebrow">SERVICE HEALTH</p><h3>服务状态</h3></div><button id="refresh" class="icon-button" title="刷新">↻</button></div>
+            <div id="services" class="service-list"></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>同步事件</h3></div><span class="live-chip">LIVE</span></div>
+            <div id="logs" class="timeline"><p class="empty">暂无同步事件</p></div>
+          </article>
+        </section>
+
+        <section class="panel backups-panel">
+          <div class="section-heading"><div><p class="eyebrow">RECOVERY POINTS</p><h3>安全恢复点</h3></div><span id="backup-count" class="badge">0 份</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>快照</th><th>类型</th><th>完成时间</th><th>用户 / 资料</th><th>归档大小</th><th>状态</th><th>操作</th></tr></thead><tbody id="backup-table"><tr><td colspan="7" class="empty">暂无自动备份</td></tr></tbody></table>
+          </div>
+        </section>
+
+        <footer><span>EE2X MIRROR CENTER · LOCAL VAULT</span><span>数据只从云端流向本地，不反向写入</span></footer>
+      </section>
+    </main>
+
+    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card"><div class="modal-icon">⇄</div><h3 id="modal-title">确认同步</h3><p id="modal-message"></p><div class="modal-actions"><button id="modal-cancel" class="ghost">取消</button><button id="modal-confirm" class="primary">开始同步</button></div></div>
+    </div>
+    <div id="restore-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card restore-card">
+        <div class="modal-icon danger">!</div>
+        <p class="eyebrow">DISASTER RECOVERY</p>
+        <h3>恢复到云服务器</h3>
+        <p>此操作会先创建云端紧急回滚点，再用所选镜像数据替换线上用户数据。服务会短暂停止，失败时自动回滚。</p>
+        <div id="restore-snapshot" class="restore-snapshot"></div>
+        <label class="confirm-label">请输入确认短语 <b>恢复到云服务器</b>
+          <input id="restore-confirm-input" autocomplete="off" placeholder="恢复到云服务器" />
+        </label>
+        <div class="modal-actions"><button id="restore-cancel" class="ghost">取消</button><button id="restore-confirm" class="danger-button" disabled>确认恢复</button></div>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

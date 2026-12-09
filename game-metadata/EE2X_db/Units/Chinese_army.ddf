@@ -333,7 +333,7 @@ UnitModel J11A_13
 {
 	Parent	= BaseAircraft
 	DefaultModel 	= J7D.nif
-	ForceScale = 0.20
+	ForceScale = 0.22
 	ChildNames 	= [  VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  fighterShadow_03 JetFighter_FlyingParts  ]
 	States 		= [
 		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
@@ -608,7 +608,7 @@ UnitModel J16_13
 {
 	Parent	= BaseAircraft
 	DefaultModel 	= J8.nif
-	ForceScale = 0.15
+	ForceScale = 0.17
 	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  fighterShadow_03 JetFighter_FlyingParts  ]
 	States 		= [
 		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
@@ -1129,8 +1129,9 @@ UnitModel JH7A_12
 UnitModel JH7A_13
 {
 	Parent	= BaseAircraft
-	DefaultModel 	= FBC1.nif
-	ForceScale = 0.22
+	//DefaultModel 	= FBC1.nif
+	DefaultModel 	= CHQ5.nif
+	ForceScale = 0.2
 	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  fighterShadow_03 JetFighter_FlyingParts  ]
 	States 		= [
 		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
@@ -1161,7 +1162,7 @@ UnitModel JH7A_14
 {
 	Parent	= BaseAircraft
 	DefaultModel 	= JH7A.nif
-	ForceScale = 0.18
+	ForceScale = 0.2
 	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  fighterShadow_03 JetFighter_FlyingParts  ]
 	States 		= [
 		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
@@ -1533,7 +1534,7 @@ UnitModel Tu16Kitai_12
 {
 	Parent		= BaseAircraft
 	DefaultModel 	= b25ChinaROC.nif
-	ForceScale      = 0.34
+	ForceScale      = 0.36
 	ChildNames 	= [ VaporTrail1 VaporTrail2 VaporTrail3 VaporTrail4 VaporTrail5 VaporTrail6 BomberShadow  QuadEngineBomber_FlyingParts  ]
 	States 		= [
 		{	StateName = Idle	AnimName = AB12_quadengine_idle.KF
@@ -1557,7 +1558,8 @@ UnitModel Tu16Kitai_12
 UnitModel Tu16Kitai_13
 {
 	Parent		= BaseAircraft
-	DefaultModel 	= Tu16Kitai.nif
+	//DefaultModel 	= Tu16Kitai.nif
+	DefaultModel 	= H6A.nif
 	ForceScale = 0.1
 	DefaultState 	= Idle
 	States 		= [
@@ -1586,7 +1588,7 @@ UnitModel Tu16Kitai_14
 {
 	Parent		= BaseAircraft
 	DefaultModel 	= H6K.nif
-	ForceScale = 0.10
+	ForceScale = 0.12
 	DefaultState 	= Idle
 	States 		= [
 		{	StateName = Idle	AnimName = ab13_jetenginebomber_idle.kf

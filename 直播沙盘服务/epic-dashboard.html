@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>EE2X · 帝国战场直播沙盘</title>
+  <style>
+    :root{--bg:#070b10;--panel:#111820;--panel2:#161e27;--line:#2b3740;--line2:#41464a;--text:#f1ede4;--muted:#8e9a9e;--gold:#d4ae73;--goldlight:#ffe3af;--red:#f16e5f;--blue:#6ecbd1;--green:#9cd6b3;--shadow:0 24px 70px #0008}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse 70% 30% at 50% -5%,#27302d 0,transparent 80%),var(--bg);color:var(--text);font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--goldlight);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}a{color:inherit}::selection{background:#b4854e;color:#fff}
+    .noise{pointer-events:none;position:fixed;inset:0;z-index:20;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+    .shell{max-width:1820px;margin:auto;padding:0 clamp(18px,2.4vw,42px) 38px}.topbar{height:76px;display:flex;align-items:center;gap:24px;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:13px;min-width:264px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 20px #d4ae7338,inset 0 0 15px #d4ae7329}.brand-mark span{transform:rotate(-45deg);font-family:Georgia,serif;font-size:17px;color:var(--goldlight);font-weight:700}.brand-text b{display:block;letter-spacing:.2em;font-size:15px}.brand-text small{display:block;color:var(--gold);letter-spacing:.27em;font-size:8px;margin-top:2px}.nav{display:flex;height:100%;align-items:stretch;gap:4px;flex:1}.nav button{background:none;border:0;color:#a6acaa;padding:0 18px;position:relative;font-size:13px;letter-spacing:.08em}.nav button:hover,.nav button.active{color:var(--goldlight)}.nav button.active:after{content:"";position:absolute;bottom:0;left:17px;right:17px;height:2px;background:var(--gold);box-shadow:0 0 15px var(--gold)}.top-status{display:flex;align-items:center;gap:16px;white-space:nowrap}.round-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--red);box-shadow:0 0 0 4px #f16e5f20,0 0 15px var(--red);margin-right:8px}.mode-button{background:#22271f;border:1px solid #807255;color:var(--goldlight);padding:9px 13px;border-radius:2px;min-width:114px}.mode-button:hover{background:#3a3326}.mode-button.live{border-color:#477d82;background:#13282b;color:#a5eef0}.connection{font-size:11px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis}
+    .lobby-return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid #657773;color:var(--goldlight);font-size:12px;white-space:nowrap}.lobby-return:hover{background:#26352f}.lobby-return[hidden]{display:none}.room-error{border:1px solid #957452;background:#34291d;color:#f4dec0;padding:14px 18px;margin:18px 0}.room-error[hidden]{display:none}.eyebrow{font-family:Georgia,serif;color:var(--gold);font-size:10px;letter-spacing:.31em;text-transform:uppercase}.opening{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:30px 0 24px}.opening h1{margin:8px 0 5px;font-family:Georgia,"Microsoft YaHei",serif;font-size:clamp(30px,3.1vw,50px);font-weight:600;letter-spacing:.1em;line-height:1.1}.opening p{color:var(--muted);margin:0;font-size:12px;letter-spacing:.09em}.opening aside{text-align:right;color:var(--muted);font-size:11px;line-height:1.9}.opening aside strong{display:block;color:var(--goldlight);font-family:Georgia,serif;letter-spacing:.21em;font-size:16px;font-weight:400}
+    .arena{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px}.left-column,.right-column{min-width:0}.left-column{display:grid;gap:16px}.versus{background:linear-gradient(90deg,#2d1c1b 0,#171b21 38%,#171b21 62%,#122a2e 100%);border:1px solid #534b3a;min-height:106px;display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);align-items:center;padding:14px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.versus:before,.versus:after{content:"";position:absolute;height:140px;width:1px;background:linear-gradient(transparent,#d4ae7355,transparent);top:-15px;left:calc(50% - 100px);transform:rotate(23deg)}.versus:after{left:calc(50% + 100px);transform:rotate(-23deg)}.faction{display:flex;align-items:center;gap:17px;min-width:0}.faction.right{justify-content:flex-end;text-align:right}.crest{width:52px;height:52px;flex:0 0 auto;display:grid;place-items:center;clip-path:polygon(50% 0,91% 20%,91% 69%,50% 100%,9% 69%,9% 20%);font:27px Georgia,serif;background:#923f3b;color:#ffe0ce;border:2px solid #d79c85}.faction.right .crest{background:#2b777e;color:#d7fcff;border-color:#7bcfd1}.faction small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}.faction h2{font-size:clamp(15px,1.3vw,21px);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}.faction strong{font-family:Georgia,serif;font-size:27px;color:var(--red);font-weight:500}.faction.right strong{color:var(--blue)}.versus-center{text-align:center;z-index:1}.versus-center b{font:italic 32px Georgia,serif;color:var(--goldlight);letter-spacing:.08em}.versus-center span{display:block;color:var(--gold);font-size:9px;letter-spacing:.28em;margin-top:4px}.versus-center i{display:block;margin:auto auto 4px;width:105px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .map-frame{position:relative;min-height:560px;background:#101b1c;border:1px solid #70674e;box-shadow:var(--shadow);overflow:hidden;isolation:isolate}.map-frame.fullscreen{width:100vw;height:100vh}.map-background{position:absolute;inset:0;background:radial-gradient(ellipse 45% 70% at 58% 46%,#48554a44,transparent 75%),radial-gradient(ellipse 42% 56% at 17% 42%,#75795b32,transparent 75%),radial-gradient(ellipse 38% 50% at 88% 76%,#2e51533d,transparent 75%),linear-gradient(128deg,#202c29,#172329 50%,#1c2c28);filter:saturate(.85)}.map-background svg{width:100%;height:100%;display:block;opacity:.74}.map-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 23%,#081218aa 100%),linear-gradient(0deg,#091114d9,transparent 25%,transparent 70%,#0c1618d4);pointer-events:none}.map-grid{position:absolute;inset:0;background-image:linear-gradient(#dcdbbb11 1px,transparent 1px),linear-gradient(90deg,#dcdbbb11 1px,transparent 1px);background-size:8.33% 12.5%;mix-blend-mode:screen;pointer-events:none}.map-grid:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.92%,#e5c99738 50%,transparent 50.08%)}.map-frame canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3}.map-label{position:absolute;z-index:2;font-family:Georgia,serif;color:#ddd5bb94;letter-spacing:.18em;text-shadow:0 2px 6px #000;font-size:11px;pointer-events:none}.map-label.one{top:28%;left:22%}.map-label.two{top:48%;left:51%}.map-label.three{top:74%;left:72%}.map-frame[data-mode="live"] .demo-only{display:none}.map-top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 20px;background:linear-gradient(#101a1ce8,transparent)}.map-top h3{margin:4px 0 0;font-family:Georgia,"Microsoft YaHei",serif;font-size:19px;font-weight:500;letter-spacing:.13em}.map-top .micro{font-size:10px;color:#b8c1b7;letter-spacing:.14em}.map-top-right{display:flex;gap:7px;align-items:center}.icon-button{width:32px;height:32px;background:#111c1edb;border:1px solid #a7a68658;color:#eee5ca}.icon-button:hover{border-color:var(--gold);color:var(--goldlight)}.map-bottom{position:absolute;z-index:5;bottom:0;left:0;right:0;padding:19px 20px;display:flex;justify-content:space-between;gap:10px;align-items:end;background:linear-gradient(transparent,#0a1419e8)}.map-legend{display:flex;gap:16px;align-items:center;font-size:10px;color:#d3d8cc}.map-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.map-legend .red{background:var(--red);box-shadow:0 0 10px var(--red)}.map-legend .blue{background:var(--blue);box-shadow:0 0 10px var(--blue)}.map-bottom small{font-size:10px;color:#b3c0b8;text-align:right}.map-corner{position:absolute;z-index:5;width:14px;height:14px;border-color:var(--gold);pointer-events:none}.map-corner.tl{top:6px;left:6px;border-top:1px solid;border-left:1px solid}.map-corner.tr{top:6px;right:6px;border-top:1px solid;border-right:1px solid}.map-corner.bl{bottom:6px;left:6px;border-bottom:1px solid;border-left:1px solid}.map-corner.br{bottom:6px;right:6px;border-bottom:1px solid;border-right:1px solid}.map-tooltip{position:absolute;z-index:8;min-width:150px;max-width:230px;padding:10px 12px;background:#0b1518f2;border:1px solid var(--gold);box-shadow:0 8px 25px #000b;pointer-events:none;display:none}.map-tooltip b{display:block;color:var(--goldlight);font-size:12px}.map-tooltip span{display:block;color:#b6c5c0;font-size:10px;margin-top:5px}
+    .panel{border:1px solid #394147;background:linear-gradient(145deg,#192127,#10171d);box-shadow:0 10px 38px #0004}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 17px 12px;border-bottom:1px solid #ffffff13}.panel-head h3{font-size:13px;letter-spacing:.09em;margin:0;font-weight:600}.panel-head small{font-size:10px;color:var(--gold);letter-spacing:.09em}.intel{height:100%;min-height:682px;display:flex;flex-direction:column}.clock-panel{text-align:center;padding:27px 15px 20px;position:relative;overflow:hidden}.clock-panel:before{content:"";position:absolute;border:1px solid #d4ae7329;border-radius:50%;width:230px;height:230px;left:50%;top:-88px;transform:translateX(-50%);box-shadow:0 0 0 18px #d4ae7309,0 0 0 40px #d4ae7307}.clock-panel span{display:block;color:var(--gold);font-size:10px;letter-spacing:.27em;position:relative}.clock-panel strong{display:block;font:52px Georgia,serif;letter-spacing:.12em;color:#f5e6c7;position:relative;margin:10px 0 1px}.clock-panel small{display:block;color:#9ba9a5;font-size:10px;position:relative}.metric-grid{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #ffffff12}.metric-grid div{padding:13px 16px;border-right:1px solid #ffffff12;border-bottom:1px solid #ffffff12}.metric-grid div:nth-child(2n){border-right:0}.metric-grid div:nth-last-child(-n+2){border-bottom:0}.metric-grid small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.metric-grid b{font:22px Georgia,serif;color:var(--text)}.metric-grid em{font:10px sans-serif;color:var(--muted);margin-left:4px}.intel-block{padding:18px 17px;border-bottom:1px solid #ffffff12}.intel-block:last-child{border-bottom:0}.intel-title{display:flex;justify-content:space-between;color:#d6d3c3;font-size:11px;letter-spacing:.08em;margin-bottom:11px}.intel-title small{color:var(--muted);letter-spacing:0}.compare-row{display:grid;grid-template-columns:58px 1fr 66px;gap:9px;align-items:center;margin:9px 0;font-size:10px;color:#b5c0bd}.compare-row b{text-align:right;color:#e4e5df;font-weight:500}.splitbar{height:5px;display:flex;gap:2px;background:#26333a}.splitbar i{display:block;height:100%;background:linear-gradient(90deg,#b44e47,var(--red))}.splitbar i:last-child{background:linear-gradient(90deg,var(--blue),#357d87)}.coverage{margin-top:auto;padding:18px 17px;background:#10191b;border-top:1px solid #ffffff19}.coverage b{font-size:11px;color:var(--goldlight)}.coverage p{font-size:10px;line-height:1.65;color:#9fabaa;margin:7px 0 0}
+    .timeline{padding:16px 21px 14px;border:1px solid #5f604c;background:linear-gradient(90deg,#1b2427,#151e24);display:grid;grid-template-columns:88px minmax(0,1fr) 172px;gap:22px;align-items:center}.transport{display:flex;gap:6px;align-items:center}.transport button,.speed-button{height:34px;min-width:34px;background:#263036;border:1px solid #57615e;color:#e0dfd2}.transport button:hover,.speed-button:hover{border-color:var(--gold)}.transport button.primary{background:var(--gold);color:#111b1e;border-color:var(--gold);font-size:15px}.timeline-track{min-width:0}.track-top,.track-bottom{display:flex;justify-content:space-between;color:#a7b1ae;font-size:10px;letter-spacing:.03em}.track-top b{color:#efe2c4;font-weight:500}.track-bottom{margin-top:3px}.timeline input[type=range]{width:100%;height:22px;appearance:none;background:transparent;margin:4px 0 0;cursor:pointer}.timeline input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,var(--gold) var(--progress,0%),#414d4d var(--progress,0%));border-radius:2px}.timeline input[type=range]::-moz-range-track{height:5px;background:#414d4d}.timeline input[type=range]::-webkit-slider-thumb{appearance:none;margin-top:-6px;width:17px;height:17px;background:#f6e1b7;border:3px solid #705432;border-radius:50%;box-shadow:0 0 0 4px #d4ae7329}.timeline input[type=range]::-moz-range-thumb{width:12px;height:12px;background:#f6e1b7;border:3px solid #705432;border-radius:50%}.timeline-actions{display:flex;justify-content:flex-end;gap:6px}.timeline-actions button{font-size:11px;padding:0 9px}.live-return{background:#5c332b!important;border-color:#b56a56!important;color:#ffe2cc!important;white-space:nowrap}.timeline-actions .speed-button{min-width:40px}
+    .underbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:16px;margin-top:16px}.section-panel{min-height:220px}.score-chart{width:100%;height:120px;display:block;padding:4px 15px 0}.chart-legend{display:flex;gap:17px;align-items:center;color:#b8c5bf;font-size:10px;padding:1px 17px 12px}.chart-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}.chart-legend .red{background:var(--red)}.chart-legend .blue{background:var(--blue)}.event-list{padding:3px 16px 9px;max-height:220px;overflow:auto}.event{display:grid;grid-template-columns:46px 7px 1fr;gap:9px;align-items:baseline;border-bottom:1px solid #ffffff0c;padding:9px 0;font-size:11px}.event:last-child{border:0}.event time{font:11px Georgia,serif;color:var(--gold)}.event i{width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 8px var(--red)}.event i.territory{background:var(--blue);box-shadow:0 0 8px var(--blue)}.event p{margin:0;color:#d4d9d1}.empty{padding:18px;color:var(--muted);font-size:11px;line-height:1.7}.view{display:none}.view.active{display:block}.subpage{min-height:615px;margin-top:0}.subpage-head{padding:32px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:12px}.subpage-head h2{font:32px Georgia,"Microsoft YaHei",serif;letter-spacing:.13em;font-weight:500;margin:6px 0}.subpage-head p{color:var(--muted);font-size:12px;margin:0}.filter-row{display:flex;gap:5px}.filter-row button{border:1px solid #52615f;background:#172127;color:#b6c4bf;padding:8px 13px;font-size:11px}.filter-row button.active{background:#514532;color:#ffdfac;border-color:var(--gold)}.feed-layout,.data-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);gap:16px}.feed-main{max-height:540px;overflow:auto}.feed-entry{display:grid;grid-template-columns:72px 15px 1fr;gap:16px;padding:20px;border-bottom:1px solid #ffffff12}.feed-entry time{font:16px Georgia,serif;color:var(--gold)}.feed-entry i{width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}.feed-entry i.territory{background:var(--blue);box-shadow:0 0 12px var(--blue)}.feed-entry b{font-size:13px;font-weight:500}.feed-entry p{font-size:11px;color:var(--muted);margin:6px 0 0}.info-card{padding:25px;min-height:180px}.info-card h3{margin:0 0 12px;color:var(--goldlight);font:21px Georgia,"Microsoft YaHei",serif}.info-card p{color:#aeb9b3;font-size:12px;line-height:1.9}.data-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.data-layout .panel{min-height:210px}.big-chart{height:182px}.big-numbers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff12}.big-numbers div{background:#161e24;padding:24px}.big-numbers span{display:block;color:var(--muted);font-size:11px}.big-numbers strong{display:block;font:32px Georgia,serif;margin-top:10px}.roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.roster-card{padding:22px;min-height:160px}.roster-card .team-stripe{width:26px;height:3px;background:var(--red);margin-bottom:18px}.roster-card.blue .team-stripe{background:var(--blue)}.roster-card h3{font-size:19px;margin:0 0 6px}.roster-card p{font-size:11px;color:var(--muted);margin:0}.roster-stats{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff17;margin-top:18px;padding-top:15px;font-size:10px;color:#aeb8b1}.roster-stats b{display:block;font:19px Georgia,serif;color:#f3e8d2;margin-top:5px}.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff1a;margin-top:32px;padding-top:17px;color:#74817f;font-size:10px;line-height:1.6}.footer strong{color:var(--gold);letter-spacing:.18em;font-weight:500}
+    @media(max-width:1180px){.arena{grid-template-columns:minmax(0,1fr) 290px}.intel{min-height:0}.versus{grid-template-columns:1fr 120px 1fr}.brand{min-width:auto}.topbar{gap:12px}.nav button{padding:0 11px}.connection{display:none}.map-frame{min-height:510px}}
+    @media(max-width:900px){.topbar{height:67px}.brand-text small{display:none}.opening{padding-top:25px}.arena{grid-template-columns:1fr}.intel{display:grid;grid-template-columns:1fr 1fr}.intel>.panel-head{grid-column:1/-1}.clock-panel{padding:25px 10px}.metric-grid{border-top:0}.intel-block{border-bottom:0;border-right:1px solid #ffffff12}.coverage{border-top:0}.timeline{grid-template-columns:70px 1fr 130px;gap:10px}.underbar{grid-template-columns:1fr 1fr}.top-status .connection{display:none}}
+    @media(max-width:650px){.shell{padding-inline:12px}.topbar{height:auto;min-height:62px;flex-wrap:wrap;gap:0}.brand{height:60px;flex:1}.brand-mark{width:31px;height:31px}.brand-text b{font-size:12px}.top-status{height:60px;gap:7px}.top-status>span:first-child{display:none}.mode-button{min-width:0;padding:7px 9px;font-size:10px}.nav{order:3;width:100%;height:40px;flex:none;overflow:auto;border-top:1px solid #ffffff11}.nav button{flex:1;white-space:nowrap;font-size:11px}.opening{display:block;padding:23px 0 17px}.opening h1{font-size:32px}.opening aside{text-align:left;margin-top:12px}.opening aside strong{display:none}.versus{min-height:90px;grid-template-columns:1fr 56px 1fr;padding:11px;gap:4px}.versus:before,.versus:after{display:none}.crest{width:32px;height:32px;font-size:17px}.faction{gap:6px}.faction h2{font-size:12px;max-width:100px}.faction small{font-size:8px}.faction strong{font-size:19px}.versus-center b{font-size:20px}.versus-center i{width:36px}.versus-center span{font-size:7px;letter-spacing:0}.map-frame{min-height:420px}.map-top{padding:14px}.map-top h3{font-size:15px}.map-top .micro{font-size:8px}.map-bottom{padding:17px 13px}.map-bottom small{max-width:145px;font-size:8px}.map-legend{gap:8px;font-size:8px}.timeline{grid-template-columns:1fr auto;gap:8px;padding:12px}.timeline-track{grid-column:1/-1;grid-row:1}.transport{grid-row:2}.timeline-actions{grid-row:2}.intel{grid-template-columns:1fr 1fr}.clock-panel strong{font-size:33px}.metric-grid div{padding:10px}.metric-grid b{font-size:17px}.intel-block{padding:13px}.coverage{grid-column:1/-1;border-top:1px solid #ffffff12;padding:13px}.underbar,.feed-layout,.data-layout{grid-template-columns:1fr}.subpage-head{display:block}.filter-row{margin-top:18px;flex-wrap:wrap}.roster-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .resource-panel{grid-column:1/-1}.resource-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;color:var(--muted);font-size:11px}.resource-table-wrap{overflow-x:auto;padding:0 18px 19px}.resource-table{width:100%;border-collapse:collapse;min-width:480px}.resource-table th,.resource-table td{padding:11px 12px;border-bottom:1px solid #ffffff15;text-align:right;font-size:12px;white-space:nowrap}.resource-table th:first-child,.resource-table td:first-child{text-align:left}.resource-table th{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.08em}.resource-table td:first-child{color:var(--goldlight)}.resource-table tr:last-child td{border-bottom:0}.resource-table .resource-empty{text-align:center;color:var(--muted);padding:28px;white-space:normal}.resource-mini{display:inline-flex;width:100px;height:5px;vertical-align:middle;background:#354045;gap:2px}.resource-mini i{height:100%;background:var(--red)}.resource-mini i:last-child{background:var(--blue)}.stats-subject{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;white-space:nowrap}.stats-subject select{background:#172329;border:1px solid #5d6057;color:var(--goldlight);padding:9px 12px;min-width:145px}.dimension-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:16px}.dimension-tabs button{min-height:42px;background:#172126;border:1px solid #3d4b4b;color:#afbdb7;font-size:12px;letter-spacing:.04em}.dimension-tabs button:hover{border-color:var(--gold)}.dimension-tabs button.active{background:linear-gradient(145deg,#675032,#3a3429);border-color:var(--gold);color:#ffe5b8}.dimension-body{min-height:430px;padding:24px}.dimension-head{display:flex;justify-content:space-between;gap:15px;align-items:start;border-bottom:1px solid #ffffff1a;padding-bottom:18px}.dimension-head h3{font:27px Georgia,"Microsoft YaHei",serif;color:#f7e9cd;font-weight:500;margin:5px 0}.dimension-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.dimension-badge{padding:7px 10px;border:1px solid #706447;color:var(--goldlight);white-space:nowrap;font-size:10px}.dimension-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.dimension-cell{background:#111b20;border:1px solid #344042;padding:16px;min-height:82px}.dimension-cell span{display:block;color:#9eada9;font-size:11px}.dimension-cell strong{display:block;color:#f1e6d1;font:22px Georgia,serif;margin-top:9px}.dimension-cell strong.missing{font:12px "Microsoft YaHei",sans-serif;color:#829390}.dimension-note{padding:16px;margin-top:18px;background:#172024;border-left:2px solid var(--gold);color:#b7c1ba;font-size:11px;line-height:1.8}.dimension-resource{margin-top:18px}.dimension-resource h4{font-size:12px;color:var(--goldlight);margin:0 0 9px}.dimension-resource .resource-table-wrap{padding:0}.dimension-resource table{min-width:540px}
+    @media(max-width:900px){.dimension-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.dimension-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.resource-toolbar{display:block}.resource-toolbar .filter-row{margin-top:12px}.stats-subject{margin-top:16px}.dimension-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dimension-grid{grid-template-columns:1fr 1fr}.dimension-body{padding:15px}.dimension-head h3{font-size:21px}.dimension-badge{font-size:9px}}
+    .history-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.7fr);gap:14px;margin-top:19px}.history-panel,.history-events{background:#101a1f;border:1px solid #344244;min-width:0}.history-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-bottom:1px solid #ffffff16}.history-header h4{margin:0;color:#f2e5c7;font-size:12px;letter-spacing:.08em}.history-header small{color:var(--muted);font-size:10px}.history-metrics{display:flex;gap:5px;flex-wrap:wrap;padding:14px 16px 2px}.history-metrics button{background:#1a282d;border:1px solid #465556;color:#adbfba;padding:7px 11px;font-size:10px}.history-metrics button.active{background:#654b33;border-color:var(--gold);color:#ffe6b8}.history-plot{padding:7px 16px 0;position:relative}.history-plot svg{width:100%;height:210px;display:block;cursor:crosshair}.history-axis{display:flex;justify-content:space-between;color:#9faeaa;font:11px Georgia,serif;padding:2px 19px 0}.history-legend{display:flex;gap:17px;flex-wrap:wrap;padding:16px 18px 7px;color:#b7c7c0;font-size:10px}.history-legend i{display:inline-block;width:13px;height:2px;margin-right:6px;vertical-align:middle}.history-legend .own{background:var(--red)}.history-legend .others{background:var(--blue)}.history-caption{font-size:10px;color:#899c97;line-height:1.7;margin:0;padding:0 18px 16px}.history-items{max-height:338px;overflow:auto;padding:7px 13px}.history-item{width:100%;display:grid;grid-template-columns:44px 7px minmax(0,1fr);gap:9px;align-items:start;text-align:left;border:0;border-bottom:1px solid #ffffff12;background:transparent;color:#d5ddd5;padding:12px 2px;font-size:11px}.history-item:last-child{border-bottom:0}.history-item:hover,.history-item.active{background:#d4ae7312}.history-item time{font:11px Georgia,serif;color:var(--gold)}.history-item i{width:6px;height:6px;border-radius:50%;margin-top:4px;background:var(--red);box-shadow:0 0 8px var(--red)}.history-item i.territory{background:var(--blue);box-shadow:0 0 8px var(--blue)}.history-item i.endgame{background:var(--gold);box-shadow:0 0 8px var(--gold)}.history-item span{line-height:1.55}.history-empty{padding:25px;color:var(--muted);font-size:11px;line-height:1.7}.history-playhead{stroke:#f7e3b5;stroke-width:1.5;stroke-dasharray:4 4}.history-dot{fill:#f7e3b5}.history-grid{stroke:#b5c4b9;stroke-opacity:.15;stroke-dasharray:3 8}
+    @media(max-width:900px){.history-layout{grid-template-columns:1fr}.history-items{max-height:240px}}
+    @media(max-width:650px){.history-header{display:block}.history-header small{display:block;margin-top:5px}.history-plot svg{height:180px}.history-legend{display:block}.history-legend span{display:block;margin-top:7px}}
+    .history-legend{display:flex;gap:7px;flex-wrap:wrap;padding:15px 18px 7px}.history-player{display:inline-flex;align-items:center;gap:7px;background:#1b282c;border:1px solid #425050;color:#e5e9e1;padding:7px 10px;font-size:10px;white-space:nowrap}.history-player:hover{border-color:var(--gold)}.history-player.off{opacity:.46}.history-player i{display:inline-block;width:16px;height:3px;box-shadow:0 0 8px currentColor}.history-player small{color:#a8bab2;font-size:9px}.history-no-data{min-height:108px;display:grid;place-items:center;text-align:center;color:#aab9b4;font-size:12px;line-height:1.8;padding:12px;border:1px dashed #52615e;margin:10px 16px}.history-no-data strong{display:block;color:var(--goldlight);font-weight:500}.history-series-count{color:var(--goldlight)!important}
+    @media(max-width:650px){.history-legend{display:flex}.history-player{white-space:normal}.history-metrics{gap:4px}.history-metrics button{padding:7px 8px}}
+    @media(max-width:650px){.nav{gap:0}.nav button{padding:0 3px;font-size:10px;min-width:0}}
+    .map-frame[data-mode="live"] .map-background{background:#101b20}.map-frame[data-mode="live"] .map-background svg,.map-frame[data-mode="live"] .map-grid{display:none}
+    .map-reset{width:42px;min-width:42px;padding:0 3px;font-size:10px;white-space:nowrap}.map-reset[hidden]{display:none}@media(max-width:650px){.map-top-right .micro{display:none}}
+    .history-metrics button{min-height:36px;touch-action:manipulation}@media(max-width:650px){.history-metrics button{min-height:40px}}
+    .shell>main{padding-top:20px}@media(max-width:650px){.shell>main{padding-top:12px}}
+    .player-avatar{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:50%;border:1px solid #d4ae7380;background:#26363b;display:none}.player-avatar[src]{display:block}.faction .crest[hidden]{display:none}.faction.right .player-avatar{border-color:#6ecbd180}.faction-meta{display:block;color:#c5c8bf;font-size:10px;line-height:1.5;white-space:normal}.faction-meta:empty{display:none}.roster-identity{display:flex;align-items:center;gap:10px;margin:12px 0}.roster-identity .player-avatar{width:44px;height:44px;flex-basis:44px;display:block}.roster-identity small{display:block;color:#adb9b5;font-size:10px;margin-top:3px}.map-legend span{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.data-layout .panel,.big-numbers div{min-width:0}.big-numbers strong{overflow-wrap:anywhere}.pace-panel{position:relative}.resource-pace-chart{height:240px}.pace-readout{position:absolute;top:63px;left:17px;width:145px;display:grid;grid-template-rows:106px 106px;pointer-events:none}.pace-readout strong{display:block;font-size:11px;font-weight:600;line-height:1.4}.pace-readout small{display:block;font-size:10px;color:#c4d0ca;margin-top:5px}.pace-times{display:flex;justify-content:space-between;margin-top:-19px;padding:0 17px 8px;color:#94a7a1;font-size:10px;position:relative;pointer-events:none}.resource-chart-note{margin:0;padding:0 17px 15px;color:var(--muted);font-size:10px;line-height:1.6}@media(max-width:650px){.player-avatar{width:28px;height:28px;flex-basis:28px}.faction-meta{font-size:8px}.roster-identity .player-avatar{width:40px;height:40px;flex-basis:40px}.big-numbers strong{font-size:20px}.pace-readout{width:92px}.pace-readout strong{font-size:10px}}
+    .match-phase-banner{margin:0 0 14px;padding:13px 16px;border:1px solid #61725580;background:linear-gradient(90deg,#263126,#15211f);color:#e7e3c5;font-size:12px;line-height:1.5}.match-phase-banner.ended{border-color:#b89965;background:linear-gradient(90deg,#3b3023,#1d2524)}.match-phase-banner.waiting{border-color:#465557;background:#182328;color:#a7b8b5}.event i.phase,.feed-entry i.phase{background:var(--gold);box-shadow:0 0 9px var(--gold)}
+    .map-background,.map-frame[data-mode="live"] .map-background{background:linear-gradient(#09182073,#09182070),url('/assets/sandbox-surface.png') center/cover no-repeat}.map-background svg,.map-label{display:none}.map-frame[data-mode="live"] .map-grid{display:none}
+    .faction-copy{min-width:0;flex:1}.team-roster{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px;min-height:22px}.faction.right .team-roster{justify-content:flex-end}.team-roster:empty{display:none}.team-roster span{max-width:100%;padding:3px 7px;border:1px solid #c986785c;background:#8f45362e;color:#f0c5ba;font-size:11px;line-height:1.3;overflow-wrap:anywhere}.faction.right .team-roster span{border-color:#6ecbd165;background:#24626942;color:#bcecf0}
+    @media(max-width:650px){.team-roster{gap:3px;margin:4px 0 6px}.team-roster span{padding:2px 4px;font-size:10px}}
+    .event .event-meta{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}.feed-entry .event-meta{line-height:1.5}.event p,.feed-entry b{overflow-wrap:anywhere;line-height:1.65}
+    /* 战场直播：沙盘占据主区域，情报与辅助图表集中在侧栏。 */
+    .battle-layout .shell{max-width:none;padding:0 clamp(12px,1.25vw,32px) 10px}
+    .battle-layout .arena{grid-template-columns:minmax(0,1fr) clamp(330px,24vw,420px);gap:14px}
+    .battle-layout .left-column{grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
+    .battle-layout .right-column{min-height:0}
+    .battle-layout .versus{min-height:98px;padding:10px 16px;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)}
+    .battle-layout .faction{gap:10px}
+    .battle-layout .faction h2{margin:3px 0;font-size:clamp(14px,1.2vw,21px);white-space:normal;overflow-wrap:anywhere}
+    .battle-layout .faction strong{font-size:23px}
+    .battle-layout .team-roster{margin:4px 0;min-height:0;max-height:58px;overflow:auto;overscroll-behavior:contain}
+    .battle-layout .team-roster span{font-size:10px;padding:2px 5px}
+    .battle-layout .versus-center span{font-size:8px;letter-spacing:.1em}
+    .battle-layout .map-frame{min-height:0}
+    .battle-layout .map-top{padding:12px 16px}
+    .battle-layout .map-top h3{font-size:17px}
+    .battle-layout .map-bottom{padding:12px 16px;align-items:center}
+    .battle-layout .map-bottom small{max-width:58%;line-height:1.5}
+    .battle-layout .map-legend{flex-wrap:wrap;min-width:0;gap:6px 14px;max-width:42%}
+    .battle-layout .map-legend>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .battle-layout .map-legend span{white-space:normal;overflow:visible;text-overflow:clip}
+    .battle-layout .timeline{padding:10px 14px;gap:14px;grid-template-columns:76px minmax(0,1fr) 152px}
+    .battle-layout .intel{min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden}
+    .battle-layout .intel>.panel-head{flex:none;align-items:start}
+    .battle-layout .intel>.panel-head small{max-width:65%;text-align:right;line-height:1.5;overflow-wrap:anywhere}
+    .battle-layout .intel-scroll{display:grid;grid-template-rows:auto auto minmax(138px,.65fr) minmax(150px,1fr) auto;min-height:0;flex:1;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+    .battle-layout .intel-overview{display:grid;grid-template-columns:minmax(120px,.9fr) minmax(0,1.1fr);border-bottom:1px solid #ffffff12}
+    .battle-layout .clock-panel{padding:15px 8px;align-self:center}
+    .battle-layout .clock-panel strong{font-size:clamp(27px,2.2vw,39px);letter-spacing:.06em;margin:7px 0 3px}
+    .battle-layout .clock-panel span{letter-spacing:.1em}
+    .battle-layout .metric-grid{border-block:0;border-left:1px solid #ffffff12}
+    .battle-layout .metric-grid div{padding:10px 9px;min-width:0}
+    .battle-layout .metric-grid small{margin-bottom:4px}
+    .battle-layout .metric-grid b{font-size:19px;overflow-wrap:anywhere}
+    .battle-layout .intel-block{padding:12px 16px;border-right:0;border-bottom:1px solid #ffffff12}
+    .battle-layout .intel-title{margin-bottom:8px}
+    .battle-layout .compare-row{grid-template-columns:54px minmax(0,1fr) 88px;margin:7px 0}
+    .battle-layout .intel-section{min-width:0;min-height:0;display:flex;flex-direction:column;border-bottom:1px solid #ffffff12}
+    .battle-layout .intel-section .panel-head{padding:12px 16px 9px;border:0;flex:none;flex-wrap:wrap}
+    .battle-layout .intel-chart .score-chart{flex:1;height:0;min-height:52px;padding-inline:14px}
+    .battle-layout .intel-chart .chart-legend{flex-wrap:wrap;gap:5px 14px;padding:6px 16px 12px;overflow-wrap:anywhere;font-size:10px}
+    .battle-layout .intel-chart .chart-legend>span{min-width:0;max-width:100%}
+    .battle-layout .intel-events .event-list{flex:1;min-height:0;max-height:none;padding:0 16px 8px;overflow:auto;overscroll-behavior:contain}
+    .battle-layout .event{grid-template-columns:42px 6px minmax(0,1fr);gap:7px}
+    .battle-layout .coverage{margin:0;padding:10px 16px;border:0;min-width:0}
+    .battle-layout .coverage summary{cursor:pointer;color:var(--goldlight);font-size:11px;line-height:1.5}
+    .battle-layout .coverage p{overflow-wrap:anywhere}
+    .map-frame:fullscreen{width:100vw;height:100dvh;min-height:0}
+    @media(min-width:1000px){
+      .battle-layout .shell{height:100dvh;display:flex;flex-direction:column}
+      .battle-layout .topbar{height:64px;min-height:64px;flex:none;gap:16px}
+      .battle-layout .shell>main{padding-top:12px;flex:1;min-height:0;display:flex;flex-direction:column}
+      .battle-layout #battle-view.active{flex:1;min-height:0;display:flex;flex-direction:column}
+      .battle-layout .arena{flex:1;min-height:0}
+      .battle-layout .footer{flex:none;margin-top:10px;padding-top:8px;font-size:9px;align-items:center}
+      .battle-layout .footer span{max-width:80%;text-align:right}
+      .battle-layout .room-error{flex:none;margin-bottom:8px}
+    }
+    @media(min-width:1000px) and (max-width:1400px){
+      .battle-layout .brand{min-width:0;gap:9px}.battle-layout .brand-text small{display:none}
+      .battle-layout .brand-text b{font-size:13px}.battle-layout .nav{gap:0}.battle-layout .nav button{padding:0 8px;font-size:12px}
+      .battle-layout .top-status{gap:9px}.battle-layout .connection{display:none}
+      .battle-layout .versus{min-height:88px}.battle-layout .faction-meta{font-size:9px}
+    }
+    @media(min-width:1000px) and (max-height:650px){
+      .battle-layout .topbar{height:52px;min-height:52px}
+      .battle-layout .versus{min-height:80px;padding-block:6px}
+      .battle-layout .faction h2{font-size:13px}.battle-layout .faction strong{font-size:18px}
+      .battle-layout .team-roster span{font-size:9px;padding:1px 4px}
+      .battle-layout .timeline{padding-block:7px}
+      .battle-layout .intel-scroll{grid-template-rows:auto auto minmax(110px,.65fr) minmax(95px,1fr) auto}
+      .battle-layout .intel .panel-head{padding:8px 12px}
+      .battle-layout .clock-panel{padding:8px 6px}.battle-layout .clock-panel strong{font-size:27px;margin:4px 0 2px}
+      .battle-layout .metric-grid div{padding:6px 8px}.battle-layout .metric-grid b{font-size:16px}
+      .battle-layout .intel-block{padding:8px 12px}.battle-layout .compare-row{margin:5px 0}
+      .battle-layout .intel-chart .chart-legend{padding:4px 12px 8px}
+      .battle-layout .coverage{padding:6px 12px}
+      .battle-layout .footer{margin-top:6px;padding-top:4px}
+    }
+    @media(max-width:999px){
+      .battle-layout .arena{grid-template-columns:minmax(0,1fr)}
+      .battle-layout .map-frame{height:clamp(340px,62svh,760px)}
+      .battle-layout .intel-scroll{display:block;overflow:visible;scrollbar-gutter:auto}
+      .battle-layout .intel-chart{height:190px}.battle-layout .intel-events .event-list{max-height:300px;flex:auto}
+      .battle-layout .intel-overview{grid-template-columns:minmax(120px,.7fr) minmax(0,1fr)}
+    }
+    @media(min-width:651px) and (max-width:999px){
+      .battle-layout .topbar{height:auto;min-height:64px;flex-wrap:wrap;gap:10px}
+      .battle-layout .brand{flex:1}.battle-layout .nav{order:3;width:100%;flex:auto;height:44px}
+      .battle-layout .nav button{flex:1;padding:0 8px;white-space:nowrap}
+    }
+    @media(max-width:650px){
+      .battle-layout .versus{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);padding:10px;gap:4px}
+      .battle-layout .faction{gap:6px}.battle-layout .faction h2{max-width:none;font-size:12px}
+      .battle-layout .faction small{letter-spacing:0}.battle-layout .faction-meta{font-size:8px}
+      .battle-layout .versus-center span,.battle-layout .versus-center i{display:none}
+      .battle-layout .timeline{grid-template-columns:1fr auto;gap:8px;padding:10px}
+      .battle-layout .timeline-track{grid-column:1/-1;grid-row:1}
+      .battle-layout .map-top{padding:12px}.battle-layout .map-top h3{font-size:13px;letter-spacing:.04em}
+      .battle-layout #map-kicker{font-size:8px}.battle-layout .map-bottom{padding:10px;align-items:end}
+      .battle-layout .map-bottom small{max-width:54%;font-size:8px}.battle-layout .map-legend{max-width:46%;font-size:9px}
+    }
+    /* 所有子页使用相同的紧凑页首，说明按需展开。 */
+    .shell{max-width:none;padding-inline:clamp(12px,1.25vw,32px)}
+    .shell>main{padding-top:12px}
+    .topbar{height:64px;min-height:64px;gap:16px}
+    .subpage-head{position:relative;display:flex;align-items:center;gap:16px;padding:0 0 12px;min-height:52px}
+    .page-heading{display:flex;align-items:center;gap:12px;flex:none}
+    .subpage-head h2{font-size:24px;line-height:1.25;letter-spacing:.06em;margin:0;white-space:nowrap}
+    .subpage-head .filter-row,.subpage-head .stats-subject{margin:0 0 0 auto;flex:none}
+    .subpage-head .filter-row{flex-wrap:nowrap;min-width:0}
+    .subpage-head .filter-row button{white-space:nowrap;min-height:36px}
+    .page-help{font-size:11px}
+    .page-help summary{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border:1px solid var(--line);color:var(--muted);cursor:pointer;list-style:none;white-space:nowrap}
+    .page-help summary::-webkit-details-marker{display:none}
+    .page-help summary:hover,.page-help[open] summary{border-color:var(--gold);color:var(--goldlight)}
+    .page-help summary:focus-visible{outline:2px solid var(--goldlight);outline-offset:3px}
+    .page-help-panel{position:absolute;left:0;top:calc(100% - 4px);z-index:25;width:min(460px,100%);padding:14px 16px;border:1px solid var(--line);background:#142129;box-shadow:0 12px 32px #0008}
+    .subpage-head .page-help-panel p{white-space:normal;font-size:12px;line-height:1.8;color:#c8d3cd}
+    .subpage-head .match-phase-banner{flex:1;min-width:0;margin:0;padding:8px 12px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    @media(min-width:1000px) and (max-width:1400px){
+      .brand{min-width:0;gap:9px}.brand-text small{display:none}.brand-text b{font-size:13px}
+      .nav{gap:0}.nav button{padding:0 8px;font-size:12px}.top-status{gap:9px}.connection{display:none}
+      .subpage-head{gap:12px}.subpage-head h2{font-size:22px}
+      .subpage-head .filter-row button{padding:8px 10px}
+    }
+    @media(max-width:999px){
+      .topbar{height:auto;min-height:64px;flex-wrap:wrap;gap:10px}
+      .brand{flex:1;min-width:0}.nav{order:3;width:100%;flex:auto;height:44px;overflow:auto}
+      .nav button{flex:1;padding:0 8px;white-space:nowrap}
+      .subpage-head{gap:10px;flex-wrap:wrap;align-items:center}
+      .subpage-head h2{font-size:22px}
+      .subpage-head .filter-row{width:100%;overflow-x:auto;margin:0;padding-bottom:2px}
+      .subpage-head .filter-row button,.page-help summary{min-height:40px}
+      .subpage-head .match-phase-banner{flex-basis:220px}
+    }
+    @media(max-width:650px){
+      .subpage-head h2{font-size:20px}.page-heading{gap:10px}
+      .subpage-head .match-phase-banner{flex-basis:140px;font-size:10px;padding-inline:8px}
+      .subpage-head .stats-subject{min-width:0;max-width:100%;margin-left:0}
+      .subpage-head .stats-subject select{min-width:0;max-width:min(200px,50vw)}
+    }
+  </style>
+</head>
+<body class="battle-layout">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="EE2X 战场直播"><div class="brand-mark"><span>Ⅱ</span></div><div class="brand-text"><b>EE2X · 战场纪元</b><small>EMPIRE EARTH COMMAND</small></div></div>
+      <nav class="nav" aria-label="页面导航"><button class="active" data-view="battle">战场直播</button><button data-view="feed">战况播报</button><button data-view="timeline">时间表</button><button data-view="data">资源采集</button><button data-view="roster">参战阵容</button><button data-view="statistics">全维统计</button></nav>
+      <div class="top-status"><span id="connection" class="connection">演示数据</span><a class="lobby-return" href="/">全部直播间</a><button id="modeButton" class="mode-button" type="button">查看直播大厅</button></div>
+    </header>
+    <main><div id="room-error" class="room-error" hidden>该场尚未公开或链接不可用。<a href="/">返回直播大厅</a></div><div id="replay-banner" class="room-error" hidden>历史对局回放 · 正按归档中的真实采样顺序重播，画面不代表当前正在进行的比赛。 <button id="restartReplay" class="mode-button" type="button">重新播放本局</button></div>
+      <section id="battle-view" class="view active" aria-label="战场直播">
+        <div class="arena">
+          <div class="left-column">
+            <div class="versus">
+              <div class="faction"><img id="left-avatar" class="player-avatar" alt="左方头像"><div class="crest" id="left-crest">♜</div><div class="faction-copy"><small id="left-faction-label">赤曜阵营 / FACTION I</small><h2 id="left-name">赤曜远征军</h2><span id="left-meta" class="faction-meta"></span><div id="left-roster" class="team-roster" aria-label="左方队员"></div><strong id="left-score">—</strong></div></div>
+              <div class="versus-center"><i></i><b>VS</b><span>CONQUEST IN MOTION</span></div>
+              <div class="faction right"><div class="faction-copy"><small id="right-faction-label">苍穹阵营 / FACTION II</small><h2 id="right-name">苍穹同盟</h2><span id="right-meta" class="faction-meta"></span><div id="right-roster" class="team-roster" aria-label="右方队员"></div><strong id="right-score">—</strong></div><div class="crest" id="right-crest">♞</div><img id="right-avatar" class="player-avatar" alt="右方头像"></div>
+            </div>
+            <div id="mapFrame" class="map-frame" data-mode="demo" aria-label="战场单位坐标投影">
+              <div class="map-background" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="river" x1="0" x2="1"><stop stop-color="#476e73"/><stop offset=".5" stop-color="#567d7c"/><stop offset="1" stop-color="#273f49"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="16"/></filter></defs><path d="M-50 92 C170 35 188 132 340 115 S569 10 730 52 S939 32 1050 83" fill="none" stroke="#c5c3a0" stroke-width="65" opacity=".055"/><path d="M-50 320 C109 267 218 380 350 293 S519 226 626 332 S889 384 1050 314" fill="none" stroke="#aec7a5" stroke-width="115" opacity=".055"/><path d="M275 -50 C215 103 329 199 395 250 C483 322 517 382 473 460 S416 531 502 650" fill="none" stroke="#172c31" stroke-width="105" filter="url(#blur)" opacity=".8"/><path d="M275 -50 C215 103 329 199 395 250 C483 322 517 382 473 460 S416 531 502 650" fill="none" stroke="url(#river)" stroke-width="37" opacity=".65"/><path d="M275 -50 C215 103 329 199 395 250 C483 322 517 382 473 460 S416 531 502 650" fill="none" stroke="#b8c8b0" stroke-width="3" opacity=".22"/><g fill="none" stroke="#c5c99c" opacity=".13" stroke-width="2"><path d="M-31 125 Q156 49 317 133 T706 132 T1081 90"/><path d="M-31 146 Q156 70 317 154 T706 153 T1081 111"/><path d="M-31 169 Q156 93 317 177 T706 176 T1081 134"/><path d="M-31 192 Q156 116 317 200 T706 199 T1081 157"/><path d="M-31 215 Q156 139 317 223 T706 222 T1081 180"/><path d="M-31 407 Q156 331 317 415 T706 414 T1081 372"/><path d="M-31 430 Q156 354 317 438 T706 437 T1081 395"/><path d="M-31 453 Q156 377 317 461 T706 460 T1081 418"/><path d="M-31 476 Q156 400 317 484 T706 483 T1081 441"/></g><g fill="none" stroke="#a9b19c" opacity=".13"><path d="M48 578 C104 527 93 456 179 418 S270 405 303 350" stroke-width="11"/><path d="M53 578 C110 530 99 461 185 424 S277 409 307 354" stroke-width="2"/><path d="M922 24 C821 117 838 141 729 223 S666 327 630 358" stroke-width="12"/><path d="M922 24 C821 117 838 141 729 223 S666 327 630 358" stroke-width="2"/></g><g fill="#b9c7a3" opacity=".1"><ellipse cx="140" cy="254" rx="87" ry="31"/><ellipse cx="746" cy="483" rx="115" ry="42"/><ellipse cx="844" cy="120" rx="81" ry="25"/></g></svg></div>
+              <div id="mapGrid" class="map-grid" aria-hidden="true"></div><div class="map-vignette" aria-hidden="true"></div>
+              <span class="map-label one demo-only">苍绿高地</span><span class="map-label two demo-only">裂谷渡口</span><span class="map-label three demo-only">灰石平原</span>
+              <canvas id="battleCanvas" aria-label="公开单位位置"></canvas>
+              <div class="map-top"><div><span class="eyebrow" id="map-kicker">DEMONSTRATION / TACTICAL FIELD</span><h3 id="map-title">裂谷战区 · 战术全图</h3></div><div class="map-top-right"><span class="micro" id="sequence-label">演示采样</span><button id="mapReset" class="icon-button map-reset" type="button" aria-label="返回全图" title="返回全图" hidden>全图</button><button id="gridButton" class="icon-button" type="button" aria-label="切换网格" title="切换网格">▦</button><button id="mapExpand" class="icon-button" type="button" aria-label="全屏地图" title="全屏地图">⛶</button></div></div>
+              <div class="map-bottom"><div class="map-legend"><span><i class="red"></i><span id="map-left-label">赤曜</span></span><span><i class="blue"></i><span id="map-right-label">苍穹</span></span></div><small id="map-note">示意地形 · 演示坐标</small></div>
+              <div id="mapTooltip" class="map-tooltip" role="status"></div><i class="map-corner tl"></i><i class="map-corner tr"></i><i class="map-corner bl"></i><i class="map-corner br"></i>
+            </div>
+            <div class="timeline">
+              <div class="transport"><button id="playButton" class="primary" type="button" aria-label="暂停播放">Ⅱ</button><button id="backButton" type="button" aria-label="后退十秒" title="后退十秒">↶</button></div>
+              <div class="timeline-track"><div class="track-top"><b id="timeline-state">直播演示</b><span id="timeline-time">--:-- / --:--</span></div><input id="scrubber" type="range" min="0" max="1" value="0" step="0.1" aria-label="回放时间轴"><div class="track-bottom"><span id="range-start">--:--</span><span>拖动回看已公开战况</span><span id="range-end">--:--</span></div></div>
+              <div class="timeline-actions"><button id="speedButton" class="speed-button" type="button" title="切换播放速度">1×</button><button id="returnButton" class="live-return" type="button">回到直播</button></div>
+            </div>
+          </div>
+          <aside class="right-column" aria-label="战局情报栏">
+            <div class="panel intel">
+              <div class="panel-head"><h3>战局情报</h3><small id="intel-status">演示播送中</small></div>
+              <div class="intel-scroll">
+                <div class="intel-overview">
+                  <div class="clock-panel"><span>已公开游戏时间</span><strong id="game-clock">--:--</strong><small id="clock-note">演示播放时间</small></div>
+                  <div class="metric-grid"><div><small>已验证单位</small><b id="unit-count">—</b><em>个</em></div><div><small>公开序列</small><b id="seq-count">—</b></div><div><small>阵营选手</small><b id="player-count">—</b><em>名</em></div><div><small>直播延迟</small><b id="delay-count">60</b><em>秒</em></div></div>
+                </div>
+                <div class="intel-block"><div class="intel-title">阵营态势 <small>仅已公开累计值</small></div><div class="compare-row"><span>得分</span><div id="score-bar" class="splitbar"><i></i><i></i></div><b id="score-pair">—</b></div><div class="compare-row"><span>资源采集</span><div id="resource-bar" class="splitbar"><i></i><i></i></div><b id="resource-pair">—</b></div><div class="compare-row"><span>领土占领</span><div id="territory-bar" class="splitbar"><i></i><i></i></div><b id="territory-pair">—</b></div></div>
+                <section class="intel-section intel-chart" aria-label="对抗曲线"><div class="panel-head"><h3>对抗曲线 · 阵营得分</h3><small>与播放时间同步</small></div><svg id="scoreChart" class="score-chart" viewBox="0 0 600 120" preserveAspectRatio="none" aria-label="双方得分曲线"></svg><div class="chart-legend"><span><i class="red"></i><span id="chart-left">赤曜阵营</span></span><span><i class="blue"></i><span id="chart-right">苍穹阵营</span></span></div></section>
+                <section class="intel-section intel-events" aria-label="焦点播报"><div class="panel-head"><h3>焦点播报</h3><small>已公开事件</small></div><div id="recentEvents" class="event-list" tabindex="0" aria-label="最近已公开事件"></div></section>
+                <details class="coverage"><summary>公开数据边界</summary><p id="coverage-text">演示数据用于体验交互。真实模式只显示延迟公开的玩家统计和经重复观测的单位坐标。</p></details>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="feed-view" class="view subpage" aria-label="战况播报"><div class="subpage-head"><div class="page-heading"><h2>战况播报</h2><details class="page-help"><summary>说明</summary><div class="page-help-panel"><p>损失按游戏中文名与当时时代显示；领土占领仅有累计数量。</p></div></details></div><div id="matchPhaseBanner" class="match-phase-banner"></div><div class="filter-row" id="feedFilters"><button data-filter="all" class="active">全部</button><button data-filter="phase">战役进程</button><button data-filter="loss">单位/建筑损失</button><button data-filter="territory">领土占领</button></div></div><div class="feed-layout"><div id="allEvents" class="panel feed-main"></div><aside class="panel info-card"><span class="eyebrow">THE SIGNAL</span><h3>每条战报，都有来源</h3><p>战役阶段来自已公开状态；损失类型来自原生逐类型累计值，中文名按损失时玩家时代匹配。领土占领只记录累计数，本局未采集区域 ID、名称和归属变化，不能从单位位置猜测具体地点。</p></aside></div></section>
+
+      <section id="timeline-view" class="view subpage" aria-label="时间表"><div class="subpage-head"><div class="page-heading"><h2>时间表</h2><details class="page-help"><summary>说明</summary><div class="page-help-panel"><p>全体参战玩家的已公开时序曲线与战况节点，点击可定位同一回看时间。</p></div></details></div></div><div id="timelineBody"></div></section>
+
+      <section id="data-view" class="view subpage" aria-label="资源采集"><div class="subpage-head"><div class="page-heading"><h2>资源采集</h2><details class="page-help"><summary>说明</summary><div class="page-help-panel"><p>按已公开样本查看资源采集走势与九类资源明细；消耗和交易数值保持独立口径。</p></div></details></div></div><div class="data-layout"><div class="panel pace-panel"><div class="panel-head"><h3>近期采集速度</h3><small>30 游戏秒滚动窗口</small></div><svg id="resourceChart" class="score-chart resource-pace-chart" viewBox="0 0 600 230" preserveAspectRatio="none" aria-label="双方近期资源采集速度"></svg><div id="paceReadout" class="pace-readout"></div><div id="paceTimes" class="pace-times"></div><p class="resource-chart-note">每条曲线使用各自刻度，反映已公开采集速度的变化；曲线高度不能用于比较双方总量。</p></div><div class="panel pace-panel"><div class="panel-head"><h3>近期消耗速度</h3><small>30 游戏秒滚动窗口</small></div><svg id="spentChart" class="score-chart resource-pace-chart" viewBox="0 0 600 230" preserveAspectRatio="none" aria-label="双方近期资源消耗速度"></svg><div id="spentReadout" class="pace-readout"></div><div id="spentTimes" class="pace-times"></div><p class="resource-chart-note">消耗曲线优先使用服务端已公开历史；旧服务缺少历史字段时，从本页连接后的公开读数开始绘制。</p></div><div class="panel"><div class="panel-head"><h3>资源累计</h3><small>采集与消耗</small></div><div class="big-numbers"><div><span>左方累计采集</span><strong id="left-collected">—</strong></div><div><span>右方累计采集</span><strong id="right-collected">—</strong></div><div><span>左方累计消耗</span><strong id="left-spent">—</strong></div><div><span>右方累计消耗</span><strong id="right-spent">—</strong></div></div></div><div class="panel resource-panel"><div class="panel-head"><h3>九类资源明细</h3><small id="resource-source">等待公开数据</small></div><div class="resource-toolbar"><span>累计资源</span><div class="filter-row" id="resourceMetrics"><button class="active" data-metric="collected">采集</button><button data-metric="spent">消耗</button><button data-metric="bought">买入</button><button data-metric="sold">卖出</button></div></div><div class="resource-table-wrap"><table class="resource-table"><thead><tr><th>资源类型</th><th>左方</th><th>右方</th><th>对比</th></tr></thead><tbody id="resourceRows"></tbody></table></div></div><div class="panel info-card"><span class="eyebrow">DATA INTEGRITY</span><h3>采集边界</h3><p>九类资源的采集、消耗、买入和卖出来自各自的原始计数数组；当前库存不在现行直播包内。军事、外交、科技等栏目在“全维统计”中逐项展示已有数值或清晰标出尚未接入。</p></div></div></section>
+
+      <section id="roster-view" class="view subpage" aria-label="参战阵容"><div class="subpage-head"><div class="page-heading"><h2>参战阵容</h2><details class="page-help"><summary>说明</summary><div class="page-help-panel"><p>参战选手按阵营展示；观战者不会计入对抗统计。</p></div></details></div></div><div id="rosterGrid" class="roster-grid"></div></section>
+      <section id="statistics-view" class="view subpage" aria-label="全维统计"><div class="subpage-head"><div class="page-heading"><h2>全维统计</h2><details class="page-help"><summary>说明</summary><div class="page-help-panel"><p id="stats-intro">其余 12 个赛后统计维度；时间表已独立显示在顶部导航。</p></div></details></div><label class="stats-subject">查看选手 <select id="statsSubject" aria-label="选择统计选手"></select></label></div><div id="dimensionTabs" class="dimension-tabs" role="tablist" aria-label="赛后统计维度"></div><div id="dimensionBody" class="dimension-body panel"></div></section>
+    </main>
+    <footer class="footer"><strong>EE2X / WAR ROOM</strong><span id="footer-note">当前为独立交互演示。真实模式只连接同源公开 SSE；页面不读取未封存数据。</span></footer>
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmt = (v) => Number.isFinite(v) ? Math.round(v).toLocaleString('zh-CN') : '—';
+    const short = (v) => !Number.isFinite(v) ? '—' : v >= 1000 ? `${(v / 1000).toFixed(1)}k` : fmt(v);
+    const clock = (v) => Number.isFinite(v) ? `${String(Math.floor(v / 60)).padStart(2,'0')}:${String(Math.floor(v % 60)).padStart(2,'0')}` : '--:--';
+    const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+    const RESOURCE_NAMES = [['Food','食物'],['Wood','木材'],['Stone','石材'],['Gold','黄金'],['Tin','锡'],['Iron','铁'],['Saltpeter','硝石'],['Oil','石油'],['Uranium','铀']];
+    const DIMENSIONS = [
+      {id:'summary',name:'摘要资讯',desc:'身份、阵营与评分摘要',fields:[['当前得分','score'],['游戏分','gameScore'],['军事桂冠分','militaryScore'],['经济桂冠分','economyScore'],['帝国桂冠分','imperialScore'],['当前时代编号','currentEpochRaw'],['现存单位数','populationCount'],['人口占用','populationUsed'],['累计采集','collected'],['累计消耗','spent']]},
+      {id:'crown',name:'桂冠',desc:'三类桂冠评分与持有证据',fields:[['军事桂冠分','militaryScore'],['经济桂冠分','economyScore'],['帝国桂冠分','imperialScore'],['军事桂冠持有秒数','militaryCrownSeconds'],['经济桂冠持有秒数','economyCrownSeconds'],['帝国桂冠持有秒数','imperialCrownSeconds']]},
+      {id:'flag',name:'旗帜',desc:'旗帜取得、持有与相关研究',fields:[['获得旗帜','flagsEarned'],['旗帜持有秒数','flagPossessionSeconds'],['旗帜科技研究数','flagTechsResearched']]},
+      {id:'military1',name:'军事1',desc:'单位与建筑生产、损失和升级',fields:[['累计单位损失','deadUnits'],['本场生产对象','unitsProduced'],['老兵升级','veteranUpgradesBought'],['精英升级','eliteUpgradesBought'],['英雄数量','numHeroes'],['组建军团','numArmiesFormed']]},
+      {id:'military2',name:'军事2',desc:'逐类型战绩与成本，含中立对象',fields:[['击毁对象数','unitsKilled'],['造成损失价值','killedCost'],['自身损失价值','lostCost'],['单位转化数','unitsConverted'],['当前已验证单位','verifiedUnits']]},
+      {id:'battle',name:'会战',desc:'原生累计战斗对象统计',fields:[['单位损失','deadUnits'],['击毁对象数','unitsKilled'],['造成损失价值','killedCost'],['自身损失价值','lostCost'],['领土征服','territoriesConquered']]},
+      {id:'economy',name:'经济',desc:'九类资源的逐项采集、消耗与交易',fields:[['资源采集总量','collected'],['资源消耗总量','spent'],['贸易获得黄金','goldFromTrade'],['科技点采集','techResourceCollected'],['科技点被夺取','techResourceStolen']]},
+      {id:'trade',name:'贸易',desc:'交易和贸易单位',fields:[['贸易获得黄金','goldFromTrade'],['资源买入总量','resourcesBought'],['资源卖出总量','resourcesSold'],['陆地贸易单位','landTradeUnits'],['海上贸易单位','seaTradeUnits'],['上次贸易游戏秒','lastTradeTime']]},
+      {id:'imperial',name:'帝国主义',desc:'领土、区域能力与附庸',fields:[['领土占领','territoriesClaimed'],['领土征服','territoriesConquered'],['区域能力使用','regionPowerUsed'],['附庸数量','numVassals'],['效忠时间','fealtySwornAt']]},
+      {id:'diplomacy',name:'外交',desc:'联盟、作战计划与贡品',fields:[['结盟次数','alliancesMade'],['破盟次数','alliancesBroken'],['发送作战计划','warplansSent'],['收到作战计划','warplansReceived'],['赠送单位数','unitTributeGiven'],['收到单位数','unitTributeReceived'],['赠送资源量','resourceTributeGiven'],['收到资源量','resourceTributeReceived']]},
+      {id:'technology',name:'科技',desc:'科技研究与科技资源',fields:[['科技点采集','techResourceCollected'],['科技点被夺取','techResourceStolen'],['已研究科技节点','researchedTechs'],['初始军事科技','startingMilitaryTechs'],['初始经济科技','startingEconomyTechs'],['初始帝国科技','startingImperialTechs']]},
+      {id:'other',name:'其他',desc:'操作与其他记录',fields:[['鼠标点击','mouseClicks'],['热键次数','hotkeysPressed'],['全图查看秒数','timeSpentInFullmap'],['英雄数量','numHeroes'],['组建军团','numArmiesFormed']]}
+    ];
+    const TIMELINE_METRICS = [['civilianCount','农民/人民'],['militaryCount','军队规模'],['territoriesClaimed','领土占领'],['collected','资源采集'],['score','总得分'],['militaryScore','军事分'],['economyScore','经济分'],['deadUnits','单位损失'],['populationCount','人口数'],['buildingCount','建筑数'],['tradeRouteCount','商路数']];
+    const PLAYER_COLORS = ['#ef7567','#72d0e0','#e0b763','#ae9bef','#9ed47e','#f19cb9','#dfa069','#8cb2f0','#d4dc84','#caa894'];
+    const CONTACT_STALE_SECONDS = 12;
+    const CONTACT_RETENTION_SECONDS = 600;
+    const state = {mode:'demo',packets:[],timelineHistory:[],events:[],lossTypeBaselines:new Map(),nameCatalog:null,matchId:null,bounds:null,mapView:null,identity:new Map(),playTime:null,playing:true,following:true,speed:1,gameRate:1,delayMs:60000,status:'演示播送中',stale:false,closed:false,source:null,replayLoaded:false,liveReady:false,syncing:false,lastTick:performance.now(),lastUi:0,filter:'all',grid:true,hover:[],lastSample:null,resourceMetric:'collected',dimension:'summary',subjectSlot:null,timelineMetric:'collected',timelineScale:'change',hiddenTimelineSlots:new Set()};
+    const canvas = $('#battleCanvas'), ctx = canvas.getContext('2d'), map = $('#mapFrame');
+    for(const side of ['left','right']){
+      const avatar=$(`#${side}-avatar`),crest=$(`#${side}-crest`);
+      avatar.onload=()=>{crest.hidden=true;};
+      avatar.onerror=()=>{avatar.dataset.failed=avatar.getAttribute('src')||'';avatar.removeAttribute('src');crest.hidden=false;};
+    }
+    const metric = (players,key) => players.reduce((sum,p) => sum + (Number(p[key]) || 0),0);
+    const competitors = (p) => (p?.players || []).filter(x => !x.isObserver);
+    function displayName(player){
+      const raw=String(player?.name??'');
+      const computer=/^Computer\s+(\d+)$/i.exec(raw.trim());
+      return computer&&identityOf(player)?.isComputer!==false?`电脑玩家${computer[1]}`:raw;
+    }
+    function sides(packet) {
+      const rows = competitors(packet), first = rows[0]?.team;
+      return [rows.filter(p => p.team === first), rows.filter(p => p.team !== first)];
+    }
+    function sideName(rows,index) {
+      if (state.mode === 'demo') return index ? '苍穹同盟' : '赤曜远征军';
+      if (!rows.length) return index ? '其他阵营' : '等待对局';
+      return rows.length === 1 ? displayName(rows[0]) : rows.every(p=>p.team===rows[0].team)?`队伍 ${rows[0].team} · ${rows.length}人`:`其他阵营 · ${rows.length}人`;
+    }
+    const IDENTITY_ORIGIN='http://115.231.35.105:3001';
+    const LIVE_ROUND=new URLSearchParams(location.search).get('round');
+    const IS_REPLAY=new URLSearchParams(location.search).get('replay')==='1';
+    const FROM_HISTORY=new URLSearchParams(location.search).get('source')==='history';
+    const liveQuery=LIVE_ROUND?`&round=${encodeURIComponent(LIVE_ROUND)}`:'';
+    const aiLabel=value=>value?.schemaVersion==='ee2x-playerinfo-difficulty-v1'?(value.status==='conflict'?'难度待确认':({0:'最简单',1:'较简单',2:'简单',3:'普通',4:'困难',5:'最难'}[value.raw]||'难度未知')):'难度待同步';
+    const avatarUrl=value=>typeof value==='string'&&/^\/avatars\/[\p{L}\p{N}._%-]+$/u.test(value)?IDENTITY_ORIGIN+value:null;
+    const identityOf=player=>state.mode==='live'?state.identity.get(player.slot):null;
+    function identityText(player){
+      if(state.mode==='demo')return '演示玩家';
+      const info=identityOf(player);
+      if(info?.isComputer)return `游戏ID ${displayName(player)} · 电脑 ${aiLabel(info.aiDifficulty)}`;
+      if(info?.identityStatus==='confirmed'&&Number.isSafeInteger(info.accountId))return `游戏ID ${displayName(player)} · 账号ID ${info.accountId}${info.accountName?' · '+info.accountName:''}`;
+      return `游戏ID ${displayName(player)} · ${info?.identityStatus==='conflict'?'账号身份冲突':'账号待确认'}`;
+    }
+    async function refreshIdentity(){
+      if(state.mode!=='live'||!state.packets.length||IS_REPLAY)return;
+      const packet=state.packets.at(-1),matchId=state.matchId;
+      try{
+        const response=await fetch(`${IDENTITY_ORIGIN}/api/live-match/sessions`,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+        if(!response.ok)return;
+        const body=await response.json();
+        const roster=competitors(packet),matches=(body.sessions||[]).filter(session=>!session.stale&&
+          session.details?.mapWidth===packet.mapWidth&&session.details?.mapHeight===packet.mapHeight&&
+          session.gameSeconds>=packet.gameSeconds&&session.gameSeconds-packet.gameSeconds<300&&
+          session.players?.filter(p=>!p.isObserver).length===roster.length&&
+          roster.every(player=>session.players.some(p=>p.slot===player.slot&&p.name===player.name&&String(p.teamId)===String(player.team))));
+        if(state.matchId!==matchId||matches.length!==1)return;
+        state.identity=new Map(matches[0].players.map(player=>[player.slot,player]));
+        render();
+      }catch{/* The published telemetry remains usable when the identity service is offline. */}
+    }
+    async function refreshUnitNames(){
+      try{
+        const response=await fetch('/api/unit-names',{cache:'no-store'});
+        if(!response.ok)return;
+        const catalog=await response.json();
+        if(catalog.schemaVersion!=='ee2x-unit-names-1'||!catalog.entries)return;
+        state.nameCatalog=catalog;
+        if(state.mode==='live')render();
+      }catch{/* Names are optional; raw verified type names remain visible. */}
+    }
+    function reset(mode) {
+      state.source?.close(); state.source = null;
+      state.mode = mode; state.packets = []; state.timelineHistory = []; state.events = []; state.lossTypeBaselines.clear(); state.nameCatalog=null; state.matchId = null; state.bounds = null; state.mapView = null; state.identity.clear();
+      state.playTime = null; state.playing = true; state.following = true; state.speed = 1; state.gameRate = 1; state.stale = false; state.closed = false;state.replayLoaded=false;state.liveReady=false;state.syncing=false;
+      state.subjectSlot = null; state.timelineScale='change'; state.hiddenTimelineSlots.clear();
+      state.status = mode === 'demo' ? '演示播送中' : '连接公开流';
+      $('#speedButton').textContent = '1×';
+      map.dataset.mode = mode;
+      $('#modeButton').textContent = mode === 'demo' ? '查看直播大厅' : '体验交互演示';
+      $('#modeButton').classList.toggle('live', mode === 'live');
+      $('#replay-banner').hidden=!(IS_REPLAY&&mode==='live');
+      $('.lobby-return').hidden=IS_REPLAY&&mode==='live'&&!FROM_HISTORY;
+      if(FROM_HISTORY){$('.lobby-return').href='/?view=history';$('.lobby-return').textContent='历史战况';}
+      $('#returnButton').textContent=IS_REPLAY&&mode==='live'?'跳至终局':'回到直播';
+      $('#left-faction-label').textContent=mode==='demo'?'赤曜阵营 / FACTION I':'队伍 A / TEAM I';
+      $('#right-faction-label').textContent=mode==='demo'?'苍穹阵营 / FACTION II':'队伍 B / TEAM II';
+      $('#map-kicker').textContent = mode === 'demo' ? 'DEMONSTRATION / TACTICAL FIELD' : 'PUBLIC TELEMETRY / UNIT PROJECTION';
+      $('#map-title').textContent = mode === 'demo' ? '裂谷战区 · 战术全图' : '真实对局 · 单位坐标投影';
+      $('#map-note').textContent = mode === 'demo' ? '抽象底纹 · 演示坐标' : '姓名标在该玩家公开单位最密集区域，并非指挥官坐标 · 点击聚合区域可放大';
+      $('#coverage-text').textContent = mode === 'demo' ? '演示数据用于体验交互。真实模式只显示延迟公开的玩家统计和经重复观测的单位坐标。' : '服务端仅公开已过封存期的遥测；地图每次最多抽样 120 个单位，按玩家与区域轮换，并非全军数量。重复确认后的单位会持续显示最后公开位置，超过 12 秒未复采改为空心点，最多保留 10 分钟；这不代表单位仍然存活。';
+      $('#footer-note').textContent = mode === 'demo' ? '当前为独立交互演示。真实模式只连接同源公开 SSE；页面不读取未封存数据。' : '本页只读取 /api/stream 与 /api/state?summary=1 的公开信息；采集和封存状态不进入观众页面。';
+      $('#connection').textContent = state.status;
+      render();
+    }
+    function eventsFromHistory(history,players){
+      const names=new Map(players.map(player=>[player.slot,displayName(player)]));
+      const events=[];
+      for(let index=1;index<history.length;index++){
+        const previous=new Map(history[index-1].players.map(player=>[player.slot,player]));
+        for(const player of history[index].players){
+          const prior=previous.get(player.slot);
+          if(!prior)continue;
+          for(const [type,key,label] of [['loss','deadUnits','单位损失'],['territory','territoriesClaimed','领土占领']]){
+            const before=prior[key],after=player[key],change=after-before;
+            if(Number.isFinite(before)&&Number.isFinite(after)&&change>0){
+              const interval=history[index].sequence-history[index-1].sequence>1?
+                `（${clock(history[index-1].gameSeconds)}—${clock(history[index].gameSeconds)} 间）`:'';
+              const playerName=names.get(player.slot)||`槽位 ${player.slot}`;
+              events.push({type,seconds:history[index].gameSeconds,fromSeconds:history[index-1].gameSeconds,
+                playerName,count:change,source:'aggregate',text:type==='loss'?`${playerName}新增损失${fmt(change)}个单位。`:
+                  `${playerName} 的${label} +${fmt(change)}${interval} · 地点未采集`});
+            }
+          }
+        }
+      }
+      return events.slice(-200);
+    }
+    function lossTypeMap(player){
+      return Array.isArray(player?.unitTypes)?new Map(player.unitTypes.map(row=>[row.type,row.lost])):null;
+    }
+    function typedLosses(before,after){
+      if(!before||!after)return [];
+      return [...after].map(([type,lost])=>({type,count:lost-(before.get(type)||0)}))
+        .filter(row=>Number.isInteger(row.count)&&row.count>0);
+    }
+    function lossEvent(player,fromSeconds,seconds,losses,count,epochBefore,epochAfter){
+      const total=losses?.reduce((sum,row)=>sum+row.count,0)||count;
+      return {type:'loss',seconds,playerName:displayName(player),losses,count:total,fromSeconds,epochBefore,epochAfter,
+        source:losses?.length?'native_unit_type_counters':'aggregate',
+        text:`${displayName(player)}新增损失${fmt(total)}个单位。`};
+    }
+    function localizedLossName(type,epoch){
+      const entry=state.nameCatalog?.entries?.[type];
+      if(!entry||!Number.isInteger(epoch))return null;
+      const era=[...Object.keys(entry.epochs||{}).map(Number),...(entry.ambiguousEpochs||[])]
+        .filter(n=>Number.isInteger(n)&&n<=epoch).sort((a,b)=>b-a)[0];
+      if((entry.ambiguousEpochs||[]).includes(era))return null;
+      const name=era?entry.epochs[String(era)].name:
+        entry.scenarioName&&entry.base?.name&&entry.scenarioName.startsWith(`${entry.base.name}（`)?entry.scenarioName:entry.base?.name;
+      return name&&/[\p{Script=Han}]/u.test(name)?name:null;
+    }
+    function localizedUnitTypeName(type,epoch){
+      return localizedLossName(type,epoch)||'中文名称待确认';
+    }
+    function lossNounInfo(name){
+      if(/(?:城市中心|军营|兵营|马厩|仓库|酒馆|大学|市场|农场|房屋|前哨站|工厂|制造厂|堡垒|寺庙|阵地|机场|船坞|码头|港口|发电厂|研究所|医院|城墙|城门|塔)$/.test(name))return {measure:'座',kind:'building'};
+      if(/(?:舰|舰船|船舶|战船|货船|渔船|运输船|潜艇|快艇|帆船)$/.test(name))return {measure:'艘',kind:'unit'};
+      if(/(?:战机|飞机|直升机|轰炸机|运输机|战斗机|无人机)$/.test(name))return {measure:'架',kind:'unit'};
+      if(/(?:坦克|战车|货车|装甲车|运输车|吉普车|卡车|半履带车|商用货车)$/.test(name))return {measure:'辆',kind:'unit'};
+      if(/(?:兵|骑士|骑兵|人民(?:（[^）]+）)?|农民|工人|侦察员|间谍|祭司|牧师|医师|英雄|武士|射手|勇士)$/.test(name))return {measure:'名',kind:'unit'};
+      if(/(?:砲|炮)$/.test(name))return {measure:'门',kind:'unit'};
+      if(/(?:导弹|飞弹)$/.test(name))return {measure:'枚',kind:'unit'};
+      if(/树$/.test(name))return {measure:'棵',kind:null};
+      if(/工地$/.test(name))return {measure:'处',kind:null};
+      return {measure:'个',kind:null};
+    }
+    function eventDisplayMeta(event){
+      if(event.type!=='loss')return '';
+      const before=event.epochBefore,after=event.epochAfter;
+      const era=Number.isInteger(before)&&before===after?`第${after}时代`:
+        Number.isInteger(before)&&Number.isInteger(after)?`第${before}时代至第${after}时代`:'';
+      const interval=Number.isFinite(event.fromSeconds)?`游戏时间 ${clock(event.fromSeconds)}—${clock(event.seconds)}`:
+        Number.isFinite(event.seconds)?`游戏时间 ${clock(event.seconds)}`:'';
+      return [era,interval].filter(Boolean).join(' · ');
+    }
+    function eventDisplayText(event){
+      if(event.type!=='loss'||!event.losses?.length)return event.text;
+      const catalog=state.nameCatalog,packet=state.packets.at(-1);
+      const compatibleHashes=Array.isArray(catalog?.compatibleExecutableHashes)?catalog.compatibleExecutableHashes:[catalog?.executableHash];
+      const compatible=!!catalog&&compatibleHashes.includes(packet?.executableHash);
+      const before=event.epochBefore,after=event.epochAfter;
+      const sameEra=Number.isInteger(before)&&before===after;
+      const details=event.losses.map(row=>{
+        const earlier=compatible?localizedLossName(row.type,before):null,later=compatible?localizedLossName(row.type,after):null;
+        const name=sameEra?later:earlier&&earlier===later?later:null;
+        const display=name||row.type;
+        const info=name||state.mode==='demo'?lossNounInfo(display):{measure:'个',kind:null};
+        return {...info,text:`${fmt(row.count)}${info.measure}${display}${name||state.mode==='demo'?'':'（时代名称待确认）'}`};
+      });
+      const parts=details.map(detail=>detail.text);
+      const list=parts.length>1?`${parts.slice(0,-1).join('、')}和${parts.at(-1)}`:parts[0];
+      const kind=details.every(detail=>detail.kind==='unit')?'unit':details.every(detail=>detail.kind==='building')?'building':null;
+      return kind?`${event.playerName}共损失${fmt(event.count)}${kind==='unit'?'个单位':'座建筑'}：${list}。`:
+        `${event.playerName}损失了${list}。`;
+    }
+    function addPacket(packet) {
+      if (!packet || !Number.isSafeInteger(packet.sequence) || !Number.isFinite(packet.gameSeconds) || !Array.isArray(packet.players)) return;
+      if (state.matchId && packet.matchId !== state.matchId) {
+        state.packets = []; state.timelineHistory = []; state.events = []; state.lossTypeBaselines.clear(); state.bounds = null; state.mapView = null; state.identity.clear(); state.playTime = null; state.gameRate = 1; state.closed = false; state.subjectSlot = null; state.hiddenTimelineSlots.clear();
+      }
+      state.matchId = packet.matchId;
+      if(Number.isInteger(packet.mapWidth)&&Number.isInteger(packet.mapHeight))state.bounds={minX:0,maxX:packet.mapWidth,minY:0,maxY:packet.mapHeight};
+      const prior = state.packets.at(-1);
+      if (prior && (packet.sequence <= prior.sequence || packet.gameSeconds < prior.gameSeconds)) return;
+      const hasHistory=Array.isArray(packet.timelineHistory);
+      if(hasHistory){
+        state.timelineHistory=packet.timelineHistory.filter(row=>Array.isArray(row)&&row.length===3).map(([sequence,seconds,rows])=>({sequence,gameSeconds:seconds,
+          players:rows.map(([slot,team,score,militaryScore,economyScore,collected,deadUnits,territoriesClaimed,spent,
+            civilianCount,militaryCount,populationCount,buildingCount,tradeRouteCount])=>({slot,team,score,collected,spent,deadUnits,territoriesClaimed,
+            statistics:{militaryScore,economyScore,civilianCount,militaryCount,populationCount,buildingCount,tradeRouteCount}}))}));
+        state.events=eventsFromHistory(state.timelineHistory,packet.players);
+        if(Array.isArray(packet.lossEvents)){
+          const players=new Map(packet.players.map(player=>[player.slot,player]));
+          state.events=state.events.filter(event=>event.type!=='loss');
+          for(const item of packet.lossEvents){
+            const player=players.get(item.slot);
+            if(player&&Number.isFinite(item.seconds))state.events.push(lossEvent(player,item.fromSeconds,item.seconds,item.losses,item.count,item.epochBefore,item.epochAfter));
+          }
+        }
+      }else if(state.mode==='live'){
+        state.timelineHistory.push({sequence:packet.sequence,gameSeconds:packet.gameSeconds,players:packet.players.filter(player=>!player.isObserver).map(player=>({
+          slot:player.slot,team:player.team,score:player.score,collected:player.collected,spent:player.spent,deadUnits:player.deadUnits,territoriesClaimed:player.territoriesClaimed,
+          statistics:{militaryScore:player.statistics?.militaryScore,economyScore:player.statistics?.economyScore}}))});
+        if(state.timelineHistory.length>3600)state.timelineHistory.shift();
+      }
+      const known = new Map(prior?.known || []);
+      for (const unit of packet.units || []) {
+        const observedAt=Number.isFinite(unit.lastSeenGameSeconds)?unit.lastSeenGameSeconds:packet.gameSeconds;
+        const previous=known.get(unit.id);
+        const old=previous&&observedAt-previous.lastSeenGameSeconds<=CONTACT_RETENTION_SECONDS?previous:null;
+        const seen=unit.confirmed?2:Math.min(2,(old?.seen||0)+1);
+        known.set(unit.id,{...unit,seen,lastSeenGameSeconds:observedAt,
+          confirmedAt:old?.confirmedAt??(unit.confirmed?observedAt-5:packet.gameSeconds)});
+      }
+      for(const [id,unit] of known)if(packet.gameSeconds-unit.lastSeenGameSeconds>CONTACT_RETENTION_SECONDS)known.delete(id);
+      packet.known = known;
+      state.packets.push(packet);
+      if (state.mode === 'live' && prior && !IS_REPLAY) {
+        const earlier = state.packets[Math.max(0, state.packets.length - 6)];
+        const elapsed = (Date.parse(packet.publishedAt) - Date.parse(earlier.publishedAt)) / 1000;
+        if (elapsed >= 1) state.gameRate = clamp((packet.gameSeconds - earlier.gameSeconds) / elapsed, 0, 10);
+      }
+      if (prior&&!hasHistory) {
+        const oldPlayers = new Map(prior.players.map(p => [p.slot,p]));
+        for (const p of packet.players) {
+          if (p.isObserver) continue;
+          const old = oldPlayers.get(p.slot);
+          if (!old) continue;
+          const loss = (p.deadUnits || 0) - (old.deadUnits || 0);
+          const territory = (p.territoriesClaimed || 0) - (old.territoriesClaimed || 0);
+          const baseline=state.lossTypeBaselines.get(p.slot),currentTypes=lossTypeMap(p);
+          const losses=typedLosses(baseline?.types,currentTypes);
+          if(losses.length)state.events.push(lossEvent(p,baseline.seconds,packet.gameSeconds,losses,null,baseline.epoch,p.statistics?.currentEpochRaw));
+          else if(loss>0&&!baseline?.types)state.events.push(lossEvent(p,prior.gameSeconds,packet.gameSeconds,null,loss));
+          if (territory > 0) state.events.push({type:'territory',seconds:packet.gameSeconds,text:`${displayName(p)} 的领土占领 +${territory} · 地点未采集`});
+        }
+      }
+      for(const p of packet.players){
+        const types=lossTypeMap(p);
+        if(types)state.lossTypeBaselines.set(p.slot,{types,seconds:packet.gameSeconds,epoch:p.statistics?.currentEpochRaw});
+      }
+      if (state.events.length > 2000) state.events.splice(0,state.events.length-2000);
+      if (!state.bounds) {
+        const stable = [...known.values()].filter(u => u.seen >= 2 && Number.isFinite(u.x) && Number.isFinite(u.y));
+        if (stable.length >= 2) {
+          const xs = stable.map(u => u.x), ys = stable.map(u => u.y);
+          const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+          const pad = Math.max(8,Math.max(maxX-minX,maxY-minY)*.08);
+          state.bounds = {minX:minX-pad,maxX:maxX+pad,minY:minY-pad,maxY:maxY+pad};
+        }
+      }
+      if (state.playTime === null) state.playTime = packet.gameSeconds;
+      if (state.playTime < state.packets[0].gameSeconds) state.playTime = state.packets[0].gameSeconds;
+    }
+    function demoResources(collected,spent,step,side) {
+      const weights=[.25,.2,.15,.13,.09,.08,.05,.035,.015];
+      return RESOURCE_NAMES.map(([name],index)=>({name,
+        collected:Math.round(collected*weights[index]),spent:Math.round(spent*weights[index]),
+        bought:Math.round((step+side*3)*(.8+index*.12)),sold:Math.round((step+side*2)*(.5+index*.07)),
+        remaining:Math.max(0,Math.round((collected-spent)*weights[index]))}));
+    }
+    function demoStatistics(step,side) {
+      return {gameScore:100+step*1.2,militaryScore:70+step*.18,economyScore:64+step*.2,imperialScore:54+step*.13,totalScore:288+step*1.7,
+        currentEpochRaw:3+Math.floor(step/35),populationUsed:59+side*10+Math.floor(step/8)+Math.floor(step/5),
+        goldFromTrade:90+step*2,techResourceCollected:120+step*3,techResourceStolen:side?4:7,
+        territoriesConquered:1+Math.floor(step/37),regionPowerUsed:2+Math.floor(step/32),veteranUpgradesBought:3+Math.floor(step/25),eliteUpgradesBought:1+Math.floor(step/48),
+        mouseClicks:540+step*14,hotkeysPressed:185+step*6,flagsEarned:1+Math.floor(step/65),flagPossessionSeconds:90+step*2,
+        flagTechsResearched:2+Math.floor(step/30),militaryCrownSeconds:180+step*3,economyCrownSeconds:120+step*2,imperialCrownSeconds:70+step,
+        unitsProduced:62+step,unitsKilled:18+Math.floor(step/7),killedCost:1340+step*14,lostCost:780+step*8,unitsConverted:2+Math.floor(step/34),
+        numHeroes:2,numArmiesFormed:5+Math.floor(step/29),numVassals:side?0:1,landTradeUnits:3,seaTradeUnits:1,lastTradeTime:680+step*3,
+        alliancesMade:1,alliancesBroken:0,warplansSent:4+Math.floor(step/16),warplansReceived:3+Math.floor(step/19),unitTributeGiven:2,unitTributeReceived:1,resourceTributeGiven:40+step,resourceTributeReceived:30+step,
+        researchedTechs:135+Math.floor(step/8),startingMilitaryTechs:9,startingEconomyTechs:8,startingImperialTechs:6,
+        epochEntries:5,crownPossessionSeconds:370+step*6,timeSpentInFullmap:180+step*2,
+        civilianCount:38+side*6+Math.floor(step/8),militaryCount:21+side*4+Math.floor(step/5),
+        populationCount:59+side*10+Math.floor(step/8)+Math.floor(step/5),buildingCount:13+side*2+Math.floor(step/13),tradeRouteCount:2+Math.floor(step/39)};
+    }
+    function makeDemo() {
+      reset('demo');
+      const seed = 74;
+      const baseUnits = Array.from({length:54},(_,i) => {
+        const side = i < 27 ? 0 : 1, k = side ? i - 27 : i;
+        const group = Math.floor(k / 9), n = k % 9;
+        return {id:i+1,ownerSlot:side ? 2 : 1,type:group === 0 ? '步兵' : group === 1 ? '骑兵' : '攻城器械',x:(side ? 73 : 20)+(group-1)*8+(n%3)*2.6,y:22+group*23+Math.floor(n/3)*3.4};
+      });
+      for (let step=0;step<96;step++) {
+        const seconds=750+step*4, wave=Math.sin(step/8);
+        const packet={schemaVersion:1,matchId:'demo-'+seed,sequence:step+1,gameSeconds:seconds,phase:'playing',players:[
+          {slot:1,name:'赤曜统帅',team:0,isObserver:false,score:4120+step*31+Math.floor(wave*15),collected:6100+step*42,spent:4200+step*29,deadUnits:17+Math.floor(step/16),territoriesClaimed:3+Math.floor(step/27),civilizationRaw:5,
+            resources:demoResources(6100+step*42,4200+step*29,step,0),statistics:demoStatistics(step,0),
+            unitTypes:[{type:'步兵',produced:32+step,lost:11+Math.floor(step/17),killedCost:340+step*6,lostCost:210+step*3},{type:'骑兵',produced:15+Math.floor(step/3),lost:4+Math.floor(step/36),killedCost:500+step*5,lostCost:160+step*2},{type:'攻城器械',produced:8+Math.floor(step/9),lost:2,killedCost:500+step*3,lostCost:410+step*3}]},
+          {slot:2,name:'苍穹执政官',team:1,isObserver:false,score:4050+step*29+Math.floor(Math.cos(step/9)*18),collected:5900+step*39,spent:4020+step*27,deadUnits:19+Math.floor((step+5)/19),territoriesClaimed:2+Math.floor((step+9)/32),civilizationRaw:8,
+            resources:demoResources(5900+step*39,4020+step*27,step,1),statistics:demoStatistics(step,1),
+            unitTypes:[{type:'步兵',produced:29+step,lost:12+Math.floor(step/19),killedCost:310+step*6,lostCost:250+step*3},{type:'骑兵',produced:17+Math.floor(step/4),lost:5+Math.floor(step/40),killedCost:490+step*5,lostCost:190+step*2},{type:'攻城器械',produced:7+Math.floor(step/9),lost:2,killedCost:510+step*3,lostCost:430+step*3}]},
+          {slot:3,name:'黎明先锋',team:0,isObserver:false,score:2130+step*15,collected:3050+step*23,spent:1980+step*17,deadUnits:8+Math.floor(step/23),territoriesClaimed:1+Math.floor(step/44),civilizationRaw:2,
+            resources:demoResources(3050+step*23,1980+step*17,step,2),statistics:demoStatistics(step,2)},
+          {slot:4,name:'夜幕指挥官',team:1,isObserver:false,score:2090+step*16,collected:2940+step*22,spent:1910+step*16,deadUnits:9+Math.floor(step/21),territoriesClaimed:1+Math.floor(step/49),civilizationRaw:6,
+            resources:demoResources(2940+step*22,1910+step*16,step,3),statistics:demoStatistics(step,3)}
+        ],units:baseUnits.map((u,i) => ({...u,x:u.x+(i<27 ? 1 : -1)*step*.10+Math.sin(step/6+i)*.7,y:u.y+Math.cos(step/9+i)*.6,health:1,confirmed:step>0}))};
+        addPacket(packet);
+      }
+      state.playTime=state.packets.at(-1).gameSeconds-42;
+      state.status='演示播送中';
+      render();
+    }
+    async function refreshSummary() {
+      if (state.mode !== 'live' || IS_REPLAY) return;
+      try {
+        const response = await fetch(`/api/state?summary=1${liveQuery}`,{cache:'no-store'});
+        if (!response.ok) throw new Error('summary');
+        const summary = await response.json();
+        if (Number.isFinite(summary.delayMs)) state.delayMs=summary.delayMs;
+        state.stale=summary.status==='stale'||summary.status!=='ended'&&Number.isFinite(Date.parse(summary.latestPublishedAt))&&Date.now()-Date.parse(summary.latestPublishedAt)>30_000;
+        if (state.packets.length&&!state.closed) state.status=summary.status==='ended'?'本局已结束':state.stale?'直播已中断 · 可回看最后公开片段':state.delayMs===0?'实时数据流中':'延迟直播中';
+        if (!state.packets.length) state.status='等待首条已公开遥测';
+      } catch { if (!state.packets.length) state.status='直播服务未连接'; }
+      $('#connection').textContent=state.status;
+      render();
+    }
+    async function refreshLiveFrames(){
+      if(state.mode!=='live'||IS_REPLAY||!state.liveReady||state.syncing||!LIVE_ROUND)return;
+      state.syncing=true;
+      const before=state.packets.at(-1)?.sequence||0;
+      let after=before;
+      try{
+        for(let page=0;page<4;page++){
+          const response=await fetch(`/api/playback/frames?round=${encodeURIComponent(LIVE_ROUND)}&after=${after}&limit=180`,{cache:'no-store'});
+          if(!response.ok)break;
+          const window=await response.json();
+          if(window.roundId!==LIVE_ROUND||!Array.isArray(window.frames))break;
+          for(const packet of window.frames)addPacket(packet);
+          const next=window.nextAfter;
+          if(!Number.isSafeInteger(next)||next<=after)break;
+          after=next;
+        }
+        const latest=state.packets.at(-1),advanced=(latest?.sequence||0)>before;
+        if(advanced){
+          state.stale=Number.isFinite(Date.parse(latest.publishedAt))&&Date.now()-Date.parse(latest.publishedAt)>30_000;
+          state.status=state.stale?'直播已中断 · 可回看最后公开片段':state.delayMs===0?'实时数据流中':'延迟直播中';
+          state.closed=false;render();
+        }
+      }catch{/* SSE remains primary; the next poll retries missed public frames. */}
+      finally{state.syncing=false;}
+    }
+    async function fetchReplayArchive(){
+      const endpoint=`/api/replay/frames?round=${encodeURIComponent(LIVE_ROUND)}`;
+      for(const [format,encoding] of [['brotli','br'],['gzip','gzip']]){
+        try{
+          const decoder=new DecompressionStream(format);
+          const response=await fetch(`${endpoint}&encoding=${encoding}`,{cache:'no-store'});
+          if(!response.ok||!response.body)throw new Error('archive');
+          return await new Response(response.body.pipeThrough(decoder)).json();
+        }catch{/* Try the next browser-supported archive encoding. */}
+      }
+      const response=await fetch(endpoint,{cache:'no-store'});
+      if(!response.ok)throw new Error('archive');
+      return await response.json();
+    }
+    async function connectLive() {
+      reset('live');
+      if(!/^[a-f0-9]{64}$/.test(LIVE_ROUND||'')){$('#room-error').hidden=false;state.status='该场尚未公开或链接不可用';render();return;}
+      if(IS_REPLAY){
+        state.status='正在读取历史归档';render();
+        try{
+          const archive=await fetchReplayArchive();
+          if(state.mode!=='live')return;
+          if(archive.roundId!==LIVE_ROUND||!Array.isArray(archive.frames)||archive.frames.length<1)throw new Error('archive');
+          for(const packet of archive.frames)addPacket(packet);
+          if(state.packets.length!==archive.frames.length)throw new Error('archive');
+          state.replayLoaded=true;state.delayMs=0;state.following=false;state.playing=state.packets.length>1;
+          state.playTime=state.packets[0].gameSeconds;state.lastTick=performance.now();
+          $('#room-error').hidden=true;refreshUnitNames();render();
+        }catch{state.status='历史归档读取失败';state.playing=false;render();}
+        return;
+      }
+      try{const response=await fetch(`/api/state?round=${encodeURIComponent(LIVE_ROUND)}&summary=1`,{cache:'no-store'});
+        if(!response.ok){$('#room-error').hidden=false;state.status='该场尚未公开或链接不可用';render();return;}
+        const summary=await response.json();
+        if(Number.isFinite(summary.delayMs))state.delayMs=summary.delayMs;
+        state.stale=summary.status==='stale'||summary.status!=='ended'&&Number.isFinite(Date.parse(summary.latestPublishedAt))&&Date.now()-Date.parse(summary.latestPublishedAt)>30_000;
+        try{
+          let after=0;
+          for(let page=0;page<200;page++){
+            const playback=await fetch(`/api/playback/frames?round=${encodeURIComponent(LIVE_ROUND)}&after=${after}&limit=180`,{cache:'no-store'});
+            if(!playback.ok)break;
+            const window=await playback.json();
+            if(window.roundId!==LIVE_ROUND||!Array.isArray(window.frames))break;
+            for(const packet of window.frames)addPacket(packet);
+            const next=window.nextAfter;
+            if(!Number.isSafeInteger(next)||next<=after)break;
+            after=next;state.status=`正在载入完整公开战局 · ${state.packets.length}/${window.publishedSequence||'—'}`;
+            $('#connection').textContent=state.status;
+          }
+        }catch{/* SSE checkpoint remains the fallback for an older or temporarily unavailable service. */}
+        if(state.packets.length){
+          if(state.stale&&state.packets.length>1){state.following=false;state.playing=false;state.playTime=state.packets[0].gameSeconds;state.status='直播已中断 · 可回看最后公开片段';}
+          else{state.following=true;state.playing=true;state.playTime=state.mode==='live'&&state.packets.length>1?liveTarget():state.packets[0].gameSeconds;}
+        }}
+      catch{state.status='直播服务未连接';render();return;}
+      $('#room-error').hidden=true;
+      if (!('EventSource' in window)) {state.status='浏览器不支持公开流';render();return;}
+      const afterSequence=state.packets.at(-1)?.sequence||0;
+      const source=new EventSource(`/api/stream?${LIVE_ROUND?`round=${encodeURIComponent(LIVE_ROUND)}`:''}${afterSequence?`&after=${afterSequence}`:''}`); state.source=source;state.liveReady=true;
+      const onPacket=(event) => {if(state.mode!=='live')return;try{const packet=JSON.parse(event.data);addPacket(packet);state.stale=Number.isFinite(Date.parse(packet.publishedAt))&&Date.now()-Date.parse(packet.publishedAt)>30_000;state.status=state.stale?'直播已中断 · 可回看最后公开片段':state.delayMs===0?'实时数据流中':'延迟直播中';state.closed=false;render();if(event.type==='checkpoint')refreshIdentity();}catch{state.status='公开采样解析失败';render();}};
+      source.addEventListener('checkpoint',onPacket);source.addEventListener('telemetry',onPacket);
+      source.addEventListener('closed',() => {source.close();state.source=null;state.closed=true;if(state.following&&state.packets.length)state.playTime=state.packets.at(-1).gameSeconds;state.status=state.packets.at(-1)?.phase==='endgame'?'本局已结束':'公开流已关闭';render();});
+      source.onerror=() => {if(state.mode==='live'&&!state.closed){state.status='公开流重连中 · 正在轮询补帧';render();refreshLiveFrames();}};
+      refreshSummary();
+      refreshUnitNames();
+    }
+    function sample() {
+      const packets=state.packets;
+      if (!packets.length) return null;
+      const time=state.playTime ?? packets[0].gameSeconds;
+      let a=packets[0],b=a;
+      for(let i=1;i<packets.length;i++){if(packets[i].gameSeconds>time){b=packets[i];break;}a=packets[i];b=a;}
+      let t=a===b ? 0 : clamp((time-a.gameSeconds)/(b.gameSeconds-a.gameSeconds),0,1);
+      if(t>=1){a=b;t=0;}
+      const next=new Map(b.players.map(p => [p.slot,p]));
+      const players=a.players.map(p => {const q=next.get(p.slot);if(!q||a===b)return p;const row={...p};for(const key of ['score','collected','spent','deadUnits','territoriesClaimed'])row[key]=(p[key]||0)+((q[key]||0)-(p[key]||0))*t;
+        if(Array.isArray(p.resources)&&Array.isArray(q.resources)&&p.resources.length===q.resources.length){row.resources=p.resources.map((item,i)=>{const target=q.resources[i];const value={...item};for(const key of ['collected','spent','bought','sold'])if(Number.isFinite(item[key])&&Number.isFinite(target?.[key]))value[key]=item[key]+(target[key]-item[key])*t;return value;});}
+        if(p.statistics&&q.statistics){row.statistics={...p.statistics};for(const [key,value] of Object.entries(p.statistics))if(Number.isFinite(value)&&Number.isFinite(q.statistics[key]))row.statistics[key]=value+(q.statistics[key]-value)*t;}
+        return row;});
+      return {a,b,t,players,phase:t>=1?b.phase:a.phase};
+    }
+    function setSplit(id,left,right) {
+      const pct=left+right>0 ? clamp(left/(left+right)*100,2,98) : 50;
+      const bars=$$(`#${id} i`);bars[0].style.width=`${pct}%`;bars[1].style.width=`${100-pct}%`;
+    }
+    function smoothPath(points) {
+      const segments=[];let current=[];
+      for(const point of points){
+        if(!Number.isFinite(point?.x)||!Number.isFinite(point?.y)){if(current.length)segments.push(current);current=[];continue;}
+        if(current.length&&point.x<=current.at(-1).x)continue;
+        current.push(point);
+      }
+      if(current.length)segments.push(current);
+      return segments.map(segment=>{
+        if(segment.length===1)return `M${segment[0].x.toFixed(1)} ${segment[0].y.toFixed(1)}`;
+        const slopes=segment.slice(1).map((point,i)=>(point.y-segment[i].y)/(point.x-segment[i].x));
+        const tangent=segment.map((point,i)=>{
+          if(segment.length===2)return slopes[0];
+          if(i===0||i===segment.length-1){
+            const first=i===0,near=first?0:slopes.length-1,far=first?1:slopes.length-2;
+            const h=first?segment[1].x-segment[0].x:segment.at(-1).x-segment.at(-2).x;
+            const otherH=first?segment[2].x-segment[1].x:segment.at(-2).x-segment.at(-3).x;
+            const slope=((2*h+otherH)*slopes[near]-h*slopes[far])/(h+otherH);
+            return slope*slopes[near]<=0?0:Math.sign(slope)!==Math.sign(slopes[far])?Math.sign(slope)*Math.min(Math.abs(slope),3*Math.abs(slopes[near])):slope;
+          }
+          const a=slopes[i-1],b=slopes[i];
+          if(a*b<=0)return 0;
+          const left=point.x-segment[i-1].x,right=segment[i+1].x-point.x;
+          const wa=2*right+left,wb=right+2*left;
+          return (wa+wb)/(wa/a+wb/b);
+        });
+        let d=`M${segment[0].x.toFixed(1)} ${segment[0].y.toFixed(1)}`;
+        for(let i=0;i<segment.length-1;i++){
+          const a=segment[i],b=segment[i+1],dx=(b.x-a.x)/3;
+          d+=` C${(a.x+dx).toFixed(1)} ${(a.y+tangent[i]*dx).toFixed(1)} ${(b.x-dx).toFixed(1)} ${(b.y-tangent[i+1]*dx).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+        }
+        return d;
+      }).join(' ');
+    }
+    function resourcePaceChart(el,history,metricKey){
+      const readout=$(metricKey==='spent'?'#spentReadout':'#paceReadout');
+      const times=$(metricKey==='spent'?'#spentTimes':'#paceTimes');
+      if(history.length<2){el.innerHTML='';readout.textContent='等待更多已公开样本';times.textContent='';return;}
+      const first=history[0].gameSeconds,last=history.at(-1).gameSeconds;
+      const totals=history.map(packet=>sides(packet).map(players=>metric(players,metricKey)));
+      const rates=[[],[]];let anchor=0;
+      for(let i=1;i<history.length;i++){
+        while(anchor+1<i&&history[anchor+1].gameSeconds<=history[i].gameSeconds-30)anchor++;
+        const elapsed=history[i].gameSeconds-history[anchor].gameSeconds;
+        if(elapsed<(metricKey==='spent'?1:8))continue;
+        for(let side=0;side<2;side++)rates[side].push({seconds:history[i].gameSeconds,
+          value:Math.max(0,(totals[i][side]-totals[anchor][side])/elapsed)});
+      }
+      const names=sides({players:state.packets.at(-1)?.players||[]}).map((players,index)=>players.length===1?displayName(players[0]):index?'右方阵营':'左方阵营');
+      const colors=['#f16e5f','#6ecbd1'];
+      el.innerHTML=rates.map((series,side)=>{
+        const top=side?119:13,bottom=side?204:98,color=colors[side];
+        const values=series.map(point=>point.value),min=values.length?Math.min(...values):0,max=values.length?Math.max(...values):0;
+        const spread=max-min,pad=Math.max(spread*.12,max*.04,.1),low=Math.max(0,min-pad),high=Math.max(low+1,max+pad);
+        const x=seconds=>170+(seconds-first)/Math.max(1,last-first)*416;
+        const y=value=>bottom-8-(value-low)/(high-low)*(bottom-top-17);
+        const plotted=series.filter((point,index)=>index%3===0||index===series.length-1);
+        const line=smoothPath(plotted.map(point=>({x:x(point.seconds),y:y(point.value)})));
+        const latest=values.at(-1);
+        return `<path d="M170 ${bottom}H586" stroke="#c6d3c2" opacity=".17"/><path d="M170 ${(top+bottom)/2}H586" stroke="#c6d3c2" opacity=".12" stroke-dasharray="3 7"/>`+
+          `<path data-pace-side="${side}" d="${line}" fill="none" stroke="${color}" stroke-width="2.8" vector-effect="non-scaling-stroke"/>`+
+          (series.length?`<circle cx="${x(series.at(-1).seconds).toFixed(1)}" cy="${y(latest).toFixed(1)}" r="3.5" fill="${color}"/>`:'');
+      }).join('');
+      readout.innerHTML=rates.map((series,side)=>`<div><strong style="color:${colors[side]}">${side?'右方':'左方'} · ${esc(names[side]||'暂无玩家')}</strong><small>${series.length?`${series.at(-1).value.toFixed(1)}/秒`:'等待采样'}</small></div>`).join('');
+      times.innerHTML=`<span>${clock(first)}</span><span>${clock(last)}</span>`;
+    }
+    function chart(svgId,large=false,metricKey='score') {
+      const el=$(svgId),hasHistory=state.mode==='live'&&state.timelineHistory.length&&
+        (svgId!=='#spentChart'||state.timelineHistory.at(-1).players.every(player=>Number.isFinite(player.spent)));
+      const source=hasHistory?state.timelineHistory:state.packets;
+      const history=source.filter(p => p.gameSeconds <= (state.playTime ?? 0)).slice(-180);
+      if(!history.length){el.innerHTML='';if(svgId==='#resourceChart'||svgId==='#spentChart'){
+        const readout=$(svgId==='#spentChart'?'#spentReadout':'#paceReadout'),times=$(svgId==='#spentChart'?'#spentTimes':'#paceTimes');
+        readout.textContent='';times.textContent='';}return;}
+      if(svgId==='#resourceChart'||svgId==='#spentChart'){resourcePaceChart(el,history,metricKey);return;}
+      const h=large?180:120,w=600;
+      const values=history.map(p => sides(p).map(rows => metric(rows,metricKey)));
+      const max=Math.max(1,...values.flat());const min=0;const span=Math.max(1,max-min);
+      const first=history[0].gameSeconds,last=history.at(-1).gameSeconds;
+      const path=(side) => smoothPath(values.map((row,i) => ({x:(history[i].gameSeconds-first)/Math.max(1,last-first)*w,y:h-10-(row[side]-min)/span*(h-24)})));
+      const grid=[.25,.5,.75].map(f => `<path d="M0 ${h*f}H${w}" stroke="#c6d3c2" opacity=".13" stroke-dasharray="3 7"/>`).join('');
+      el.innerHTML=`${grid}<path d="${path(0)}" fill="none" stroke="#f16e5f" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="${path(1)}" fill="none" stroke="#6ecbd1" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+    }
+    function renderEvents() {
+      const latest=IS_REPLAY&&state.replayLoaded?sample()?.a:state.packets.at(-1),firstVisible=state.mode==='live'&&state.timelineHistory.length?state.timelineHistory[0]:state.packets[0];
+      const ended=latest?.phase==='endgame',interrupted=state.closed&&!ended;
+      const banner=$('#matchPhaseBanner');
+      banner.className=`match-phase-banner ${!latest||interrupted?'waiting':ended?'ended':''}`;
+      banner.textContent=!latest?'等待首条已公开对局采样':ended?
+        `战役已结束 · 终局采样于 ${clock(latest.gameSeconds)}，胜负仍待权威结果确认`:interrupted?
+        '公开流已关闭，尚未收到终局采样，不能判定战役已结束':
+        state.mode==='demo'?`演示战役进行中 · 已公开至 ${clock(latest.gameSeconds)}`:`最后公开画面 · 游戏时间 ${clock(latest.gameSeconds)}`;
+      banner.title=banner.textContent;
+      const phaseEvents=[];
+      if(firstVisible)phaseEvents.push({type:'phase',seconds:firstVisible.gameSeconds,
+        text:state.mode==='demo'?'演示战役进行中':'首条可见公开采样'});
+      if(ended)phaseEvents.push({type:'phase',seconds:latest.gameSeconds,text:'战役结束 · 已公开终局采样'});
+      const shown=[...state.events,...phaseEvents].filter(e=>e.seconds<=(state.playTime??-1)).sort((a,b)=>a.seconds-b.seconds);
+      const recent=shown.slice(-4).reverse();
+      $('#recentEvents').innerHTML=recent.length?recent.map(e => `<div class="event"><time>${clock(e.seconds)}</time><i class="${e.type}"></i><p>${esc(eventDisplayText(e))}${eventDisplayMeta(e)?`<small class="event-meta">${esc(eventDisplayMeta(e))}</small>`:''}</p></div>`).join(''):`<div class="empty">${state.packets.length?'当前播放位置暂无已验证变化':'等待已公开事件'}</div>`;
+      const filtered=shown.filter(e=>state.filter==='all'||e.type===state.filter).slice(-80).reverse();
+      $('#allEvents').innerHTML=filtered.length?filtered.map(e=>`<article class="feed-entry"><time>${clock(e.seconds)}</time><i class="${e.type}"></i><div><b>${esc(eventDisplayText(e))}</b>${eventDisplayMeta(e)?`<p class="event-meta">${esc(eventDisplayMeta(e))}</p>`:''}<p>${e.type==='phase'?'来自已公开对局阶段':state.mode==='demo'?'演示统计变化':e.type==='territory'?'仅有占领累计变化 · 未采集区域 ID/名称':e.source==='native_unit_type_counters'?'原生逐类型损失累计差分 · 游戏中文名按时代匹配 · 非单体 ID':'由已公开累计值差分生成'} · ${e.type==='phase'?'战役进程':e.type==='loss'?'单位/建筑损失':'领土占领'}</p></div></article>`).join(''):`<div class="empty">${state.packets.length?'当前播放位置没有符合筛选条件的已验证事件':'等待已公开事件'}</div>`;
+    }
+    function renderRoster(s) {
+      if(!s){$('#rosterGrid').innerHTML='<div class="panel empty">等待公开选手资料</div>';return;}
+      const first=competitors(s.a)[0]?.team;
+      const rows=s.players.filter(p => !p.isObserver);
+      $('#rosterGrid').innerHTML=rows.map(p => {const url=avatarUrl(identityOf(p)?.avatar),name=displayName(p);return `<article class="panel roster-card ${p.team===first?'':'blue'}"><div class="team-stripe"></div><span class="eyebrow">${p.team===first?'FACTION I':'FACTION II'} / SLOT ${p.slot}</span><div class="roster-identity">${url?`<img class="player-avatar" src="${esc(url)}" alt="${esc(name)}的头像">`:`<span class="crest">${identityOf(p)?.isComputer?'机':esc(Array.from(name)[0]||'?')}</span>`}<div><h3>${esc(name)}</h3><small>${esc(identityText(p))}</small></div></div><p>队伍 ${p.team} · 文明编号 ${p.civilizationRaw??'—'}${p.defeated?' · 已战败':''}</p><div class="roster-stats"><span>得分<b>${fmt(p.score)}</b></span><span>采集<b>${short(p.collected)}</b></span><span>损失<b>${fmt(p.deadUnits)}</b></span></div></article>`;}).join('')||'<div class="panel empty">暂无参战选手</div>';
+    }
+    function resourceTotals(players,metric) {
+      if(!players.length||!players.every(p=>Array.isArray(p.resources)&&p.resources.length===RESOURCE_NAMES.length))return null;
+      if(metric==='remaining'&&players.some(p=>p.resources.some(row=>!Number.isFinite(row.remaining))))return null;
+      return RESOURCE_NAMES.map(([name],i)=>players.reduce((sum,p)=>sum+(Number(p.resources[i]?.[metric])||0),0));
+    }
+    function renderResources(s) {
+      const [left,right]=s?sides({players:s.players}):[[],[]];
+      const l=resourceTotals(left,state.resourceMetric),r=resourceTotals(right,state.resourceMetric);
+      $('#resource-source').textContent=l||r?state.mode==='demo'?'演示资源明细':'已公开原始分类计数':state.resourceMetric==='remaining'?'当前库存尚未采集':'当前公开流无分类资源';
+      $('#resourceRows').innerHTML=!s?'<tr><td colspan="4" class="resource-empty">等待公开资源数据</td></tr>':(!l&&!r?`<tr><td colspan="4" class="resource-empty">${state.resourceMetric==='remaining'?'当前直播探针尚未采集九类资源库存，不能把采集减消耗当作库存。':'当前遥测包尚未携带九类资源明细；旧版只提供合计，无法反推各类型。'}</td></tr>`:RESOURCE_NAMES.map(([name,label],i)=>{
+        const a=l?.[i],b=r?.[i],pct=Number.isFinite(a)&&Number.isFinite(b)&&a+b>0?a/(a+b)*100:50;
+        return `<tr><td>${label} <span style="color:var(--muted);font-size:10px">${name}</span></td><td>${fmt(a)}</td><td>${fmt(b)}</td><td><span class="resource-mini" aria-hidden="true"><i style="width:${pct}%"></i><i style="width:${100-pct}%"></i></span></td></tr>`;
+      }).join(''));
+    }
+    function dimensionValue(player,key,s) {
+      if(key==='gameSeconds')return state.playTime;
+      if(key==='verifiedUnits')return [...s.a.known.values()].filter(u=>u.seen>=2&&u.ownerSlot===player.slot&&
+        (state.playTime??s.a.gameSeconds)-u.lastSeenGameSeconds<45&&(state.playTime??s.a.gameSeconds)>=u.confirmedAt).length;
+      if(key==='resourcesBought'||key==='resourcesSold'){
+        const rows=player.resources;if(!Array.isArray(rows)||rows.length!==RESOURCE_NAMES.length)return null;
+        return rows.reduce((sum,row)=>sum+(Number(row[key==='resourcesBought'?'bought':'sold'])||0),0);
+      }
+      if(Number.isFinite(player[key]))return player[key];
+      return Number.isFinite(player.statistics?.[key])?player.statistics[key]:null;
+    }
+    function displayDimensionValue(value,key) {
+      if(value===-1&&key==='lastTradeTime')return '<strong class="missing">本场尚无交易记录</strong>';
+      if(value===-1&&key==='fealtySwornAt')return '<strong class="missing">本场尚无效忠记录</strong>';
+      if(!Number.isFinite(value))return '<strong class="missing">本场未采集</strong>';
+      if(['gameSeconds','lastTradeTime','gameTimeLost','gameTimeResigned','fealtySwornAt'].includes(key))return `<strong>${clock(value)}</strong>`;
+      return `<strong>${fmt(value)}</strong>`;
+    }
+    function renderHistory() {
+      const packets=state.packets;
+      if(!packets.length)return '<div class="history-empty">等待已公开采样，暂时无法绘制时间曲线。</div>';
+      const key=state.timelineMetric;
+      const nativeIndex={civilianCount:1,militaryCount:2,populationCount:3,buildingCount:4,tradeRouteCount:5}[key];
+      const native=state.mode==='live'&&nativeIndex&&packets.at(-1).players.some(player=>Array.isArray(player.historyCounts)&&player.historyCounts.length);
+      const recordedAll=state.mode==='live'&&state.timelineHistory.length?state.timelineHistory:packets;
+      const stride=Math.max(1,Math.ceil(recordedAll.length/600));
+      const recorded=stride===1?recordedAll:recordedAll.filter((_,index)=>index%stride===0||index===recordedAll.length-1);
+      const start=native?0:recorded[0].gameSeconds,end=packets.at(-1).gameSeconds;
+      const metricLabel=TIMELINE_METRICS.find(([id])=>id===key)?.[1]||'统计';
+      const roster=[...competitors(packets.at(-1))].sort((a,b)=>a.slot-b.slot);
+      const color=slot=>PLAYER_COLORS[(slot-1+PLAYER_COLORS.length)%PLAYER_COLORS.length];
+      const series=roster.map(player=>{
+        const absolute=native?(packets.at(-1).players.find(row=>row.slot===player.slot)?.historyCounts||[]).map(row=>({seconds:row[0],value:row[nativeIndex]})):
+          recorded.map(packet=>{const row=packet.players.find(p=>p.slot===player.slot&&!p.isObserver);
+            const value=Number.isFinite(row?.[key])?row[key]:Number.isFinite(row?.statistics?.[key])?row.statistics[key]:null;
+            return {seconds:packet.gameSeconds,value};});
+        const baseline=absolute.find(point=>Number.isFinite(point.value))?.value??0;
+        const latest=[...absolute].reverse().find(point=>Number.isFinite(point.value))?.value??null;
+        return {slot:player.slot,name:displayName(player),team:player.team,color:color(player.slot),latest,
+          points:absolute.map(point=>({seconds:point.seconds,value:Number.isFinite(point.value)?
+            state.timelineScale==='change'?point.value-baseline:point.value:null}))};
+      });
+      const visible=series.filter(player=>!state.hiddenTimelineSlots.has(player.slot));
+      const available=visible.filter(player=>player.points.some(point=>Number.isFinite(point.value)));
+      const values=available.flatMap(player=>player.points.map(point=>point.value)).filter(Number.isFinite);
+      const minValue=values.length?Math.min(0,...values):0,maxValue=values.length?Math.max(0,...values):1;
+      const niceStep=raw=>{const power=10**Math.floor(Math.log10(Math.max(raw,1e-9))),fraction=raw/power;
+        return (fraction<=1?1:fraction<=2?2:fraction<=5?5:10)*power;};
+      const magnitude=Math.max(Math.abs(minValue),Math.abs(maxValue),1);
+      const step=niceStep(magnitude/4);
+      const low=minValue<0?Math.floor(minValue/step)*step:0;
+      const high=Math.max(low+step,Math.ceil(maxValue/step)*step);
+      const x=seconds=>40+(end>start?(seconds-start)/(end-start):.5)*740;
+      const y=value=>180-(value-low)/(high-low)*160;
+      const pathFor=points=>smoothPath(points.map(point=>Number.isFinite(point.value)?
+        {x:x(point.seconds),y:y(point.value)}:null));
+      const trendFor=points=>{
+        const horizon=Math.min(20,Math.max(4,(end-start)*.04));
+        return points.map((point,i)=>{
+          if(!Number.isFinite(point.value))return point;
+          if(i===0||i===points.length-1)return point;
+          let total=0,weightSum=0;
+          for(let j=Math.max(0,i-4);j<=Math.min(points.length-1,i+4);j++){
+            const neighbor=points[j],distance=Math.abs(neighbor.seconds-point.seconds);
+            if(!Number.isFinite(neighbor.value)||distance>horizon)continue;
+            const weight=(5-Math.abs(j-i))*(1-distance/(horizon+1));
+            total+=neighbor.value*weight;weightSum+=weight;
+          }
+          return {...point,value:weightSum?total/weightSum:point.value};
+        });
+      };
+      const curves=available.map(player=>{const last=[...player.points].reverse().find(point=>Number.isFinite(point.value));
+        const raw=pathFor(player.points),trend=pathFor(trendFor(player.points));
+        return `<path d="${raw}" fill="none" stroke="${player.color}" stroke-width="1" stroke-opacity=".38" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><path data-series-slot="${player.slot}" d="${trend}" fill="none" stroke="${player.color}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${last?`<circle cx="${x(last.seconds).toFixed(1)}" cy="${y(last.value).toFixed(1)}" r="3.5" fill="${player.color}"/>`:''}`;
+      }).join('');
+      const events=state.events.filter(event=>event.seconds>=start&&event.seconds<=end).map(event=>({...event}));
+      const endgame=packets.find((packet,index)=>packet.phase==='endgame'&&(index===0||packets[index-1].phase!=='endgame'));
+      if(endgame)events.push({type:'endgame',seconds:endgame.gameSeconds,text:'对局结束 · 已公开终局采样'});
+      events.sort((a,b)=>a.seconds-b.seconds);
+      const ticks=events.map(event=>`<circle cx="${x(event.seconds).toFixed(1)}" cy="194" r="3" fill="${event.type==='territory'?'#6ecbd1':event.type==='endgame'?'#d4ae73':'#f16e5f'}"/>`).join('');
+      const playhead=x(clamp(state.playTime??start,start,end)).toFixed(1);
+      const axisTicks=Array.from({length:Math.round((high-low)/step)+1},(_,i)=>{
+        const value=low+step*i,py=y(value).toFixed(1);
+        return `<line x1="40" y1="${py}" x2="780" y2="${py}" class="history-grid"/><text x="3" y="${(Number(py)+3).toFixed(1)}" fill="#9eada9" font-size="10">${short(value)}</text>`;
+      }).join('');
+      const plot=`<svg id="historyChart" viewBox="0 0 800 210" preserveAspectRatio="none" data-start="${start}" data-end="${end}" data-axis-min="${low}" data-axis-max="${high}" data-axis-step="${step}" role="img" aria-label="全体参战玩家已公开${metricLabel}趋势，可点击定位回看">
+        ${axisTicks}
+        ${curves}${ticks}<line x1="${playhead}" y1="16" x2="${playhead}" y2="199" class="history-playhead"/><circle cx="${playhead}" cy="16" r="4" class="history-dot"/>
+      </svg>`;
+      const eventRows=[{type:'window',seconds:native?packets[0].gameSeconds:start,text:state.mode==='demo'?'演示窗口起点':'当前可用公开回放窗口起点'},...events].reverse().slice(0,40);
+      const rows=eventRows.map(event=>`<button class="history-item ${Math.abs((state.playTime??start)-event.seconds)<.5?'active':''}" type="button" data-history-time="${event.seconds.toFixed(3)}"><time>${clock(event.seconds)}</time><i class="${event.type}"></i><span>${esc(event.text)}</span></button>`).join('');
+      const metricSamples=available.length?Math.max(...available.map(player=>player.points.filter(point=>Number.isFinite(point.value)).length)):0;
+      const sampleNote=metricSamples===1?`当前只有 1 个有效统计点，等待后续采样形成曲线。`:`${metricSamples} 个经验证统计点；当前公开回放窗口从 ${clock(packets[0].gameSeconds)} 开始。`;
+      const legend=series.map(player=>{const hasData=player.points.some(point=>Number.isFinite(point.value)),shown=!state.hiddenTimelineSlots.has(player.slot);
+        return `<button class="history-player ${shown?'':'off'}" type="button" data-history-slot="${player.slot}" aria-pressed="${shown}" title="${esc(player.name)}${hasData?'':' · 本项未采集'}"><i style="background:${player.color};color:${player.color}"></i>${esc(player.name)} <small>${hasData?`当前 ${fmt(player.latest)}`:'无此项数据'}</small></button>`;
+      }).join('');
+      const noData=available.length?'':`<div class="history-no-data"><span><strong>${visible.length?'当前公开流尚未提供'+metricLabel+'。':'已隐藏全部玩家曲线'}</strong>${visible.length?'此指标需要经校验的逐玩家现存数量；不能用部分单位坐标、累计生产或损失推算。':'点击下方玩家图例重新显示。'}</span></div>`;
+      const flat=values.length>1&&Math.max(...values)-Math.min(...values)<.000001;
+      return `<div class="history-layout"><section class="history-panel"><div class="history-header"><h4>公开时间线 · 全体参战玩家</h4><small>${clock(start)}—${clock(end)} · ${roster.length} 人</small></div><div class="history-metrics">${TIMELINE_METRICS.map(([id,label])=>`<button type="button" data-history-metric="${id}" class="${key===id?'active':''}">${label}</button>`).join('')}${[['change','增长量'],['absolute','绝对值']].map(([id,label])=>`<button type="button" data-history-scale="${id}" class="${state.timelineScale===id?'active':''}">${label}</button>`).join('')}</div>${noData}<div class="history-plot">${plot}</div><div class="history-axis"><span>${clock(start)}</span><span>当前播放 ${clock(state.playTime)}</span><span>${clock(end)}</span></div><div class="history-legend">${legend}</div><p class="history-caption"><span class="history-series-count">${available.length}/${roster.length} 名玩家有“${metricLabel}”公开采样。</span> ${state.timelineScale==='change'?'纵轴是各玩家相对首个有据值的真实增长量；图例显示当前绝对值。':'纵轴是实际累计值。'} 纵轴按 1/2/5 分档自动扩展至 ${short(high)}。细虚线为真实采样走势，粗实线为已公开点的局部平滑趋势；趋势不代表新增游戏事件。${sampleNote} ${flat?'该指标在有据区间没有变化，水平线是实测结果。':''} ${state.mode==='demo'?'所有时间与数值均为演示数据。':native?'开局以来的曲线由当前局原生事件重建；早于公开回放窗口的时间没有单位坐标，不能在沙盘回看。':'早于本服务已公开记录的历史不补造。'}</p></section><aside class="history-events"><div class="history-header"><h4>公开节点</h4><small>${events.length} 条变化</small></div><div class="history-items">${rows||'<div class="history-empty">暂无已验证变化</div>'}</div></aside></div>`;
+    }
+    function renderDimensions(s) {
+      const players=s?competitors({players:s.players}):[];
+      const select=$('#statsSubject'),selected=state.subjectSlot;
+      const optionMarkup=players.map(p=>`<option value="${p.slot}">${esc(displayName(p))} · 队伍 ${p.team}</option>`).join('');
+      const rosterKey=players.map(p=>`${p.slot}:${p.name}:${p.team}`).join('|');
+      if(select.dataset.rosterKey!==rosterKey){select.innerHTML=optionMarkup;select.dataset.rosterKey=rosterKey;}
+      const subject=players.find(p=>p.slot===selected)||players[0];
+      if(subject){state.subjectSlot=subject.slot;select.value=String(subject.slot);}
+      const section=DIMENSIONS.find(x=>x.id===state.dimension)||DIMENSIONS[0];
+      $$('#dimensionTabs button').forEach(button=>button.classList.toggle('active',button.dataset.dimension===section.id));
+      $('#stats-intro').textContent=s?.phase==='endgame'?'已公开的赛后统计；缺失字段保留为空。':'其余 12 个赛后统计维度；时间表已独立显示在顶部导航。';
+      if(!subject){$('#dimensionBody').innerHTML='<div class="empty">等待已公开选手统计；真实模式不会用演示值补齐。</div>';return;}
+      const cards=section.fields.map(([label,key])=>{
+        const value=dimensionValue(subject,key,s);
+        return `<div class="dimension-cell"><span>${esc(label)}</span>${displayDimensionValue(value,key)}</div>`;
+      }).join('');
+      const available=section.fields.filter(([,key])=>Number.isFinite(dimensionValue(subject,key,s))).length;
+      let extra='';
+      if(section.id==='economy'){
+        extra=`<div class="dimension-resource"><h4>九类资源 · ${esc(displayName(subject))}</h4><div class="resource-table-wrap"><table class="resource-table"><thead><tr><th>资源</th><th>采集</th><th>消耗</th><th>买入</th><th>卖出</th><th>库存</th></tr></thead><tbody>${RESOURCE_NAMES.map(([name,label],i)=>{const row=subject.resources?.[i];return `<tr><td>${label} <span style="color:var(--muted);font-size:10px">${name}</span></td><td>${fmt(row?.collected)}</td><td>${fmt(row?.spent)}</td><td>${fmt(row?.bought)}</td><td>${fmt(row?.sold)}</td><td>${fmt(row?.remaining)}</td></tr>`;}).join('')}</tbody></table></div></div>`;
+      } else if(['military1','military2','battle'].includes(section.id)) {
+        const epoch=subject.statistics?.currentEpochRaw;
+        extra=`<div class="dimension-resource"><h4>逐对象类型统计 · ${esc(displayName(subject))}</h4><div class="resource-table-wrap"><table class="resource-table"><thead><tr><th>单位/建筑名称</th><th>本场生产</th><th>损失</th><th>击毁</th><th>转化</th><th>击毁价值</th><th>损失价值</th></tr></thead><tbody>${Array.isArray(subject.unitTypes)&&subject.unitTypes.length?subject.unitTypes.map(row=>`<tr><td title="内部类型：${esc(row.type)}">${esc(localizedUnitTypeName(row.type,epoch))}</td><td>${fmt(row.produced)}</td><td>${fmt(row.lost)}</td><td>${fmt(row.killed)}</td><td>${fmt(row.converted)}</td><td>${fmt(row.killedCost)}</td><td>${fmt(row.lostCost)}</td></tr>`).join(''):'<tr><td colspan="7" class="resource-empty">本场未采集逐类型战绩</td></tr>'}</tbody></table></div></div>`;
+      }
+      let note=state.mode==='demo'?'当前为虚构交互演示；实际对局只展示探针送入并由服务端延迟公开的字段。':available<section.fields.length?'部分字段曾在历史赛后档案定位，但尚未接入当前版本直播探针；“本场未采集”不等于数值为 0。':'本栏目数值来自当前对局已公开遥测；不据此推断胜负或未验证的战斗关系。';
+      if(state.mode==='live'&&section.id==='economy'&&!subject.resources?.every(row=>Number.isFinite(row.remaining)))note+=' 当前库存未采集，不能由采集减消耗计算。';
+      if(state.mode==='live'&&['military1','military2','battle'].includes(section.id)&&!subject.unitTypes)note+=' 逐兵种统计尚未随直播包提供。';
+      $('#dimensionBody').innerHTML=`<div class="dimension-head"><div><span class="eyebrow">${String(DIMENSIONS.indexOf(section)+1).padStart(2,'0')} / ${DIMENSIONS.length} · MATCH STATISTICS</span><h3>${section.name}</h3><p>${section.desc} · ${esc(displayName(subject))}</p></div><span class="dimension-badge">${available}/${section.fields.length} 项有数据</span></div><div class="dimension-grid">${cards}</div>${extra}<div class="dimension-note">${note}</div>`;
+    }
+    function renderTimelinePage() {
+      if (!$('#timeline-view').classList.contains('active')) return;
+      const body=$('#timelineBody'),last=state.packets.at(-1);
+      const key=[state.mode,state.matchId,last?.sequence??'none',state.timelineMetric,state.timelineScale,
+        [...state.hiddenTimelineSlots].sort((a,b)=>a-b).join(',')].join('|');
+      if(body.dataset.renderKey!==key){
+        const next=document.createElement('div');next.innerHTML=renderHistory();
+        const current=body.querySelector('.history-layout'),fresh=next.querySelector('.history-layout');
+        if(!current||!fresh)body.replaceChildren(...next.childNodes);
+        else{
+          for(const selector of ['.history-panel .history-header small','.history-events .history-header small']){
+            current.querySelector(selector).textContent=fresh.querySelector(selector).textContent;
+          }
+          for(const selector of ['.history-plot','.history-axis','.history-caption','.history-items']){
+            current.querySelector(selector).replaceWith(fresh.querySelector(selector));
+          }
+          current.querySelector('.history-no-data')?.remove();
+          const noData=fresh.querySelector('.history-no-data');
+          if(noData)current.querySelector('.history-metrics').after(noData);
+          for(const button of current.querySelectorAll('[data-history-metric]'))button.classList.toggle('active',button.dataset.historyMetric===state.timelineMetric);
+          for(const button of current.querySelectorAll('[data-history-scale]'))button.classList.toggle('active',button.dataset.historyScale===state.timelineScale);
+          const oldLegend=[...current.querySelectorAll('[data-history-slot]')],newLegend=[...fresh.querySelectorAll('[data-history-slot]')];
+          if(oldLegend.map(button=>button.dataset.historySlot).join(',')===newLegend.map(button=>button.dataset.historySlot).join(',')){
+            oldLegend.forEach((button,index)=>{
+              const updated=newLegend[index];button.className=updated.className;
+              button.setAttribute('aria-pressed',updated.getAttribute('aria-pressed'));
+              button.title=updated.title;button.querySelector('small').textContent=updated.querySelector('small').textContent;
+            });
+          }else current.querySelector('.history-legend').replaceWith(fresh.querySelector('.history-legend'));
+        }
+        body.dataset.renderKey=key;
+      }
+      const chart=body.querySelector('#historyChart');
+      if(!chart)return;
+      const start=Number(chart.dataset.start),end=Number(chart.dataset.end);
+      const x=(40+(end>start?(clamp(state.playTime??start,start,end)-start)/(end-start):.5)*740).toFixed(1);
+      const line=chart.querySelector('.history-playhead'),dot=chart.querySelector('.history-dot');
+      line?.setAttribute('x1',x);line?.setAttribute('x2',x);dot?.setAttribute('cx',x);
+      const playLabel=body.querySelector('.history-axis span:nth-child(2)');
+      if(playLabel)playLabel.textContent=`当前播放 ${clock(state.playTime)}`;
+      for(const item of body.querySelectorAll('[data-history-time]'))item.classList.toggle('active',
+        Math.abs((state.playTime??start)-Number(item.dataset.historyTime))<.5);
+    }
+    function render() {
+      if(IS_REPLAY&&state.mode==='live'&&state.replayLoaded)state.status=state.playing?'历史对局回放中':state.playTime>=state.packets.at(-1).gameSeconds?'归档回放已结束':'历史回放已暂停';
+      const s=sample(),p=state.packets,first=p[0],last=p.at(-1);
+      $('#connection').textContent=state.status;$('#intel-status').textContent=state.status;
+      if(state.mode==='live')$('#coverage-text').textContent=IS_REPLAY?'本页重播已验证的历史遥测归档；重复确认后的单位保留最后公开位置，空心点表示超过 12 秒未复采，不代表单位仍然存活，也不补造移动或战况。':state.delayMs===0?'本地服务收到游戏采样后立即推送；重复确认后的单位保留最后公开位置，超过 12 秒未复采改为空心点，最多保留 10 分钟。':'服务端仅公开已过封存期的遥测；重复确认后的单位保留最后公开位置，超过 12 秒未复采改为空心点，最多保留 10 分钟，不代表单位仍然存活。';
+      $('.metric-grid div:last-child small').textContent=IS_REPLAY&&state.mode==='live'?'回放延迟':'直播延迟';
+      $('#delay-count').textContent=fmt(state.delayMs/1000);
+      $('#clock-note').textContent=state.mode==='demo'?'演示播放时间':IS_REPLAY?'归档采样重播':state.packets.at(-1)?.phase==='endgame'?'本局已结束':state.closed?'公开流已关闭':'按已公开采样连续校时';
+      $('#mapGrid').hidden=!state.grid;$('#gridButton').setAttribute('aria-pressed',String(state.grid));
+      $('#mapReset').hidden=state.mode!=='live'||!state.mapView;
+      $('#playButton').textContent=state.playing?'Ⅱ':'▶';$('#playButton').setAttribute('aria-label',state.playing?'暂停播放':'继续播放');
+      if(!s){
+        for(const id of ['left-score','right-score','unit-count','seq-count','player-count','game-clock','left-collected','right-collected','left-spent','right-spent'])$(`#${id}`).textContent='—';
+        $('#left-name').textContent=state.mode==='demo'?'赤曜远征军':'等待对局';$('#right-name').textContent=state.mode==='demo'?'苍穹同盟':'等待对局';
+        for(const side of ['left','right']){$(`#${side}-meta`).textContent='';$(`#${side}-roster`).replaceChildren();$(`#${side}-roster`).dataset.names='';$(`#${side}-avatar`).removeAttribute('src');$(`#${side}-crest`).hidden=false;}
+        $('#sequence-label').textContent='等待公开采样';$('#timeline-state').textContent=state.status;$('#timeline-time').textContent='--:-- / --:--';
+        $('#scrubber').disabled=true;$('#scoreChart').innerHTML='';$('#resourceChart').innerHTML='';$('#spentChart').innerHTML='';
+        for(const id of ['paceReadout','paceTimes','spentReadout','spentTimes'])$(`#${id}`).textContent='';
+        $('#score-pair').textContent='—';$('#resource-pair').textContent='—';$('#territory-pair').textContent='—';
+        renderEvents();renderRoster(null);renderResources(null);renderDimensions(null);renderTimelinePage();return;
+      }
+      const [left,right]=sides({players:s.players});
+      $('#left-name').textContent=sideName(left,0);$('#right-name').textContent=sideName(right,1);
+      $('#map-left-label').textContent=left.length===1?identityText(left[0]):sideName(left,0);
+      $('#map-right-label').textContent=right.length===1?identityText(right[0]):sideName(right,1);
+      for(const [side,players] of [['left',left],['right',right]]){
+        const player=players.length===1?players[0]:null,avatar=$(`#${side}-avatar`),url=player?avatarUrl(identityOf(player)?.avatar):null;
+        $(`#${side}-meta`).textContent=player?identityText(player):players.length?`${players.length} 名参战玩家`:'';
+        const roster=$(`#${side}-roster`),names=players.length>1?players.map(displayName):[],signature=JSON.stringify(names);
+        if(roster.dataset.names!==signature){roster.replaceChildren(...names.map(name=>{
+          const chip=document.createElement('span');chip.textContent=name;chip.title=name;return chip;
+        }));roster.dataset.names=signature;}
+        if(url&&avatar.dataset.failed!==url){if(avatar.getAttribute('src')!==url)avatar.src=url;}else avatar.removeAttribute('src');
+        $(`#${side}-crest`).hidden=Boolean(url&&avatar.naturalWidth);
+      }
+      $('#chart-left').textContent=sideName(left,0);$('#chart-right').textContent=sideName(right,1);
+      $('#left-score').textContent=fmt(metric(left,'score'));$('#right-score').textContent=fmt(metric(right,'score'));
+      $('#game-clock').textContent=clock(state.playTime);$('#unit-count').textContent=fmt([...s.a.known.values()].filter(u=>u.seen>=2&&
+        (state.playTime??s.a.gameSeconds)-u.lastSeenGameSeconds<CONTACT_RETENTION_SECONDS&&(state.playTime??s.a.gameSeconds)>=u.confirmedAt).length);
+      $('#seq-count').textContent=fmt(s.a.sequence);$('#player-count').textContent=fmt(left.length+right.length);
+      $('#sequence-label').textContent=`公开序列 #${String(s.a.sequence).padStart(5,'0')}`;
+      const scoreL=metric(left,'score'),scoreR=metric(right,'score'),resL=metric(left,'collected'),resR=metric(right,'collected'),terrL=metric(left,'territoriesClaimed'),terrR=metric(right,'territoriesClaimed');
+      setSplit('score-bar',scoreL,scoreR);setSplit('resource-bar',resL,resR);setSplit('territory-bar',terrL,terrR);
+      $('#score-pair').textContent=`${short(scoreL)} / ${short(scoreR)}`;$('#resource-pair').textContent=`${short(resL)} / ${short(resR)}`;$('#territory-pair').textContent=`${fmt(terrL)} / ${fmt(terrR)}`;
+      $('#left-collected').textContent=fmt(resL);$('#right-collected').textContent=fmt(resR);$('#left-spent').textContent=fmt(metric(left,'spent'));$('#right-spent').textContent=fmt(metric(right,'spent'));
+      const liveEdge=state.following&&state.playing;
+      $('#timeline-state').textContent=IS_REPLAY&&state.mode==='live'?'历史回放':state.following ? !state.playing?'直播已暂停':state.mode==='demo'?'演示直播':state.delayMs===0?'实时直播':'延迟直播' : '已公开回看';
+      $('#timeline-time').textContent=liveEdge?clock(state.playTime):`${clock(state.playTime)} / ${clock(last.gameSeconds)}`;
+      const scrubEnd=liveEdge?clamp(state.playTime,first.gameSeconds,last.gameSeconds):last.gameSeconds;
+      $('#range-start').textContent=clock(first.gameSeconds);$('#range-end').textContent=clock(scrubEnd);
+      const scrub=$('#scrubber');scrub.disabled=p.length<2;scrub.step='any';scrub.min=String(first.gameSeconds);scrub.max=String(scrubEnd);scrub.value=String(clamp(state.playTime,first.gameSeconds,scrubEnd));
+      scrub.style.setProperty('--progress',`${liveEdge?100:clamp((state.playTime-first.gameSeconds)/Math.max(.1,scrubEnd-first.gameSeconds)*100,0,100)}%`);
+      chart('#scoreChart');chart('#resourceChart',true,'collected');chart('#spentChart',true,'spent');renderEvents();renderRoster(s);renderResources(s);renderDimensions(s);renderTimelinePage();
+    }
+    function drawPlayerLabels(markers,plotX,plotY,plotWidth,plotHeight){
+      const owners=new Map(),cellSize=Math.max(72,Math.min(110,Math.min(plotWidth,plotHeight)/3));
+      for(const marker of markers){
+        if(!owners.has(marker.ownerSlot))owners.set(marker.ownerSlot,{name:marker.name,side:marker.side,markers:[]});
+        owners.get(marker.ownerSlot).markers.push(marker);
+      }
+      const labels=[];
+      for(const owner of owners.values()){
+        const cells=new Map();
+        for(const marker of owner.markers){
+          const key=`${Math.floor((marker.px-plotX)/cellSize)}:${Math.floor((marker.py-plotY)/cellSize)}`;
+          if(!cells.has(key))cells.set(key,[]);cells.get(key).push(marker);
+        }
+        const dense=[...cells.values()].sort((a,b)=>b.length-a.length)[0]||owner.markers;
+        labels.push({...owner,count:owner.markers.length,x:dense.reduce((sum,item)=>sum+item.px,0)/dense.length,
+          y:dense.reduce((sum,item)=>sum+item.py,0)/dense.length});
+      }
+      labels.sort((a,b)=>b.count-a.count);
+      const placed=[],labelHeight=24;
+      ctx.save();ctx.font='600 12px "Microsoft YaHei",sans-serif';ctx.textBaseline='middle';
+      for(const label of labels){
+        const width=Math.min(176,Math.max(62,ctx.measureText(label.name).width+30));
+        const offsets=[-38,18,-68,48,-98,78,108,-128];let box=null;
+        for(const offset of offsets){
+          const candidate={x:clamp(label.x-width/2,plotX+4,plotX+plotWidth-width-4),
+            y:clamp(label.y+offset,plotY+4,plotY+plotHeight-labelHeight-4),width,height:labelHeight};
+          if(!placed.some(other=>candidate.x<other.x+other.width+4&&candidate.x+candidate.width+4>other.x&&
+              candidate.y<other.y+other.height+4&&candidate.y+candidate.height+4>other.y)){box=candidate;break;}
+        }
+        box ||= {x:clamp(label.x-width/2,plotX+4,plotX+plotWidth-width-4),
+          y:clamp(label.y-38,plotY+4,plotY+plotHeight-labelHeight-4),width,height:labelHeight};
+        placed.push(box);
+        const color=label.side?'#6ecbd1':'#f16e5f',edgeX=clamp(label.x,box.x+8,box.x+box.width-8);
+        const edgeY=label.y<box.y?box.y:label.y>box.y+box.height?box.y+box.height:box.y+box.height/2;
+        ctx.globalAlpha=.72;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(label.x,label.y);ctx.lineTo(edgeX,edgeY);ctx.stroke();
+        ctx.globalAlpha=.94;ctx.fillStyle='#071216e8';ctx.fillRect(box.x,box.y,box.width,box.height);
+        ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.strokeRect(box.x+.5,box.y+.5,box.width-1,box.height-1);
+        ctx.fillStyle=color;ctx.beginPath();ctx.arc(box.x+10,box.y+box.height/2,3,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#f4eee1';ctx.fillText(label.name,box.x+18,box.y+box.height/2,box.width-24);
+      }
+      ctx.restore();
+      canvas.setAttribute('aria-label',`公开单位位置；玩家位置标签：${labels.map(label=>label.name).join('、')}`);
+    }
+    function draw(now) {
+      const rect=map.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=rect.width,h=rect.height;
+      if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      state.hover=[];map.dataset.clusterCount='0';
+      const s=sample(),bounds=state.mode==='live'&&state.mapView?state.mapView:state.bounds;if(!s||!bounds)return;
+      const worldWidth=Math.max(1,bounds.maxX-bounds.minX),worldHeight=Math.max(1,bounds.maxY-bounds.minY);
+      const topInset=$('.map-top',map).offsetHeight+12,bottomInset=$('.map-bottom',map).offsetHeight+12;
+      const sideInset=Math.min(38,Math.max(14,w*.025));
+      const availableWidth=Math.max(1,w-sideInset*2),availableHeight=Math.max(1,h-topInset-bottomInset);
+      const plotScale=state.mode==='live'?Math.min(availableWidth/worldWidth,availableHeight/worldHeight):null;
+      const plotWidth=state.mode==='live'?worldWidth*plotScale:availableWidth;
+      const plotHeight=state.mode==='live'?worldHeight*plotScale:availableHeight;
+      const plotX=state.mode==='live'?(w-plotWidth)/2:sideInset;
+      const plotY=topInset+(availableHeight-plotHeight)/2;
+      if(state.mode==='live'){
+        ctx.strokeStyle='#b9c9b844';ctx.lineWidth=1;ctx.strokeRect(plotX,plotY,plotWidth,plotHeight);
+        if(state.grid){
+          ctx.strokeStyle='#b9c9b821';
+          for(let i=1;i<4;i++){
+            const gx=plotX+plotWidth*i/4,gy=plotY+plotHeight*i/4;
+            ctx.beginPath();ctx.moveTo(gx,plotY);ctx.lineTo(gx,plotY+plotHeight);ctx.moveTo(plotX,gy);ctx.lineTo(plotX+plotWidth,gy);ctx.stroke();
+          }
+        }
+        ctx.fillStyle='#a9b9af';ctx.font='10px Georgia,serif';
+        ctx.fillText(`Y ${Math.round(bounds.maxY)}`,plotX+4,plotY+14);
+        ctx.fillText(`X ${Math.round(bounds.minX)}`,plotX+4,plotY+plotHeight-7);
+        ctx.textAlign='right';ctx.fillText(`X ${Math.round(bounds.maxX)}`,plotX+plotWidth-4,plotY+plotHeight-7);ctx.textAlign='left';
+      }
+      const slots=new Map(s.a.players.map(p=>[p.slot,p]));const first=competitors(s.a)[0]?.team;
+      const markers=[];
+      for(const [id,u] of s.a.known){
+        if(u.seen<2 || slots.get(u.ownerSlot)?.isObserver)continue;
+        const age=Math.max(0,(state.playTime??s.a.gameSeconds)-u.lastSeenGameSeconds);
+        if(age>CONTACT_RETENTION_SECONDS||(state.playTime??s.a.gameSeconds)<u.confirmedAt)continue;
+        const alpha=.88;
+        const q=s.b.known.get(id);
+        const interpolated=state.mode==='live'&&q?.seen>=2&&q.lastSeenGameSeconds>u.lastSeenGameSeconds&&s.t>0;
+        const x=q?.seen>=2?u.x+(q.x-u.x)*s.t:u.x;
+        const y=q?.seen>=2?u.y+(q.y-u.y)*s.t:u.y;
+        if(state.mode==='live'&&(x<bounds.minX||x>bounds.maxX||y<bounds.minY||y>bounds.maxY))continue;
+        const px=plotX+clamp((x-bounds.minX)/worldWidth,0,1)*plotWidth;
+        const py=plotY+clamp(state.mode==='live'?(bounds.maxY-y)/worldHeight:(y-bounds.minY)/worldHeight,0,1)*plotHeight;
+        markers.push({px,py,worldX:x,worldY:y,observedAt:u.lastSeenGameSeconds,age,interpolated,ownerSlot:u.ownerSlot,
+          side:slots.get(u.ownerSlot)?.team===first?0:1,type:u.type,name:slots.has(u.ownerSlot)?displayName(slots.get(u.ownerSlot)):'未知',id,alpha});
+      }
+      if(!markers.length){
+        if(state.mode==='live')canvas.setAttribute('aria-label','公开单位位置；当前播放位置暂无已确认玩家单位');
+        return;
+      }
+      const cells=new Map(),cellSize=30;
+      if(state.mode==='live')for(const marker of markers){
+        const col=Math.floor((marker.px-plotX)/cellSize),row=Math.floor((marker.py-plotY)/cellSize),key=`${col}:${row}`;
+        if(!cells.has(key))cells.set(key,{col,row,members:[]});
+        cells.get(key).members.push(marker);
+      }
+      for(const m of markers){
+        const cell=state.mode==='live'?cells.get(`${Math.floor((m.px-plotX)/cellSize)}:${Math.floor((m.py-plotY)/cellSize)}`):null;
+        ctx.globalAlpha=m.alpha*(cell?.members.length>=4?.42:1);
+        const c=m.side?'#6ecbd1':'#f16e5f';
+        ctx.beginPath();ctx.arc(m.px,m.py,9,0,Math.PI*2);ctx.fillStyle=m.side?'#6ecbd120':'#f16e5f20';ctx.fill();
+        ctx.beginPath();ctx.arc(m.px,m.py,3.4,0,Math.PI*2);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.shadowColor=c;ctx.shadowBlur=11;
+        if(state.mode==='live'&&m.age>CONTACT_STALE_SECONDS){ctx.lineWidth=1.5;ctx.stroke();}else ctx.fill();
+        ctx.shadowBlur=0;
+      }
+      ctx.globalAlpha=1;
+      if(state.mode==='live'){
+        state.hover=[];let clusterCount=0;
+        for(const cell of cells.values()){
+          if(cell.members.length<4){for(const m of cell.members)state.hover.push({kind:'unit',x:m.px,y:m.py,r:11,
+            id:m.id,type:m.type,name:m.name,worldX:m.worldX,worldY:m.worldY,observedAt:m.observedAt,age:m.age,interpolated:m.interpolated,count:1});continue;}
+          clusterCount++;
+          const left=plotX+cell.col*cellSize,top=plotY+cell.row*cellSize;
+          const right=Math.min(left+cellSize,plotX+plotWidth),bottom=Math.min(top+cellSize,plotY+plotHeight);
+          ctx.fillStyle='#d4ae7314';ctx.fillRect(left,top,right-left,bottom-top);
+          ctx.strokeStyle='#d4ae7366';ctx.lineWidth=1;ctx.strokeRect(left+.5,top+.5,right-left-1,bottom-top-1);
+          ctx.fillStyle='#e6c68d';ctx.font='600 11px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText(String(cell.members.length),(left+right)/2,(top+bottom)/2);
+          ctx.textAlign='left';ctx.textBaseline='alphabetic';
+          state.hover.push({kind:'cluster',left,top,right,bottom,members:cell.members,count:cell.members.length});
+        }
+        map.dataset.clusterCount=String(clusterCount);
+        drawPlayerLabels(markers,plotX,plotY,plotWidth,plotHeight);
+        return;
+      }
+      // Visual clusters summarize stable observed IDs; they are not game formations or attack orders.
+      const groups=[];
+      for(const m of markers){let g=groups.find(x=>x.side===m.side&&x.type===m.type&&Math.hypot(x.x-m.px,x.y-m.py)<73);if(g){g.count++;g.x+=(m.px-g.x)/g.count;g.y+=(m.py-g.y)/g.count;g.worldX+=(m.worldX-g.worldX)/g.count;g.worldY+=(m.worldY-g.worldY)/g.count;g.alpha=Math.max(g.alpha,m.alpha);}else groups.push({side:m.side,type:m.type,x:m.px,y:m.py,worldX:m.worldX,worldY:m.worldY,count:1,name:m.name,alpha:m.alpha});}
+      groups.sort((a,b)=>b.count-a.count);
+      for(const g of groups.slice(0,10)){
+        if(g.count<3)continue;
+        ctx.globalAlpha=g.alpha;
+        const color=g.side?'#6ecbd1':'#f16e5f',r=17+Math.min(g.count,14)*.35;
+        ctx.beginPath();ctx.arc(g.x,g.y,r+5+Math.sin(now/550+g.x)*2,0,Math.PI*2);ctx.strokeStyle=g.side?'#6ecbd145':'#f16e5f45';ctx.lineWidth=1;ctx.stroke();
+        ctx.beginPath();ctx.arc(g.x,g.y,r,0,Math.PI*2);ctx.fillStyle='#0a1518dc';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle='#f4eee1';ctx.font='600 14px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(g.count),g.x,g.y);
+        const label=`${g.type} · ${g.count}`;ctx.font='11px "Microsoft YaHei",sans-serif';const lw=ctx.measureText(label).width+16;
+        const lx=clamp(g.x-lw/2,5,w-lw-5),ly=clamp(g.y+r+7,6,h-22);
+        ctx.fillStyle='#0b171adf';ctx.fillRect(lx,ly,lw,19);ctx.fillStyle='#e8e4d8';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(label,lx+8,ly+13);
+        state.hover.push({x:g.x,y:g.y,r:r+8,...g});
+      }
+      ctx.globalAlpha=1;
+    }
+    function liveTarget() {
+      return state.packets.length>1?state.packets.at(-2).gameSeconds:state.packets.at(-1).gameSeconds;
+    }
+    function tick(now) {
+      const dt=Math.min(5,Math.max(0,(now-state.lastTick)/1000));state.lastTick=now;
+      if(state.playing&&state.packets.length>=2){
+        const first=state.packets[0].gameSeconds,last=state.packets.at(-1).gameSeconds;
+        const target=state.following?(state.mode==='live'?liveTarget():Math.max(first,last-2)):last;
+        const rate=state.mode==='live'&&state.following?state.gameRate:1;
+        if(state.mode==='live'&&state.following&&target-(state.playTime??first)>Math.max(20,rate*10))state.playTime=target;
+        else if(target>(state.playTime??first))state.playTime=Math.min(target,(state.playTime??first)+dt*state.speed*rate);
+        if(!state.following&&state.playTime>=last)state.playing=false;
+      }
+      if(now-state.lastUi>220){render();state.lastUi=now;}
+      if($('#battle-view').classList.contains('active'))draw(now);
+      requestAnimationFrame(tick);
+    }
+    $$('.nav button').forEach(button=>button.addEventListener('click',()=>{
+      $$('.nav button').forEach(x=>x.classList.toggle('active',x===button));
+      $$('.view').forEach(x=>x.classList.toggle('active',x.id===`${button.dataset.view}-view`));
+      document.body.classList.toggle('battle-layout',button.dataset.view==='battle');
+      render();
+    }));
+    $('#modeButton').addEventListener('click',()=>{location.href=state.mode==='demo'?'/':'/?mode=demo';});
+    $('#restartReplay').addEventListener('click',async()=>{
+      if(!state.replayLoaded){await connectLive();return;}
+      state.playTime=state.packets[0].gameSeconds;state.playing=state.packets.length>1;state.following=false;state.lastTick=performance.now();render();
+    });
+    $('#playButton').addEventListener('click',()=>{
+      if(state.packets.length<2){state.playing=false;state.status='至少需要两条已公开画面才能播放';render();return;}
+      if(!state.playing&&!state.following&&state.playTime>=state.packets.at(-1).gameSeconds-.05)state.playTime=state.packets[0].gameSeconds;
+      state.playing=!state.playing;state.lastTick=performance.now();render();
+    });
+    $('#backButton').addEventListener('click',()=>{if(!state.packets.length)return;state.following=false;state.playing=false;state.playTime=Math.max(state.packets[0].gameSeconds,(state.playTime??0)-10);render();});
+    $('#speedButton').addEventListener('click',()=>{const speeds=state.mode==='live'?[1,2,4,8,16]:[1,2];state.speed=speeds[(speeds.indexOf(state.speed)+1)%speeds.length];$('#speedButton').textContent=`${state.speed}×`;render();});
+    $('#returnButton').addEventListener('click',()=>{if(!state.packets.length)return;if(IS_REPLAY&&state.mode==='live'){state.following=false;state.playing=false;state.playTime=state.packets.at(-1).gameSeconds;}else{state.following=true;state.playing=true;state.playTime=state.mode==='live'?liveTarget():Math.max(state.packets[0].gameSeconds,state.packets.at(-1).gameSeconds-2);}render();});
+    $('#scrubber').addEventListener('input',e=>{state.following=false;state.playing=false;state.playTime=Number(e.target.value);render();});
+    $('#scrubber').addEventListener('change',()=>{if(IS_REPLAY&&state.replayLoaded){state.playing=state.playTime<state.packets.at(-1).gameSeconds;state.lastTick=performance.now();render();}});
+    $$('#feedFilters button').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.filter;$$('#feedFilters button').forEach(x=>x.classList.toggle('active',x===button));renderEvents();}));
+    $('#resourceMetrics').insertAdjacentHTML('beforeend','<button data-metric="remaining">库存</button>');
+    $$('#resourceMetrics button').forEach(button=>button.addEventListener('click',()=>{state.resourceMetric=button.dataset.metric;$$('#resourceMetrics button').forEach(x=>x.classList.toggle('active',x===button));renderResources(sample());}));
+    $('#dimensionTabs').innerHTML=DIMENSIONS.map(d=>`<button type="button" role="tab" data-dimension="${d.id}">${d.name}</button>`).join('');
+    $$('#dimensionTabs button').forEach(button=>button.addEventListener('click',()=>{state.dimension=button.dataset.dimension;renderDimensions(sample());}));
+    $('#statsSubject').addEventListener('change',event=>{state.subjectSlot=Number(event.target.value);renderDimensions(sample());});
+    $('#timelineBody').addEventListener('click',event=>{
+      const metricButton=event.target.closest('[data-history-metric]');
+      if(metricButton){state.timelineMetric=metricButton.dataset.historyMetric;renderTimelinePage();return;}
+      const scaleButton=event.target.closest('[data-history-scale]');
+      if(scaleButton){state.timelineScale=scaleButton.dataset.historyScale;renderTimelinePage();return;}
+      const playerButton=event.target.closest('[data-history-slot]');
+      if(playerButton){const slot=Number(playerButton.dataset.historySlot);
+        if(state.hiddenTimelineSlots.has(slot))state.hiddenTimelineSlots.delete(slot);else state.hiddenTimelineSlots.add(slot);
+        renderTimelinePage();return;}
+      const marker=event.target.closest('[data-history-time]');
+      if(marker){state.playTime=Number(marker.dataset.historyTime);state.following=false;state.playing=false;render();return;}
+      const chart=event.target.closest('#historyChart');
+      if(chart){const rect=chart.getBoundingClientRect(),start=Number(chart.dataset.start),end=Number(chart.dataset.end);
+        const at=clamp(((event.clientX-rect.left)/rect.width*800-40)/740,0,1);
+        const selected=start+(end-start)*at;
+        if(state.mode==='live'&&selected<state.packets[0].gameSeconds){state.status=`该时刻仅有原生统计；沙盘回放从 ${clock(state.packets[0].gameSeconds)} 开始`;$('#connection').textContent=state.status;return;}
+        state.playTime=selected;state.following=false;state.playing=false;render();}
+    });
+    $('#gridButton').addEventListener('click',()=>{state.grid=!state.grid;render();});
+    $('#mapReset').addEventListener('click',()=>{state.mapView=null;$('#mapTooltip').style.display='none';render();});
+    $('#mapExpand').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await map.requestFullscreen();}catch{}});
+    function mapHit(x,y){
+      const cluster=state.hover.find(g=>g.kind==='cluster'&&x>=g.left&&x<=g.right&&y>=g.top&&y<=g.bottom);
+      if(cluster)return cluster;
+      return state.hover.filter(g=>g.kind!=='cluster'&&Math.hypot(g.x-x,g.y-y)<g.r)
+        .sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+    }
+    canvas.addEventListener('mousemove',e=>{
+      const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,hit=mapHit(x,y),tip=$('#mapTooltip');
+      canvas.style.cursor=hit?.kind==='cluster'?'zoom-in':hit?'crosshair':'default';
+      if(!hit){tip.style.display='none';return;}
+      tip.style.left=`${clamp(x+12,8,rect.width-230)}px`;tip.style.top=`${clamp(y-55,8,rect.height-90)}px`;
+      if(hit.kind==='cluster'){
+        const ids=state.mapView&&state.mapView.maxX-state.mapView.minX<=20?`<br>单位 ID：${hit.members.slice(0,8).map(m=>m.id).join('、')}${hit.count>8?'…':''}`:'';
+        tip.innerHTML=`<b>区域内 ${hit.count} 个已验证单位</b><span>方框表示统计范围，不是单位坐标。点击放大查看单个点位。${ids}</span>`;
+      }else if(state.mode==='live'){
+        tip.innerHTML=`<b>${esc(hit.type)} · ID ${hit.id}</b><span>${esc(hit.name)} · ${hit.interpolated?'两次已公开采样间的画面位置':'已公开实测坐标'} (${hit.worldX.toFixed(1)}, ${hit.worldY.toFixed(1)})<br>最近采样于 ${clock(hit.observedAt)} · 距播放钟 ${hit.age.toFixed(1)} 游戏秒</span>`;
+      }else tip.innerHTML=`<b>${esc(hit.type)} · ${hit.count} 个已验证单位</b><span>${esc(hit.name)} · 演示坐标</span>`;
+      tip.style.display='block';
+    });
+    canvas.addEventListener('click',e=>{
+      if(state.mode!=='live'||!state.bounds)return;
+      const rect=canvas.getBoundingClientRect(),hit=mapHit(e.clientX-rect.left,e.clientY-rect.top);
+      if(hit?.kind!=='cluster')return;
+      const xs=hit.members.map(m=>m.worldX),ys=hit.members.map(m=>m.worldY),full=state.bounds;
+      const current=state.mapView?state.mapView.maxX-state.mapView.minX:full.maxX-full.minX;
+      let span=Math.max(8,Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*2+8);
+      if(span>=current*.8)span=Math.max(8,current/2);
+      span=Math.min(span,full.maxX-full.minX,full.maxY-full.minY);
+      const centerX=(Math.min(...xs)+Math.max(...xs))/2,centerY=(Math.min(...ys)+Math.max(...ys))/2;
+      const minX=clamp(centerX-span/2,full.minX,full.maxX-span),minY=clamp(centerY-span/2,full.minY,full.maxY-span);
+      state.mapView={minX,maxX:minX+span,minY,maxY:minY+span};
+      $('#mapTooltip').style.display='none';render();
+    });
+    canvas.addEventListener('mouseleave',()=>{$('#mapTooltip').style.display='none';canvas.style.cursor='default';});
+    document.addEventListener('visibilitychange',()=>{state.lastTick=performance.now();if(!document.hidden&&state.mode==='live'&&state.following&&state.packets.length>=2){state.playTime=Math.max(state.playTime??0,liveTarget());render();}});
+    setInterval(()=>{if(state.mode==='live'){refreshSummary();refreshIdentity();}},5000);
+    setInterval(refreshLiveFrames,2000);
+    if(new URLSearchParams(location.search).get('mode')==='live')connectLive();else makeDemo();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    restart: unless-stopped
+    network_mode: host
+    command: ["--config", "/etc/livekit.yaml"]
+    environment:
+      LIVEKIT_KEYS: "${EE2X_VOICE_API_KEY:?设置独立APIKey}: ${EE2X_VOICE_API_SECRET:?设置独立Secret}"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro

@@ -680,9 +680,48 @@ UnitModel LightArtillery1_12
 //------------------------------------------------
 UnitModel LightArtillery1_13
 {
+	ScaleType 		= kScaleVehicle
+	OutlineType		= kOutlineMake
+	DefaultModel 		= LLM13_rpgstriker.NIF
+	ForceScale      = 0.1
+	DefaultState 		= Idle
+	States = [
+			{ StateName = Idle	AnimName = LLM13_rpgstriker_idle.KF
+				}
+			{ StateName = Walk	AnimName = LLM13_rpgstriker_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+				
+			{ StateName="Attack1"
+				TextKeys = [ { Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.5 }
+					   ] 
+				}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf 
+				}
+		]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke SelectCircleMedium  
+						SelectCircleMedium MediumGlow TankTracks RPGStrikerShadow
+						expl_tank_Tandrill ExplSelectorTank01 RPGStriker_FlyingParts
+						HemisphereLighting_Unit DynamicLighting_Unit
+					  ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.13
+		zOffset = -0.36
+		scale = 1.40
+		angle = 45.00
+	}
+	
+}
+//------------------------------------------------
+//	EPOCH 14
+//------------------------------------------------
+UnitModel LightArtillery1_14
+{
 	Parent		= BaseArtillery
 	DefaultModel 	= stryker3.nif
-    ForceScale      = 0.14
+    ForceScale      = 0.15
 	States = [
 			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
 
@@ -699,44 +738,6 @@ UnitModel LightArtillery1_13
 			{ StateName= Death 	}
 		]
 	ChildNames 	= [ Muzzle_Musketeer TheHealthBar SelectCircleMedium DustHeavyMonted FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts ]
-}
-//------------------------------------------------
-//	EPOCH 14
-//------------------------------------------------
-UnitModel LightArtillery1_14
-{
-	Parent		= BaseArtillery
-	ScaleType	= kScaleVehicle
-	DefaultModel 	= LHA14_NetFireLauncher.nif
-	States = [
-		{ StateName="Idle"	AnimName = LHA14_NetFireLauncher_idle.KF
-				}						
-			{ StateName="Walk" 	AnimName = LHA14_NetFireLauncher_walk.KF
-				TextKeys = [  
-					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = Tank_moving2 KeyTime = 0}
-					   ] 
-				}
-
-			{ StateName="Attack1"	AnimName = LHA14_NetFireLauncher_attack.KF
-				TextKeys = [ 
-					     { Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
-					   ] }
-
-			{ 	StateName = "Pack"	AnimName = LHA14_NetFireLauncher_pack.KF     }
-			
-			{ 	StateName = "Unpack"	AnimName = LHA14_NetFireLauncher_unpack.KF   }
-			
-			{ StateName="Death" 	AnimName = LHA14_NetFireLauncher_idle.KF	}
-		]
-	ChildNames 		= [ FX_ExaustSmoke ExplSelectorTank01 NetFireLauncher_FlyingParts TankTracks 
-						Muzzle_NavalFiringShell1 NetFireLauncherShadow expl_tank_Tandrill ]
-	UIRenderingParams {
-		xOffset = 0.01
-		yOffset = 1.23
-		zOffset = 0.11
-		scale = 1.40
-		angle = 37.89
-	}
 }
 
 //------------------------------------------------

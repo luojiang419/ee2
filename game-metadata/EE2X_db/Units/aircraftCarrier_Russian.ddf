@@ -43,8 +43,10 @@ UnitType RussianCarrier
 UnitModel RussianCarrier_11
 {
 	Parent		= BaseShip
-	DefaultModel 	= SovietCarrier.nif	
-	ForceScale = 0.17
+	//DefaultModel 	= SovietCarrier.nif	
+	//DefaultModel 	= SovietCarrier1944.nif	
+	DefaultModel 	= Serov1942.nif	
+	ForceScale = 0.14
 	States 		= [
 		{	StateName = Idle	}
 		{ 	StateName = Walk	

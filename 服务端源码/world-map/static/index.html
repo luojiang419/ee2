@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070f1c">
+  <meta name="description" content="EE2X远航在线玩家地图，支持平铺世界地图和三维地球，查看城市分布与行政区划。">
+  <title>在线玩家地图 · EE2X 远航</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261114-champagne-glass-final">
+  <link rel="stylesheet" href="cards.css?v=20261114-sandbox-link-1">
+  <link rel="stylesheet" href="compact-header.css?v=20261114-champagne-glass-final">
+  <link rel="stylesheet" href="map-modes.css?v=20261114-champagne-glass-final">
+  <link rel="stylesheet" href="glass-layout.css?v=20261114-map-outline-1">
+  <link rel="stylesheet" href="navigation.css?v=20261114-map-outline-1">
+  <script type="module" src="app.js?v=20261115-sidebar-default-open"></script>
+</head>
+<body class="sidebar-open">
+  <header class="site-header">
+    <nav class="nav-main" aria-label="玩家地图导航">
+      <div class="site-identity"><img src="vendor/icons/globe2.svg" alt=""><h1>EE2X时局图</h1></div>
+      <span id="map-time-style" class="map-time-style" title="按浏览器当地时间自动切换；06–07时晨间渐变，18–19时黄昏渐变"><span id="time-style-icon" aria-hidden="true">☾</span><span id="time-style-label">自动 · 夜晚</span></span>
+      <button type="button" id="sidebar-toggle" class="nav-button" aria-expanded="true" aria-controls="player-sidebar" aria-label="收起在线玩家面板"><img src="vendor/icons/people.svg" alt="">在线玩家<span id="sidebar-count" class="nav-badge">0</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="globe-panel" aria-label="在线玩家地图">
+      <div id="viewport"><div id="loading" role="status">正在构建三维地球…</div><svg id="card-leaders" aria-hidden="true"></svg><div id="map-mini-cards" aria-label="地图上的玩家与对局小卡片"></div><div id="map-player-cards" aria-label="地图上的玩家详情卡片"></div></div>
+      <div class="projection-switch" role="group" aria-label="地图显示模式"><button type="button" data-map-mode="flat" aria-pressed="true">世界地图</button><button type="button" data-map-mode="globe" aria-pressed="false">三维地球</button></div>
+      <div id="map-message" class="map-message" role="status"></div>
+    </section>
+    <aside class="sidebar" id="player-sidebar" aria-label="在线玩家列表">
+      <button type="button" id="close-sidebar" class="close-sidebar" aria-label="收起玩家列表">×</button>
+      <div class="side-heading"><div class="eyebrow">LIVE PRESENCE</div><h2>远航中的玩家 <span id="list-count">0</span></h2><p>找到一起征服世界的伙伴</p></div>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索玩家、城市或省份" aria-label="搜索玩家、城市或省份"></label>
+      <div class="filters" aria-label="玩家状态筛选"><button data-filter="all" class="active" aria-pressed="true">全部</button><button data-filter="游戏中" aria-pressed="false">游戏中</button><button data-filter="大厅" aria-pressed="false">大厅 / 房间</button></div>
+      <div id="players" class="player-list" aria-live="polite"><div class="empty">正在获取在线玩家…</div></div>
+      <div class="privacy"><span>◈</span><p><b>IP 所在城市</b><br>展示定位服务返回的城市与坐标；IP 归属地不等于设备精确位置。页面不公开 IP。</p></div>
+    </aside>
+  </main>
+
+</body>
+</html>

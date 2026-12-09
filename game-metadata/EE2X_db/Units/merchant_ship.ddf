@@ -157,3 +157,27 @@ UnitModel MerchantShip_11
 		angle = 47.37
 	}
 }
+
+UnitModel MerchantShip_13
+{
+	Parent		= BaseShip
+	DefaultModel 	= MerchantShip13.NIF
+	ForceScale = 0.15
+	ChildNames	= [TheTradePath FX_ExaustSmoke1 ExplSelectorBattleship11 TradingGalley2 TheBoatWake7 MerchantShip11_FlyingParts ]
+	States 		= [
+		{	StateName = Idle		}
+		{ 	StateName = Walk		
+               			TextKeys = [{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_boat_2 KeyTime = 0.5 }]}
+		{ 	StateName = Attack1		}
+		{ StateName= Death }
+
+			]
+	DamageDecalsSetName = BuildingDamageDecals
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = 2.10
+		zOffset = 0.28
+		scale = 1.40
+		angle = 47.37
+	}
+}

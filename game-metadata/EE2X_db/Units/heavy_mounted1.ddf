@@ -830,25 +830,37 @@ UnitModel HeavyMounted1_12
 UnitModel HeavyMounted1_13
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= MainBattleTank13.nif
-    ForceScale      = 0.11
+	DefaultModel 	= MainBattleTank13.NIF
+	ForceScale      = 0.105
 	States = [
-			{ StateName= Idle AnimName = civ12_jagdpanther_german_idle.kf }
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
 
-			{ StateName= Walk AnimName = civ12_jagdpanther_german_walk.kf
-				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 KeyTime = 0} ] 
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
 				}
-
-			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
 				TextKeys = [ 
-					     { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
 					   ] 
 				}
 
-			{ StateName= Death 	}
-//			{ StateName= Death AnimName = civ12_jagdpanther_german_death.kf }
+			{ StateName= Death }
 		]
-	ChildNames 	= [ FX_ExaustSmoke FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts Muzzle_FiringShell ]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
 }
 //------------------------------------------------
 //	EPOCH 14
@@ -858,7 +870,7 @@ UnitModel HeavyMounted1_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= MainBattleTank14.NIF
-	ForceScale      = 0.10
+	ForceScale      = 0.11
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -897,7 +909,7 @@ UnitModel HeavyMounted1_15
 {
 	Parent		= BaseHeavyMountedArmored
 	DefaultModel 	= LHM15_myrmidontank.NIF
-	ForceScale      = 0.09
+	ForceScale      = 0.1
 	ChildNames 	= [ FX_ExaustSmoke2 FX_ExaustSmoke3 Muzzle_FiringShell Muzzle_FiringShell1 
 					ExplSelectorTank01 MyrmidonTank_FlyingParts MyrmidonTankShadow TankTracks ]
 	States = [

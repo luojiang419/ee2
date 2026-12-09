@@ -1,0 +1,1293 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "远航更新工坊智能体 API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:1439"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "健康状态及当前任务",
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/commands": {
+      "get": {
+        "summary": "命令及参数契约",
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "本 OpenAPI 文档",
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/jobs": {
+      "get": {
+        "summary": "最近 100 个任务（不含参数和事件）",
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          }
+        }
+      },
+      "post": {
+        "summary": "提交异步任务；发布、打包并发布、下架必须提供幂等键",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "self_update_check"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "startup": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "description": "检查工坊自身的独立魔搭更新源"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "self_update_download"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "下载工坊自身的最新便携更新包"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "self_update_defer"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "将已下载的工坊更新安排到下次启动安装"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "bootstrap"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "读取配置、环境、凭据、构建标记及恢复记录"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "save_settings"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "oldPath": {
+                            "type": "string"
+                          },
+                          "newPath": {
+                            "type": "string"
+                          },
+                          "outputDir": {
+                            "type": "string"
+                          },
+                          "exclude": {
+                            "type": "string"
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "notes": {
+                            "type": "string"
+                          },
+                          "gitPath": {
+                            "type": "string"
+                          },
+                          "targetPath": {
+                            "type": "string"
+                          },
+                          "targetBaseVersion": {
+                            "type": "string"
+                          },
+                          "trustedPublicKey": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "保存普通配置，不接受密钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "connection"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "检查固定魔搭仓库和 Git 环境"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "history"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "读取正式 V1 和工坊 V2 发布历史"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "release_versions"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "实时读取魔搭上一版本及自动递增的新版本建议"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "scan"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "oldPath",
+                          "newPath"
+                        ],
+                        "properties": {
+                          "oldPath": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "newPath": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "exclude": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "按内容哈希比对两个目录"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "pack"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "scanId",
+                          "selectedPaths",
+                          "notes",
+                          "outputDir"
+                        ],
+                        "properties": {
+                          "scanId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "selectedPaths": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "uniqueItems": true,
+                            "minItems": 1
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "notes": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "outputDir": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "allowDelete": {
+                            "type": "boolean"
+                          },
+                          "autoBaseVersion": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "description": "生成 V2 增量包，无需签名密钥；省略baseVersion自动读取云端，省略version自动递增"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "verify_package"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "packagePath": {
+                            "type": "string"
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "artifactId"
+                            ],
+                            "not": {
+                              "required": [
+                                "packagePath"
+                              ]
+                            }
+                          },
+                          {
+                            "required": [
+                              "packagePath"
+                            ],
+                            "not": {
+                              "required": [
+                                "artifactId"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "description": "校验本地 V2 清单及文件哈希，不检查签名"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "test_update"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "basePath"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string"
+                          },
+                          "packagePath": {
+                            "type": "string"
+                          },
+                          "basePath": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "artifactId"
+                            ],
+                            "not": {
+                              "required": [
+                                "packagePath"
+                              ]
+                            }
+                          },
+                          {
+                            "required": [
+                              "packagePath"
+                            ],
+                            "not": {
+                              "required": [
+                                "artifactId"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "description": "复制基准到隔离目录，实际应用 V2 更新并验证文件结果，不检查签名"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "publish"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "artifactId"
+                        ],
+                        "properties": {
+                          "artifactId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "仅需Token发布正式启动器V1游戏包/五份索引，匿名回读验证"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "repair_publication"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "将固定仓库已发布 V2 版本补发到正式启动器，不改变版本号或 V2 信任"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "preview_withdrawal"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "预览正式 V1 下架范围及索引 revision"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "withdraw_official"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version",
+                          "revision"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "revision": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "按预览 revision 下架正式 V1 版本链后缀"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "download_update"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version",
+                          "outputDir"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "outputDir": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "schemaVersion": {
+                            "type": "integer",
+                            "enum": [
+                              1,
+                              2
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "description": "下载指定协议的更新包及配套元数据"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "export_record"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "version",
+                          "path"
+                        ],
+                        "properties": {
+                          "version": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "schemaVersion": {
+                            "type": "integer",
+                            "enum": [
+                              1,
+                              2
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "description": "导出指定版本的公开发布记录"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "receiver_check"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "targetPath": {
+                            "type": "string"
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "检查本地目录的正式V1游戏更新链，无需公钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "receive"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "targetPath": {
+                            "type": "string"
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "从固定正式源下载并应用V1更新链，无需公钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "offline_apply"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "packagePath"
+                        ],
+                        "properties": {
+                          "packagePath": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "targetPath": {
+                            "type": "string"
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "应用本地 V2 ZIP 到指定接收目录"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "recover"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "targetPath": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "恢复中断的本地更新事务"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "save_token"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "token"
+                        ],
+                        "properties": {
+                          "token": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "accessToken",
+                              "gitToken"
+                            ]
+                          },
+                          "username": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "description": "保存魔搭凭据，只返回是否配置"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "import_token"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "从本机文件导入魔搭凭据"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "use_local_token"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "导入当前 Windows 用户已有的魔搭 Git 凭据"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "clear_token"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {}
+                      }
+                    },
+                    "description": "清除工坊保存的魔搭凭据"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "export_public"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "导出发布公钥到新文件"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "import_public"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "导入接收验证公钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "backup_signing"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "备份签名私钥到本机新文件，HTTP 不返回私钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command",
+                      "args"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "import_signing"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "description": "从本机备份导入签名私钥"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "command"
+                    ],
+                    "properties": {
+                      "command": {
+                        "type": "string",
+                        "enum": [
+                          "pack_and_publish"
+                        ]
+                      },
+                      "args": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [],
+                        "properties": {
+                          "scanId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "selectedPaths": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "uniqueItems": true,
+                            "minItems": 1
+                          },
+                          "baseVersion": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "notes": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "outputDir": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "allowDelete": {
+                            "type": "boolean"
+                          },
+                          "autoBaseVersion": {
+                            "type": "boolean"
+                          },
+                          "artifactId": {
+                            "type": "string"
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "scanId",
+                              "selectedPaths",
+                              "notes",
+                              "outputDir"
+                            ],
+                            "not": {
+                              "required": [
+                                "artifactId"
+                              ]
+                            }
+                          },
+                          {
+                            "required": [
+                              "artifactId"
+                            ],
+                            "not": {
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "scanId"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "selectedPaths"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "baseVersion"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "version"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "notes"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "outputDir"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "allowDelete"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "autoBaseVersion"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "description": "自动保存并校验更新包后发布；传artifactId可重试已有包"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "JSON 响应"
+          },
+          "400": {
+            "description": "JSON 响应"
+          },
+          "401": {
+            "description": "JSON 响应"
+          },
+          "403": {
+            "description": "JSON 响应"
+          },
+          "409": {
+            "description": "JSON 响应"
+          },
+          "413": {
+            "description": "JSON 响应"
+          },
+          "422": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{jobId}": {
+      "get": {
+        "summary": "查询任务、结果和增量事件",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          },
+          "404": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{jobId}/cancel": {
+      "post": {
+        "summary": "请求安全取消；提交阶段可能继续收尾",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "JSON 响应"
+          },
+          "404": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    },
+    "/v1/shutdown": {
+      "post": {
+        "summary": "空闲时关闭 API 服务",
+        "responses": {
+          "200": {
+            "description": "JSON 响应"
+          },
+          "409": {
+            "description": "JSON 响应"
+          }
+        }
+      }
+    }
+  }
+}

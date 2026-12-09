@@ -43,8 +43,9 @@ UnitType Zuikaku
 UnitModel Zuikaku_11
 {
 	Parent		= BaseShip
-	DefaultModel 	= Zuikaku.nif	
-	ForceScale = 0.18
+	//DefaultModel 	= Zuikaku.nif	
+	DefaultModel 	= Shinano1945.nif
+	ForceScale = 0.14
 	States 		= [
 		{	StateName = Idle	}
 		{ 	StateName = Walk	

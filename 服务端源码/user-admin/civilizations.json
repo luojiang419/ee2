@@ -1,0 +1,122 @@
+{
+  "source": "G:\\EE2XYH\\Empire Earth II\\zips_ee2x\\EE2X_hdrs.zip",
+  "header": "DbHdrs/DbPlayerDefs.h",
+  "sha256": "85ebec957bbf2b739e0e79c9850cb4e416340dff720d642a8b3701e04f30018a",
+  "field": "Player+0x50 uint32",
+  "civilizations": [
+    {
+      "id": 0,
+      "key": "German",
+      "chineseName": "德国",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 1,
+      "key": "English",
+      "chineseName": "英国",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 2,
+      "key": "Roman",
+      "chineseName": "罗马",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 3,
+      "key": "American",
+      "chineseName": "美国",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 4,
+      "key": "Greek",
+      "chineseName": "希腊",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 5,
+      "key": "Chinese",
+      "chineseName": "中国",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 6,
+      "key": "Korean",
+      "chineseName": "朝鲜",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 7,
+      "key": "Japanese",
+      "chineseName": "日本",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 8,
+      "key": "Egyptian",
+      "chineseName": "埃及",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 9,
+      "key": "Turkish",
+      "chineseName": "土耳其",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 10,
+      "key": "Babylonian",
+      "chineseName": "巴比伦",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 11,
+      "key": "Inca",
+      "chineseName": "印加",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 12,
+      "key": "Aztec",
+      "chineseName": "阿茲特克",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 13,
+      "key": "Mayan",
+      "chineseName": "玛雅",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 14,
+      "key": "Maasai",
+      "chineseName": "马赛",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 15,
+      "key": "Zulu",
+      "chineseName": "祖鲁",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 16,
+      "key": "French",
+      "chineseName": "法国",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    },
+    {
+      "id": 17,
+      "key": "Russian",
+      "chineseName": "俄罗斯",
+      "textSource": "EE2X_db/Text/dbtext_enums.utf8"
+    }
+  ],
+  "specialRawValues": {
+    "4294967295": "random_or_unused",
+    "4294967294": "custom"
+  },
+  "limitation": "自定义文明和补丁枚举扩展未验证；名称与枚举来源不同包，需随版本校验。",
+  "textArchiveSha256": "c1f53eadaf775742fefd0ccc65b8af7e3d0173fe5623524167c29e4b8163823d"
+}

@@ -91,6 +91,27 @@ UnitModel GermanCarrier_13
 UnitModel GermanCarrier_14
 {
 	Parent		= BaseShip
+	DefaultModel 	= aircraftCarrier_Ger15.nif
+	ForceScale = 0.2
+	States 		= [
+		{	StateName = Idle	}
+		{ 	StateName = Walk	
+				TextKeys = [{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_boat_4 KeyTime = 0}]}
+		{ StateName= Death }
+			]
+  	ChildNames 	= [ ExplSelectorAircraftCarrier TheAirmissionFlag_Mobile TheBoatWake8 AircraftCarrier_FlyingParts Beam_Tracer01 Muzzle_Rifleman ]
+	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = 3.90
+		zOffset = 0.78
+		scale = 1.66
+		angle = 47.37
+	}
+}
+
+UnitModel GermanCarrier_15
+{
+	Parent		= BaseShip
 	DefaultModel 	= NNC14_SeaArcher.nif
 	ForceScale = 0.18
 	States 		= [

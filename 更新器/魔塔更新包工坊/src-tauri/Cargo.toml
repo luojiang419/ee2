@@ -1,0 +1,22 @@
+[package]
+name = "ee2x-update-studio"
+version = "0.1.2"
+edition = "2021"
+
+[lib]
+name = "ee2x_update_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde_json = "1"
+tauri = { version = "=2.12.4", features = [] }
+tauri-plugin-dialog = "=2.7.1"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -102,3 +102,10 @@ UnitModel LightTankHero_15
 	ScaleType	= kScaleHeroVehicle
 	ChildNames 	= [ TheHeroArmyFlag ]
 }
+
+UnitModel LightTankHero_14
+{
+	Parent		= LightMounted1_14
+	ScaleType	= kScaleHeroVehicle
+	ChildNames 	= [ TheHeroArmyFlag ]
+}

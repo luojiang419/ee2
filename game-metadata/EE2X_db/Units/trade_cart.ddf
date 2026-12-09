@@ -149,7 +149,7 @@ UnitModel TradeCart_11
 	ScaleType 	= kScaleUnit
 	OutlineType	= kOutlineMake
 	DefaultModel 	= LSF11_tradecart.NIF
-	ForceScale = 0.45
+	ForceScale = 0.3
 	DefaultState 	= Idle
 	ChildNames 		= [UnitShadow TheHealthBar SelectCircleMedium SmallGlow TheTradePath TankTracks DustHeavyMonted ExplSelectorTank01 TradeCart11_FlyingParts ]
 	States 		= [
@@ -180,7 +180,7 @@ UnitModel TradeCart_11
 UnitModel TradeCart_12
 {
 	ScaleType 	= kScaleUnit
-	ForceScale = 0.27
+	ForceScale = 0.18
       OutlineType	= kOutlineMake
 	DefaultModel 	= opel.NIF
 	DefaultState 	= Idle
@@ -216,7 +216,7 @@ UnitModel TradeCart_12
 UnitModel TradeCart_13
 {
 	ScaleType 	= kScaleUnit
-	ForceScale = 0.39
+	ForceScale = 0.26
       OutlineType	= kOutlineMake
 	DefaultModel 	= iveco.NIF
 	DefaultState 	= Idle
@@ -250,7 +250,7 @@ UnitModel TradeCart_15
 {
 	DefaultModel 	= tracar15.NIF
 	DefaultState 	= Idle
-	ForceScale      = 0.18
+	ForceScale      = 0.12
 	ChildNames 		= [UnitShadow TheHealthBar SelectCircleMedium SmallGlow TheTradePath TankTracks  ExplSelectorTank01 TradeCart11_FlyingParts ]
 	States = [
 			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }

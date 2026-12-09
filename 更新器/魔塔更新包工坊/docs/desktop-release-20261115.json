@@ -1,0 +1,65 @@
+{
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "API配置与使用说明.md",
+      "bytes": 6098,
+      "sha256": "7eaf9d4600a1b88e9083c7d5fabd541e1da1ca33ef1ce60552a0292725cc9366"
+    },
+    {
+      "path": "远航更新工坊_0.1.0_x64-setup.exe",
+      "bytes": 15080699,
+      "sha256": "720737a851f3650df8af97fd996f576a11038cfbd705b1b23c4c44c80ca56cff"
+    },
+    {
+      "path": "远航更新工坊_0.1.0_便携版.zip",
+      "bytes": 15902081,
+      "sha256": "83a97835bb73878e5c1858c2796eb1505cd312327a68b5d291d86ff307c96627"
+    },
+    {
+      "path": "便携版/api-key.example.txt",
+      "bytes": 29,
+      "sha256": "7829a6e5a2075a46b07b86fe6260e703fd753080f73dfdd2e4b0a73c7897c341"
+    },
+    {
+      "path": "便携版/api.example.json",
+      "bytes": 90,
+      "sha256": "9d7854d1533c4eb7068b21bdc305aa467b7dc197aa1e41a169d4e8bd3a151a2b"
+    },
+    {
+      "path": "便携版/API配置与使用说明.md",
+      "bytes": 6098,
+      "sha256": "7eaf9d4600a1b88e9083c7d5fabd541e1da1ca33ef1ce60552a0292725cc9366"
+    },
+    {
+      "path": "便携版/先读我.md",
+      "bytes": 463,
+      "sha256": "a224f187f05de7ec7d91328d038a238ecaa9dc371926bd73d8749ae9b38b93d7"
+    },
+    {
+      "path": "便携版/远航更新工坊.exe",
+      "bytes": 9463808,
+      "sha256": "2195745931af5f96ae0c72c5386ae8aa1ac3d2f53c53fc5898ae538620cc208d"
+    },
+    {
+      "path": "便携版/resources/api-key.example.txt",
+      "bytes": 29,
+      "sha256": "7829a6e5a2075a46b07b86fe6260e703fd753080f73dfdd2e4b0a73c7897c341"
+    },
+    {
+      "path": "便携版/resources/api.example.json",
+      "bytes": 90,
+      "sha256": "9d7854d1533c4eb7068b21bdc305aa467b7dc197aa1e41a169d4e8bd3a151a2b"
+    },
+    {
+      "path": "便携版/resources/API配置与使用说明.md",
+      "bytes": 6098,
+      "sha256": "7eaf9d4600a1b88e9083c7d5fabd541e1da1ca33ef1ce60552a0292725cc9366"
+    },
+    {
+      "path": "便携版/resources/studio-engine.exe",
+      "bytes": 12905186,
+      "sha256": "d2c105bfed5b9ce60effd21049427b7950e9a25757f960c51d3aaf572e455713"
+    }
+  ]
+}

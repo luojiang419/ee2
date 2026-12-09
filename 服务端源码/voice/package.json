@@ -1,0 +1,15 @@
+{
+  "name": "ee2x-team-voice-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "队伍语音授权适配依赖，不承载媒体流",
+  "dependencies": {
+    "livekit-server-sdk": "2.15.0"
+  },
+  "scripts": {
+    "test": "node --test ../user-admin/tests/voice.test.cjs"
+  },
+  "devDependencies": {
+    "express": "5.3.0"
+  }
+}

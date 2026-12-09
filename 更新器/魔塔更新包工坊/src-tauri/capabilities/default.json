@@ -1,0 +1,12 @@
+{
+  "identifier": "main-capability",
+  "description": "更新工坊主窗口",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "dialog:allow-save"
+  ]
+}

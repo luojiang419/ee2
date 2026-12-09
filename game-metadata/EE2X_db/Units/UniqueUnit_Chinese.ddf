@@ -288,7 +288,7 @@ UnitModel UniqueUnitChinese3
 {
 	parent 		= HeavyMounted1_12
 	DefaultModel 	= T99A.NIF //Type96.nif
-	ForceScale      = 0.072
+	ForceScale      = 0.09
 	States = [
 			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
 

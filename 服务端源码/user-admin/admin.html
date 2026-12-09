@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EE2X 玩家管理中心 - 新版</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 优化动画性能 */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 加载动画优化 */
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* 卡片悬停效果优化 */
+        .player-card {
+            will-change: transform;
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px) scale(1.01);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #48bb78;
+            --danger-color: #f56565;
+            --warning-color: #ed8936;
+            --info-color: #4299e1;
+            --dark: #0f0f0f;
+            --darker: #000000;
+            --light: #f7fafc;
+            --light-text: #e2e8f0;
+            --medium-text: #a0aec0;
+            --dark-text: #2d3748;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--light-text);
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.auth-locked {
+            overflow: hidden;
+        }
+
+        body.auth-locked .container {
+            filter: blur(3px);
+            opacity: 0.4;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* 背景动画效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(72, 187, 120, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 暗黑模式滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .access-gate-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 5000;
+        }
+
+        body.auth-locked .access-gate-overlay {
+            display: flex;
+        }
+
+        .access-gate-card {
+            width: min(100%, 420px);
+            border-radius: 24px;
+            padding: 32px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 24px 80px rgba(15, 23, 42, 0.55);
+        }
+
+        .access-gate-card h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .access-gate-card p {
+            color: #94a3b8;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .access-gate-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(2, 6, 23, 0.9);
+            color: #f8fafc;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .access-gate-input:focus {
+            border-color: rgba(96, 165, 250, 0.8);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+        }
+
+        .access-gate-error {
+            display: none;
+            margin-top: 10px;
+            color: #fca5a5;
+            font-size: 13px;
+        }
+
+        .access-gate-submit {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .access-gate-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+        }
+
+        /* 顶部导航栏 - 磨砂玻璃效果 */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 25px 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+            padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(102, 126, 234, 0.2),
+                rgba(118, 75, 162, 0.2),
+                rgba(72, 187, 120, 0.1)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar-brand i {
+            font-size: 2.2em;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+
+        .navbar-brand h1 {
+            font-size: 1.8em;
+            color: var(--light-text);
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-stats {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item .value {
+            font-size: 1.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.3));
+        }
+
+        .stat-item .label {
+            font-size: 0.9em;
+            color: var(--medium-text);
+            margin-top: 5px;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* 控制面板 - 磨砂玻璃效果 */
+        .control-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .control-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+            padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(102, 126, 234, 0.1),
+                rgba(118, 75, 162, 0.1)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .control-header h2 {
+            font-size: 1.5em;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-header i {
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.4));
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #38a169);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-color), #e53e3e);
+            box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--info-color), #3182ce);
+            box-shadow: 0 8px 25px rgba(66, 153, 225, 0.4);
+        }
+
+        
+        /* 排序控件样式 - 统一主题风格 */
+        .sort-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 16px;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .sort-controls:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+        }
+
+        .sort-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #a0aec0;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: default;
+        }
+
+        .sort-label i {
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .sort-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 32px 8px 12px;
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0aec0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            min-width: 140px;
+        }
+
+        .sort-select:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .sort-select:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .sort-select option {
+            background: #1a1a2e;
+            color: #e2e8f0;
+            padding: 8px;
+        }
+
+        .sort-order-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 14px;
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sort-order-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: transparent;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .sort-order-btn:active {
+            transform: translateY(0);
+        }
+
+        .sort-order-btn i {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .sort-order-btn:hover i {
+            transform: scale(1.1);
+        }
+
+
+        /* 筛选和搜索栏 - 磨砂玻璃效果 */
+        .filter-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 左侧标题区域 */
+        .section-title {
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 1.4em;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.4));
+        }
+
+        /* 中间搜索和筛选区域 */
+
+        /* 优化搜索和筛选区域布局 */
+        .search-filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-filter-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 0; /* 允许收缩 */
+        }
+
+        .filter-bar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+            padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(66, 153, 225, 0.1),
+                rgba(102, 126, 234, 0.1)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .search-box {
+            min-width: 200px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: var(--transition);
+            color: var(--light-text);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .search-box input::placeholder {
+            color: var(--medium-text);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-text);
+            font-size: 16px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--medium-text);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .filter-btn:hover::before,
+        .filter-btn.active::before {
+            opacity: 1;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+            color: var(--light-text);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .filter-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 操作按钮区域 */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-sm {
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 50px; /* 最小宽度保证圆形 */
+            justify-content: center;
+            position: relative;
+        }
+
+        .btn-sm i {
+            font-size: 14px;
+        }
+
+        .btn-sm span {
+            display: none; /* 默认只显示图标 */
+        }
+
+        /* 桌面端 - 鼠标悬浮时显示文字 */
+        @media (min-width: 769px) {
+            .btn-sm:hover span {
+                display: inline;
+                position: absolute;
+                left: 100%;
+                margin-left: 8px;
+                padding: 4px 8px;
+                background: var(--glass-bg);
+                backdrop-filter: blur(10px);
+                border: 1px solid var(--glass-border);
+                border-radius: 6px;
+                font-size: 12px;
+                white-space: nowrap;
+                z-index: 1000;
+                box-shadow: var(--glass-shadow);
+            }
+        }
+
+        /* 移动端 - 始终显示文字 */
+        @media (max-width: 768px) {
+            .btn-sm {
+                min-width: auto;
+                padding: 10px 14px;
+                flex: 1;
+            }
+
+            .btn-sm span {
+                display: inline; /* 移动端显示文字 */
+                position: static;
+                margin-left: 0;
+                padding: 0;
+                background: none;
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        /* 玩家列表 - 横置布局 - 磨砂玻璃效果 */
+        .players-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .player-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .player-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .player-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+            padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(102, 126, 234, 0.1),
+                rgba(118, 75, 162, 0.1),
+                rgba(72, 187, 120, 0.05)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .player-card:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .player-card:hover::after {
+            opacity: 1;
+        }
+
+        /* 玩家头像区域 */
+        .player-avatar-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .player-card:hover .player-avatar {
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* 玩家基本信息区域 */
+        .player-basic-info {
+            flex: 1;
+            padding: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 200px;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-bottom: 4px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-launcher-version {
+            color: var(--medium-text);
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            white-space: nowrap;
+        }
+
+        .player-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .player-status.online {
+            background: rgba(72, 187, 120, 0.15);
+            color: var(--success-color);
+            border-color: rgba(72, 187, 120, 0.3);
+            box-shadow: 0 0 15px rgba(72, 187, 120, 0.2);
+        }
+
+        .player-status.offline {
+            background: rgba(160, 174, 192, 0.15);
+            color: var(--medium-text);
+            border-color: rgba(160, 174, 192, 0.3);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        .player-status.offline .status-dot {
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.2);
+            }
+        }
+
+        /* 玩家详细信息区域 */
+        .player-details-section {
+            flex: 4; /* Increase flex to give more space */
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: row; /* Force horizontal layout */
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            flex: 1;
+            text-align: left; /* Left align text */
+            padding: 0 15px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            min-width: 0; /* Allow shrinking */
+        }
+
+        .detail-item:last-child {
+            border-right: none;
+        }
+
+        .detail-icon {
+            font-size: 1.4em; /* Slightly larger icon */
+            color: var(--primary-color);
+            margin-bottom: 0;
+            margin-right: 0;
+            filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.3));
+            flex-shrink: 0; /* Prevent icon shrinking */
+        }
+
+        .detail-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0; /* Allow text truncation if needed */
+        }
+
+        .detail-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--medium-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0;
+            white-space: nowrap; /* Prevent label wrapping */
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--light-text);
+            word-break: break-word; /* 允许长单词换行 */
+            line-height: 1.4; /* 增加行高，提高可读性 */
+        }
+
+        /* 操作区域 */
+        .player-actions-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            min-width: 200px;
+        }
+
+        .admin-remark {
+            margin-bottom: 15px;
+        }
+
+        .remark-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--medium-text);
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .remark-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 13px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light-text);
+            backdrop-filter: blur(10px);
+        }
+
+        .remark-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 0 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .remark-input::placeholder {
+            color: var(--medium-text);
+        }
+
+        .remark-input.changed {
+            border-color: var(--warning-color);
+            background: rgba(237, 137, 54, 0.05);
+            box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.1);
+        }
+
+        .player-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 10px 14px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn.history {
+            background: rgba(66, 153, 225, 0.1);
+            color: var(--info-color);
+            border-color: rgba(66, 153, 225, 0.2);
+        }
+
+        .action-btn.history:hover {
+            background: linear-gradient(135deg, var(--info-color), #3182ce);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+        }
+
+        .action-btn.delete {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger-color);
+            border-color: rgba(245, 101, 101, 0.2);
+        }
+
+        .action-btn.delete:hover {
+            background: linear-gradient(135deg, var(--danger-color), #e53e3e);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(245, 101, 101, 0.4);
+        }
+
+        .action-btn i {
+            font-size: 13px;
+        }
+
+        .action-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 登录历史模态框 - 磨砂玻璃效果 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), var(--glass-shadow);
+            position: relative;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+            padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(102, 126, 234, 0.2),
+                rgba(118, 75, 162, 0.2),
+                rgba(72, 187, 120, 0.1)
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-header h3 {
+            font-size: 1.4em;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header i {
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--medium-text);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-close:hover {
+            background: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 20px rgba(245, 101, 101, 0.4);
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .history-table th {
+            background: rgba(102, 126, 234, 0.1);
+            font-weight: 600;
+            color: var(--light-text);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .history-table td {
+            color: var(--medium-text);
+            font-size: 14px;
+        }
+
+        .history-table tr {
+            transition: var(--transition);
+        }
+
+        .history-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .history-table tbody tr:hover td {
+            color: var(--light-text);
+        }
+
+        /* 空状态 - 暗黑模式 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--medium-text);
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            color: rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: var(--light-text);
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: var(--medium-text);
+            font-size: 14px;
+        }
+
+        /* 加载状态 - 暗黑模式 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--medium-text);
+        }
+
+        .loading i {
+            font-size: 2em;
+            animation: spin 1s linear infinite;
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+
+        .loading p {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 消息提示 - 磨砂玻璃效果 */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 320px;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toast::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .toast.success::before {
+            background: var(--success-color);
+            box-shadow: 0 0 10px rgba(72, 187, 120, 0.5);
+        }
+
+        .toast.error::before {
+            background: var(--danger-color);
+            box-shadow: 0 0 10px rgba(245, 101, 101, 0.5);
+        }
+
+        .toast.info::before {
+            background: var(--info-color);
+            box-shadow: 0 0 10px rgba(66, 153, 225, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        .toast i {
+            font-size: 1.3em;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+
+        .toast.success i {
+            color: var(--success-color);
+        }
+
+        .toast.error i {
+            color: var(--danger-color);
+        }
+
+        .toast.info i {
+            color: var(--info-color);
+        }
+
+        .toast span {
+            color: var(--light-text);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* 响应式设计 - 横置布局 */
+        @media (max-width: 1024px) {
+            .player-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .player-avatar-section {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 15px;
+            }
+
+            .player-basic-info {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 15px;
+            }
+
+            .player-details-section {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .detail-item {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 15px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 10px 0;
+                text-align: left;
+            }
+
+            .detail-item:last-child {
+                border-bottom: none;
+            }
+
+            .detail-icon {
+                margin-bottom: 0;
+                margin-right: 0;
+            }
+
+            .detail-label {
+                margin-bottom: 0;
+            }
+
+            .player-actions-section {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 15px;
+                min-width: auto;
+            }
+
+            .player-actions {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .action-btn {
+                flex: 1;
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .filter-bar {
+                gap: 20px;
+            }
+
+            .search-filter-section {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .navbar-brand h1 {
+                font-size: 1.4em;
+            }
+
+            .navbar-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+
+            .section-title {
+                order: 1;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .search-filter-section {
+                order: 2;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-box {
+                min-width: auto;
+                order: 1;
+            }
+
+            .filter-buttons {
+                order: 2;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .filter-btn {
+                flex: 1;
+                min-width: calc(50% - 5px);
+            }
+
+            .action-buttons {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .btn-sm {
+                flex: 1;
+                justify-content: center;
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 10px;
+                max-height: 95vh;
+            }
+
+            .modal-header,
+            .modal-body {
+                padding: 20px;
+            }
+
+            .player-card {
+                padding: 0;
+                margin-bottom: 10px;
+            }
+
+            .player-details-section {
+                padding: 10px;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+                padding: 8px 0;
+            }
+
+            .detail-label {
+                margin-bottom: 2px;
+            }
+
+            .player-actions-section {
+                padding: 15px;
+            }
+
+            .remark-input {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title h2 {
+                font-size: 1.2em;
+            }
+
+            .filter-btn {
+                min-width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-sm {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+
+            .detail-value {
+                font-size: 12px;
+            }
+
+            .player-name {
+                font-size: 1.1em;
+            }
+
+            .player-status {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+
+            .player-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                min-width: auto;
+            }
+        }
+
+        /* 工具提示 */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            margin-bottom: 5px;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+
+        /* 隐藏滚动条但保持滚动功能 */
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            min-width: 28px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+
+        /* 头像上传按钮 */
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid rgba(255,255,255,0.9);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .player-avatar-section:hover .avatar-upload-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .avatar-upload-btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: scale(1.1);
+        }
+
+        .avatar-upload-btn i {
+            font-size: 14px;
+        }
+
+        /* 头像上传模态框 */
+        .avatar-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .avatar-modal.show {
+            display: flex;
+        }
+
+        .avatar-modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .avatar-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-modal-header h2 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .avatar-modal-header p {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .avatar-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .avatar-upload-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .avatar-upload-option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-upload-option:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #667eea;
+        }
+
+        .avatar-upload-option i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .avatar-upload-option span {
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .avatar-modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .avatar-modal-actions button {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-modal-actions .cancel {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+        }
+
+        .avatar-modal-actions .cancel:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .avatar-modal-actions .upload {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .avatar-modal-actions .upload:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        
+        /* 响应式设计 - 平板设备 */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+            }
+
+            .players-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 16px;
+            }
+
+            .sort-controls {
+                margin-left: 0;
+                margin-top: 12px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .sort-select {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+
+        /* 响应式设计 - 手机设备 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .search-filter-section {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .filter-buttons {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .filter-btn {
+                flex: 1;
+                min-width: calc(50% - 4px);
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .sort-controls {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .sort-label {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .sort-select,
+            .sort-order-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: stretch;
+            }
+
+            .action-buttons .btn {
+                flex: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .players-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .player-card {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .player-avatar-section {
+                margin-right: 0;
+                margin-bottom: 16px;
+            }
+
+            .player-info-section {
+                width: 100%;
+            }
+
+            .player-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .player-actions {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .action-btn {
+                flex: 1;
+                min-width: calc(50% - 4px);
+            }
+        }
+
+        /* 响应式设计 - 小屏手机 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 16px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .filter-btn {
+                min-width: 100%;
+                font-size: 12px;
+            }
+
+            .player-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .action-btn {
+                min-width: 100%;
+                font-size: 12px;
+            }
+
+            .sort-select,
+            .sort-order-btn {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+        }
+
+        /* 大屏幕优化 */
+        @media (min-width: 1920px) {
+            .container {
+                max-width: 1800px;
+                margin: 0 auto;
+            }
+
+            .players-grid {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
+        }
+
+        }
+
+    </style>
+</head>
+<body class="auth-locked">
+    <div class="access-gate-overlay" id="adminAccessOverlay">
+        <div class="access-gate-card">
+            <h2>管理页访问验证</h2>
+            <p>请输入访问密码后继续进入玩家管理中心。</p>
+            <form id="adminAccessForm">
+                <input
+                    type="password"
+                    id="adminAccessPassword"
+                    class="access-gate-input"
+                    placeholder="请输入访问密码"
+                    autocomplete="off"
+                >
+                <div class="access-gate-error" id="adminAccessError">访问密码错误，请重试。</div>
+                <button type="submit" class="access-gate-submit">进入管理页面</button>
+            </form>
+        </div>
+    </div>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <i class="fas fa-gamepad"></i>
+                <h1>EE2X 玩家管理中心</h1>
+            </div>
+            <div class="navbar-stats">
+                <div class="stat-item">
+                    <span class="value" id="totalUsers">-</span>
+                    <span class="label">总用户</span>
+                </div>
+                <div class="stat-item">
+                    <span class="value" id="onlineUsers">-</span>
+                    <span class="label">在线</span>
+                </div>
+                <div class="stat-item">
+                    <span class="value" id="todayUsers">-</span>
+                    <span class="label">今日注册</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 搜索和筛选栏 -->
+        <div class="filter-bar">
+            <!-- 左侧：标题 -->
+            <div class="section-title">
+                <h2>
+                    <i class="fas fa-users"></i>
+                    玩家管理
+                </h2>
+            </div>
+
+            <!-- 中间：搜索和筛选 -->
+            <div class="search-filter-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="搜索玩家昵称或IP...">
+                </div>
+            <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <span>全部玩家</span>
+                    </button>
+                    <button class="filter-btn" data-filter="online">
+                        <span>在线玩家</span>
+                    </button>
+                    <button class="filter-btn" data-filter="offline">
+                        <span>离线玩家</span>
+                    </button>
+                    <button class="filter-btn" data-filter="today">
+                        <span>今日注册</span>
+                    </button>
+                </div>
+                    <!-- 排序控件 -->
+                    
+                    <!-- 排序控件 - 优化版 -->
+                    <div class="sort-controls">
+                        <label class="sort-label">
+                            <i class="fas fa-sort"></i>
+                            <span>排序</span>
+                        </label>
+                        <select id="sortField" class="sort-select">
+                            <option value="register_time">注册时间</option>
+                            <option value="username">玩家姓名</option>
+                            <option value="combat_power">战力值</option>
+                            <option value="rank_tier">等级</option>
+                            <option value="total_runtime_seconds">游戏时长</option>
+                        </select>
+                        <button id="sortOrderBtn" class="sort-order-btn" title="切换升序/降序">
+                            <i class="fas fa-sort-amount-down"></i>
+                            <span>降序</span>
+                        </button>
+                    </div>
+                </div>
+
+            <!-- 右侧：操作按钮 -->
+            <div class="action-buttons">
+                <button class="btn btn-primary btn-sm" onclick="refreshData()" title="刷新数据">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>刷新</span>
+                </button>
+                <button class="btn btn-info btn-sm" onclick="exportData()" title="导出数据">
+                    <i class="fas fa-download"></i>
+                    <span>导出</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 玩家列表 -->
+        <div class="players-grid" id="playersGrid">
+            <div class="loading">
+                <i class="fas fa-spinner"></i>
+                <p>正在加载玩家数据...</p>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-user-slash"></i>
+            <h3>暂无玩家数据</h3>
+            <p>没有找到符合条件的玩家</p>
+        </div>
+    </div>
+
+    <!-- 登录历史模态框 -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-history"></i>
+                    <span id="historyTitle">登录历史</span>
+                </h3>
+                <button class="modal-close" onclick="closeHistoryModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="historyBody">
+                <!-- 动态内容将在这里加载 -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 修改用户信息模态框 -->
+    <div class="modal" id="editUserModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-user-edit"></i>
+                    <span id="editUserTitle">修改用户信息</span>
+                </h3>
+                <button class="modal-close" onclick="closeEditUserModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px;">当前账号名</label>
+                    <input type="text" id="editUserOldUsername" readonly style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #64748b; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px;">新账号名 <span style="color: #64748b; font-size: 12px;">（留空则不修改）</span></label>
+                    <input type="text" id="editUserNewUsername" placeholder="请输入新账号名" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px;">新密码 <span style="color: #64748b; font-size: 12px;">（留空则不修改）</span></label>
+                    <input type="password" id="editUserNewPassword" placeholder="请输入新密码（至少4位）" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px;">确认新密码</label>
+                    <input type="password" id="editUserConfirmPassword" placeholder="请再次输入新密码" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 14px;">
+                </div>
+                <div id="editUserMsg" style="color: #f87171; font-size: 14px; margin-bottom: 15px; display: none;"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button class="btn" style="background: rgba(255,255,255,0.1);" onclick="closeEditUserModal()">取消</button>
+                    <button class="btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb);" onclick="submitEditUser()">
+                        <i class="fas fa-check"></i>
+                        确认修改
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // 全局变量
+        const ADMIN_ACCESS_PASSWORD = 'REDACTED_CONFIGURE_LOCALLY';
+        const ADMIN_ACCESS_KEY = 'ee2x-player-admin-access';
+        let playersData = [];
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let currentSort = 'register_time'; // 默认按注册时间排序
+        let sortOrder = 'desc'; // 'asc' 或 'desc'
+        let pageInitialized = false;
+
+        function hasAdminAccess() {
+            try {
+                return sessionStorage.getItem(ADMIN_ACCESS_KEY) === 'granted';
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function applyAdminAccessState(isUnlocked) {
+            document.body.classList.toggle('auth-locked', !isUnlocked);
+
+            if (!isUnlocked) {
+                const passwordInput = document.getElementById('adminAccessPassword');
+                window.setTimeout(() => {
+                    if (passwordInput) {
+                        passwordInput.focus();
+                    }
+                }, 50);
+            }
+        }
+
+        function initializePage() {
+            if (pageInitialized) {
+                return;
+            }
+
+            pageInitialized = true;
+            loadPlayers();
+            setupEventListeners();
+            startAutoRefresh();
+        }
+
+        function unlockAdminAccess() {
+            try {
+                sessionStorage.setItem(ADMIN_ACCESS_KEY, 'granted');
+            } catch (error) {
+                console.warn('Failed to persist admin access state:', error);
+            }
+
+            applyAdminAccessState(true);
+            const errorElement = document.getElementById('adminAccessError');
+            const form = document.getElementById('adminAccessForm');
+            if (errorElement) {
+                errorElement.style.display = 'none';
+            }
+            if (form) {
+                form.reset();
+            }
+            initializePage();
+        }
+
+        function setupAdminAccessGate() {
+            const form = document.getElementById('adminAccessForm');
+            const passwordInput = document.getElementById('adminAccessPassword');
+            const errorElement = document.getElementById('adminAccessError');
+
+            if (form && passwordInput) {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault();
+
+                    if (passwordInput.value === ADMIN_ACCESS_PASSWORD) {
+                        unlockAdminAccess();
+                        return;
+                    }
+
+                    if (errorElement) {
+                        errorElement.style.display = 'block';
+                    }
+                    passwordInput.focus();
+                    passwordInput.select();
+                });
+
+                passwordInput.addEventListener('input', () => {
+                    if (errorElement) {
+                        errorElement.style.display = 'none';
+                    }
+                });
+            }
+
+            const isUnlocked = hasAdminAccess();
+            applyAdminAccessState(isUnlocked);
+            if (isUnlocked) {
+                initializePage();
+            }
+        }
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            setupAdminAccessGate();
+        });
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 排序控件事件监听
+            const sortField = document.getElementById('sortField');
+            const sortOrderBtn = document.getElementById('sortOrderBtn');
+
+            if (sortField) {
+                sortField.addEventListener('change', (e) => {
+                    currentSort = e.target.value;
+                    renderPlayers();
+                });
+            }
+
+            if (sortOrderBtn) {
+                sortOrderBtn.addEventListener('click', () => {
+                    sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+                    const icon = sortOrderBtn.querySelector('i');
+                    const text = sortOrderBtn.querySelector('span');
+
+                    if (sortOrder === 'asc') {
+                        icon.className = 'fas fa-sort-amount-up';
+                        text.textContent = '升序';
+                    } else {
+                        icon.className = 'fas fa-sort-amount-down';
+                        text.textContent = '降序';
+                    }
+
+                    renderPlayers();
+                });
+            }
+
+            // 搜索功能
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchTerm = e.target.value.toLowerCase();
+                renderPlayers();
+            });
+
+            // 筛选按钮
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderPlayers();
+                });
+            });
+
+            // 模态框背景点击关闭
+            document.getElementById('historyModal').addEventListener('click', (e) => {
+                if (e.target.id === 'historyModal') {
+                    closeHistoryModal();
+                }
+            });
+
+            // ESC键关闭模态框
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeHistoryModal();
+                    closeAvatarUploadModal();
+                }
+            });
+
+            // 头像上传 - 文件选择处理
+            const fileInput = document.getElementById('avatarFileInput');
+            if (fileInput) {
+                fileInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (!file.type.startsWith('image/')) {
+                            showToast('请选择图片文件', 'error');
+                            return;
+                        }
+                        
+                        // 限制文件大小（5MB）
+                        if (file.size > 5 * 1024 * 1024) {
+                            showToast('图片大小不能超过5MB', 'error');
+                            return;
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            currentUploadBase64 = e.target.result;
+                            document.getElementById('avatarPreview').src = currentUploadBase64;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+            
+            // 头像上传按钮事件监听（事件委托）
+            document.body.addEventListener('click', function(e) {
+                const btn = e.target.closest('.avatar-upload-btn');
+                if (btn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const userId = parseInt(btn.dataset.userId);
+                    const username = btn.dataset.username;
+                    const avatar = btn.dataset.avatar;
+                    openAvatarUploadModal(userId, username, avatar);
+                }
+            });
+        }
+
+        // 加载玩家数据
+        async function loadPlayers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const data = await response.json();
+
+                if (data.success) {
+                    playersData = data.users;
+                    updateStats();
+                    renderPlayers();
+                } else {
+                    throw new Error(data.message || '获取玩家数据失败');
+                }
+            } catch (error) {
+                console.error('Load players error:', error);
+                showToast('加载玩家数据失败: ' + error.message, 'error');
+                document.getElementById('playersGrid').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>加载失败</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 更新统计数据
+        function updateStats() {
+            const total = playersData.length;
+            const online = playersData.filter(p => p.is_online).length;
+
+            // 计算今日注册
+            const today = new Date().toDateString();
+            const todayCount = playersData.filter(p =>
+                new Date(p.register_time).toDateString() === today
+            ).length;
+
+            document.getElementById('totalUsers').textContent = total;
+            document.getElementById('onlineUsers').textContent = online;
+            document.getElementById('todayUsers').textContent = todayCount;
+        }
+
+        // 渲染玩家列表
+        function renderPlayers() {
+            try {
+                let filteredPlayers = filterPlayers(playersData);
+                filteredPlayers = sortPlayers(filteredPlayers);
+                const grid = document.getElementById('playersGrid');
+                const emptyState = document.getElementById('emptyState');
+
+                if (filteredPlayers.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                // Sort players by register time ascending to assign index
+                const sortedForIndex = [...filteredPlayers].sort((a, b) => new Date(a.register_time) - new Date(b.register_time));
+                
+                // Map original index (1-based) to each player
+                const playerIndices = new Map();
+                sortedForIndex.forEach((p, index) => {
+                    playerIndices.set(p.id, index + 1);
+                });
+
+                grid.innerHTML = filteredPlayers.map(player => {
+                    try {
+                        const registerIndex = playerIndices.get(player.id);
+                        return createPlayerCard(player, registerIndex);
+                    } catch (err) {
+                        console.error('Error rendering card for player:', player, err);
+                        return '';
+                    }
+                }).join('');
+
+                // 添加事件监听器
+                addPlayerCardListeners();
+            } catch (error) {
+                console.error('Render error:', error);
+                showToast('渲染页面出错: ' + error.message, 'error');
+            }
+        }
+
+        // 筛选玩家
+        
+        // 排序玩家列表
+        function sortPlayers(players) {
+            const sorted = [...players];
+
+            sorted.sort((a, b) => {
+                let aVal, bVal;
+
+                switch (currentSort) {
+                    case 'register_time':
+                        aVal = new Date(a.register_time).getTime();
+                        bVal = new Date(b.register_time).getTime();
+                        break;
+                    case 'username':
+                        aVal = (a.username || '').toLowerCase();
+                        bVal = (b.username || '').toLowerCase();
+                        break;
+                    case 'combat_power':
+                        aVal = a.combat_power || 0;
+                        bVal = b.combat_power || 0;
+                        break;
+                    case 'rank_tier':
+                        aVal = a.rank_tier || 0;
+                        bVal = b.rank_tier || 0;
+                        break;
+                    case 'total_runtime_seconds':
+                        aVal = a.total_runtime_seconds || 0;
+                        bVal = b.total_runtime_seconds || 0;
+                        break;
+                    default:
+                        return 0;
+                }
+
+                if (sortOrder === 'asc') {
+                    return aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+                } else {
+                    return aVal < bVal ? 1 : aVal > bVal ? -1 : 0;
+                }
+            });
+
+            return sorted;
+        }
+
+        function filterPlayers(players) {
+            let filtered = players;
+
+            // 应用筛选条件
+            switch (currentFilter) {
+                case 'online':
+                    filtered = filtered.filter(p => p.is_online);
+                    break;
+                case 'offline':
+                    filtered = filtered.filter(p => !p.is_online);
+                    break;
+                case 'today':
+                    const today = new Date().toDateString();
+                    filtered = filtered.filter(p =>
+                        new Date(p.register_time).toDateString() === today
+                    );
+                    break;
+            }
+
+            // 应用搜索条件
+            if (searchTerm) {
+                filtered = filtered.filter(p =>
+                    p.username.toLowerCase().includes(searchTerm) ||
+                    (p.ip && p.ip.includes(searchTerm))
+                );
+            }
+
+            return filtered;
+        }
+
+        // 创建玩家横置卡片
+        function createPlayerCard(player, index) {
+            const defaultAvatar = getDefaultAvatar();
+            const avatar = player.avatar || defaultAvatar;
+            const isOnline = player.is_online;
+            const duration = formatDuration(player.total_runtime_seconds || 0);
+
+            return `
+                <div class="player-card" data-player-id="${player.id}">
+                    <div class="player-index-badge" style="position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px; font-size:12px; color:#a0aec0; z-index:2;">#${index}</div>
+                    <!-- 头像区域 -->
+                    <div class="player-avatar-section">
+                        <img src="${avatar}" alt="${player.username}" class="player-avatar" data-default-avatar="${defaultAvatar}">
+                        <button class="avatar-upload-btn" data-user-id="${player.id}" data-username='${player.username.replace(/'/g, "&apos;").replace(/"/g, "&quot;")}' data-avatar="${player.avatar || ''}">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+
+                    <!-- 基本信息区域 -->
+                    <div class="player-basic-info">
+                        <div class="player-info">
+                            <div class="player-name">${escapeHtml(player.username)}</div>
+                            <div class="player-launcher-version">启动器 ${escapeHtml(player.launcher_version || '旧版本')}</div>
+                            <div class="player-status ${isOnline ? 'online' : 'offline'}">
+                                <span class="status-dot"></span>
+                                ${isOnline ? '在线' : '离线'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 详细信息区域 -->
+                    <div class="player-details-section">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">IP地址</div>
+                                <div class="detail-value">${player.ip || '未知'}</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-calendar-plus"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">注册时间</div>
+                                <div class="detail-value">${formatDate(player.register_time)}</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-sign-in-alt"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">最后登录</div>
+                                <div class="detail-value">${formatDate(player.last_login)}</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">游戏时长</div>
+                                <div class="detail-value">${duration}</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-trophy" style="color:#fbbf24"></i>
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-label">段位/排名</div>
+                                <div class="detail-value">
+                                    ${(player.rank_tier && player.rankInTier !== undefined && player.rankInTier !== null) 
+                                        ? `<span class="badge" style="background:#fbbf24;color:#000;font-weight:bold;padding:4px 8px;border-radius:12px;">${player.rank_tier}${player.rankInTier}</span>` 
+                                        : (player.rank_tier || '未定级')}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 操作区域 -->
+                    <div class="player-actions-section">
+                        <div class="admin-remark">
+                            <label class="remark-label">管理员备注</label>
+                            <input type="text"
+                                   class="remark-input"
+                                   data-player-id="${player.id}"
+                                   data-original="${escapeHtml(player.remark || '')}"
+                                   value="${escapeHtml(player.remark || '')}"
+                                   placeholder="点击添加备注..."
+                                   maxlength="200">
+                        </div>
+                        <div class="player-actions">
+                            <button class="action-btn history" onclick="viewLoginHistory(${player.id}, '${escapeHtml(player.username)}')">
+                                <span>
+                                    <i class="fas fa-history"></i>
+                                    上线记录
+                                </span>
+                            </button>
+                            <button class="action-btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb);" onclick="openEditUserModal(${player.id}, '${escapeHtml(player.username)}')">
+                                <span>
+                                    <i class="fas fa-user-edit"></i>
+                                    修改用户信息
+                                </span>
+                            </button>
+                            <button class="action-btn delete" onclick="deletePlayer(${player.id}, '${escapeHtml(player.username)}')">
+                                <span>
+                                    <i class="fas fa-trash"></i>
+                                    删除玩家
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 添加玩家卡片事件监听器
+        function addPlayerCardListeners() {
+            // 备注输入框事件
+            document.querySelectorAll('.remark-input:not(.combat-power-input)').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const hasChanged = e.target.value !== e.target.dataset.original;
+                    e.target.classList.toggle('changed', hasChanged);
+                });
+
+                input.addEventListener('blur', async (e) => {
+                    const playerId = parseInt(e.target.dataset.playerId);
+                    const newRemark = e.target.value;
+                    const originalRemark = e.target.dataset.original;
+
+                    if (newRemark !== originalRemark) {
+                        await saveRemark(playerId, newRemark);
+                        e.target.dataset.original = newRemark;
+                        e.target.classList.remove('changed');
+                    }
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.target.blur();
+                    }
+                });
+            });
+        }
+
+
+
+        // 保存备注
+        async function saveRemark(playerId, remark) {
+            try {
+                const response = await fetch(`/api/admin/users/${playerId}/remark`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ remark })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showToast('备注保存成功', 'success');
+                    // 更新本地数据
+                    const player = playersData.find(p => p.id === playerId);
+                    if (player) {
+                        player.remark = remark;
+                    }
+                } else {
+                    throw new Error('保存备注失败');
+                }
+            } catch (error) {
+                console.error('Save remark error:', error);
+                showToast('保存备注失败: ' + error.message, 'error');
+            }
+        }
+        
+
+
+        // 查看登录历史
+        async function viewLoginHistory(playerId, playerName) {
+            const modal = document.getElementById('historyModal');
+            const title = document.getElementById('historyTitle');
+            const content = document.getElementById('historyBody');
+
+            title.textContent = `${playerName} - 上线记录`;
+            modal.classList.add('show');
+
+            // 显示加载状态
+            content.innerHTML = `
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>正在加载上线记录...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`/api/admin/users/${playerId}/logins`);
+                console.log('Fetching login history for player:', playerId);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('Login history response:', data);
+
+                if (data.success) {
+                    if (data.logs && data.logs.length > 0) {
+                        const tableHTML = createLoginHistoryTable(data.logs);
+                        content.innerHTML = tableHTML;
+                    } else {
+                        content.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-history"></i>
+                                <h3>暂无上线记录</h3>
+                                <p>该玩家还没有上线记录</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    throw new Error('获取上线记录失败');
+                }
+            } catch (error) {
+                console.error('Load login history error:', error);
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>加载失败</h3>
+                        <p>${error.message}</p>
+                        <p>请检查服务器连接或稍后重试</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 创建登录历史表格
+        function createLoginHistoryTable(logs) {
+            const rows = logs.map((log, index) => {
+                const isCurrentlyOnline = log.logout_time === null;
+                const loginMethod = { password: '密码登录', one_click: '一键登录', auto: '自动登录', register: '注册登录' }[log.login_method] || '';
+                const closeReason = isCurrentlyOnline ? '' : ({ logout: '正常退出', timeout: '心跳超时推定离线', replaced: '被新登录替换' }[log.close_reason] || '历史记录');
+                const duration = isCurrentlyOnline ?
+                    '在线中' :
+                    calculateDuration(log.login_time, log.logout_time);
+                
+                // Format time interval
+                const startTime = formatDate(log.login_time);
+                const endTime = isCurrentlyOnline ? 
+                    '<span style="color: var(--success-color); font-weight: 500;"><i class="fas fa-circle" style="font-size: 8px;"></i> 在线</span>' : 
+                    formatDate(log.logout_time);
+
+                return `
+                    <tr>
+                        <td>
+                            <span class="badge">${logs.length - index}</span>
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--success-color); font-size: 12px; width: 32px;">开始</span>
+                                ${startTime}
+                            </div>
+                            ${loginMethod ? `<small style="color: var(--info-color);">${loginMethod}</small>` : ''}
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--danger-color); font-size: 12px; width: 32px;">结束</span>
+                                ${endTime}
+                            </div>
+                            ${closeReason ? `<small style="color: #8b98ab;">${closeReason}</small>` : ''}
+                        </td>
+                        <td>
+                            <i class="fas fa-network-wired" style="color: var(--info-color); margin-right: 5px;"></i>
+                            ${log.ip || '-'}
+                        </td>
+                        <td>
+                            <i class="fas fa-clock" style="color: var(--warning-color); margin-right: 5px;"></i>
+                            ${duration}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div style="margin-bottom: 15px;">
+                    <p style="color: #718096; font-size: 14px;">
+                        <i class="fas fa-info-circle" style="margin-right: 5px;"></i>
+                        共找到 ${logs.length} 条上线记录，${logs.filter(l => l.logout_time === null).length} 条当前在线
+                    </p>
+                </div>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th width="60">#</th>
+                            <th width="250">链接时间</th>
+                            <th width="250">断开时间</th>
+                            <th width="150">IP地址</th>
+                            <th width="150">当次在线总时长</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // 关闭历史模态框
+        function closeHistoryModal() {
+            const modal = document.getElementById('historyModal');
+            modal.classList.remove('show');
+        }
+
+        // 删除玩家
+        async function deletePlayer(playerId, playerName) {
+            if (!confirm(`确定要删除玩家 "${playerName}" 吗？\n此操作不可撤销！`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/users/${playerId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showToast(`玩家 "${playerName}" 已删除`, 'success');
+                    // 从本地数据中移除
+                    playersData = playersData.filter(p => p.id !== playerId);
+                    updateStats();
+                    renderPlayers();
+                } else {
+                    throw new Error(data.message || '删除失败');
+                }
+            } catch (error) {
+                console.error('Delete player error:', error);
+                showToast('删除玩家失败: ' + error.message, 'error');
+            }
+        }
+
+        // 刷新数据
+        function refreshData() {
+            showToast('正在刷新数据...', 'info');
+            loadPlayers();
+        }
+
+        // 导出数据
+        function exportData() {
+            const filteredPlayers = filterPlayers(playersData);
+            const csv = convertToCSV(filteredPlayers);
+            downloadCSV(csv, `ee2x_players_${new Date().toISOString().split('T')[0]}.csv`);
+            showToast('数据导出成功', 'success');
+        }
+
+        // 转换为CSV格式
+        function convertToCSV(players) {
+            const headers = ['用户名', '状态', 'IP地址', '注册时间', '最后登录', '游戏时长', '备注'];
+            const rows = players.map(player => [
+                player.username,
+                player.is_online ? '在线' : '离线',
+                player.ip || '',
+                formatDate(player.register_time),
+                formatDate(player.last_login),
+                formatDuration(player.total_runtime_seconds || 0),
+                player.remark || ''
+            ]);
+
+            const csvContent = [
+                headers.join(','),
+                ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+            ].join('\n');
+
+            return '\ufeff' + csvContent; // 添加BOM以支持中文
+        }
+
+        // 下载CSV文件
+        function downloadCSV(content, filename) {
+            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        // 自动刷新
+        function startAutoRefresh() {
+            setInterval(() => {
+                loadPlayers();
+            }, 30000); // 每30秒刷新一次
+        }
+
+        // 显示消息提示
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: 'fas fa-check-circle',
+                error: 'fas fa-exclamation-circle',
+                info: 'fas fa-info-circle'
+            };
+
+            toast.innerHTML = `
+                <i class="${icons[type]}"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // 3秒后自动移除
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // 获取默认头像
+        function getDefaultAvatar() {
+            return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMzAiIGZpbGw9IiM0QjU1RjYiLz4KPGNpcmNsZSBjeD0iMzAiIGN5PSIyMiIgcj0iMTAiIGZpbGw9IiM5RjlGQUIiLz4KPHBhdGggZD0iTTQ1IDQ1QzQ1IDM3LjUgMzggMzAgMzAgMzBDMjIgMzAgMTUgMzcuNSAxNSA0NUg0NVoiIGZpbGw9IiM5RjlGQUIiLz4KPC9zdmc+Cg==';
+        }
+
+        // HTML转义
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        // 处理图片加载错误
+        document.addEventListener('DOMContentLoaded', function() {
+            // 处理头像加载失败
+            document.body.addEventListener('error', function(e) {
+                if (e.target.classList.contains('player-avatar')) {
+                    const defaultAvatar = e.target.dataset.defaultAvatar;
+                    if (defaultAvatar) {
+                        e.target.src = defaultAvatar;
+                    }
+                }
+            }, true);
+        });
+
+
+        // 格式化日期
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            } catch {
+                return '-';
+            }
+        }
+
+        // 格式化时长
+        function formatDuration(seconds) {
+            try {
+                const s = Math.max(0, parseInt(seconds, 10) || 0);
+                const h = Math.floor(s / 3600);
+                const m = Math.floor((s % 3600) / 60);
+                const ss = s % 60;
+                const pad = n => String(n).padStart(2, '0');
+                return `${pad(h)}:${pad(m)}:${pad(ss)}`;
+            } catch {
+                return '00:00:00';
+            }
+        }
+
+        // 计算两个时间点之间的时长
+        function calculateDuration(startTime, endTime) {
+            try {
+                if (!startTime) return '-';
+
+                const start = new Date(startTime);
+                const end = endTime ? new Date(endTime) : new Date(); // 如果没有结束时间，使用当前时间
+
+                if (isNaN(start.getTime()) || isNaN(end.getTime())) return '-';
+
+                const diffMs = Math.max(0, end.getTime() - start.getTime());
+                const diffSeconds = Math.floor(diffMs / 1000);
+
+                const days = Math.floor(diffSeconds / (24 * 3600));
+                const hours = Math.floor((diffSeconds % (24 * 3600)) / 3600);
+                const minutes = Math.floor((diffSeconds % 3600) / 60);
+                const seconds = diffSeconds % 60;
+
+                if (days > 0) {
+                    return `${days}天${hours}小时${minutes}分钟`;
+                } else if (hours > 0) {
+                    return `${hours}小时${minutes}分钟`;
+                } else if (minutes > 0) {
+                    return `${minutes}分钟${seconds}秒`;
+                } else {
+                    return `${seconds}秒`;
+                }
+            } catch {
+                return '-';
+            }
+        }
+    
+        // 头像上传相关变量
+        let currentUploadUserId = null;
+        let currentUploadBase64 = null;
+
+        // 打开头像上传模态框
+        function openAvatarUploadModal(userId, username, currentAvatar) {
+            currentUploadUserId = userId;
+            currentUploadBase64 = null;
+            
+            document.getElementById('avatarModalPlayerName').textContent = '为玩家 "' + username + '" 上传头像';
+            document.getElementById('avatarPreview').src = currentAvatar;
+            document.getElementById('currentUploadUserId').value = userId;
+            
+            // 重置文件输入
+            document.getElementById('avatarFileInput').value = '';
+            
+            // 显示模态框
+            document.getElementById('avatarUploadModal').classList.add('show');
+        }
+
+        // 关闭头像上传模态框
+        function closeAvatarUploadModal() {
+            document.getElementById('avatarUploadModal').classList.remove('show');
+            currentUploadUserId = null;
+            currentUploadBase64 = null;
+        }
+
+        // 从剪贴板粘贴图片
+        async function pasteAvatarFromClipboard() {
+            try {
+                const clipboardItems = await navigator.clipboard.read();
+                
+                for (const item of clipboardItems) {
+                    for (const type of item.types) {
+                        if (type.startsWith('image/')) {
+                            const blob = await item.getType(type);
+                            const reader = new FileReader();
+                            
+                            reader.onload = function(e) {
+                                currentUploadBase64 = e.target.result;
+                                document.getElementById('avatarPreview').src = currentUploadBase64;
+                                showToast('图片已粘贴，点击"上传头像"保存', 'success');
+                            };
+                            
+                            reader.readAsDataURL(blob);
+                            return;
+                        }
+                    }
+                }
+                
+                showToast('剪贴板中没有图片，请先复制图片', 'error');
+            } catch (error) {
+                console.error('Paste error:', error);
+                showToast('无法访问剪贴板，请使用文件上传或确保允许剪贴板权限', 'error');
+            }
+        }
+
+        // 上传玩家头像
+        async function uploadPlayerAvatar() {
+            if (!currentUploadUserId || !currentUploadBase64) {
+                showToast('请先选择或粘贴图片', 'error');
+                return;
+            }
+
+            const uploadBtn = document.querySelector('.avatar-modal-actions .upload');
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 上传中...';
+
+            try {
+                const response = await fetch('/api/admin/user/avatar/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: currentUploadUserId,
+                        avatar: currentUploadBase64
+                    })
+                });
+
+                // 检查HTTP状态码
+                if (!response.ok) {
+                    if (response.status === 413) {
+                        throw new Error('图片太大，请选择小于5MB的图片');
+                    } else if (response.status === 400) {
+                        const data = await response.json();
+                        throw new Error(data.message || '请求参数错误');
+                    } else if (response.status === 404) {
+                        throw new Error('用户不存在');
+                    } else {
+                        throw new Error(`服务器错误 (${response.status})`);
+                    }
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast('头像上传成功！', 'success');
+                    closeAvatarUploadModal();
+                    // 立即重新加载玩家数据
+                    loadPlayers();
+                } else {
+                    throw new Error(data.message || '上传失败');
+                }
+            } catch (error) {
+                console.error('Upload avatar error:', error);
+                showToast('头像上传失败: ' + error.message, 'error');
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = '上传头像';
+            }
+        }
+
+        // ========== 修改用户信息相关函数 ==========
+        let currentEditUserId = null;
+        let currentEditUsername = null;
+
+        function openEditUserModal(playerId, playerName) {
+            currentEditUserId = playerId;
+            currentEditUsername = playerName;
+            const modal = document.getElementById('editUserModal');
+            document.getElementById('editUserTitle').textContent = `修改用户信息 - ${playerName}`;
+            document.getElementById('editUserOldUsername').value = playerName;
+            document.getElementById('editUserNewUsername').value = '';
+            document.getElementById('editUserNewPassword').value = '';
+            document.getElementById('editUserConfirmPassword').value = '';
+            document.getElementById('editUserMsg').style.display = 'none';
+            modal.classList.add('show');
+        }
+
+        function closeEditUserModal() {
+            const modal = document.getElementById('editUserModal');
+            modal.classList.remove('show');
+            currentEditUserId = null;
+            currentEditUsername = null;
+        }
+
+        async function submitEditUser() {
+            const oldUsername = currentEditUsername;
+            const newUsername = document.getElementById('editUserNewUsername').value.trim();
+            const newPassword = document.getElementById('editUserNewPassword').value;
+            const confirmPassword = document.getElementById('editUserConfirmPassword').value;
+            const msgEl = document.getElementById('editUserMsg');
+
+            // 检查是否有任何修改
+            if (!newUsername && !newPassword) {
+                msgEl.textContent = '请至少修改账号名或密码中的一项';
+                msgEl.style.display = 'block';
+                return;
+            }
+
+            // 如果修改了密码，验证密码一致性
+            if (newPassword) {
+                if (newPassword.length < 4) {
+                    msgEl.textContent = '新密码长度至少4位';
+                    msgEl.style.display = 'block';
+                    return;
+                }
+                if (newPassword !== confirmPassword) {
+                    msgEl.textContent = '两次输入的密码不一致';
+                    msgEl.style.display = 'block';
+                    return;
+                }
+            }
+
+            // 如果修改了账号名，验证账号名不为空
+            if (newUsername && newUsername.length < 1) {
+                msgEl.textContent = '账号名不能为空';
+                msgEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/user/reset-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: oldUsername,
+                        newUsername: newUsername || undefined,
+                        newPassword: newPassword || undefined
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showToast('用户信息修改成功', 'success');
+                    closeEditUserModal();
+                    // 刷新玩家列表以显示新的账号名
+                    loadPlayers();
+                } else {
+                    msgEl.textContent = data.message || '修改失败';
+                    msgEl.style.display = 'block';
+                }
+            } catch (error) {
+                msgEl.textContent = '网络错误，请重试';
+                msgEl.style.display = 'block';
+            }
+        }
+
+        // ESC键关闭修改用户信息模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeEditUserModal();
+            }
+        });
+
+        // 点击模态框背景关闭
+        document.getElementById('editUserModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editUserModal') {
+                closeEditUserModal();
+            }
+        });
+</script>
+    <!-- 头像上传模态框 -->
+    <div id="avatarUploadModal" class="avatar-modal">
+        <div class="avatar-modal-content">
+            <div class="avatar-modal-header">
+                <h2>上传玩家头像</h2>
+                <p id="avatarModalPlayerName">为玩家上传头像</p>
+            </div>
+            
+            <div class="avatar-preview-container">
+                <img id="avatarPreview" class="avatar-preview" src="" alt="头像预览">
+            </div>
+
+            <div class="avatar-upload-options">
+                <label class="avatar-upload-option" for="avatarFileInput">
+                    <i class="fas fa-upload"></i>
+                    <span>选择文件</span>
+                </label>
+                <input type="file" id="avatarFileInput" accept="image/*" style="display:none">
+                
+                <div class="avatar-upload-option" onclick="pasteAvatarFromClipboard()">
+                    <i class="fas fa-clipboard"></i>
+                    <span>粘贴图片</span>
+                </div>
+            </div>
+
+            <div class="avatar-modal-actions">
+                <button class="cancel" onclick="closeAvatarUploadModal()">取消</button>
+                <button class="upload" onclick="uploadPlayerAvatar()">上传头像</button>
+            </div>
+
+            <input type="hidden" id="currentUploadUserId">
+        </div>
+    </div>
+
+</body>
+</html>
