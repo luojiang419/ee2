@@ -336,9 +336,11 @@ def verify(pub, result, notes, assets):
             data = re.sub(rb"(?im)^[ \t]*sounds\s*=?\s*\{[^{}]*\}", b"", data)
             return re.sub(rb"\s+", b"", data)
 
-        assert [gameplay(d) for _, d in blocks] == [
-            gameplay(d) for _, d in final[key]
-        ], key
+        # 打包按路径排序，同名定义必须按所在文件比对，保留文件内部顺序。
+        def by_file(entries):
+            return [(path, gameplay(d)) for path, d in sorted(entries, key=lambda x: x[0])]
+
+        assert by_file(blocks) == by_file(final[key]), key
     for k in notes:
         if k.endswith(".ddf"):
             assert ddf(result[k][1])[1] == 0 and b"\r" not in result[k][1], k
