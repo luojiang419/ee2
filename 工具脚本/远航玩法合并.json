@@ -398,7 +398,14 @@
     "zips/textures_130/T72 Iraq.tga": "c8d13b123f0ff2c0835287934b6aad676bc0927735885f8c763646e0ed31f395",
     "zips/textures_130/T72 Iraq_pc.tga": "3b886066288cb1d64d0131e8b10d9b20d71dca7704169bff06651173f38ac55f",
     "zips/textures_130/T72Zulu.tga": "93dc2bbdb7c1e0d09e67a8b22764959890b3635b2153d7cbfd91d85ffbec831f",
-    "zips/textures_131/strkskin.tga": "bae874af3e38ffbc5f46f883b849e98c0c9b2f87d790b5af7445d6d65f26987d"
+    "zips/textures_131/strkskin.tga": "bae874af3e38ffbc5f46f883b849e98c0c9b2f87d790b5af7445d6d65f26987d",
+    "zips/textures/cache/tao/textures_ww13_zhuangjia/T55Korea_track.tga": "f55b40eaa91e4070147c20906e01c7bb1d7da43cf2075d3fc1aa82ad73c3804a",
+    "zips/textures/cache/tao/textures_803/M48A1_track.tga": "e6b78501d276931bcf9fa215f03c2a9945ddd520016fc3350aa660eca3d5f945",
+    "zips/textures_130/coggpl.tga": "83eaaa3e2f9066a7c9123e8e935dfd39d8445b206f15afcd95239814c934e621",
+    "zips/textures_131/strkwhl.tga": "b734980cc6b62587413a3d4a77aa8f5130725992c8872bbc76bb87ff7efad53a",
+    "zips/graphics/Graphics/Vehicles/T99_A2_attack.kf": "f153b7dac3beec57ed84a4fbf6ede7caf627654eefbcce502389e53727cf2f7c",
+    "zips/graphics/Graphics/Vehicles/T99_A2_Idle.kf": "999aa0291d3a1fc89e5ae30147b9066dcb420d0e92eb14242f8dfb65eea984da",
+    "zips/graphics/Graphics/Vehicles/T99_A2_walk.kf": "22008506e4ded716a52f512d6a97ade4646b892cd7ebc58e9728c429eaa36261"
   },
   "差异文件": [
     "EE2X_db/AreaEffects/dbareaeffects_territory.ddf",
@@ -549,5 +556,18 @@
     "game-metadata/EE2X_db/Units/trade_cart.ddf",
     "game-metadata/EE2X_db/Visuals/ammo.ddf",
     "game-metadata/EE2X_db/Visuals/visual_expl_aircraft.ddf"
-  ]
+  ],
+  "远航8.63.04": {
+    "zips/graphics/Graphics/tao/graphics_140/Perry13.nifcache": "73cf038a8cc82a1d1eb39aba7389288925a8fcdf24d1b9781dcb26dcf52166a6",
+    "zips/graphics/Graphics/tao/graphics_140/WestenCruiser.nifcache": "0b486381e8479e7511713050bd7f567a553ba6f9e635b88e0ae54b9a80c1a02a",
+    "zips/textures/cache/tao/textures_140/Perry13_1.tga": "0deef4ca70a160bcfdfc31a69701c88574a42ddf980df0f6e46db48397ae1d93",
+    "zips/textures/cache/tao/textures_140/Perry13_2.tga": "5bd9abf20fc1c6b01b0d891753210e8b2b5f60ea44bae776c1eeac1fb9a8fdd4",
+    "zips/textures/cache/tao/textures_140/Perry13_3.tga": "6448dae48ad6168be7b9cc7415c6505cccec5f625cad1cad33a4da1e07a6ce48",
+    "zips/textures/cache/tao/textures_140/Perry13_4.tga": "c52357bffdcbd86a81d360f132d653bf9b26469c70617d41c8500f040e93ebbd",
+    "zips/textures/cache/tao/textures_140/WestenCruiser.tga": "52b7e079b32f410d5fb09a2271c62543ed84478a87aa860c59e79c69c3787e1f"
+  },
+  "历史包SHA256": {
+    "8.59.3": "3bc7ddd47612ac4b7d8a5e3d0c8d0343a52f2d6a9612c39b48317e0f978164ec",
+    "8.63.04": "7e32bf6df83de8bf00e197ea4c8fc7282c753388748f51429aefbae1b61ba5b8"
+  }
 }

@@ -775,19 +775,19 @@ UnitModel LightMounted1_12
 //------------------------------------------------
 UnitModel LightMounted1_13
 {
-	DefaultModel 	= AsianAPC.nif
+	DefaultModel 	= LightMounted13.nif
 	ForceScale      = 0.15
 	DefaultState 	= Idle
 	States = [
 			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
 
 			{ StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
-				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ] 
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ]
 			}
-			{ StateName= Attack1	
-				TextKeys = [ 
+			{ StateName= Attack1
+				TextKeys = [
 					     { Name = PLAY_SOUND Data = fx_grenade_pistoleer_fire KeyTime = 0.2 }
-					   ] 
+					   ]
 				}
 			{ StateName= Death }//AnimName = lhm13_MainBattleTank_death.KF	}
 		]

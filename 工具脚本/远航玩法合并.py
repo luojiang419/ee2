@@ -19,12 +19,14 @@ DB = "zips_ee2x/EE2X_db.zip"
 UNITS = set(b"hq22 s500 phl191 tejas uavsystem suicidedrone z20".split())
 # 只挪新增按钮，兼容已有的 Ka28、IndiaSu30 和各文明装甲车。
 SLOTS = {b"z20": b"030", b"tejas": b"131", b"uavsystem": b"032"}
-FALLBACK = {
-    b"fregattenffg_13",
-    b"lightmounted1_13",
-    b"heavymounted1_13",
-    b"cruiser_ger_14",
+MODEL_BINDINGS = {
+    "fregattenffg_13": "Perry13",
+    "cruiser_ger_14": "WestenCruiser",
+    "lightmounted1_13": "LightMounted13",
+    "heavymounted1_13": "MainBattleTank13",
 }
+REGIONAL = {"LightMounted13", "MainBattleTank13"}
+REGIONS = ("af", "am", "fe", "me", "we")
 
 
 def read_json(path):
@@ -176,10 +178,7 @@ def merge(pub, yh, patch):
             if file.startswith("upgrade_unittypes"):
                 if key in old:
                     cols = old[key].split(b",")
-                    if (
-                        fields[21].lower() not in FALLBACK
-                        and cols[21:24] != fields[21:24]
-                    ):
+                    if cols[21:24] != fields[21:24]:
                         cols[21:24] = fields[21:24]
                         notes[k]["模型或图标"] += 1
                     if len(fields) == len(cols) == 34:
@@ -250,6 +249,9 @@ def merge(pub, yh, patch):
             continue
         original = pub[k][1]
         incoming = group_ddf(data)
+        for (kind, uid), block in incoming.items():
+            if kind == b"unitmodel" and uid.decode() in MODEL_BINDINGS:
+                incoming[kind, uid] = re.sub(rb"[ \t]+(?=\r?\n)", b"", block)
         edits = []
         append = []
         for key, start, end in ddf(original)[0]:
@@ -266,7 +268,7 @@ def merge(pub, yh, patch):
             new = incoming[key]
             old = original[start:end]
             updated = old
-            if typ == b"unitmodel" and uid not in FALLBACK:
+            if typ == b"unitmodel":
                 if re.sub(rb"\s+", b"", old) != re.sub(rb"\s+", b"", new):
                     updated = new
             elif typ == b"unittypeattribute":
@@ -290,7 +292,7 @@ def merge(pub, yh, patch):
                 notes[k]["更新 " + typ.decode()] += 1
         for key, block in incoming.items():
             typ, uid = key
-            if key in occupied or uid in FALLBACK:
+            if key in occupied:
                 continue
             if (
                 typ == b"unitmodel"
@@ -320,7 +322,7 @@ def merge(pub, yh, patch):
     return result, notes, voices
 
 
-def verify(pub, result, notes):
+def verify(pub, result, notes, assets):
     original, final = index(pub), index(result)
     assert pub.keys() <= result.keys()
     for key, blocks in final.items():
@@ -384,6 +386,32 @@ def verify(pub, result, notes):
         with ZipFile(path) as z:
             available.update(Path(x).name.lower() for x in z.namelist())
 
+    # 远航的装甲单位在 DDF 中引用通用名，安装包按五个地区分别提供模型。
+    packaged = {
+        Path(k).name.lower(): v
+        for k, v in assets.items()
+        if k.lower().endswith((".tga", ".nifcache"))
+    }
+    required = {}
+    textures = set()
+    for uid, stem in MODEL_BINDINGS.items():
+        (entry,) = final[b"unitmodel", uid.encode()]
+        model = re.search(rb"(?im)^\s*defaultmodel\s*=\s*([\w.]+)", entry[1])
+        assert model and model[1].lower() == (stem + ".nif").lower().encode(), uid
+        variants = (
+            [stem + "_" + region for region in REGIONS] if stem in REGIONAL else [stem]
+        )
+        required[stem] = variants
+        for variant in variants:
+            data = packaged[variant.lower() + ".nifcache"]
+            assert data.startswith(b"Gamebryo File Format"), variant
+            refs = {
+                x.decode().lower() for x in re.findall(rb"[\w.-]+\.tga", data, re.IGNORECASE)
+            }
+            assert refs and refs <= packaged.keys(), (variant, refs - packaged.keys())
+            textures.update(refs)
+        available.add(stem.lower() + ".nifcache")
+
     def models(blocks):
         data = re.sub(
             rb"//[^\n]*|/\*.*?\*/",
@@ -400,11 +428,16 @@ def verify(pub, result, notes):
 
     for key in final:
         if key[0] == b"unitmodel":
-            for asset in models(final[key]) - models(original.get(key, [])):
+            refs = models(final[key])
+            if key[1].decode() not in MODEL_BINDINGS:
+                refs -= models(original.get(key, []))
+            for asset in refs:
                 assert (
                     asset.decode() in available or asset.decode() + "cache" in available
                 ), (key, asset)
     return {
+        "补齐模型": required,
+        "模型引用贴图": sorted(textures),
         "原单位规则校验": sum(
             len(v) for x, v in original.items() if x[0] == b"unittype"
         ),
@@ -436,6 +469,12 @@ def resources(voices):
             or target.read_bytes() != path.read_bytes()
         ):
             assets[rel] = path.read_bytes()
+    for rel, checksum in read_json(Path(__file__).with_suffix(".json"))[
+        "远航8.63.04"
+    ].items():
+        data = (WORK / "历史模型/assets" / rel).read_bytes()
+        assert digest(data) == checksum, rel
+        assets[rel] = data
     with ZipFile(SOURCE / "zips/sounds.zip") as z:
         wav = {
             Path(i).name.lower(): i for i in z.namelist() if i.lower().endswith(".wav")
@@ -512,6 +551,12 @@ def sync_sources(result, paths):
     # 仅写入已知的上轮候选和本轮基线，遇到用户另外编辑过的源码则停止。
     with ZipFile(ROOT / "backup/v002/合并前源码.zip") as backup:
         previous = archive(BytesIO(backup.read("上轮候选.zip")))
+        baseline = (WORK / "EE2X_db.zip").read_bytes()
+        if digest(baseline) in {
+            "86a93c19d9fcedee2cf7c6daad4d45f82fd4fa4f2bef3b4f88db877f1a895f19",
+            "eb37bebbebd3952f06f68ff8c6b42dc14457245fb391244b1875133b5fde0add",
+        }:
+            previous = archive(BytesIO(baseline))
         todo = {}
         for key in paths:
             name, data = result[key]
@@ -544,7 +589,6 @@ def main():
     yh = archive(BytesIO(source_bytes))
     patch = archive(GAME / "zips_ee2x/EE2X_db_156.zip")
     result, notes, voices = merge(pub, yh, patch)
-    summary = verify(pub, result, notes)
     plan = read_json(Path(__file__).with_suffix(".json"))
     conflicts = plan["冲突文件"]
     decisions = {name: decision(name.lower(), notes) for name in plan["差异文件"]}
@@ -558,6 +602,7 @@ def main():
             )
     paths = set(notes) | {x.lower().split("/", 1)[1] for x in plan["源码范围"]}
     assets = resources(voices)
+    summary = verify(pub, result, notes, assets)
     checksum, count = package(result, assets)
     if args.sync_source:
         sync_sources(result, paths)
@@ -575,7 +620,7 @@ def main():
             "已处理冲突": conflicts,
             "合入明细": notes,
             "源码范围": sorted("game-metadata/" + result[k][0] for k in paths),
-            "沿用原模型": sorted(x.decode() for x in FALLBACK),
+            "历史包SHA256": plan["历史包SHA256"],
         }
     )
     save(OUT / "离线验收.json", summary)

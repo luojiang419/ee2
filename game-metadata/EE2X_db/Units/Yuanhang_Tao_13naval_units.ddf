@@ -10164,55 +10164,30 @@ UnitModel FregattenFFG_12
 }
 
 UnitModel FregattenFFG_13
-
 {
-
 	parent		= BaseShip
-
-	DefaultModel 	= Perry.nif
-
-	ForceScale = 0.038
-
+	DefaultModel 	= Perry13.nif
+	ForceScale = 0.04
 	States = [
-
 		{ StateName = Idle }
-
-		{ 	StateName = Walk	
-
+		{ 	StateName = Walk
 				TextKeys = [{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_boat_4 KeyTime = 0}]}
-
-		{ 	StateName = Death	
-
+		{ 	StateName = Death
 				TextKeys = [{ Name = PLAY_SOUND Data = fx_tmp_boat_sink_01 KeyTime = 0}]}
-
-		{ StateName= Attack1		
-
+		{ StateName= Attack1
 			TextKeys = [ { Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.5 }
-
-			] 
-
-		}	
-
+			]
+		}
 	]
 
-
-
 	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorBattleship11 TheBoatWake6 SensorDestroyer_FlyingParts ]
-
 	UIRenderingParams {
-
 		xOffset = 0.01
-
 		yOffset = 3.26
-
 		zOffset = 0.80
-
 		scale = 1.66
-
 		angle = 47.37
-
 	}
-
 }
 
 UnitModel FregattenFFG_14
@@ -18928,6 +18903,33 @@ UnitModel Cruiser_Ger_13
 	]
 	ChildNames	= [ FX_ExaustSmoke1 Muzzle_Battleship ExplSelectorBattleship11 TheBoatWake6 Destroyer_FlyingParts Muzzle_054somk1 Muzzle_054somk2 Muzzle_054somk3 Muzzle_Phl03 Muzzle_Phl032 FX_Smoke_Chimney_Large ]
 	UIRenderingParams {
+		xOffset = 0.01
+		yOffset = 2.91
+		zOffset = 0.62
+		scale = 1.66
+		angle = 47.37
+	}
+}
+
+UnitModel Cruiser_Ger_14
+{
+	parent		= BaseShip
+	DefaultModel 	= WestenCruiser.NIF
+    ForceScale = 0.12
+	 States = [
+		{ StateName = Idle }
+		{ 	StateName = Walk
+				TextKeys = [{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_destroyer1 KeyTime = 0}]}
+		{ 	StateName = Death
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_dea_ship_metal_3 KeyTime = 0}]}
+		{ StateName= Attack1
+			TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_rocket_fighter2 KeyTime=0.2 }
+				]
+		}
+	]
+	ChildNames	= [ FX_ExaustSmoke1 Muzzle_Battleship ExplSelectorBattleship11 TheBoatWake6 Destroyer_FlyingParts Muzzle_054somk1 Muzzle_054somk2 Muzzle_054somk3 Muzzle_Phl03 Muzzle_Phl032  ]
+      UIRenderingParams {
 		xOffset = 0.01
 		yOffset = 2.91
 		zOffset = 0.62
