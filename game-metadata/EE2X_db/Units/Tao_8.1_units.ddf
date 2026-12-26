@@ -472,6 +472,10 @@ UnitType F16_Greek
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_gre" "v_plane_select_gre1"]
+		sndCmdMove = ["v_plane_move_gre01" "v_plane_move_gre02"]
+		sndCmdAttack = ["v_plane_attack_gre01" "v_plane_attack_gre02" "v_plane_attack_gre03"]
+		sndDeath = ["v_plane_death_gre01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -604,6 +608,10 @@ UnitType A7CII_Greek
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_gre" "v_plane_select_gre1"]
+		sndCmdMove = ["v_plane_move_gre01" "v_plane_move_gre02"]
+		sndCmdAttack = ["v_plane_attack_gre01" "v_plane_attack_gre02" "v_plane_attack_gre03"]
+		sndDeath = ["v_plane_death_gre01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -744,6 +752,10 @@ verboseTooltip = vtt_unit_Mirage2000
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_gre" "v_plane_select_gre1"]
+		sndCmdMove = ["v_plane_move_gre01" "v_plane_move_gre02"]
+		sndCmdAttack = ["v_plane_attack_gre01" "v_plane_attack_gre02" "v_plane_attack_gre03"]
+		sndDeath = ["v_plane_death_gre01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -986,15 +998,10 @@ UnitType MK4
 		HitPoints = 4800
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_mea01" "v_tank_select_mea02"]
+		sndCmdMove = ["v_tank_move_mea01" "v_tank_move_mea02"]
+		sndCmdAttack = ["v_tank_attack_mea01" "v_tank_attack_mea02" "v_tank_attack_mea03"]
+		sndDeath = ["v_tank_death_mea01"]
 	}
 	abilities = [
       Attack { range = 15; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = TankShell;areaDamageRadius = 2; turretControllerName = TankTurret;throwUnits = true }
@@ -1248,15 +1255,10 @@ UnitType T55irak
 		HitPoints = 4800
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_afr01" "v_tank_select_afr02"]
+		sndCmdMove = ["v_tank_move_afr01" "v_tank_move_afr02"]
+		sndCmdAttack = ["v_tank_attack_afr01" "v_tank_attack_afr02" "v_tank_attack_afr03"]
+		sndDeath = ["v_tank_death_afr01"]
 	}
 	abilities = [
       Attack { range = 15; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret; areaDamageRadius = 2;throwUnits = true }

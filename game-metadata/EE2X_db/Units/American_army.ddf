@@ -309,10 +309,10 @@ UnitType F14
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_usa" "v_plane_select_usa1"]
+		sndCmdMove = ["v_plane_move_usa01" "v_plane_move_usa02"]
+		sndCmdAttack = ["v_plane_attack_usa01" "v_plane_attack_usa02" "v_plane_attack_usa03"]
+		sndDeath = ["v_plane_death_usa01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8.5; angSpeed = 75; CruisingHeight = 9.0; ElevChangeRate = 0.5}
@@ -433,6 +433,10 @@ UnitType f15
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_usa" "v_plane_select_usa1"]
+		sndCmdMove = ["v_plane_move_usa01" "v_plane_move_usa02"]
+		sndCmdAttack = ["v_plane_attack_usa01" "v_plane_attack_usa02" "v_plane_attack_usa03"]
+		sndDeath = ["v_plane_death_usa01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8.5; angSpeed = 75; CruisingHeight = 9.0; ElevChangeRate = 0.5}
@@ -550,6 +554,10 @@ UnitType f16
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_usa" "v_plane_select_usa1"]
+		sndCmdMove = ["v_plane_move_usa01" "v_plane_move_usa02"]
+		sndCmdAttack = ["v_plane_attack_usa01" "v_plane_attack_usa02" "v_plane_attack_usa03"]
+		sndDeath = ["v_plane_death_usa01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8.5; angSpeed = 85; CruisingHeight = 9.0; ElevChangeRate = 0.5}
@@ -1027,6 +1035,10 @@ verboseTooltip = vtt_unit_B1b
 HitPoints = 7000
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_usa" "v_plane_select_usa1"]
+		sndCmdMove = ["v_plane_move_usa01" "v_plane_move_usa02"]
+		sndCmdAttack = ["v_plane_attack_usa01" "v_plane_attack_usa02" "v_plane_attack_usa03"]
+		sndDeath = ["v_plane_death_usa01"]
 	}
 	abilities = [
 		AircraftMove {speed = 6.5; angSpeed = 40; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}

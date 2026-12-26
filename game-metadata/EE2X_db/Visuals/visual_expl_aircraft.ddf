@@ -3811,3 +3811,40 @@ FlyingPart	HeavyTransportHeli_FlyingParts
 	NbrPartToSpawnMin = 3
 	NbrPartToSpawnMax = 8
 }
+
+
+Explosion			Explosion_SuicideDrone
+{
+	BoundingSphereRadius = 1
+	ExplosionSequences =	[ AirExplosion1 sq_heli_modelswap01 sq_heli_ground01 sq_heli_scorch01 sq_heli_pieces01 ]
+	VelocityOn = 0
+	VelocityAngle = 0
+	SpeedMin = 0
+	SpeedMax = 0
+	GravityOn = 0
+}
+
+ExplosionSelector	ExplSelectorSuicideDrone
+{
+	ExplosionDescriptors =	[
+								{
+									BoundingSphereRadius = 1
+									Weapon = (Any)
+									Trigger = DynamicMessage
+									MessageName = DamagedToDeath
+									ExplosionName = Explosion_Heli_01
+									HitPoint = -1
+									Hide = true
+								}
+
+								{
+									BoundingSphereRadius = 1
+									Weapon = (Any)
+									Trigger = DynamicMessage
+									MessageName = airPlaneCrash
+									ExplosionName = Explosion_SuicideDrone
+									HitPoint = -1
+									Hide = true
+								}
+							]
+}

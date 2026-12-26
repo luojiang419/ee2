@@ -1240,6 +1240,7 @@ UnitModel Rus_2s19_15
 	}
 }
 
+
 UnitType S500
 {
 	parent = Artillery	

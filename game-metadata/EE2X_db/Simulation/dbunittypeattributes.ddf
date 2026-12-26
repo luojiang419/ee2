@@ -211,6 +211,8 @@ UnitTypeAttribute TT_AirDefense {
 		Tracked_Antiaircraft
 		LightArtillery2
 		AirDefense
+	
+		S500
 	]
 }
 UnitTypeAttribute TT_AMissileDefense {
@@ -238,6 +240,9 @@ UnitTypeAttribute TT_AMissileDefense {
 		ZiYuan
 		Ru_S400
 		XWind4000
+	
+		HQ22
+		S500
 	]
 }
 // following unit type attribute is used
@@ -1890,6 +1895,8 @@ UnitTypeAttribute PowerMobileMilitaryUnits {
 		Rams
 		T3485Ethiopia
 		vickerse
+	
+		PHL191
 	]
 }
 
@@ -2014,6 +2021,8 @@ UnitTypeAttribute BadMobileMilitaryUnits {
 		T90S
 		MI_RTS13
 		
+	
+		PHL191
 	]
 }
 UnitTypeAttribute BadMobileMilitary12Units {
@@ -3700,6 +3709,8 @@ UnitTypeAttribute HasCycleProductionButton {
 		Heliport_Carrier02
 		xbf_Carrier01
 		LandingShip
+	
+		UAVSystem
 	]	
 }
 
@@ -3758,6 +3769,10 @@ UnitTypeAttribute HasForcePackUnpackButton {
 		Type75_Japan
 		M142
 		MI_RTS13
+	
+		PHL191
+		S500
+		HQ22
 	]	
 }
 
@@ -4202,4 +4217,10 @@ UnitTypeAttribute SpecialHealers
 UnitTypeAttribute AffectedByReligiousFlag
 {
 	UnitTypeFamilies = [ Priest UniqueUnitMaasai2 ]
+}
+
+UnitTypeAttribute BadUAVUnits {
+	UnitTypeFamilies = [
+		SuicideDrone
+	]
 }

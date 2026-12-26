@@ -4751,3 +4751,38 @@ UnitType Tu95Missile
 	fullMapOverlay { sprite = spr_fullmap_icbm }
 }
 /
+
+
+StateDatabase Suicideattack1States
+{
+	DefaultModel 	= SuicideDrone.nif //faucow.nif
+	DefaultState 	= Idle
+	States = [
+		{ StateName=Idle  AnimName = Crzero_idle.kf}
+		{ 	StateName = Death	AnimName = civ12_zero_japan_death.kf //sh_faucow_death01.kf 
+				TextKeys = [{ Name = HIDE_VISUAL Data = MainModel} { Name = PLAY_SOUND Data = fx_exp_air_02 KeyTime = 0}]}
+		]
+}
+
+CompositeModel Suicideattack1
+{
+	ScaleType 			= kScaleUnit
+	StateDatabaseName 	= Suicideattack1States
+	ChildNames 		=	[ TheWaterSplash ExplSelectorHeli01 ]
+}
+
+UnitType Suicideattack1
+{
+	Parent = Ammo
+	properties {
+		SizeX = 0.05
+		SizeY = 0.05
+		mass = 0
+		hitpoints = 1
+	}
+	abilities [
+		ProjectileMissileMove { type = RegularProjectile; speed = 6 }
+		PayloadAttack { weaponType = Nuke; damageEffects = [ ] }
+	]
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+}

@@ -3291,3 +3291,17 @@ DbAreaEffectInfo StoneBonus
 		}
 	]
 }
+
+DbAreaEffectInfo badeffectforUAV
+{
+	selectionType = None
+	effects = [
+		EffectCauseDamageOverTime {
+			range = Unit
+			mask = BadUAVUnits
+			player = Self
+			DamageAmount = 30		// How much damage to do per second.
+			NoDamageSource = true	// There should be no source unit when applying damage.
+		}
+	]
+}

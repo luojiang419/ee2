@@ -781,6 +781,8 @@ UpgradeRefSet upfighterSlot1_15 {
 		su27UpgradeEpoch15
 		F16XLUpgradeEpoch15
 		FC1UpgradeEpoch15
+	
+		TejasUpgradeEpoch15
 	]	
 }
 UpgradeRefSet upfighterbomberSlot1_15 {	
@@ -1061,6 +1063,8 @@ UpgradeRefSet upAIfighterSlot1_15 {
 		canberraItalyUpgradeEpoch15
 		BomberUpgradeEpoch15
 		NuclearBomberUpgradeEpoch15
+	
+		TejasUpgradeEpoch15
 	]	
 }
 UpgradeRefSet upAINavalSlot1_15 {	

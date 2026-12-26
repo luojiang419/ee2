@@ -1324,10 +1324,10 @@ UnitType JaguarAFre
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_fra" "v_plane_select_fra1"]
+		sndCmdMove = ["v_plane_move_fra01" "v_plane_move_fra02"]
+		sndCmdAttack = ["v_plane_attack_fra01" "v_plane_attack_fra02" "v_plane_attack_fra03"]
+		sndDeath = ["v_plane_death_fra01"]
 	}
 	abilities = [
 		AircraftMove {speed = 6; angSpeed = 55; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -1493,10 +1493,10 @@ UnitType Mirage4
 		popCount = 3
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_eng" "v_plane_select_eng1"]
+		sndCmdMove = ["v_plane_move_eng01" "v_plane_move_eng02"]
+		sndCmdAttack = ["v_plane_attack_eng01" "v_plane_attack_eng02" "v_plane_attack_eng03"]
+		sndDeath = ["v_plane_death_eng01"]
 	}
 	abilities = [
 		AircraftMove {speed = 6; angSpeed = 40; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -1613,10 +1613,10 @@ UnitType Mirage2000C
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_fra" "v_plane_select_fra1"]
+		sndCmdMove = ["v_plane_move_fra01" "v_plane_move_fra02"]
+		sndCmdAttack = ["v_plane_attack_fra01" "v_plane_attack_fra02" "v_plane_attack_fra03"]
+		sndDeath = ["v_plane_death_fra01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8.5; angSpeed = 85; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -1782,10 +1782,10 @@ UnitType Mirage4000
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_fra" "v_plane_select_fra1"]
+		sndCmdMove = ["v_plane_move_fra01" "v_plane_move_fra02"]
+		sndCmdAttack = ["v_plane_attack_fra01" "v_plane_attack_fra02" "v_plane_attack_fra03"]
+		sndDeath = ["v_plane_death_fra01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -1972,10 +1972,10 @@ UnitType Scimitar
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_eng" "v_plane_select_eng1"]
+		sndCmdMove = ["v_plane_move_eng01" "v_plane_move_eng02"]
+		sndCmdAttack = ["v_plane_attack_eng01" "v_plane_attack_eng02" "v_plane_attack_eng03"]
+		sndDeath = ["v_plane_death_eng01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -2139,6 +2139,10 @@ UnitType TornadoBritain
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_eng" "v_plane_select_eng1"]
+		sndCmdMove = ["v_plane_move_eng01" "v_plane_move_eng02"]
+		sndCmdAttack = ["v_plane_attack_eng01" "v_plane_attack_eng02" "v_plane_attack_eng03"]
+		sndDeath = ["v_plane_death_eng01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -2303,6 +2307,10 @@ verboseTooltip = vtt_unit_Eurofighter
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_eng" "v_plane_select_eng1"]
+		sndCmdMove = ["v_plane_move_eng01" "v_plane_move_eng02"]
+		sndCmdAttack = ["v_plane_attack_eng01" "v_plane_attack_eng02" "v_plane_attack_eng03"]
+		sndDeath = ["v_plane_death_eng01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -2424,6 +2432,10 @@ UnitType vulcan
 		HitPoints = 6000
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_eng" "v_plane_select_eng1"]
+		sndCmdMove = ["v_plane_move_eng01" "v_plane_move_eng02"]
+		sndCmdAttack = ["v_plane_attack_eng01" "v_plane_attack_eng02" "v_plane_attack_eng03"]
+		sndDeath = ["v_plane_death_eng01"]
 	}
 	abilities = [
 			AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -2675,10 +2687,10 @@ UnitType ItalyG91
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_rom" "v_plane_select_rom1"]
+		sndCmdMove = ["v_plane_move_rom01" "v_plane_move_rom02"]
+		sndCmdAttack = ["v_plane_attack_rom01" "v_plane_attack_rom02" "v_plane_attack_rom03"]
+		sndDeath = ["v_plane_death_rom01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -2843,6 +2855,10 @@ UnitType TornadoItaly
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_rom" "v_plane_select_rom1"]
+		sndCmdMove = ["v_plane_move_rom01" "v_plane_move_rom02"]
+		sndCmdAttack = ["v_plane_attack_rom01" "v_plane_attack_rom02" "v_plane_attack_rom03"]
+		sndDeath = ["v_plane_death_rom01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -2980,6 +2996,10 @@ verboseTooltip = vtt_unit_Eurofighter
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_rom" "v_plane_select_rom1"]
+		sndCmdMove = ["v_plane_move_rom01" "v_plane_move_rom02"]
+		sndCmdAttack = ["v_plane_attack_rom01" "v_plane_attack_rom02" "v_plane_attack_rom03"]
+		sndDeath = ["v_plane_death_rom01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -3101,6 +3121,10 @@ verboseTooltip = vtt_unit_canberra
 HitPoints = 4700
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_rom" "v_plane_select_rom1"]
+		sndCmdMove = ["v_plane_move_rom01" "v_plane_move_rom02"]
+		sndCmdAttack = ["v_plane_attack_rom01" "v_plane_attack_rom02" "v_plane_attack_rom03"]
+		sndDeath = ["v_plane_death_rom01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -3307,6 +3331,10 @@ UnitType TornadoGerman
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_ger" "v_plane_select_ger1"]
+		sndCmdMove = ["v_plane_move_ger01" "v_plane_move_ger02"]
+		sndCmdAttack = ["v_plane_attack_ger01" "v_plane_attack_ger02" "v_plane_attack_ger03"]
+		sndDeath = ["v_plane_death_ger01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7.5; angSpeed = 60; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -3470,10 +3498,10 @@ UnitType G91
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_ger" "v_plane_select_ger1"]
+		sndCmdMove = ["v_plane_move_ger01" "v_plane_move_ger02"]
+		sndCmdAttack = ["v_plane_attack_ger01" "v_plane_attack_ger02" "v_plane_attack_ger03"]
+		sndDeath = ["v_plane_death_ger01"]
 	}
 	abilities = [
 		AircraftMove {speed = 6; angSpeed = 55; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -3608,6 +3636,10 @@ UnitType ho229Ger
 		HitPoints = 4500
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_ger" "v_plane_select_ger1"]
+		sndCmdMove = ["v_plane_move_ger01" "v_plane_move_ger02"]
+		sndCmdAttack = ["v_plane_attack_ger01" "v_plane_attack_ger02" "v_plane_attack_ger03"]
+		sndDeath = ["v_plane_death_ger01"]
 	}
 	abilities = [
 			AircraftMove {speed = 6; angSpeed = 40; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -3747,6 +3779,10 @@ verboseTooltip = vtt_unit_Eurofighter
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_ger" "v_plane_select_ger1"]
+		sndCmdMove = ["v_plane_move_ger01" "v_plane_move_ger02"]
+		sndCmdAttack = ["v_plane_attack_ger01" "v_plane_attack_ger02" "v_plane_attack_ger03"]
+		sndDeath = ["v_plane_death_ger01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8.5; angSpeed = 85; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -4107,10 +4143,10 @@ UnitType JapanF1
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_jpn" "v_plane_select_jpn1"]
+		sndCmdMove = ["v_plane_move_jpn01" "v_plane_move_jpn02"]
+		sndCmdAttack = ["v_plane_attack_jpn01" "v_plane_attack_jpn02" "v_plane_attack_jpn03"]
+		sndDeath = ["v_plane_death_jpn01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -4254,6 +4290,10 @@ UnitType canberraJapan
 		HitPoints = 4700
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_jpn" "v_plane_select_jpn1"]
+		sndCmdMove = ["v_plane_move_jpn01" "v_plane_move_jpn02"]
+		sndCmdAttack = ["v_plane_attack_jpn01" "v_plane_attack_jpn02" "v_plane_attack_jpn03"]
+		sndDeath = ["v_plane_death_jpn01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -4484,10 +4524,10 @@ UnitType MiG23_Korean
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_kor" "v_plane_select_kor1"]
+		sndCmdMove = ["v_plane_move_kor01" "v_plane_move_kor02"]
+		sndCmdAttack = ["v_plane_attack_kor01" "v_plane_attack_kor02" "v_plane_attack_kor03"]
+		sndDeath = ["v_plane_death_kor01"]
 	}
 	abilities = [
 		AircraftMove {speed = 7; angSpeed = 65; CruisingHeight = 8.5; ElevChangeRate = 0.5}
@@ -4579,6 +4619,10 @@ UnitType FA50
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_kor" "v_plane_select_kor1"]
+		sndCmdMove = ["v_plane_move_kor01" "v_plane_move_kor02"]
+		sndCmdAttack = ["v_plane_attack_kor01" "v_plane_attack_kor02" "v_plane_attack_kor03"]
+		sndDeath = ["v_plane_death_kor01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9; ElevChangeRate = 0.5}
@@ -4668,6 +4712,10 @@ UnitType F15K_Korean
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_kor" "v_plane_select_kor1"]
+		sndCmdMove = ["v_plane_move_kor01" "v_plane_move_kor02"]
+		sndCmdAttack = ["v_plane_attack_kor01" "v_plane_attack_kor02" "v_plane_attack_kor03"]
+		sndDeath = ["v_plane_death_kor01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 9.5; ElevChangeRate = 0.5}
@@ -4913,6 +4961,10 @@ verboseTooltip = vtt_unit_IndiaSu30
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_inc" "v_plane_select_inc1"]
+		sndCmdMove = ["v_plane_move_inc01" "v_plane_move_inc02"]
+		sndCmdAttack = ["v_plane_attack_inc01" "v_plane_attack_inc02" "v_plane_attack_inc03"]
+		sndDeath = ["v_plane_death_inc01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -4931,8 +4983,7 @@ icon = icon_unit_IndiaSu30
 UnitModel IndiaSu30
 {
 	Parent	= BaseAircraft
-	//DefaultModel 	= IndiaSu30.nif
-	DefaultModel 	= Su30SM.nif
+	DefaultModel 	= IndiaSu30MK.nif
 	ForceScale = 0.23
 	ChildNames 	= [   VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2 TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
 		States 		= [
@@ -4977,6 +5028,10 @@ verboseTooltip = vtt_unit_Mirage2000
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_inc" "v_plane_select_inc1"]
+		sndCmdMove = ["v_plane_move_inc01" "v_plane_move_inc02"]
+		sndCmdAttack = ["v_plane_attack_inc01" "v_plane_attack_inc02" "v_plane_attack_inc03"]
+		sndDeath = ["v_plane_death_inc01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}
@@ -4996,7 +5051,7 @@ UnitModel IndiaMirage2000
 {
 	Parent	= BaseAircraft
 	DefaultModel 	= IndiaMirage2000C.nif
-	ForceScale = 0.2
+	ForceScale = 0.22
 	ChildNames 	= [  VaporTrail3 VaporTrail4 EngineTrail1 EngineTrail2  TheAmmoBar fighterShadow_04 JetFighter_FlyingParts  ]
 		States 		= [
 		{	StateName = Idle	AnimName = AF13_JetFighter_idle.kf	
@@ -5243,10 +5298,10 @@ UnitType F16XL
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_wes" "v_plane_select_wes1"]
+		sndCmdMove = ["v_plane_move_wes01" "v_plane_move_wes02"]
+		sndCmdAttack = ["v_plane_attack_wes01" "v_plane_attack_wes02" "v_plane_attack_wes03"]
+		sndDeath = ["v_plane_death_wes01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 78; CruisingHeight = 9.0; ElevChangeRate = 0.5}
@@ -5369,10 +5424,10 @@ UnitType FC1
 		popCount = 2
 	}
 	sounds = {
-	         sndSelection = ["v_Fighter_13_sel01"]
-		     sndCmdMove = ["v_Fighter_13_com01" "v_Fighter_13_com02"]
-			 sndCmdAttack = ["v_Fighter_13_com01" "v_Fighter_13_com02" "v_Fighter_11_spe01"]
-			 sndDeath = ["fix_plane_deathh3" "fix_plane_deathh2" "fix_plane_deathh1"]
+		sndSelection = ["v_plane_select_fea" "v_plane_select_fea1"]
+		sndCmdMove = ["v_plane_move_fea01" "v_plane_move_fea02"]
+		sndCmdAttack = ["v_plane_attack_fea01" "v_plane_attack_fea02" "v_plane_attack_fea03"]
+		sndDeath = ["v_plane_death_fea01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 78; CruisingHeight = 9.0; ElevChangeRate = 0.5}
@@ -5478,6 +5533,7 @@ UnitModel FC1_15
 	}
 }
 
+
 UnitModel IndiaSu30_13
 {
 	Parent	= BaseAircraft
@@ -5556,6 +5612,10 @@ UnitType Tejas
 		popCount = 2
 	}
 	sounds = {
+		sndSelection = ["v_plane_select_inc" "v_plane_select_inc1"]
+		sndCmdMove = ["v_plane_move_inc01" "v_plane_move_inc02"]
+		sndCmdAttack = ["v_plane_attack_inc01" "v_plane_attack_inc02" "v_plane_attack_inc03"]
+		sndDeath = ["v_plane_death_inc01"]
 	}
 	abilities = [
 		AircraftMove {speed = 8; angSpeed = 68; CruisingHeight = 10.5; ElevChangeRate = 0.5}

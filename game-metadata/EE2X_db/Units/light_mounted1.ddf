@@ -775,7 +775,7 @@ UnitModel LightMounted1_12
 //------------------------------------------------
 UnitModel LightMounted1_13
 {
-	DefaultModel 	= LightMounted13.nif
+	DefaultModel 	= AsianAPC.nif
 	ForceScale      = 0.15
 	DefaultState 	= Idle
 	States = [
@@ -869,6 +869,7 @@ UnitModel LightMounted1_15
 //		angle = 45.00
 //	}
 //}
+
 
 UnitModel LightMounted1_14
 {

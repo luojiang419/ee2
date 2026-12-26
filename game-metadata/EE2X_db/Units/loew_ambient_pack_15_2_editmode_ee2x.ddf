@@ -1779,6 +1779,7 @@ UnitModel BlockUnitsandBuildings7
 parent = BlockUnitsandBuildings
 }
 
+
 UnitModel TREE_temp_bambus1
 {
 	Parent		= BaseTreeModel
@@ -7013,7 +7014,7 @@ UnitModel Resource_Clam
 			{	StateName = Death	ModelName = NULL.nif }
 			]
 	ChildNames = [ HemisphereLighting_Unit DynamicLighting_Unit ]
-}	
+}
 
 UnitType Resource_Clam
 {
@@ -7050,7 +7051,7 @@ UnitModel Resource_Crab
 			{	StateName = Death	ModelName = NULL.nif }
 			]
 	ChildNames = [ HemisphereLighting_Unit DynamicLighting_Unit ]
-}	
+}
 
 UnitType Resource_Crab
 {
@@ -7087,7 +7088,7 @@ UnitModel Resource_Shrimp
 			{	StateName = Death	ModelName = NULL.nif }
 			]
 	ChildNames = [ HemisphereLighting_Unit DynamicLighting_Unit ]
-}	
+}
 
 UnitType Resource_Shrimp
 {
@@ -7129,7 +7130,7 @@ UnitModel ResourceFish2
 			{	StateName = Death	ModelName = NULL.nif }
 			]
 	ChildNames = [ HemisphereLighting_Unit DynamicLighting_Unit ]
-}	
+}
 
 UnitType ResourceFish2
 {
@@ -7166,7 +7167,7 @@ UnitModel Resource_Whale
 			{	StateName = Death	ModelName = NULL.nif }
 			]
 	ChildNames = [ HemisphereLighting_Unit DynamicLighting_Unit ]
-}	
+}
 
 UnitType Resource_Whale
 {
@@ -8529,6 +8530,591 @@ UnitType BlockUnitsandBuildingsBlack7
 UnitModel BlockUnitsandBuildingsBlack7
 {	
 parent = BlockUnitsandBuildingsBlack
+}
+
+Decal UndergroundAsphaltTextur
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundAsphalt UndergroundAsphalt UndergroundAsphalt ] 
+			UrbanSpriteNames = [ UndergroundAsphalt UndergroundAsphalt UndergroundAsphalt ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundBridge
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundBridge UndergroundBridge UndergroundBridge ] 
+			UrbanSpriteNames = [ UndergroundBridge UndergroundBridge UndergroundBridge ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundBridge2
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundBridge2 UndergroundBridge2 UndergroundBridge2 ] 
+			UrbanSpriteNames = [ UndergroundBridge2 UndergroundBridge2 UndergroundBridge2 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCobbleStones
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCobbleStones UndergroundCobbleStones UndergroundCobbleStones ] 
+			UrbanSpriteNames = [ UndergroundCobbleStones UndergroundCobbleStones UndergroundCobbleStones ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundMarbleTiles01
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundMarbleTiles01 UndergroundMarbleTiles01 UndergroundMarbleTiles01 ] 
+			UrbanSpriteNames = [ UndergroundMarbleTiles01 UndergroundMarbleTiles01 UndergroundMarbleTiles01 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundMarbleTiles02
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundMarbleTiles02 UndergroundMarbleTiles02 UndergroundMarbleTiles02 ] 
+			UrbanSpriteNames = [ UndergroundMarbleTiles02 UndergroundMarbleTiles02 UndergroundMarbleTiles02 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundMossyStones
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundMossyStones UndergroundMossyStones UndergroundMossyStones ] 
+			UrbanSpriteNames = [ UndergroundMossyStones UndergroundMossyStones UndergroundMossyStones ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundPavement
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundPavement UndergroundPavement UndergroundPavement ] 
+			UrbanSpriteNames = [ UndergroundPavement UndergroundPavement UndergroundPavement ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSandCoarse
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSandCoarse UndergroundSandCoarse UndergroundSandCoarse ] 
+			UrbanSpriteNames = [ UndergroundSandCoarse UndergroundSandCoarse UndergroundSandCoarse ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSmoothStones
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSmoothStones UndergroundSmoothStones UndergroundSmoothStones ] 
+			UrbanSpriteNames = [ UndergroundSmoothStones UndergroundSmoothStones UndergroundSmoothStones ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundTechPlating
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundTechPlating UndergroundTechPlating UndergroundTechPlating ] 
+			UrbanSpriteNames = [ UndergroundTechPlating UndergroundTechPlating UndergroundTechPlating ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundYellowStone
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundYellowStone UndergroundYellowStone UndergroundYellowStone ] 
+			UrbanSpriteNames = [ UndergroundYellowStone UndergroundYellowStone UndergroundYellowStone ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundBlueTiles
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundBlueTiles UndergroundBlueTiles UndergroundBlueTiles ] 
+			UrbanSpriteNames = [ UndergroundBlueTiles UndergroundBlueTiles UndergroundBlueTiles ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundOldRoad
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundOldRoad UndergroundOldRoad UndergroundOldRoad ] 
+			UrbanSpriteNames = [ UndergroundOldRoad UndergroundOldRoad UndergroundOldRoad ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield1
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield1 UndergroundSpacefield1 UndergroundSpacefield1 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield1 UndergroundSpacefield1 UndergroundSpacefield1 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield2
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield2 UndergroundSpacefield2 UndergroundSpacefield2 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield2 UndergroundSpacefield2 UndergroundSpacefield2 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield3
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield3 UndergroundSpacefield3 UndergroundSpacefield3 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield3 UndergroundSpacefield3 UndergroundSpacefield3 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield4
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield4 UndergroundSpacefield4 UndergroundSpacefield4 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield4 UndergroundSpacefield4 UndergroundSpacefield4 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield5
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield5 UndergroundSpacefield5 UndergroundSpacefield5 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield5 UndergroundSpacefield5 UndergroundSpacefield5 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield6
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield6 UndergroundSpacefield6 UndergroundSpacefield6 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield6 UndergroundSpacefield6 UndergroundSpacefield6 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield7
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield7 UndergroundSpacefield7 UndergroundSpacefield7 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield7 UndergroundSpacefield7 UndergroundSpacefield7 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSpacefield8
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSpacefield8 UndergroundSpacefield8 UndergroundSpacefield8 ] 
+			UrbanSpriteNames = [ UndergroundSpacefield8 UndergroundSpacefield8 UndergroundSpacefield8 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundWaterriverbed
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundWaterriverbed UndergroundWaterriverbed UndergroundWaterriverbed ] 
+			UrbanSpriteNames = [ UndergroundWaterriverbed UndergroundWaterriverbed UndergroundWaterriverbed ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSwampscumt
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSwampscumt UndergroundSwampscumt UndergroundSwampscumt ] 
+			UrbanSpriteNames = [ UndergroundSwampscumt UndergroundSwampscumt UndergroundSwampscumt ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundLava
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundLava UndergroundLava UndergroundLava ] 
+			UrbanSpriteNames = [ UndergroundLava UndergroundLava UndergroundLava ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrudeOil
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrudeOil UndergroundCrudeOil UndergroundCrudeOil ] 
+			UrbanSpriteNames = [ UndergroundCrudeOil UndergroundCrudeOil UndergroundCrudeOil ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundNoBuildings
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundNoBuildings UndergroundNoBuildings UndergroundNoBuildings ] 
+			UrbanSpriteNames = [ UndergroundNoBuildings UndergroundNoBuildings UndergroundNoBuildings ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundNoUnits
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundNoUnits UndergroundNoUnits UndergroundNoUnits ] 
+			UrbanSpriteNames = [ UndergroundNoUnits UndergroundNoUnits UndergroundNoUnits ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundNoUnitsBlack
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundNoUnitsBlack UndergroundNoUnitsBlack UndergroundNoUnitsBlack ] 
+			UrbanSpriteNames = [ UndergroundNoUnitsBlack UndergroundNoUnitsBlack UndergroundNoUnitsBlack ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundSound
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundSound UndergroundSound UndergroundSound ] 
+			UrbanSpriteNames = [ UndergroundSound UndergroundSound UndergroundSound ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundFX
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundFX UndergroundFX UndergroundFX ] 
+			UrbanSpriteNames = [ UndergroundFX UndergroundFX UndergroundFX ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal MarkerRevealedAreas
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ MarkerRevealedAreas MarkerRevealedAreas MarkerRevealedAreas ] 
+			UrbanSpriteNames = [ MarkerRevealedAreas MarkerRevealedAreas MarkerRevealedAreas ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal MarkerAreaEffect
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ MarkerAreaEffect MarkerAreaEffect MarkerAreaEffect ] 
+			UrbanSpriteNames = [ MarkerAreaEffect MarkerAreaEffect MarkerAreaEffect ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater01
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater01 UndergroundCrater01 UndergroundCrater01 ] 
+			UrbanSpriteNames = [ UndergroundCrater01 UndergroundCrater01 UndergroundCrater01 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater02
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater02 UndergroundCrater02 UndergroundCrater02 ] 
+			UrbanSpriteNames = [ UndergroundCrater02 UndergroundCrater02 UndergroundCrater02 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater03
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater03 UndergroundCrater03 UndergroundCrater03 ] 
+			UrbanSpriteNames = [ UndergroundCrater03 UndergroundCrater03 UndergroundCrater03 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater04
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater04 UndergroundCrater04 UndergroundCrater04 ] 
+			UrbanSpriteNames = [ UndergroundCrater04 UndergroundCrater04 UndergroundCrater04 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater05
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater05 UndergroundCrater05 UndergroundCrater05 ] 
+			UrbanSpriteNames = [ UndergroundCrater05 UndergroundCrater05 UndergroundCrater05 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater06
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater06 UndergroundCrater06 UndergroundCrater06 ] 
+			UrbanSpriteNames = [ UndergroundCrater06 UndergroundCrater06 UndergroundCrater06 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater07
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater07 UndergroundCrater07 UndergroundCrater07 ] 
+			UrbanSpriteNames = [ UndergroundCrater07 UndergroundCrater07 UndergroundCrater07 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater08
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater08 UndergroundCrater08 UndergroundCrater08 ] 
+			UrbanSpriteNames = [ UndergroundCrater08 UndergroundCrater08 UndergroundCrater08 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater09
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater09 UndergroundCrater09 UndergroundCrater09 ] 
+			UrbanSpriteNames = [ UndergroundCrater09 UndergroundCrater09 UndergroundCrater09 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater10
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater10 UndergroundCrater10 UndergroundCrater10 ] 
+			UrbanSpriteNames = [ UndergroundCrater10 UndergroundCrater10 UndergroundCrater10 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater11
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater11 UndergroundCrater11 UndergroundCrater11 ] 
+			UrbanSpriteNames = [ UndergroundCrater11 UndergroundCrater11 UndergroundCrater11 ]
+
+		  }
+	]
+	Scale = 0.75
+}
+
+Decal UndergroundCrater12
+{
+	DefaultState = Idle
+	States	= [
+	          { StateName = Idle  
+			RuralSpriteNames = [ UndergroundCrater12 UndergroundCrater12 UndergroundCrater12 ] 
+			UrbanSpriteNames = [ UndergroundCrater12 UndergroundCrater12 UndergroundCrater12 ]
+
+		  }
+	]
+	Scale = 0.75
 }
 
 UnitType Underground_Asphalt_x1
@@ -10792,6 +11378,18 @@ UnitModel Soundamb_beachclose3
 	]
 }
 
+ UnitType Soundamb_stormsteadyrumble1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_storm_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_stormsteadyrumble1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10801,6 +11399,18 @@ UnitModel Soundamb_stormsteadyrumble1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_storm_steady_rumble_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_stormsteadyrumble2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_storm_02
+	}
+	abilities = [
 	]
 }
 
@@ -10816,6 +11426,18 @@ UnitModel Soundamb_stormsteadyrumble2
 	]
 }
 
+ UnitType Soundamb_windheavycold2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_heavy_cold02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_windheavycold2
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10825,6 +11447,18 @@ UnitModel Soundamb_windheavycold2
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_heavy_cold_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_windlight1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_light_01
+	}
+	abilities = [
 	]
 }
 
@@ -10840,6 +11474,18 @@ UnitModel Soundamb_windlight1
 	]
 }
 
+ UnitType Soundamb_windmediumtrees2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_trees_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_windmediumtrees2
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10849,6 +11495,18 @@ UnitModel Soundamb_windmediumtrees2
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_medium_trees_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_beach_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_beach_01
+	}
+	abilities = [
 	]
 }
 
@@ -10864,6 +11522,18 @@ UnitModel Soundamb_beach_01
 	]
 }
 
+ UnitType Soundamb_birdsbusy_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdsbusy_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_birdsbusy_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10873,6 +11543,18 @@ UnitModel Soundamb_birdsbusy_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = birdsbusy_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_birdssparse_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdssparse_01
+	}
+	abilities = [
 	]
 }
 
@@ -10888,6 +11570,18 @@ UnitModel Soundamb_birdssparse_01
 	]
 }
 
+ UnitType Soundamb_insects_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_insects_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_insects_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10897,6 +11591,18 @@ UnitModel Soundamb_insects_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = insects_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_ocean_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_ocean_01
+	}
+	abilities = [
 	]
 }
 
@@ -10912,6 +11618,18 @@ UnitModel Soundamb_ocean_01
 	]
 }
 
+ UnitType Soundamb_villagelife_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_villagelife_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_villagelife_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.nif
@@ -10921,6 +11639,18 @@ UnitModel Soundamb_villagelife_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = villagelife_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_walla1a
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_walla1a
+	}
+	abilities = [
 	]
 }
 
@@ -10936,6 +11666,18 @@ UnitModel Soundamb_walla1a
 	]
 }
 
+ UnitType Soundamb_walla2a
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_walla2a
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_walla2a
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -10945,6 +11687,18 @@ UnitModel Soundamb_walla2a
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = walla2a KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_windheavy_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windheavy_01
+	}
+	abilities = [
 	]
 }
 
@@ -10960,6 +11714,18 @@ UnitModel Soundamb_windheavy_01
 	]
 }
 
+ UnitType Soundamb_windlight_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windlight_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_windlight_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -10969,6 +11735,18 @@ UnitModel Soundamb_windlight_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = windlight_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_wl_amb_bay_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_bay_01
+	}
+	abilities = [
 	]
 }
 
@@ -10984,6 +11762,18 @@ UnitModel Soundamb_wl_amb_bay_01
 	]
 }
 
+ UnitType Soundamb_wl_amb_bay_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_bay_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wl_amb_bay_02
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -10993,6 +11783,18 @@ UnitModel Soundamb_wl_amb_bay_02
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_bay_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_birdsmed1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdsmed01
+	}
+	abilities = [
 	]
 }
 
@@ -11008,6 +11810,18 @@ UnitModel Soundamb_birdsmed1
 	]
 }
 
+ UnitType Soundamb_birdssparse1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdssparse01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_birdssparse1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11017,6 +11831,18 @@ UnitModel Soundamb_birdssparse1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_birdssparse_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_birdssparse2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdssparse02
+	}
+	abilities = [
 	]
 }
 
@@ -11032,6 +11858,18 @@ UnitModel Soundamb_birdssparse2
 	]
 }
 
+ UnitType Soundamb_birdssparse3
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdssparse03
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_birdssparse3
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11041,6 +11879,18 @@ UnitModel Soundamb_birdssparse3
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_birdssparse_03 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_birdsverysparse1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_birdsverysparse_01
+	}
+	abilities = [
 	]
 }
 
@@ -11056,6 +11906,18 @@ UnitModel Soundamb_birdsverysparse1
 	]
 }
 
+ UnitType Soundamb_wl_amb_brook_close_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_brook_close_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wl_amb_brook_close_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11065,6 +11927,18 @@ UnitModel Soundamb_wl_amb_brook_close_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_brook_close_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_brook_far_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_brook_far_01
+	}
+	abilities = [
 	]
 }
 
@@ -11080,6 +11954,18 @@ UnitModel Soundamb_brook_far_01
 	]
 }
 
+ UnitType Soundamb_forbirdsbusy1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsbusy1
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_forbirdsbusy1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11089,6 +11975,18 @@ UnitModel Soundamb_forbirdsbusy1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_forest_birdsbusy1 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_forbirdsbusy2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsbusy2
+	}
+	abilities = [
 	]
 }
 
@@ -11104,6 +12002,18 @@ UnitModel Soundamb_forbirdsbusy2
 	]
 }
 
+ UnitType Soundamb_forbirdsbusy3
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsbusy3
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_forbirdsbusy3
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11113,6 +12023,18 @@ UnitModel Soundamb_forbirdsbusy3
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_forest_birdsbusy3 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_for_birdsmed1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsmed_01
+	}
+	abilities = [
 	]
 }
 
@@ -11128,6 +12050,18 @@ UnitModel Soundamb_for_birdsmed1
 	]
 }
 
+ UnitType Soundamb_for_birdsmed2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsmed_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_for_birdsmed2
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11137,6 +12071,18 @@ UnitModel Soundamb_for_birdsmed2
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_forest_birdsmed2 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_forbirdsmedfl3
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_forest_birdsmed_03
+	}
+	abilities = [
 	]
 }
 
@@ -11152,6 +12098,18 @@ UnitModel Soundamb_forbirdsmedfl3
 	]
 }
 
+ UnitType Soundamb_amb_jungle_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_jungle_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_amb_jungle_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11161,6 +12119,18 @@ UnitModel Soundamb_amb_jungle_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_jungle_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_amb_jungle_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_jungle_02
+	}
+	abilities = [
 	]
 }
 
@@ -11176,6 +12146,18 @@ UnitModel Soundamb_amb_jungle_02
 	]
 }
 
+ UnitType Soundamb_amb_jungle_03
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_jungle_03
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_amb_jungle_03
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11185,6 +12167,18 @@ UnitModel Soundamb_amb_jungle_03
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_jungle_03 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_nforest_insectb1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_nforest_insect01
+	}
+	abilities = [
 	]
 }
 
@@ -11200,6 +12194,18 @@ UnitModel Soundamb_nforest_insectb1
 	]
 }
 
+ UnitType Soundamb_nforest_insectb2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_nforest_insect02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_nforest_insectb2
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11209,6 +12215,18 @@ UnitModel Soundamb_nforest_insectb2
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = night_for_insectsbusy2 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_river_far1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_river_far_01
+	}
+	abilities = [
 	]
 }
 
@@ -11224,6 +12242,18 @@ UnitModel Soundamb_river_far1
 	]
 }
 
+ UnitType Soundamb_streamclose1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_stream_close_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_streamclose1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11233,6 +12263,18 @@ UnitModel Soundamb_streamclose1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_stream_close_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_streamclose2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_stream_close_02
+	}
+	abilities = [
 	]
 }
 
@@ -11248,6 +12290,18 @@ UnitModel Soundamb_streamclose2
 	]
 }
 
+ UnitType Soundamb_stream_far_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_stream_far_01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_stream_far_01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11257,6 +12311,18 @@ UnitModel Soundamb_stream_far_01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_stream_far_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_wl_amb_swamp_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_swamp_02
+	}
+	abilities = [
 	]
 }
 
@@ -11272,6 +12338,18 @@ UnitModel Soundamb_wl_amb_swamp_02
 	]
 }
 
+ UnitType Soundamb_waterfallclose1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_close01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_waterfallclose1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11281,6 +12359,18 @@ UnitModel Soundamb_waterfallclose1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_waterfall_close_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_waterfallclose2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_close02
+	}
+	abilities = [
 	]
 }
 
@@ -11296,6 +12386,18 @@ UnitModel Soundamb_waterfallclose2
 	]
 }
 
+ UnitType Soundamb_waterfallclose3
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_close03
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_waterfallclose3
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11305,6 +12407,18 @@ UnitModel Soundamb_waterfallclose3
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_waterfall_close_03 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_waterfalllarge1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_large01
+	}
+	abilities = [
 	]
 }
 
@@ -11320,6 +12434,18 @@ UnitModel Soundamb_waterfalllarge1
 	]
 }
 
+ UnitType Soundamb_waterfallmedium1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_medium01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_waterfallmedium1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11329,6 +12455,18 @@ UnitModel Soundamb_waterfallmedium1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wl_amb_waterfall_medium_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_waterfallsmall_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_waterfall_small01
+	}
+	abilities = [
 	]
 }
 
@@ -11344,6 +12482,18 @@ UnitModel Soundamb_waterfallsmall_01
 	]
 }
 
+ UnitType Soundamb_beach01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_beach01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_beach01
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11353,6 +12503,18 @@ UnitModel Soundamb_beach01
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_beach_01 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_beach04
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_beach_04
+	}
+	abilities = [
 	]
 }
 
@@ -11368,6 +12530,18 @@ UnitModel Soundamb_beach04
 	]
 }
 
+ UnitType Soundamb_beach_close_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_beach_close_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_beach_close_02
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11377,6 +12551,18 @@ UnitModel Soundamb_beach_close_02
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_beach_close_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_ocean_04
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_ocean_04
+	}
+	abilities = [
 	]
 }
 
@@ -11392,6 +12578,18 @@ UnitModel Soundamb_ocean_04
 	]
 }
 
+ UnitType Soundamb_ocean_05
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_ocean_05
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_ocean_05
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11401,6 +12599,18 @@ UnitModel Soundamb_ocean_05
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_ocean_05 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_ocean_cliffs_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_ocean_cliffs_01
+	}
+	abilities = [
 	]
 }
 
@@ -11416,6 +12626,18 @@ UnitModel Soundamb_ocean_cliffs_01
 	]
 }
 
+ UnitType Soundamb_windmedthinwispy1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windmedhinwispy01
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_windmedthinwispy1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11425,6 +12647,18 @@ UnitModel Soundamb_windmedthinwispy1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_med_thin_wispy1 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_windmedthinwispy2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windmedhinwispy02
+	}
+	abilities = [
 	]
 }
 
@@ -11440,6 +12674,18 @@ UnitModel Soundamb_windmedthinwispy2
 	]
 }
 
+ UnitType Soundamb_windmedthinwispy3
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windmedhinwispy03
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_windmedthinwispy3
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11449,6 +12695,18 @@ UnitModel Soundamb_windmedthinwispy3
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_med_thin_wispy3 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_windmedthinwispy4
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_windmedhinwispy04
+	}
+	abilities = [
 	]
 }
 
@@ -11464,6 +12722,18 @@ UnitModel Soundamb_windmedthinwispy4
 	]
 }
 
+ UnitType Soundamb_amb_wind_midheight02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_midheight02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_amb_wind_midheight02
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11473,6 +12743,18 @@ UnitModel Soundamb_amb_wind_midheight02
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_midheight_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_amb_wind_midheight03
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_midheight03
+	}
+	abilities = [
 	]
 }
 
@@ -11488,6 +12770,18 @@ UnitModel Soundamb_amb_wind_midheight03
 	]
 }
 
+ UnitType Soundamb_amb_wind_midheight04
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_midheight04
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_amb_wind_midheight04
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11497,6 +12791,18 @@ UnitModel Soundamb_amb_wind_midheight04
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_wind_midheight_04 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_oasis_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_oasis_01
+	}
+	abilities = [
 	]
 }
 
@@ -11512,6 +12818,18 @@ UnitModel Soundamb_oasis_01
 	]
 }
 
+ UnitType Soundamb_oasis_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_oasis_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_oasis_02
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11521,6 +12839,18 @@ UnitModel Soundamb_oasis_02
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = oasis_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_wind_desert_med_01
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_desert_med01
+	}
+	abilities = [
 	]
 }
 
@@ -11536,6 +12866,18 @@ UnitModel Soundamb_wind_desert_med_01
 	]
 }
 
+ UnitType Soundamb_wind_heavy_sandy
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_heavy_sandy
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wind_heavy_sandy
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11545,6 +12887,18 @@ UnitModel Soundamb_wind_heavy_sandy
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = wind_heavy_sandy KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_wind_med_sandy_per
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wind_medium_sandy
+	}
+	abilities = [
 	]
 }
 
@@ -11560,6 +12914,18 @@ UnitModel Soundamb_wind_med_sandy_per
 	]
 }
 
+ UnitType Soundamb_icywind1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_icywind1
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_icywind1
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11569,6 +12935,18 @@ UnitModel Soundamb_icywind1
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = icywind1 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_icywind2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_icywind2
+	}
+	abilities = [
 	]
 }
 
@@ -11584,6 +12962,18 @@ UnitModel Soundamb_icywind2
 	]
 }
 
+ UnitType Soundamb_marsh_02
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_marsh_02
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_marsh_02
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11593,6 +12983,18 @@ UnitModel Soundamb_marsh_02
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = marsh_02 KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_sp_amb_1
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_sp_1
+	}
+	abilities = [
 	]
 }
 
@@ -11608,6 +13010,18 @@ UnitModel Soundamb_sp_amb_1
 	]
 }
 
+ UnitType Soundamb_sp_amb_4_loop
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_sp_4_loop
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_sp_amb_4_loop
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11617,6 +13031,18 @@ UnitModel Soundamb_sp_amb_4_loop
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = sp_amb_4_loop KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_sp_amb_5_loop
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_sp_5_loop
+	}
+	abilities = [
 	]
 }
 
@@ -11632,6 +13058,18 @@ UnitModel Soundamb_sp_amb_5_loop
 	]
 }
 
+ UnitType Soundamb_gulls
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_amb_gulls
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_gulls
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= pyramid.NIF
@@ -11641,6 +13079,18 @@ UnitModel Soundamb_gulls
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_gulls KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_swordbattle
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_swordbattle
+	}
+	abilities = [
 	]
 }
 
@@ -11656,6 +13106,18 @@ UnitModel Soundamb_swordbattle
 	]
 }
 
+ UnitType Soundamb_wwlandbattle
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wwlandbattle
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wwlandbattle
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= null.NIF
@@ -11665,6 +13127,18 @@ UnitModel Soundamb_wwlandbattle
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_ww1and2landbattle KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_wwlandbattle2
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wwlandbattle2
+	}
+	abilities = [
 	]
 }
 
@@ -11680,6 +13154,18 @@ UnitModel Soundamb_wwlandbattle2
 	]
 }
 
+ UnitType Soundamb_wwbeachbattle
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wwbeachbattle
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wwbeachbattle
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= null.NIF
@@ -11692,6 +13178,18 @@ UnitModel Soundamb_wwbeachbattle
 	]
 }
 
+ UnitType Soundamb_wwbackgroundcannons
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_backgroundcannons
+	}
+	abilities = [
+	]
+}
+
 UnitModel Soundamb_wwbackgroundcannons
 {	ScaleType 		= kScaleTree
 	DefaultModel 	= null.NIF
@@ -11701,6 +13199,18 @@ UnitModel Soundamb_wwbackgroundcannons
 	{ StateName="Idle"
 	TextKeys = [{ Name = START_SOUND Data = amb_ww1and2backgroundcannons KeyTime = 0}]
 	}
+	]
+}
+
+ UnitType Soundamb_amb_wwpambienc
+{
+	parent = FreePlaceableAmbient
+	properties {
+	UndertextureSizeX = 1
+	UndertextureSizeY = 1
+	DisplayNameScenEdit = tx_ed15_samb_wwpambienc
+	}
+	abilities = [
 	]
 }
 
@@ -13199,182 +14709,74 @@ UnitModel amb_FX_light1_x1
 			ChildNames 	= [ FX_light1 UndergroundFX ] 
 }
 
-UnitType MarkerRevealedAreas_x1
+BaseModel FX_Falling_Leaves1
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 1
-	UndertextureSizeY = 1
-	//DisplayNameScenEdit = tx_MarkerRevealedAreas_x1
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_falling_leaves.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerRevealedAreas_x1
-{	ScaleType 		= kScaleTree
-	DefaultModel 	= amb_test.nif
-	ChildNames 		= [ MarkerRevealedAreas ]
-	DefaultState 	= Idle
-	States = [
-		{ StateName="Idle" }
-		]
-}
-
-UnitType MarkerRevealedAreas_x2
+BaseModel FX_dust_large
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 3
-	UndertextureSizeY = 3
-	//DisplayNameScenEdit = tx_MarkerRevealedAreas_x2
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_dust_large.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerRevealedAreas_x2
-{	
-parent = MarkerRevealedAreas_x1
-}
-
-UnitType MarkerRevealedAreas_x3
+BaseModel FX_explo_tank
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 5
-	UndertextureSizeY = 5
-	//DisplayNameScenEdit = tx_MarkerRevealedAreas_x3
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_explo_tank.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerRevealedAreas_x3
-{	
-parent = MarkerRevealedAreas_x1
-}
-
-UnitType MarkerRevealedAreas_x4
+BaseModel FX_explo_heli
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 10
-	UndertextureSizeY = 10
-	//DisplayNameScenEdit = tx_MarkerRevealedAreas_x4
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_explo_heli.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerRevealedAreas_x4
-{	
-parent = MarkerRevealedAreas_x1
-}
-
-UnitType MarkerRevealedAreas_x5
+BaseModel FX_helicopter_water_dust
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 15
-	UndertextureSizeY = 15
-	//DisplayNameScenEdit = tx_MarkerRevealedAreas_x5
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_helicopter_water_dust.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerRevealedAreas_x5
-{	
-parent = MarkerRevealedAreas_x1
-}
-
-UnitType MarkerAreaEffect_x1
+BaseModel FX_helicopter_dust_snow
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 20
-	UndertextureSizeY = 20
-	//DisplayNameScenEdit = tx_MarkerAreaEffect_x1
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_helicopter_dust_snow.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerAreaEffect_x1
-{	ScaleType 		= kScaleTree
-	DefaultModel 	= amb_test.nif
-	ChildNames 		= [ MarkerAreaEffect ]
-	DefaultState 	= Idle
-	States = [
-		{ StateName="Idle" }
-		]
-}
-
-UnitType MarkerAreaEffect_x2
+BaseModel FX_helicopter_dust
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 2
-	UndertextureSizeY = 2
-	//DisplayNameScenEdit = tx_MarkerAreaEffect_x2
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_helicopter_dust.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerAreaEffect_x2
-{	
-parent = MarkerAreaEffect_x1
-}
-
-UnitType MarkerAreaEffect_x3
+BaseModel FX_watersplash_1
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 3
-	UndertextureSizeY = 3
-	//DisplayNameScenEdit = tx_MarkerAreaEffect_x3
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_watersplash_1.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerAreaEffect_x3
-{	
-parent = MarkerAreaEffect_x1
-}
-
-UnitType MarkerAreaEffect_x4
+BaseModel FX_explosion_bomb_dark01
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 4
-	UndertextureSizeY = 4
-	//DisplayNameScenEdit = tx_MarkerAreaEffect_x4
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_explosion_bomb_dark01.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerAreaEffect_x4
-{	
-parent = MarkerAreaEffect_x1
-}
-
-UnitType MarkerAreaEffect_x5
+BaseModel FX_light1
 {
-	parent = FreePlaceableAmbient
-	properties {
-	UndertextureSizeX = 5
-	UndertextureSizeY = 5
-	//DisplayNameScenEdit = tx_MarkerAreaEffect_x5
-	}
-	abilities = [
-	]
+	ModelFileName 	= fx_light01.nif
+	TagPoint	 = ROOT
 }
 
-UnitModel MarkerAreaEffect_x5
-{	
-parent = MarkerAreaEffect_x1
+BaseModel FX_waterfall
+{
+	ModelFileName 	= fx_waterfall.nif
+	TagPoint	 = ROOT
+}
+
+BaseModel FX_river
+{
+	ModelFileName 	= fx_river.nif
+	TagPoint	 = ROOT
 }

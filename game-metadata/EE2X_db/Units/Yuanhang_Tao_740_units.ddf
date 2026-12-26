@@ -841,23 +841,10 @@ UnitType ChinaWZ10
 		verboseTooltip = vtt_unit_ChinaWZ10
 	}
 	sounds = {
-		sndSelection = ["v_helicopter_select_chn" 
-				"v_helicopter_select_chn01"
-				"v_helicopter_select_chn02"
-				"v_helicopter_select_chn03"
-		]
-		sndCmdMove = ["v_helicopter_move_chn01" 
-	      		      "v_helicopter_move_chn02"
-			      "v_helicopter_move_chn03"
-			      "v_helicopter_move_chn04"
-			      "v_helicopter_move_chn05"
-		]
-		sndCmdAttack = ["v_helicopter_attack_chn01"
-				"v_helicopter_attack_chn02"
-				"v_helicopter_attack_chn03"
-				"v_helicopter_attack_chn04"
-		]
-		sndDeath =  ["v_helicopter_death_chn"]
+		sndSelection = ["v_helicopter_select_all" "v_helicopter_select_all01"]
+		sndCmdMove = ["v_helicopter_move_all01" "v_helicopter_move_all02"]
+		sndCmdAttack = ["v_helicopter_attack_all01" "v_helicopter_attack_all02"]
+		sndDeath = ["v_helicopter_death_all"]
 	}
 	abilities = [
 		AircraftMove {speed = 4.4; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
@@ -974,23 +961,10 @@ UnitType WZ19
 		verboseTooltip = vtt_unit_WZ19
 	}
 	sounds = {
-		sndSelection = ["v_helicopter_select_chn" 
-				"v_helicopter_select_chn01"
-				"v_helicopter_select_chn02"
-				"v_helicopter_select_chn03"
-		]
-		sndCmdMove = ["v_helicopter_move_chn01" 
-	      		      "v_helicopter_move_chn02"
-			      "v_helicopter_move_chn03"
-			      "v_helicopter_move_chn04"
-			      "v_helicopter_move_chn05"
-		]
-		sndCmdAttack = ["v_helicopter_attack_chn01"
-				"v_helicopter_attack_chn02"
-				"v_helicopter_attack_chn03"
-				"v_helicopter_attack_chn04"
-		]
-		sndDeath =  ["v_helicopter_death_chn"]
+		sndSelection = ["v_helicopter_select_all" "v_helicopter_select_all01"]
+		sndCmdMove = ["v_helicopter_move_all01" "v_helicopter_move_all02"]
+		sndCmdAttack = ["v_helicopter_attack_all01" "v_helicopter_attack_all02"]
+		sndDeath = ["v_helicopter_death_all"]
 	}
 	abilities = [
 		AircraftMove {speed = 4; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }

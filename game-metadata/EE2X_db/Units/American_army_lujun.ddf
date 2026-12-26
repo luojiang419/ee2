@@ -16,19 +16,10 @@ UnitType Stryker
 		HitPoints = 2000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_lightarmor_select_usa" "v_lightarmor_select_usa01"]
+		sndCmdMove = ["v_lightarmor_move_usa01" "v_lightarmor_move_usa02"]
+		sndCmdAttack = ["v_lightarmor_attack_usa01"]
+		sndDeath = ["v_cmon_unit_death_usa"]
 	}
 	abilities = [
 		Attack { damage = 30; range = 15; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
@@ -186,23 +177,10 @@ UnitType Am_M1A1
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_tank_select_chn01" 
-				"v_tank_select_chn02"
-				"v_tank_select_chn03"
-				"v_tank_select_chn04"
-		]
-		sndCmdMove = ["v_tank_move_chn01" 
-	      		      "v_tank_move_chn02"
-			      "v_tank_move_chn03"
-			      "v_tank_move_chn04"
-		]
-		sndCmdAttack = ["v_tank_attack_chn01"
-				"v_tank_attack_chn02"
-				"v_tank_attack_chn03"
-				"v_tank_attack_chn04"
-				"v_tank_attack_chn05"
-		]
-		sndDeath =  ["v_tank_death_chn01"]
+		sndSelection = ["v_tank_select_usa01" "v_tank_select_usa02"]
+		sndCmdMove = ["v_tank_move_usa01" "v_tank_move_usa02"]
+		sndCmdAttack = ["v_tank_attack_usa01" "v_tank_attack_usa02" "v_tank_attack_usa03"]
+		sndDeath = ["v_tank_death_usa01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = fkjqAmmo; turretControllerName = TankTurret;areaDamageRadius = 2; }
@@ -390,13 +368,10 @@ UnitType American_M1A2
 		HitPoints = 5300
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
+		sndSelection = ["v_tank_select_usa01" "v_tank_select_usa02"]
+		sndCmdMove = ["v_tank_move_usa01" "v_tank_move_usa02"]
+		sndCmdAttack = ["v_tank_attack_usa01" "v_tank_attack_usa02" "v_tank_attack_usa03"]
+		sndDeath = ["v_tank_death_usa01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2; }
@@ -586,6 +561,10 @@ UnitType M109A6
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+		sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+		sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+		sndDeath = ["v_cmon_unit_death_usa"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -847,13 +826,10 @@ UnitType PAC3
 		popCount = 3
 	}
 	sounds = {
-				sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
+		sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+		sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+		sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+		sndDeath = ["v_cmon_unit_death_usa"]
 	}
 	abilities = [
 			Attack { range = 25; reloadTime = 2.0; applyDamageTime = 0.1; damage = 1000;packTime = 1.0;unpackTime = 1.0; missileName = "THAAD_daodan"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; areaDamageRadius = 2;  throwUnits = true }
@@ -1069,6 +1045,10 @@ UnitType StrykerATGM
 		HitPoints = 3700
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+		sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+		sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+		sndDeath = ["v_cmon_unit_death_usa"]
 	}
 	abilities = [
 		Attack { damage = 420; range = 16; reloadTime = 3; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =1.0; turretControllerName = Coast13Turret; throwUnits = true} 

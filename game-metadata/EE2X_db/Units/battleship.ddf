@@ -228,9 +228,12 @@ UnitModel Battleship_11
 		{ 	StateName= Attack1		
 				TextKeys = [ 
 					     { Name = PLAY_SOUND Data = fx_battle_boatgun_01 KeyTime = 0.5  }
-				] 
-	    }		
+					     
+	] 
+	}
+			
 	]
+
 	ChildNames 	= [FX_Smoke_Chimney_Large  FX_Smoke_Chimney_Large2 FX_ExaustSmoke1 ExplSelectorBattleship11 Muzzle_Battleship TheBoatWake7 Battleship_FlyingParts ]
 	DamageDecalsSetName = BuildingDamageDecals
 	UIRenderingParams {

@@ -290,6 +290,7 @@ UnitModel LightArtillery2Hero_15
 	ChildNames 	= [ TheHeroArmyFlag ]
 }
 
+
 UnitModel LightArtillery1Hero_14
 {
 	Parent		= LightArtillery1_14

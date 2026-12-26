@@ -957,4 +957,3 @@ UnitModel LightInfantry_15v
 	Parent		= LightInfantry_15
     DefaultModel 	= LLI15_bombletmortar_v.nif
 }
-

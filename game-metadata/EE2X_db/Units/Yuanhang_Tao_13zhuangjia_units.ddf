@@ -13,19 +13,10 @@ UnitType Type87
 		HitPoints = 2000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_lightarmor_select_jpn" "v_lightarmor_select_jpn01"]
+		sndCmdMove = ["v_lightarmor_move_jpn01" "v_lightarmor_move_jpn02"]
+		sndCmdAttack = ["v_lightarmor_attack_jpn01"]
+		sndDeath = ["v_cmon_unit_death_jpn"]
 	}
 	abilities = [
 		Attack { damage = 30; range = 15; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
@@ -103,7 +94,7 @@ UnitModel Type87_12
 }
 UnitModel Type87_13
 {
-	DefaultModel 	= AML60_deser.NIF
+	DefaultModel 	= LightMounted13_fe.NIF
 	DefaultState 	= Idle
 	ForceScale      = 0.16
 	States = [
@@ -179,19 +170,10 @@ UnitType type90
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_jpn01" "v_tank_select_jpn02"]
+		sndCmdMove = ["v_tank_move_jpn01" "v_tank_move_jpn02"]
+		sndCmdAttack = ["v_tank_attack_jpn01" "v_tank_attack_jpn02" "v_tank_attack_jpn03"]
+		sndDeath = ["v_tank_death_jpn01"]
 	}
 	abilities = [
 		Attack { range = 16; reloadTime = 3.5; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2 }
@@ -293,8 +275,9 @@ UnitModel type90_13
 UnitModel type90_14
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= type90.NIF
-	ForceScale      = 0.11
+	//DefaultModel 	= type90.NIF
+	DefaultModel 	= Type90MBT.NIF
+	ForceScale      = 0.125
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -339,15 +322,10 @@ UnitType Type10MBT
 		HitPoints = 5200
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_jpn01" "v_tank_select_jpn02"]
+		sndCmdMove = ["v_tank_move_jpn01" "v_tank_move_jpn02"]
+		sndCmdAttack = ["v_tank_attack_jpn01" "v_tank_attack_jpn02" "v_tank_attack_jpn03"]
+		sndDeath = ["v_tank_death_jpn01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
@@ -415,8 +393,8 @@ UnitModel Type10MBT_12
 UnitModel Type10MBT_13
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= Type74.NIF
-	ForceScale      = 0.1
+	DefaultModel 	= JapanType74.NIF
+	ForceScale      = 0.11
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -451,7 +429,7 @@ UnitModel Type10MBT_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= Type10MBT.NIF
-	ForceScale      = 0.12
+	ForceScale      = 0.125
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -526,6 +504,10 @@ UnitType EBRC
 		verboseTooltip = vtt_unit_Panhard
 	}
 	sounds = {
+		sndSelection = ["v_lightarmor_select_fra" "v_lightarmor_select_fra01"]
+		sndCmdMove = ["v_lightarmor_move_fra01" "v_lightarmor_move_fra02"]
+		sndCmdAttack = ["v_lightarmor_attack_fra01"]
+		sndDeath = ["v_cmon_unit_death_fra"]
 	}
 	abilities = [
 		Attack { range = 12.0; reloadTime = 0.1; applyDamageTime = 1.0; damage = 20 }
@@ -658,17 +640,10 @@ verboseTooltip = vtt_unit_Leclerc
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
+		sndSelection = ["v_tank_select_fra01" "v_tank_select_fra02"]
+		sndCmdMove = ["v_tank_move_fra01" "v_tank_move_fra02"]
+		sndCmdAttack = ["v_tank_attack_fra01" "v_tank_attack_fra02" "v_tank_attack_fra03"]
+		sndDeath = ["v_tank_death_fra01"]
 	}
 	abilities = [
 	Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2 }
@@ -770,7 +745,8 @@ UnitModel Leclerc_13
 UnitModel Leclerc_14
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= Leclerc.NIF
+	//DefaultModel 	= Leclerc.NIF
+	DefaultModel 	= LeclercTank.NIF
 	ForceScale      = 0.1
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
@@ -851,15 +827,10 @@ UnitType AMX56
 		HitPoints = 5200
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_fra01" "v_tank_select_fra02"]
+		sndCmdMove = ["v_tank_move_fra01" "v_tank_move_fra02"]
+		sndCmdAttack = ["v_tank_attack_fra01" "v_tank_attack_fra02" "v_tank_attack_fra03"]
+		sndDeath = ["v_tank_death_fra01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
@@ -1044,19 +1015,10 @@ UnitType Rosomak
 		HitPoints = 2000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_lightarmor_select_eng" "v_lightarmor_select_eng01"]
+		sndCmdMove = ["v_lightarmor_move_eng01" "v_lightarmor_move_eng02"]
+		sndCmdAttack = ["v_lightarmor_attack_eng01"]
+		sndDeath = ["v_cmon_unit_death_eng"]
 	}
 	abilities = [
 		Attack { range = 15.0; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.1; damage = 30; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
@@ -1186,15 +1148,10 @@ UnitType Challenger2
 		HitPoints = 5200
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_eng01" "v_tank_select_eng02"]
+		sndCmdMove = ["v_tank_move_eng01" "v_tank_move_eng02"]
+		sndCmdAttack = ["v_tank_attack_eng01" "v_tank_attack_eng02" "v_tank_attack_eng03"]
+		sndDeath = ["v_tank_death_eng01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 1.5; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
@@ -1262,7 +1219,8 @@ UnitModel Challenger2_12
 UnitModel Challenger2_13
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= ChieftainMK5.NIF
+	//DefaultModel 	= ChieftainMK5.NIF
+	DefaultModel 	= ChieftainMK10.NIF
 	ForceScale      = 0.1
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
@@ -1298,7 +1256,7 @@ UnitModel Challenger2_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= Challenger2.NIF
-	ForceScale = 0.16
+	ForceScale      = 0.105
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -1382,13 +1340,10 @@ UnitType Challenger1
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
+		sndSelection = ["v_tank_select_eng01" "v_tank_select_eng02"]
+		sndCmdMove = ["v_tank_move_eng01" "v_tank_move_eng02"]
+		sndCmdAttack = ["v_tank_attack_eng01" "v_tank_attack_eng02" "v_tank_attack_eng03"]
+		sndDeath = ["v_tank_death_eng01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2; }
@@ -1671,13 +1626,10 @@ UnitType American_M1A1
 		HitPoints = 4800
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
+		sndSelection = ["v_tank_select_usa01" "v_tank_select_usa02"]
+		sndCmdMove = ["v_tank_move_usa01" "v_tank_move_usa02"]
+		sndCmdAttack = ["v_tank_attack_usa01" "v_tank_attack_usa02" "v_tank_attack_usa03"]
+		sndDeath = ["v_tank_death_usa01"]
 	}
 	abilities = [
       Attack { range = 15; reloadTime = 3; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2; throwUnits = true }
@@ -2086,19 +2038,10 @@ verboseTooltip = vtt_unit_K1K1
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_kor01" "v_tank_select_kor02"]
+		sndCmdMove = ["v_tank_move_kor01" "v_tank_move_kor02"]
+		sndCmdAttack = ["v_tank_attack_kor01" "v_tank_attack_kor02" "v_tank_attack_kor03"]
+		sndDeath = ["v_tank_death_kor01"]
 	}
 	abilities = [
 		Attack { range = 16; reloadTime = 3.5; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius =2 }
@@ -2202,23 +2145,28 @@ UnitModel K1K1_13
 UnitModel K1K1_14
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= K1K1.NIF
-	ForceScale      = 0.115
+	//DefaultModel 	= K1K1.NIF
+	DefaultModel 	= XK1.NIF
+	ForceScale      = 0.11
 	States = [
-			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
 
-			{ StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF		
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
 				TextKeys = [
 					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
 					   ] 
 				}
-			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
 				TextKeys = [ 
-					     { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
 					   ] 
 				}
 
-			{ StateName= Death AnimName = lhm13_MainBattleTank_death.KF	}
+			{ StateName= Death }//AnimName = lhm13_MainBattleTank_death.KF	}
 		]
 	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
 					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted ]
@@ -2275,15 +2223,10 @@ UnitType XK2
 		HitPoints = 5300
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_kor01" "v_tank_select_kor02"]
+		sndCmdMove = ["v_tank_move_kor01" "v_tank_move_kor02"]
+		sndCmdAttack = ["v_tank_attack_kor01" "v_tank_attack_kor02" "v_tank_attack_kor03"]
+		sndDeath = ["v_tank_death_kor01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2; }
@@ -2459,15 +2402,10 @@ UnitType Boxer
 		HitPoints = 3000
 	}
 	sounds = {
-		sndSelection = ["Ger_Troops_Sel_1" 
-				"Ger_Troops_Sel_2"
-		]
-		sndCmdMove = ["Ger_Troops_mov_1" 
-		]
-		sndCmdAttack = ["Ger_Troops_Att_1"
-						"Ger_Troops_Att_2"
-		]
-		sndDeath =  []
+		sndSelection = ["v_lightarmor_select_ger" "v_lightarmor_select_ger01"]
+		sndCmdMove = ["v_lightarmor_move_ger01" "v_lightarmor_move_ger02"]
+		sndCmdAttack = ["v_lightarmor_attack_ger01"]
+		sndDeath = ["v_cmon_unit_death_ger"]
 	}
 	abilities = [
 		Attack {  damage = 37; range = 20; reloadTime = 0.2; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret;  }
@@ -2550,15 +2488,10 @@ UnitType GermanLeopard2A5
 		HitPoints = 7200
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_ger01" "v_tank_select_ger02"]
+		sndCmdMove = ["v_tank_move_ger01" "v_tank_move_ger02"]
+		sndCmdAttack = ["v_tank_attack_ger01" "v_tank_attack_ger02" "v_tank_attack_ger03"]
+		sndDeath = ["v_tank_death_ger01"]
 	}
 	abilities = [
       Attack {  range = 21; reloadTime = 1.5; applyDamageTime = 0.5; damage = 415; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2;}
@@ -2661,8 +2594,9 @@ UnitModel GermanLeopard2A5_13
 UnitModel GermanLeopard2A5_14
 {
 	parent 		= BaseHeavyMountedArmored
-	DefaultModel 	= GLeopard2A5.NIF
-	ForceScale      = 0.10
+	//DefaultModel 	= GLeopard2A5.NIF
+	DefaultModel 	= Leopard2A4M.NIF
+	ForceScale      = 0.11
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -2745,15 +2679,10 @@ UnitType Leopard2A6
 		HitPoints = 15900
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_ger01" "v_tank_select_ger02"]
+		sndCmdMove = ["v_tank_move_ger01" "v_tank_move_ger02"]
+		sndCmdAttack = ["v_tank_attack_ger01" "v_tank_attack_ger02" "v_tank_attack_ger03"]
+		sndDeath = ["v_tank_death_ger01"]
 	}
 	abilities = [
       Attack {  range = 19; reloadTime = 2.0; applyDamageTime = 0.5; damage = 1200; missileName = TankShell; turretControllerName = TankTurret; }
@@ -2857,7 +2786,7 @@ UnitModel Leopard2A6_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= Leopard2A6.NIF
-	ForceScale      = 0.2
+	ForceScale      = 0.105
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -2937,6 +2866,10 @@ UnitType MarderATGM
 		HitPoints = 1500
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_ger" "v_artillery_select_ger01"]
+		sndCmdMove = ["v_artillery_move_ger01" "v_artillery_move_ger02"]
+		sndCmdAttack = ["v_artillery_attack_ger01" "v_artillery_attack_ger02"]
+		sndDeath = ["v_cmon_unit_death_ger"]
 	}
 	abilities = [
 		Attack {  damage = 430; range = 20; reloadTime = 3.0; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =1.0; turretControllerName = Coast13Turret; throwUnits = true} 
@@ -3038,6 +2971,10 @@ UnitType AVH6636
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_lightarmor_select_rom" "v_lightarmor_select_rom01"]
+		sndCmdMove = ["v_lightarmor_move_rom01" "v_lightarmor_move_rom02"]
+		sndCmdAttack = ["v_lightarmor_attack_rom01"]
+		sndDeath = ["v_cmon_unit_death_rom"]
 	}
 	abilities = [
 		Attack { damage = 30; range = 15; reloadTime = 0.2; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret;  }
@@ -3167,17 +3104,10 @@ UnitType Ariete
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
+		sndSelection = ["v_tank_select_rom01" "v_tank_select_rom02"]
+		sndCmdMove = ["v_tank_move_rom01" "v_tank_move_rom02"]
+		sndCmdAttack = ["v_tank_attack_rom01" "v_tank_attack_rom02" "v_tank_attack_rom03"]
+		sndDeath = ["v_tank_death_rom01"]
 	}
 	abilities = [
 		Attack { range = 16; reloadTime = 3.5; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2 }
@@ -3323,17 +3253,10 @@ UnitType C1
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
+		sndSelection = ["v_tank_select_rom01" "v_tank_select_rom02"]
+		sndCmdMove = ["v_tank_move_rom01" "v_tank_move_rom02"]
+		sndCmdAttack = ["v_tank_attack_rom01" "v_tank_attack_rom02" "v_tank_attack_rom03"]
+		sndDeath = ["v_tank_death_rom01"]
 	}
 	abilities = [
 		Attack { range = 16; reloadTime = 3.5; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2 }
@@ -3508,14 +3431,10 @@ parent = HeavyMounted
 		HitPoints = 5100
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-
+		sndSelection = ["v_tank_select_inc01" "v_tank_select_inc02"]
+		sndCmdMove = ["v_tank_move_inc01" "v_tank_move_inc02"]
+		sndCmdAttack = ["v_tank_attack_inc01" "v_tank_attack_inc02" "v_tank_attack_inc03"]
+		sndDeath = ["v_tank_death_inc01"]
 	}
 	abilities = [
       Attack { range = 15; reloadTime = 3.0; applyDamageTime = 0.5; damage = 430; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius =2 }
@@ -3726,6 +3645,10 @@ UnitType As90
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_eng" "v_artillery_select_eng01"]
+		sndCmdMove = ["v_artillery_move_eng01" "v_artillery_move_eng02"]
+		sndCmdAttack = ["v_artillery_attack_eng01" "v_artillery_attack_eng02"]
+		sndDeath = ["v_cmon_unit_death_eng"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 25; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -3911,6 +3834,10 @@ UnitType AUF1
 		HitPoints = 5000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_fra" "v_artillery_select_fra01"]
+		sndCmdMove = ["v_artillery_move_fra01" "v_artillery_move_fra02"]
+		sndCmdAttack = ["v_artillery_attack_fra01" "v_artillery_attack_fra02"]
+		sndDeath = ["v_cmon_unit_death_fra"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 22; angularRange = 360; reloadTime = 4.0; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -4095,6 +4022,10 @@ UnitType Pzh2000
 		HitPoints = 1050
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_ger" "v_artillery_select_ger01"]
+		sndCmdMove = ["v_artillery_move_ger01" "v_artillery_move_ger02"]
+		sndCmdAttack = ["v_artillery_attack_ger01" "v_artillery_attack_ger02"]
+		sndDeath = ["v_cmon_unit_death_ger"]
 	}
 	abilities = [
 	     Attack {  damage = 1500; range = 40; angularRange = 360; reloadTime = 3.0; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -4241,7 +4172,7 @@ UnitModel Pzh2000_14
 {
 	Parent		= BaseArtillery
 	ScaleType 	= kScaleVehicle
-	ForceScale      = 0.26
+	ForceScale      = 0.13
       DefaultModel 	= Pzh2000.nif
 	DefaultState 	= Idle
 	States 		= [
@@ -4335,6 +4266,10 @@ UnitType Paermaliya155mm
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_rom" "v_artillery_select_rom01"]
+		sndCmdMove = ["v_artillery_move_rom01" "v_artillery_move_rom02"]
+		sndCmdAttack = ["v_artillery_attack_rom01" "v_artillery_attack_rom02"]
+		sndDeath = ["v_cmon_unit_death_rom"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -4421,7 +4356,7 @@ UnitModel Paermaliya155mm_14
 {
 	Parent		= BaseArtillery
 	ScaleType 	= kScaleVehicle
-	ForceScale      = 0.13
+	ForceScale      = 0.14
       DefaultModel 	= Paermaliya155mm.nif
 	DefaultState 	= Idle
 	States 		= [
@@ -4477,6 +4412,10 @@ UnitType K9
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_kor" "v_artillery_select_kor01"]
+		sndCmdMove = ["v_artillery_move_kor01" "v_artillery_move_kor02"]
+		sndCmdAttack = ["v_artillery_attack_kor01" "v_artillery_attack_kor02"]
+		sndDeath = ["v_cmon_unit_death_kor"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -4625,6 +4564,10 @@ UnitType Type75_155m
 		HitPoints = 2000
 	}
 	sounds = {
+		sndSelection = ["v_artillery_select_jpn" "v_artillery_select_jpn01"]
+		sndCmdMove = ["v_artillery_move_jpn01" "v_artillery_move_jpn02"]
+		sndCmdAttack = ["v_artillery_attack_jpn01" "v_artillery_attack_jpn02"]
+		sndDeath = ["v_cmon_unit_death_jpn"]
 	}
 	abilities = [
 	     Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
@@ -4717,7 +4660,7 @@ UnitModel Type75_155m_14
 {
 	Parent		= BaseArtillery
 	ScaleType 	= kScaleVehicle
-	ForceScale      = 0.13
+	ForceScale      = 0.14
     DefaultModel 	= Type75_155m.nif
 	DefaultState 	= Idle
 	States 		= [
@@ -5034,15 +4977,10 @@ UnitType PT91
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_gre01" "v_tank_select_gre02"]
+		sndCmdMove = ["v_tank_move_gre01" "v_tank_move_gre02"]
+		sndCmdAttack = ["v_tank_attack_gre01" "v_tank_attack_gre02" "v_tank_attack_gre03"]
+		sndDeath = ["v_tank_death_gre01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret; areaDamageRadius = 2;throwUnits = true }
@@ -5092,7 +5030,7 @@ UnitModel PT91_13
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= M48A1_greek.NIF
-	ForceScale      = 0.09
+	ForceScale      = 0.1
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -5177,19 +5115,10 @@ UnitType GrekLeopard2A5
 		HitPoints = 5000
 	}
 	sounds = {
-		sndSelection = ["v_heavyartillery_12_spe01" 
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01"
-"v_LightMounted1_11_spe01"]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_11_com01"
-"v_HeavyMounted1_11_com02"
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01"
-"v_LightMounted1_11_com01"]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_gre01" "v_tank_select_gre02"]
+		sndCmdMove = ["v_tank_move_gre01" "v_tank_move_gre02"]
+		sndCmdAttack = ["v_tank_attack_gre01" "v_tank_attack_gre02" "v_tank_attack_gre03"]
+		sndDeath = ["v_tank_death_gre01"]
 	}
 	abilities = [
 	Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 400; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2}
@@ -5239,7 +5168,7 @@ UnitModel GrekLeopard2A5_13
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= Leopard1A3Greece.NIF
-	ForceScale      = 0.08
+	ForceScale      = 0.085
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -5347,15 +5276,10 @@ UnitType Leopard2A4
 		HitPoints = 5200
 	}
 	sounds = {
-		sndSelection = [
-"v_HeavyMounted1_11_spe01"
-"v_HeavyMounted1_13_spe01"
-"v_lightartillery1_13_sel01" ]
-sndCmdMove = ["v_heavyartillery_12_com01" 
-"v_HeavyMounted1_12_spe01"
-"v_HeavyMounted1_12_com01" ]
-//		sndCmdAttack = [""]
-//		sndDeath =  [""]
+		sndSelection = ["v_tank_select_wes01" "v_tank_select_wes02"]
+		sndCmdMove = ["v_tank_move_wes01" "v_tank_move_wes02"]
+		sndCmdAttack = ["v_tank_attack_wes01" "v_tank_attack_wes02" "v_tank_attack_wes03"]
+		sndDeath = ["v_tank_death_wes01"]
 	}
 	abilities = [
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
@@ -5477,4 +5401,421 @@ UnitModel Leopard2A4_15
 		scale = 1.92
 		angle = 37.89
 	}
+}
+
+
+UnitModel T90S_11
+{
+	Parent		= HeavyMounted1_11
+	DefaultModel 	= Leviathan.nif
+    ForceScale      = 0.15
+	States = [
+			{ StateName= Idle AnimName = civ12_jagdpanther_german_idle.kf }
+
+			{ StateName= Walk AnimName = civ12_jagdpanther_german_walk.kf
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 KeyTime = 0} ] 
+				}
+
+			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death 	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke ExplSelectorTank01 MainBattleTank_FlyingParts Muzzle_FiringShell ]
+}
+
+UnitModel T90S_12
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= M4India.NIF
+	ForceScale      = 0.09
+	States = [
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
+					   ] 
+				}
+			{ StateName= Death }
+		]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitModel T90S_13
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= T55AIndia.NIF
+	ForceScale      = 0.1
+	States = [
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
+
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death }//AnimName = lhm13_MainBattleTank_death.KF	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitModel T90S_14
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= T90S.nif
+	ForceScale      = 0.117
+	States = [
+			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+
+			{ StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+
+			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death AnimName = lhm13_MainBattleTank_death.KF	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitModel T90S_15
+{
+	Parent		= BaseHeavyMountedArmored
+	DefaultModel 	= Goliath.NIF
+	ForceScale      = 0.1
+	ChildNames 	= [ FX_ExaustSmoke2 FX_ExaustSmoke3 Muzzle_FiringShell Muzzle_FiringShell1 
+					ExplSelectorTank01 MyrmidonTank_FlyingParts MyrmidonTankShadow TankTracks Beam_HercTank Beam_Tracer01]
+	States = [
+			{ StateName="Attack1" 	
+				TextKeys = [ { Name = PLAY_SOUND Data = fx_battle_Laser_01 KeyTime = 0.5 } ] 
+				}
+			
+			{ StateName= Idle AnimName = lhm15_myrmidontank_idle.KF	 }
+			{ StateName= Walk AnimName = lhm15_myrmidontank_walk.KF	
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02}
+					   ]
+				 }
+			
+			{ StateName= Death AnimName = lhm15_myrmidontank_death.KF	}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.49
+		zOffset = -0.17
+		scale = 1.53
+		angle = 33.16
+	}
+}
+
+UnitModel IncaArjun_11
+{
+	Parent		= HeavyMounted1_11
+	DefaultModel 	= FT17_gunk.nif
+    ForceScale      = 0.135
+	States = [
+			{ StateName= Idle AnimName = civ12_jagdpanther_german_idle.kf }
+
+			{ StateName= Walk AnimName = civ12_jagdpanther_german_walk.kf
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 KeyTime = 0} ] 
+				}
+
+			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_grenade_pistoleer_fire KeyTime = 0 }
+					   ] 
+				}
+
+			{ StateName= Death 	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke ExplSelectorTank01 MainBattleTank_FlyingParts Muzzle_FiringShell ]
+}
+
+UnitModel IncaArjun_12
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= E_Valentine.nif
+	ForceScale      = 0.11
+	States = [
+			{ StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+
+			{ StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+
+			{ StateName= Attack1	//@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death AnimName = lhm13_MainBattleTank_death.KF	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitModel IncaArjun_13
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= CenturionMk3India.NIF
+	ForceScale      = 0.1
+	DefaultState 		= Idle
+	States = [
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
+
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death }
+		]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitModel IncaArjun_14
+{
+	parent 		= BaseHeavyMountedArmored
+	DefaultModel 	= Arjun.NIF
+	ForceScale      = 0.1
+	States = [
+			{ StateName= Idle AnimName = T99_A2_idle.KF 
+			TextKeys = [ 
+					     { Name = STOP_SOUND Data = fx_battle_tankfire_02 KeyTime = 0 }
+					   ]
+			}
+
+			{ StateName= Walk AnimName = T99_A2_walk.KF		
+				TextKeys = [
+					     { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+					   ] 
+				}
+			{ StateName= Attack1	AnimName = T99_A2_attack.KF	
+				TextKeys = [ 
+					     { Name = PLAY_SOUND Data = fx_battle_tankfire_02 KeyTime = 0.2 }
+					   ] 
+				}
+
+			{ StateName= Death }//AnimName = lhm13_MainBattleTank_death.KF	}
+		]
+	ChildNames 	= [ FX_ExaustSmoke1 ExplSelectorTank01 MainBattleTank_FlyingParts 
+					Muzzle_FiringShell MainBattleTankShadow TankTracks Muzzle_T99a2somk Muzzle_Phl032 DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.85
+		zOffset = -0.05
+		scale = 1.92
+		angle = 37.89
+	}
+}
+
+UnitType UAVSystem
+{
+	parent = Artillery	
+	properties {
+		rps = LightArtillery
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        DisplayName = tx_utn_UAVSystem_name		
+		VerboseTooltip = vtt_unit_UAVSystem
+		HitPoints = 1500
+		RallyPlacementFlags = ( Terrain | Water | Mountain | AnyBuilding | AnyMobile | Allied | Neutral | Hostile )
+	}
+	sounds = {
+		
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [ 
+				 SuperVision,ship_Awacs
+			]
+		}
+	//Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+       Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 80 }
+		VehicleMove {speed = 1.8; angSpeed = 50; followTerrainSlope = 1}
+		Produce {}
+		GarrisonAircraft {
+			numOfSlots = 8;
+			healPoints = 40;		// Each unit type garrison heals this many points per second
+			garrisonType = AirportOrAircraftCarrier;
+			GarrisonFlagModelName = "GarrisonShip"
+		}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	icon = icon_unit_UAVSystem
+}
+
+UnitModel UAVSystem
+{
+	parent		= BaseArtillery
+    DefaultModel 	= UAVSystem.nif
+	DefaultState 	= Idle
+    ScaleType 	= kScaleVehicle
+    ForceScale = 0.22
+      States = [
+			{ StateName = Idle	AnimName = rada_Idle.kf   //LLM15_Disruptor_idle.KF
+				 }
+			    {   StateName = UnpackedIdle  AnimName = rada_upackIdle.kf  //LLM15_Disruptor_idle.KF
+				}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				}	
+			{ StateName= Attack1	AnimName = rada_upackIdle.kf   //LLM15_Disruptor_unpack.KF   	
+				
+				}
+            {	StateName = Pack	AnimName = rada_pack.kf   //LLM15_Disruptor_pack.KF     
+				}
+				
+			{	StateName = unPack	AnimName = rada_upack.kf   //LLM15_Disruptor_pack.KF     
+				}	
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf 
+				}
+		]
+UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+
+	ChildNames 		= [ TheAirmissionFlag_Mobile TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted ExplSelectorTank01	TradeCart11_FlyingParts LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+}
+
+UnitType SuicideDrone
+{
+	parent = Bomber
+	properties {
+		DisplayName = tx_utn_SuicideDrone_name
+		VerboseTooltip = vtt_unit_SuicideDrone
+		HitPoints = 500
+		rps = Bomber
+		SizeX = 0.2
+		SizeY = 0.2
+		mass = 0
+		popCount = 1	
+		stance = Aggressive
+		
+	}
+	abilities = [
+		AircraftMove {speed = 5; angSpeed = 48; CruisingHeight = 6.0; ElevChangeRate = 0.5}
+		Attack { damage = 1500; range = 20; reloadTime = 0.01; angularRange = 150; applyDamageTime = 0; attackOnTheMove = 1;ordnance = 1; missileName = "Suicideattack1"; areaDamageRadius = 4.0; areaDamageFriendlyRatio = 1.0;throwUnits = true}
+		LOS { range = 25 }
+		AreaEffect {
+			effects = [ 
+				 badeffectforUAV
+			]
+		}
+	]
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+	attributes = [ NotSelectable ]
+	icon = icon_unit_SuicideDrone
+}
+
+UnitModel SuicideDrone
+{
+	Parent		= BaseAircraft
+	DefaultModel 	= SuicideDrone.nif
+	ChildNames 	= [ ExplSelectorSuicideDrone GlowAirUnit HemisphereLighting_Unit DynamicLighting_Unit  ] //zeroShadow 
+	States 		= [
+		{	StateName = Idle	AnimName = civ12_zero_japan_idle.kf
+				TextKeys = [{ Name = STOP_SOUND Data = fx_move_plane_01 KeyTime = 0}]}
+		{ 	StateName = Walk	AnimName = civ12_zero_japan_walk.kf
+				TextKeys = [{ Name = START_SOUND Data = fx_move_plane_01 KeyTime = 0}]}
+		{ 	StateName = Attack1	AnimName = civ12_zero_japan_attack.kf
+				TextKeys = [{ Name = HIDE_VISUAL Data = MainModel}{ Name = PLAY_SOUND Data = fx_air_down KeyTime = 0}
+               				    ]}
+		{ 	StateName = Takeoff     AnimName = civ12_zero_japan_takeoff.kf
+               			TextKeys =    [{ Name = PLAY_SOUND Data = fx_move_plane_takeoff_01 KeyTime = 0}]}
+		{ 	StateName = Death	AnimName = civ12_zero_japan_death.kf
+			TextKeys = [ 
+					{ Name = STOP_SOUND Data = fx_move_plane_04 KeyTime = 0}
+					]}
+			]
 }
