@@ -88,22 +88,78 @@ def main():
     verify(work, paths, manifest, yh)
 
 
+def upgrade_combat(db, remote):
+    """UP1.7 按枚举顺序读取 45 类。只从远航补充新增的十行十列。"""
+    key = "ee2x_db/simulation/dbcombat.csv"
+
+    def matrix(data, size):
+        rows = [line.split(b",") for line in data.splitlines() if line.strip()]
+        assert len(rows) == size + 3 and all(len(row) == size + 1 for row in rows)
+        assert [row[0] for row in rows[3:]] == rows[2][1:]
+        return rows
+
+    path, data = db[key]
+    old = matrix(data, 35)
+    expanded = matrix(remote[key][1], 45)
+    assert expanded[2][:36] == old[2]
+    assert expanded[2][36:] == [f"UP16RPS{i}".encode() for i in range(1, 11)]
+    for i, row in enumerate(old):
+        expanded[i][:36] = row
+    result = db.copy()
+    result[key] = path, b"\n".join(b",".join(row) for row in expanded) + b"\n"
+    return result
+
+
+def check_original(pub, db, result):
+    """逐项检查发布基线，保留同名定义的全部实例。"""
+    previous = m.index(pub)
+    tree = m.ext.TREE
+    nodes = m.csv_index(pub[tree][1])
+    current = dict(m.csv_index(db[tree][1]))
+    for key, row in nodes:
+        assert current[key] == row, key
+    count = 0
+    for key, entries in previous.items():
+        if key[0] != b"upgradeabilities":
+            continue
+
+        def compare(blocks):
+            return sorted(
+                (path, [line for line in data.splitlines() if line.strip()])
+                for path, data in blocks
+            )
+
+        assert compare(entries) == compare(result[key]), key
+        count += len(entries)
+    return {
+        "原生产科技记录": len(nodes),
+        "原能力升级定义": count,
+        "原单位升级行": sum(len(m.csv_index(pub[t][1])) for t in m.ext.TABLES),
+    }
+
+
 def verify(work, paths, manifest, yh):
     dest = work / "Empire Earth II"
+    remote = m.archive(m.SOURCE / m.DB)
+    db = m.archive(m.OUT / "EE2X_db.zip")
+    upgraded = upgrade_combat(db, remote)
     for item in manifest["files"]:
+        if item["path"] == m.DB:
+            assert m.digest((m.OUT / "EE2X_db.zip").read_bytes()) == item["sha256"]
+            assert m.archive(dest / m.DB) in (db, upgraded)
+            continue
         assert m.digest((dest / item["path"]).read_bytes()) == item["sha256"], item[
             "path"
         ]
-    db = m.archive(dest / m.DB)
-    assert db == m.archive(m.OUT / "EE2X_db.zip")
     for path, data in db.values():
         assert m.normalize(
             (m.ROOT / "game-metadata" / path).read_bytes()
         ) == m.normalize(data), path
     pub = m.archive(m.WORK / "魔改版-1.0.77-原始数据库.zip")
-    result = m.index(db)
     patch = m.index(m.archive(dest / "zips_ee2x/EE2X_db_156.zip"))
-    remote = m.archive(m.SOURCE / m.DB)
+    db = upgraded
+    result = m.index(db)
+    original = check_original(pub, db, result)
     source = m.index(remote)
     missing = [
         n.decode()
@@ -177,7 +233,15 @@ def verify(work, paths, manifest, yh):
         dict(m.csv_index(pub[tree][1])),
         m.ext.visual_rows(m.archive(m.SOURCE / m.DB), m.csv_index),
     )
+    target = dest / m.DB
+    tmp = target.with_suffix(".up17.tmp")
+    tmp.write_bytes(m.pack(dict(db.values())))
+    assert m.archive(tmp) == db
+    tmp.replace(target)
     report = {
+        **original,
+        "原克制系数保留": 35 * 35,
+        "新增克制系数": 45 * 45 - 35 * 35,
         "远航源": yh,
         "补丁文件": len(paths),
         "候选包文件": len(manifest["files"]),
