@@ -35,10 +35,10 @@ POLICY = {
     "启用船厂与机场独立分组，原生产时间倍率不变": "TT_MilitaryProducers6 TT_MilitaryProducers7",
     "仅启用建筑所有者可见的命中提示，无持续伤害": "TankShell_fallout TankShellB_fallout",
     "保留原弹药作用范围，不增加范围即死": "DF41NukeFix2 Scud2NukeFix2",
-    "保留城市中心攻击，禁用远航零伤害覆盖": " ".join(
+    "保留城市中心原升级链，不新增直接攻击与弹种": " ".join(
         f"CityCenterEpoch{n}Attack" for n in [1, 4, 7, 10, 13, 15]
     ),
-    "保留魔改飞机碰撞尺寸": "Tu16Kitai14Size Tu16Kitai15Size",
+    "启用时代尺寸升级，沿用魔改飞机原尺寸": "Tu16Kitai14Size Tu16Kitai15Size",
 }
 DEFS = {
     x.lower().encode(): reason
@@ -290,10 +290,62 @@ def strategies(game, source, paths, valid):
 
 
 # 仅复用远航的分类和命中表现。已有战斗数据、费用和采集速度来自魔改版。
-NEW_ENABLED = set(
+# 沿用 E12、E13 的单位升级路径，不在全局时代集合中重复挂接。
+SIZE_ROWS = {
+    f"tu16kitaiupgradeepoch{n}".encode(): f"Tu16Kitai{n}".encode() for n in (14, 15)
+}
+SIZE_IDS = {(unit + b"Size").lower() for unit in SIZE_ROWS.values()}
+
+
+def bind_size(key, cols):
+    unit = SIZE_ROWS[key]
+    assert cols[1] == b"Tu16Kitai" and cols[3] == unit[-2:]
+    assert cols[32] == b"[ " + unit + b"Attack]"
+    cols[32] = cols[32][:-1] + b" " + unit + b"Size]"
+
+
+def size_block(original, uid):
+    (entry,) = original[b"upgradesize", b"tu16kitai13size"]
+    name = next(x + b"Size" for x in SIZE_ROWS.values() if (x + b"Size").lower() == uid)
+    return entry[1].replace(b"Tu16Kitai13Size", name, 1)
+
+
+def check_sizes(original, final, rows):
+    # 若基础机型或中间升级出现不同尺寸，停止套用此兼容规则。
+    base = active(original[b"unittype", b"tu16kitai"][0][1])
+    assert re.findall(rb"\bSize([XY])\s*=\s*([\d.]+)", base) == [
+        (b"X", b"1.0"),
+        (b"Y", b"1.0"),
+    ]
+    sizes = {
+        uid: compact(block)
+        for (kind, uid), entries in final.items()
+        if kind == b"upgradesize"
+        for _, block in entries
+        if b"unittype=tu16kitai" in compact(block).lower()
+    }
+    assert set(sizes) == SIZE_IDS | {b"tu16kitai12size", b"tu16kitai13size"}
+    for n in range(12, 16):
+        unit = f"Tu16Kitai{n}".encode()
+        name = unit + b"Size"
+        assert (
+            sizes[name.lower()]
+            == b"UpgradeSize" + name + b"{unitType=Tu16KitaiSizeX=1.0SizeY=1.0}"
+        )
+        key = f"tu16kitaiupgradeepoch{n}".encode()
+        assert rows[key].split(b",")[32] == b"[ " + unit + b"Attack " + name + b"]"
+        assert (b"upgradeabilities", (unit + b"Attack").lower()) in final
+        assert sum(row.lower().count(name.lower()) for row in rows.values()) == 1
+
+
+PREVIOUS_EFFECTS = set(
     b"citizenresource producerspower tt_militaryproducers6 tt_militaryproducers7 tankshell_fallout tankshellb_fallout".split()
 )
-ENABLED = NEW_ENABLED | {uid for uid, reason in DEFS.items() if reason == "新科技启用"}
+ENABLED = (
+    SIZE_IDS
+    | PREVIOUS_EFFECTS
+    | {uid for uid, reason in DEFS.items() if reason == "新科技启用"}
+)
 GROUPS = {
     b"TT_MilitaryProducers6": (b"Dock",),
     b"TT_MilitaryProducers7": (b"Airport",),
@@ -422,6 +474,6 @@ def check_balance(before, final):
         "建筑提示弹药": {
             k.decode(): [x.decode() for x in v] for k, v in IMPACTS.items()
         },
-        "本轮启用": sorted(x.decode() for x in NEW_ENABLED),
+        "本轮启用": sorted(x.decode() for x in SIZE_IDS),
         "保留未启用": sorted(x.decode() for x in DEFS.keys() - ENABLED),
     }

@@ -413,6 +413,12 @@ def audit(work):
         for uid, row in original.items():
             fields = row.split(b",")
             changed = current[uid].split(b",")
+            if uid in lib.ext.SIZE_ROWS:
+                epoch = fields[3]
+                assert epoch in (b"14", b"15")
+                suffix = b" Tu16Kitai" + epoch + b"Size]"
+                assert changed[32].endswith(suffix)
+                changed[32] = changed[32][: -len(suffix)] + b"]"
             assert (
                 fields[:21] + fields[24:28] + fields[32:]
                 == changed[:21] + changed[24:28] + changed[32:]

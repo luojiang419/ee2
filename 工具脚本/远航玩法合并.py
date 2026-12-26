@@ -181,6 +181,10 @@ def merge(pub, yh, patch):
             if file.startswith("upgrade_unittypes"):
                 if key in old:
                     cols = old[key].split(b",")
+                    if key in ext.SIZE_ROWS:
+                        assert k == ext.TABLES[0]
+                        ext.bind_size(key, cols)
+                        notes[k]["等值尺寸升级"] += 1
                     if cols[21:24] != fields[21:24]:
                         cols[21:24] = fields[21:24]
                         notes[k]["模型或图标"] += 1
@@ -205,11 +209,11 @@ def merge(pub, yh, patch):
                     extra[key] = ext.tech_row(key, row, old)
                     if key == b"noncombatair2":
                         # 节点原始费用为零，按魔改版已有 E12 运输机升级表补齐。
-                        base = dict(csv_index(pub[ext.TABLES[0]][1]))[
+                        transport = dict(csv_index(pub[ext.TABLES[0]][1]))[
                             b"noncombatair2upgradeepoch12"
                         ].split(b",")
                         fields = extra[key].split(b",")
-                        fields[13:23] = base[9:19]
+                        fields[13:23] = transport[9:19]
                         extra[key] = b",".join(fields)
                 elif file.startswith(
                     (
@@ -342,6 +346,8 @@ def merge(pub, yh, patch):
                 if uid == b"tt_militaryproducers7":
                     append.append(ext.OTHER_GROUP)
                     notes[k]["生产补充分组"] += 1
+                if typ == b"upgradesize" and uid in ext.SIZE_IDS:
+                    block = ext.size_block(base, uid)
                 if typ == b"dbareaeffectinfo":
                     block = ext.adapt_effect(uid, block)
                 append.append(
@@ -400,6 +406,8 @@ def verify(pub, result, notes, assets):
                 continue
             assert key == newkey and "upgrade_unittypes" in k
             a, b = row.split(b","), updated.split(b",")
+            if key in ext.SIZE_ROWS:
+                ext.bind_size(key, a)
             assert a[:21] + a[24:28] + a[32:] == b[:21] + b[24:28] + b[32:], key
     tree = dict(csv_index(result["ee2x_db/techtree/dbtechtreenode.csv"][1]))
     assert tree[b"il76"].split(b",")[3] == b"14" and not tree[b"il76"].split(b",")[24]
@@ -418,6 +426,7 @@ def verify(pub, result, notes, assets):
     for key in icons.keys() - dict(csv_index(pub[sprites][1])).keys():
         assert icons[key].split(b",")[1].decode().lower() in art, key
     path = "ee2x_db/techtree/upgrade_unittypes.csv"
+    ext.check_sizes(original, final, dict(csv_index(result[path][1])))
     old = dict(csv_index(pub[path][1]))
     for key, row in csv_index(result[path][1]):
         fields = row.lower().split(b",")
@@ -601,6 +610,7 @@ def sync_sources(result, paths):
         previous = archive(BytesIO(backup.read("上轮候选.zip")))
         baseline = (WORK / "EE2X_db.zip").read_bytes()
         if digest(baseline) in {
+            "6f7d2ab75e975ede123f8310ab1246a4a272c05f709d8ee5ea929a6f7955061c",
             "8456ec17af896241a1824131bbe87759e835fc0afb5bf71a88ef19b9c84e83aa",
             "2b0d938716d39a49a2cc86f80a5a61e29caf20f9cb8edc620dd7b34eb306036f",
             "86a93c19d9fcedee2cf7c6daad4d45f82fd4fa4f2bef3b4f88db877f1a895f19",
