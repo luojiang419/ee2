@@ -144,6 +144,12 @@ UpgradeRefSet MainEpoch14 {
 		UU_American3HeroUpgradeEp14
 		UU_Chinese3HeroUpgradeEp14
 		UU_Russian3HeroUpgradeEp14
+		IncaArjunUpgradeEpoch14
+		T90SUpgradeEpoch14
+		IndiaMirage2000UpgradeEpoch14
+		IndiaSu30UpgradeEpoch14
+		LightArtillery1HeroUpgradeEp14
+		LightTankHeroUpgradeEp14
 	]
 }
 
@@ -702,6 +708,7 @@ UpgradeRefSet upVLSTechSlot1_14 {
 		HorizonItalyTechUpgrade14
 		CruiserEngTechUpgrade14
 		BattleshipTechUpgrade14
+		AtagoTechTreeUpgradeEpoch14
 	]	
 }
 UpgradeRefSet upStealthPlaneSlot1_14 {	
@@ -716,4 +723,40 @@ UpgradeRefSet upMissloSlot1_14 {
 UpgradeRefSet upNuclearSlot1_14 {	
 	upgrades = [	
 	]	
+}
+
+UpgradeVisual IncaArjunUpgradeEpoch14
+{
+	unitType = IncaArjun
+	newVisual = IncaArjun_14
+}
+
+UpgradeVisual T90SUpgradeEpoch14
+{
+	unitType = T90S
+	newVisual = T90S_14
+}
+
+UpgradeVisual IndiaMirage2000UpgradeEpoch14
+{
+	unitType = IndiaMirage2000
+	newVisual = IndiaMirage2000_14
+}
+
+UpgradeVisual IndiaSu30UpgradeEpoch14
+{
+	unitType = IndiaSu30
+	newVisual = IndiaSu30_14
+}
+
+UpgradeVisual LightArtillery1HeroUpgradeEp14
+{
+	unitType = LightArtillery1Hero
+	newVisual = LightArtillery1Hero_14
+}
+
+UpgradeVisual LightTankHeroUpgradeEp14
+{
+	unitType = LightTankHero
+	newVisual = LightTankHero_14
 }

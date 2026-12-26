@@ -3305,3 +3305,99 @@ DbAreaEffectInfo badeffectforUAV
 		}
 	]
 }
+
+DbAreaEffectInfo AIBuildingPower
+{
+	selectionType = None
+	effects = [
+		// decrease cost of military vessels by 15%
+		EffectProductionCost {
+			range = RadiusFromUnit
+			radius = 500
+			mask = TT_MilitaryProducers6
+			player = Self
+			affected = Anything
+			scale = 0.8
+		}
+	]
+}
+
+DbAreaEffectInfo Scud2NukeFix2
+{
+	button = ""
+	selectionType = None
+	effects = [
+	EffectIncredibleDeath {
+	        range = RadiusFromUnit
+			radius = 8
+	        Mask = Anything
+			player = Anybody
+			period = 0.01
+		}
+		]
+}
+
+DbAreaEffectInfo DF41NukeFix2
+{
+	button = ""
+	selectionType = None
+	effects = [
+	EffectIncredibleDeath {
+	        range = RadiusFromUnit
+			radius = 15
+	        Mask = Anything
+			player = Anybody
+			period = 0.01
+		}
+	]
+}
+
+DbAreaEffectInfo TankShell_fallout
+{
+	selectionType = None
+	duration = 40
+	effects = [
+		EffectCauseDamageOverTime {
+			range = RadiusFromLocation
+			radius = 3
+			mask = WallsPalisadesTowers
+			player = Enemies
+			DamageAmount = 30		// How much damage to do per second.
+			NoDamageSource = true	// There should be no source unit when applying damage.
+			//weaponType = Nuke
+		}
+		EffectVisualGlow {
+			range = RadiusFromLocation
+			radius = 3
+			mask = WallsPalisadesTowers
+			player = Enemies
+			GlowType = Bad
+			OwnerOnly = false
+		}
+	]
+}
+
+DbAreaEffectInfo TankShellB_fallout
+{
+	selectionType = None
+	duration = 30
+	effects = [
+		EffectCauseDamageOverTime {
+			range = RadiusFromLocation
+			radius = 5
+			mask = WallsPalisadesTowers
+			player = Enemies
+			DamageAmount = 70		// How much damage to do per second.
+			NoDamageSource = true	// There should be no source unit when applying damage.
+			//weaponType = Nuke
+		}
+		EffectVisualGlow {
+			range = RadiusFromLocation
+			radius = 5
+			mask = WallsPalisadesTowers
+			player = Enemies
+			GlowType = Bad
+			OwnerOnly = false
+		}
+	]
+}

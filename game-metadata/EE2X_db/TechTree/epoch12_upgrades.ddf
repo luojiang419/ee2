@@ -57,6 +57,8 @@ UpgradeRefSet MainEpoch12 {
 		HeavyTankHeroUpgradeEp12
 		LightArtillery1HeroUpgradeEp12
 		HeavyArtilleryHeroUpgradeEp12
+		IncaArjunUpgradeEpoch12
+		T90SUpgradeEpoch12
 	]
 }
 
@@ -486,4 +488,17 @@ UpgradeRefSet upAINavalSlot1_12 {
 		IowaUpgradeEpoch12
 		vanguardUpgradeEpoch12
 	]	
+}
+
+
+UpgradeVisual IncaArjunUpgradeEpoch12
+{
+	unitType = IncaArjun
+	newVisual = IncaArjun_12
+}
+
+UpgradeVisual T90SUpgradeEpoch12
+{
+	unitType = T90S
+	newVisual = T90S_12
 }

@@ -6671,6 +6671,7 @@ UnitType DestroyerAtago
 	}
 
 	abilities = [
+		SpecialPower { effects = [ ] }
 
             Attack { damage = 1100; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; } //turretControllerName = sensordestroyerTurret;
 
@@ -18876,6 +18877,12 @@ UnitModel AsagiriDestroyer_13
 		scale = 1.66
 		angle = 47.37
 	}
+}
+
+UpgradePowers AtagoTechTreeUpgradeEpoch14
+{
+	unitType = DestroyerAtago
+	effectsToAdd = [ Change_Miss ]
 }
 
 UnitModel Cruiser_Ger_13

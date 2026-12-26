@@ -9,6 +9,8 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import 远航增量 as ext
+
 ROOT = Path.cwd()
 WORK = ROOT / "output/远航功能合并"
 GAME = ROOT / "Empire Earth II"
@@ -154,6 +156,7 @@ def merge(pub, yh, patch):
     base = index(pub)
     occupied = set(base) | set(index(patch))
     upgrades = set()
+    visuals = ext.visual_rows(yh, csv_index)
     voices = {}
     packed = dict(
         csv_index(yh["ee2x_db/ui/packedsprites/dbsprite_uniticons_packed.csv"][1])
@@ -198,6 +201,16 @@ def merge(pub, yh, patch):
                     if key in SLOTS:
                         fields[7:10] = [bytes([v]) for v in SLOTS[key]]
                     extra[key] = b",".join(fields)
+                elif file == "dbtechtreenode.csv" and key in ext.TECH:
+                    extra[key] = ext.tech_row(key, row, old)
+                    if key == b"noncombatair2":
+                        # 节点原始费用为零，按魔改版已有 E12 运输机升级表补齐。
+                        base = dict(csv_index(pub[ext.TABLES[0]][1]))[
+                            b"noncombatair2upgradeepoch12"
+                        ].split(b",")
+                        fields = extra[key].split(b",")
+                        fields[13:23] = base[9:19]
+                        extra[key] = b",".join(fields)
                 elif file.startswith(
                     (
                         "dbtext_unittype",
@@ -245,7 +258,11 @@ def merge(pub, yh, patch):
         if typ == b"unitmodel"
     }
     for k, (name, data) in yh.items():
-        if k not in pub or not k.endswith(".ddf") or pub[k][1] == data:
+        if (
+            k not in pub
+            or not k.endswith(".ddf")
+            or (pub[k][1] == data and not k.endswith("epoch11_upgrades.ddf"))
+        ):
             continue
         original = pub[k][1]
         incoming = group_ddf(data)
@@ -275,6 +292,13 @@ def merge(pub, yh, patch):
                 updated = add_members(old, new, UNITS)
             elif typ == b"upgraderefset":
                 updated = add_members(old, new, upgrades)
+                if re.fullmatch(rb"mainepoch1[1-5]", uid):
+                    ids, definitions = ext.bind(visuals, int(uid[-2:]))
+                    updated = ext.extend_set(updated, ids)
+                    append.extend(definitions)
+                    notes[k]["新增纯外观升级"] += len(ids)
+                if uid == b"upvlstechslot1_14":
+                    updated = ext.extend_set(updated, [b"AtagoTechTreeUpgradeEpoch14"])
             elif typ == b"unittype":
                 # 只引入声音引用，保留原属性、攻击、移动和驻军。
                 pattern = rb"(?im)^[ \t]*sounds\s*=?\s*\{[^{}]*\}"
@@ -287,6 +311,8 @@ def merge(pub, yh, patch):
                         and refs != set(re.findall(rb"(?i)\bv_\w+", before[0].lower()))
                     ):
                         updated = old[: before.start()] + after[0] + old[before.end() :]
+            if key == (b"unittype", b"destroyeratago"):
+                updated = ext.power_slot(updated)
             if updated != old:
                 edits.append((start, end, updated))
                 notes[k]["更新 " + typ.decode()] += 1
@@ -296,6 +322,7 @@ def merge(pub, yh, patch):
                 continue
             if (
                 typ == b"unitmodel"
+                or uid in ext.DEFS
                 or "loew_ambient_pack" in k
                 or uid
                 in UNITS
@@ -310,7 +337,11 @@ def merge(pub, yh, patch):
                 }
             ):
                 occupied.add(key)
-                append.append(block)
+                append.append(
+                    re.sub(rb"[ \t]+(?=\r?\n)", b"", block)
+                    if uid in ext.DEFS
+                    else block
+                )
                 notes[k]["新增 " + typ.decode()] += 1
         if edits or append:
             for start, end, updated in reversed(edits):
@@ -338,9 +369,14 @@ def verify(pub, result, notes, assets):
 
         # 打包按路径排序，同名定义必须按所在文件比对，保留文件内部顺序。
         def by_file(entries):
-            return [(path, gameplay(d)) for path, d in sorted(entries, key=lambda x: x[0])]
+            return [
+                (path, gameplay(d)) for path, d in sorted(entries, key=lambda x: x[0])
+            ]
 
-        assert by_file(blocks) == by_file(final[key]), key
+        expected = blocks
+        if key == (b"unittype", b"destroyeratago"):
+            expected = [(path, ext.power_slot(data)) for path, data in blocks]
+        assert by_file(expected) == by_file(final[key]), key
     for k in notes:
         if k.endswith(".ddf"):
             assert ddf(result[k][1])[1] == 0 and b"\r" not in result[k][1], k
@@ -408,7 +444,8 @@ def verify(pub, result, notes, assets):
             data = packaged[variant.lower() + ".nifcache"]
             assert data.startswith(b"Gamebryo File Format"), variant
             refs = {
-                x.decode().lower() for x in re.findall(rb"[\w.-]+\.tga", data, re.IGNORECASE)
+                x.decode().lower()
+                for x in re.findall(rb"[\w.-]+\.tga", data, re.IGNORECASE)
             }
             assert refs and refs <= packaged.keys(), (variant, refs - packaged.keys())
             textures.update(refs)
@@ -555,6 +592,7 @@ def sync_sources(result, paths):
         previous = archive(BytesIO(backup.read("上轮候选.zip")))
         baseline = (WORK / "EE2X_db.zip").read_bytes()
         if digest(baseline) in {
+            "2b0d938716d39a49a2cc86f80a5a61e29caf20f9cb8edc620dd7b34eb306036f",
             "86a93c19d9fcedee2cf7c6daad4d45f82fd4fa4f2bef3b4f88db877f1a895f19",
             "eb37bebbebd3952f06f68ff8c6b42dc14457245fb391244b1875133b5fde0add",
         }:
@@ -576,6 +614,13 @@ def sync_sources(result, paths):
     for key in paths:
         name, data = result[key]
         assert (ROOT / "game-metadata" / name).read_bytes() == data
+
+
+def ai_changes(result, plan):
+    known = set(dict(csv_index(result[ext.TREE][1]))) | {
+        k[1] for k in index(result) if k[0] in (b"unittype", b"unittypeattribute")
+    }
+    return ext.strategies(GAME, SOURCE, plan["策略路径"], known)
 
 
 def main():
@@ -604,7 +649,20 @@ def main():
             )
     paths = set(notes) | {x.lower().split("/", 1)[1] for x in plan["源码范围"]}
     assets = resources(voices)
+    ai_files, ai_report = ai_changes(result, plan)
+    assets.update(ai_files)
     summary = verify(pub, result, notes, assets)
+    summary.update(
+        ext.check_features(
+            index(pub),
+            index(result),
+            dict(csv_index(result[ext.TREE][1])),
+            dict(csv_index(pub[ext.TREE][1])),
+            ext.visual_rows(yh, csv_index),
+        )
+    )
+    assert not any(r["未解析"] for r in ai_report.values())
+    summary["AI策略"] = ai_report
     checksum, count = package(result, assets)
     if args.sync_source:
         sync_sources(result, paths)

@@ -726,6 +726,11 @@ UpgradeRefSet MainEpoch13 {
 		HeavyHeliHeroUpgradeEp13
 	
 		//TurnOffRadarICBMtagProbability
+		MerchantShipUpgradeEpoch13
+		IncaArjunUpgradeEpoch13
+		T90SUpgradeEpoch13
+		IndiaMirage2000UpgradeEpoch13
+		IndiaSu30UpgradeEpoch13
 	]
 }
 
@@ -1181,4 +1186,35 @@ UpgradeRefSet upAINavalSlot1_13 {
 		BattleshipUpgradeEpoch13
 		AntishipMisUpgradeEpoch13
 	]	
+}
+
+
+UpgradeVisual MerchantShipUpgradeEpoch13
+{
+	unitType = MerchantShip
+	newVisual = MerchantShip_13
+}
+
+UpgradeVisual IncaArjunUpgradeEpoch13
+{
+	unitType = IncaArjun
+	newVisual = IncaArjun_13
+}
+
+UpgradeVisual T90SUpgradeEpoch13
+{
+	unitType = T90S
+	newVisual = T90S_13
+}
+
+UpgradeVisual IndiaMirage2000UpgradeEpoch13
+{
+	unitType = IndiaMirage2000
+	newVisual = IndiaMirage2000_13
+}
+
+UpgradeVisual IndiaSu30UpgradeEpoch13
+{
+	unitType = IndiaSu30
+	newVisual = IndiaSu30_13
 }

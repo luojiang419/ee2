@@ -381,3 +381,140 @@ DbAreaEffectInfo HardTeachings
 
 
 
+
+
+DbAreaEffectInfo ProducersPower
+{
+	button = ""
+	selectionType = None
+	effects = [
+		// decrease built time for military vessels by 15%
+		EffectProductionTime {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = TT_MilitaryProducers
+			player = Self
+			affected = Anything
+			scale = 0.8
+		}
+	]
+}
+
+DbAreaEffectInfo CitizenResource
+{
+	button = ""
+	selectionType = None
+      effects = [
+        EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Gold]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Saltpeter]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Wood]
+            affectedResourceSources = Anything
+			scale = 1.3
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Tin]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Stone]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Food]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceGatherRate {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = Citizens
+			player = Self
+			affectedResourceTypes = [Iron]
+            affectedResourceSources = Anything
+			scale = 1.2
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = OilRefineryUnits
+			player = Self
+			affected = [Oil]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = RectorUnits
+			player = Self
+			affected = [Uranium]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = TavernUnits
+			player = Self
+			affected = [Gold]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = AlchemyUnits
+			player = Self
+			affected = [Tin]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = ChemistryUnits
+			player = Self
+			affected = [Uranium]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = SaltPeterFactoryUnits
+			player = Self
+			affected = [Saltpeter]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = OilrefUnits
+			player = Self
+			affected = [Oil]
+			scale = 1.5
+		}
+		EffectResourceDropoff {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = IronrefUnits
+			player = Self
+			affected = [Iron]
+			scale = 1.5
+		}
+	]
+}

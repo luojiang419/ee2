@@ -261,9 +261,7 @@ def run():
     shutil.copyfile(dest / "zips_ee2x/EE2X_db.zip", work / "before.zip")
     apply(folder, meta["version"])
     after = snapshot(dest)
-    assert after == before | patch, sorted(after.items() ^ (before | patch).items())[
-        :5
-    ]
+    assert after == before | patch, sorted(after.items() ^ (before | patch).items())[:5]
     report.update(
         {
             "新增": len(patch.keys() - before.keys()),
@@ -282,6 +280,25 @@ def run():
     )
     print(report, flush=True)
     return work
+
+
+def actual_textures(data):
+    """名称可能以 .tga 结尾，只有外部 NiSourceTexture 是文件依赖。"""
+    import inspect
+    import io
+    import time
+
+    inspect.getargspec = getattr(inspect, "getargspec", inspect.getfullargspec)
+    time.clock = getattr(time, "clock", time.perf_counter)
+    from pyffi.formats.nif import NifFormat
+
+    parsed = NifFormat.Data()
+    parsed.read(io.BytesIO(data))
+    return {
+        Path(block.file_name.decode("ascii")).name.lower()
+        for block in parsed.blocks
+        if isinstance(block, NifFormat.NiSourceTexture) and block.use_external
+    }
 
 
 def audit(work):
@@ -303,8 +320,24 @@ def audit(work):
         for f in manifest["files"]
         if f["path"].lower().endswith((".nifcache", ".tga", ".kf"))
     }
-    lib.GAME = dest
-    summary = lib.verify(before, after, read(NEW / "离线验收.json")["合入明细"], assets)
+    plan = read(ROOT / "工具脚本/远航玩法合并.json")
+    strategies, ai = lib.ai_changes(after, plan)
+    assert ai == read(NEW / "离线验收.json")["AI策略"]
+    for name in plan["策略路径"]:
+        expected = (
+            strategies[name] if name in strategies else (GAME / name).read_bytes()
+        )
+        assert expected == (dest / name).read_bytes(), name
+    prior_game = lib.GAME
+    try:
+        lib.GAME = dest
+        summary = lib.verify(
+            before, after, read(NEW / "离线验收.json")["合入明细"], assets
+        )
+    finally:
+        lib.GAME = prior_game
+    summary["AI策略"] = ai
+    summary["新增策略文件数"] = len(strategies)
     history = WORK / "历史模型"
     files = {}
     for event in read(history / "new.json")["history"]:
@@ -312,7 +345,8 @@ def audit(work):
             files[f["path"].lower()] = f["sha256"]
     assert files[lib.DB.lower()] == sha(lib.SOURCE / lib.DB)
     source = lib.archive(lib.SOURCE / lib.DB)
-    for ext in [".nifcache", ".tga", ".aip"]:
+    assert set(plan["策略路径"]) == {k for k in files if k.endswith(".aip")}
+    for ext in [".nifcache", ".tga"]:
         selected = [k for k in files if k.endswith(ext)]
         summary[ext] = {
             "历史路径": len(selected),
@@ -337,6 +371,11 @@ def audit(work):
                 x.decode().lower()
                 for x in re.findall(rb"[\w.-]+\.tga", data, re.IGNORECASE)
             }
+            if refs - textures or name.lower().endswith("/z20a.nifcache"):
+                refs = actual_textures(data)
+                if name.lower().endswith("/z20a.nifcache"):
+                    assert len(refs) == 4 and "z20a_pl.tga" in refs
+                    summary["Z20A外部纹理"] = sorted(refs)
             if refs - textures:
                 missing[name] = sorted(refs - textures)
     summary["待核实贴图引用"] = missing
@@ -353,6 +392,16 @@ def audit(work):
     def body(v):
         return re.sub(rb"\s+", b"", v.split(b"{", 1)[1])
 
+    visuals = lib.ext.visual_rows(source, lib.csv_index)
+    summary.update(
+        lib.ext.check_features(
+            old,
+            cur,
+            rows(after, "techtree/dbtechtreenode.csv"),
+            rows(before, "techtree/dbtechtreenode.csv"),
+            visuals,
+        )
+    )
     direct = []
     absent = []
     for file in [
@@ -375,6 +424,8 @@ def audit(work):
             if uid in current or key not in cur.keys() - old.keys():
                 continue
             unit = (b"unitmodel", cols[1])
+            if uid in visuals:
+                continue
             if unit in cur and body(cur[unit][0][1]) == body(cur[key][0][1]):
                 direct.append(cols[21].decode())
             else:
@@ -385,6 +436,25 @@ def audit(work):
     summary["保留原生产规则未引入的节点"] = sorted(
         k.decode() for k in rows(source, tech).keys() - rows(after, tech).keys()
     )
+    # 激活关系与定义是否齐全分别验证，避免把全局数值覆盖引入老单位。
+    linked = set()
+    for key, blocks in cur.items():
+        if key[1] not in lib.ext.DEFS:
+            for _, block in blocks:
+                linked.update(
+                    set(re.findall(rb"\w+", lib.ext.active(block).lower()))
+                    & lib.ext.DEFS.keys()
+                )
+    for path, (_, data) in after.items():
+        if path.endswith(".csv"):
+            linked.update(
+                set(re.findall(rb"\w+", lib.ext.active(data).lower()))
+                & lib.ext.DEFS.keys()
+            )
+    assert linked == {
+        uid for uid, reason in lib.ext.DEFS.items() if reason == "新科技启用"
+    }, linked
+    summary["默认启用新定义"] = sorted(x.decode() for x in linked)
     sound = "audio/dbsound.csv"
     entries = rows(after, sound)
     voices = {
@@ -397,7 +467,9 @@ def audit(work):
     summary["语音文件"] = len(voices)
     summary["数据库条目"] = len(after)
     lib.save(work / "内容核对.json", summary)
-    print(summary["待核实贴图引用"], absent, direct)
+    assert not missing and not absent and not summary["源库独有定义"]
+    assert not summary["保留原生产规则未引入的节点"]
+    print("通过", summary["Z20A外部纹理"], len(visuals), len(ai), len(strategies))
 
 
 if __name__ == "__main__":

@@ -231,7 +231,8 @@ UpgradeRefSet MainEpoch11 {
 		UU_Mayan3HeroUpgradeEp11
 		UU_Zulu3HeroUpgradeEp11
 		UU_French2HeroUpgradeEp6
-		
+		IncaArjunUpgradeEpoch11
+		T90SUpgradeEpoch11
 	]
 }
 
@@ -355,4 +356,16 @@ UpgradeRefSet upFregattenSlot1_11 {
 	upgrades = [
 		
 	]
+}
+
+UpgradeVisual IncaArjunUpgradeEpoch11
+{
+	unitType = IncaArjun
+	newVisual = IncaArjun_11
+}
+
+UpgradeVisual T90SUpgradeEpoch11
+{
+	unitType = T90S
+	newVisual = T90S_11
 }

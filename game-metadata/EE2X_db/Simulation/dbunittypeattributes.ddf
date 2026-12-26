@@ -4224,3 +4224,15 @@ UnitTypeAttribute BadUAVUnits {
 		SuicideDrone
 	]
 }
+
+UnitTypeAttribute TT_MilitaryProducers6 {
+	UnitTypeFamilies = [
+		Dock
+	]
+}
+
+UnitTypeAttribute TT_MilitaryProducers7 {
+	UnitTypeFamilies = [
+		Airport
+	]
+}

@@ -2429,3 +2429,21 @@ UnitType Transport_USA
 	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
 	icon = icon_unit_yun20
 }
+
+
+
+
+
+UpgradeSize Tu16Kitai14Size
+{
+	unitType = Tu16Kitai
+	SizeX = 0.7
+	SizeY = 0.7
+}
+
+UpgradeSize Tu16Kitai15Size
+{
+	unitType = Tu16Kitai
+	SizeX = 2
+	SizeY = 2
+}

@@ -582,7 +582,8 @@ UpgradeRefSet MainEpoch15 {
 		UU_Russian3HeroUpgradeEp15
 		UU_Chinese3HeroUpgradeEp15
 		UU_American3HeroUpgradeEp15
-	
+		GermanCarrierEpoch15
+		T90SUpgradeEpoch15
 	]
 }
 
@@ -1120,4 +1121,16 @@ UpgradeRefSet upAINavalSlot1_15 {
 		BattleshipUpgradeEpoch15
 		AntishipMisUpgradeEpoch15
 	]	
+}
+
+UpgradeVisual GermanCarrierEpoch15
+{
+	unitType = GermanCarrier
+	newVisual = GermanCarrier_15
+}
+
+UpgradeVisual T90SUpgradeEpoch15
+{
+	unitType = T90S
+	newVisual = T90S_15
 }

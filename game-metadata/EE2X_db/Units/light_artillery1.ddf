@@ -778,3 +778,21 @@ UnitModel LightArtillery1_15
 		angle = 45.00
 	}
 }
+
+UpgradeUnitTypeImprove LightArtillery1Epoch14Veteran
+{
+	unitType = LightArtillery1
+	name = tx_utn_veteran_modify_name
+	upgradeRefs = [
+		LightArtillery_Improve_Default
+	]
+}
+
+UpgradeUnitTypeImprove LightArtillery1Epoch14Elite
+{
+	unitType = LightArtillery1
+	name = tx_utn_elite_modify_name
+	upgradeRefs = [
+		LightArtillery_Improve_Default
+	]
+}

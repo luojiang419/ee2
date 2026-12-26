@@ -360,3 +360,45 @@ UnitModel CityCenter_15
 		lightAmbient = [40 40 40 255]
 	}
 }
+
+UpgradeAbilities CityCenterEpoch1Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "FireArrow"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
+
+UpgradeAbilities CityCenterEpoch4Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "FireArrow"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
+
+UpgradeAbilities CityCenterEpoch7Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "FireArrow"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
+
+UpgradeAbilities CityCenterEpoch10Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "jqAmmo"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
+
+UpgradeAbilities CityCenterEpoch13Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "jqAmmo"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
+
+UpgradeAbilities CityCenterEpoch15Attack
+{
+	upgradedAbilities = [
+		Attack { range = 0; reloadTime = 666; applyDamageTime = 0.1; damage = 0; missileName = "jqAmmo"; ignoreBlocking = 1; angularRange = 360 }
+	]
+}
