@@ -3355,24 +3355,15 @@ DbAreaEffectInfo DF41NukeFix2
 DbAreaEffectInfo TankShell_fallout
 {
 	selectionType = None
-	duration = 40
+	duration = 1
 	effects = [
-		EffectCauseDamageOverTime {
-			range = RadiusFromLocation
-			radius = 3
-			mask = WallsPalisadesTowers
-			player = Enemies
-			DamageAmount = 30		// How much damage to do per second.
-			NoDamageSource = true	// There should be no source unit when applying damage.
-			//weaponType = Nuke
-		}
 		EffectVisualGlow {
 			range = RadiusFromLocation
 			radius = 3
 			mask = WallsPalisadesTowers
 			player = Enemies
 			GlowType = Bad
-			OwnerOnly = false
+			OwnerOnly = true
 		}
 	]
 }
@@ -3380,24 +3371,15 @@ DbAreaEffectInfo TankShell_fallout
 DbAreaEffectInfo TankShellB_fallout
 {
 	selectionType = None
-	duration = 30
+	duration = 1
 	effects = [
-		EffectCauseDamageOverTime {
-			range = RadiusFromLocation
-			radius = 5
-			mask = WallsPalisadesTowers
-			player = Enemies
-			DamageAmount = 70		// How much damage to do per second.
-			NoDamageSource = true	// There should be no source unit when applying damage.
-			//weaponType = Nuke
-		}
 		EffectVisualGlow {
 			range = RadiusFromLocation
 			radius = 5
 			mask = WallsPalisadesTowers
 			player = Enemies
 			GlowType = Bad
-			OwnerOnly = false
+			OwnerOnly = true
 		}
 	]
 }

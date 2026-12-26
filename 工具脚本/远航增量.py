@@ -30,8 +30,11 @@ TECH = set(TECH_SLOTS) | {
 }
 POLICY = {
     "新科技启用": "LightArtillery1Epoch14Elite LightArtillery1Epoch14Veteran AtagoTechTreeUpgradeEpoch14",
-    "保留魔改经济与生产倍率": "AIBuildingPower CitizenResource ProducersPower TT_MilitaryProducers6 TT_MilitaryProducers7",
-    "保留魔改弹药伤害和作用范围": "DF41NukeFix2 Scud2NukeFix2 TankShell_fallout TankShellB_fallout",
+    "保留原造价，不启用半径 500 内船厂八折": "AIBuildingPower",
+    "等值替换原前哨采集和生产规则": "CitizenResource ProducersPower",
+    "启用船厂与机场独立分组，原生产时间倍率不变": "TT_MilitaryProducers6 TT_MilitaryProducers7",
+    "仅启用建筑所有者可见的命中提示，无持续伤害": "TankShell_fallout TankShellB_fallout",
+    "保留原弹药作用范围，不增加范围即死": "DF41NukeFix2 Scud2NukeFix2",
     "保留城市中心攻击，禁用远航零伤害覆盖": " ".join(
         f"CityCenterEpoch{n}Attack" for n in [1, 4, 7, 10, 13, 15]
     ),
@@ -284,3 +287,141 @@ def strategies(game, source, paths, valid):
             "原有设置": "保留建设、军事、采集与占领参数",
         }
     return files, report
+
+
+# 仅复用远航的分类和命中表现。已有战斗数据、费用和采集速度来自魔改版。
+NEW_ENABLED = set(
+    b"citizenresource producerspower tt_militaryproducers6 tt_militaryproducers7 tankshell_fallout tankshellb_fallout".split()
+)
+ENABLED = NEW_ENABLED | {uid for uid, reason in DEFS.items() if reason == "新科技启用"}
+GROUPS = {
+    b"TT_MilitaryProducers6": (b"Dock",),
+    b"TT_MilitaryProducers7": (b"Airport",),
+    b"TT_ModOtherProducers": tuple(
+        b"CityCenter Fortress Outpost Barracks Mill Stable Airport2".split()
+    ),
+}
+OTHER_GROUP = (
+    b"UnitTypeAttribute TT_ModOtherProducers\n{\n\tUnitTypeFamilies = [\n\t\t"
+    + b"\n\t\t".join(GROUPS[b"TT_ModOtherProducers"])
+    + b"\n\t]\n}"
+)
+IMPACTS = {
+    b"TankShell_fallout": b"rockammo projectilerock tankshell03 cannonball03 antankmissile".split(),
+    b"TankShellB_fallout": b"guidedmissile cannonball02 tankshell tankshellboat tankshellsp tankshell02 tankshellb dapaoshell scudnuke13 americanrocket a054rocket".split(),
+}
+AMMO = {uid: effect for effect, units in IMPACTS.items() for uid in units}
+
+
+def compact(block):
+    return re.sub(rb"\s+", b"", active(block))
+
+
+def adapt_effect(uid, block):
+    if uid == b"producerspower":
+        # 三个互斥范围各复制一次原有的占领区、己方和生产时间规则。
+        (item,) = re.findall(rb"EffectProductionTime\s*\{[^{}]*\}", block)
+        assert item.count(b"TT_MilitaryProducers") == 1
+        parts = [item.replace(b"TT_MilitaryProducers", mask) for mask in GROUPS]
+        return block.replace(item, b"\n\t\t".join(parts))
+    if uid in (b"tankshell_fallout", b"tankshellb_fallout"):
+        # 不引入持续伤害，改成仅建筑所有者可见的短提示。
+        (glow,) = re.findall(rb"EffectVisualGlow\s*\{[^{}]*\}", block)
+        glow = glow.replace(b"OwnerOnly = false", b"OwnerOnly = true")
+        return (
+            block.split(b"{", 1)[0]
+            + b"{\n\tselectionType = None\n\tduration = 1\n\teffects = [\n\t\t"
+            + glow
+            + b"\n\t]\n}"
+        )
+    return block
+
+
+def bind_effect(uid, block):
+    if uid == b"myoutpost":
+        assert block.count(b"PlayerResource") == block.count(b"PlayerPower") == 1
+        return block.replace(b"PlayerResource", b"CitizenResource").replace(
+            b"PlayerPower", b"ProducersPower"
+        )
+    if uid not in AMMO:
+        return block
+    (payload,) = list(re.finditer(rb"PayloadAttack\s*\{([^{}]*)\}", active(block)))
+    body = block[payload.start(1) : payload.end(1)]
+    assert re.fullmatch(
+        rb"\s*weaponType\s*=\s*\w+\s*(?:;\s*damageEffects\s*=\s*\[\s*\])?\s*", body
+    ), uid
+    weapon = body.split(b";", 1)[0].rstrip()
+    return (
+        block[: payload.start(1)]
+        + weapon
+        + b"; damageEffects = [ "
+        + AMMO[uid]
+        + b" ] "
+        + block[payload.end(1) :]
+    )
+
+
+def check_balance(before, final):
+    def get(index, kind, name):
+        ((_, block),) = index[kind, name.lower()]
+        return active(block)
+
+    effect = b"dbareaeffectinfo"
+    attr = b"unittypeattribute"
+    old = get(before, effect, b"playerresource")
+    new = get(final, effect, b"citizenresource")
+    assert compact(old.split(b"{", 1)[1]) == compact(new.split(b"{", 1)[1])
+    original = get(before, effect, b"playerpower")
+    production = get(final, effect, b"producerspower")
+    (item,) = re.findall(rb"EffectProductionTime\s*\{[^{}]*\}", original)
+    families = []
+    for mask, expected in GROUPS.items():
+        data = get(final, attr, mask)
+        (content,) = re.findall(rb"UnitTypeFamilies\s*=\s*\[([^]]*)\]", data)
+        actual = content.split()
+        assert tuple(actual) == expected, mask
+        families.extend(actual)
+    (full,) = re.findall(
+        rb"UnitTypeFamilies\s*=\s*\[([^]]*)\]",
+        get(before, attr, b"tt_militaryproducers"),
+    )
+    assert (
+        sorted(families) == sorted(full.split())
+        and len(set(families)) == len(families) == 9
+    )
+    expanded = original.replace(
+        item, b"".join(item.replace(b"TT_MilitaryProducers", mask) for mask in GROUPS)
+    )
+    assert compact(expanded.split(b"{", 1)[1]) == compact(production.split(b"{", 1)[1])
+    provider = get(final, b"unittype", b"myoutpost")
+    assert re.findall(rb"effects\s*=\s*\[([^]]*)\]", compact(provider)) == [
+        b"CitizenResource,ProducersPower"
+    ]
+    for glow, units in IMPACTS.items():
+        rule = get(final, effect, glow)
+        radius = b"3" if glow == b"TankShell_fallout" else b"5"
+        expected_body = (
+            b"selectionType=Noneduration=1effects=[EffectVisualGlow{range=RadiusFromLocationradius="
+            + radius
+            + b"mask=WallsPalisadesTowersplayer=EnemiesGlowType=BadOwnerOnly=true}]}"
+        )
+        assert compact(rule.split(b"{", 1)[1]) == expected_body, glow
+        for uid in units:
+            old = get(before, b"unittype", uid)
+            new = get(final, b"unittype", uid)
+            assert re.findall(rb"damageEffects\s*=\s*\[\s*(\w+)\s*\]", new) == [glow], (
+                uid
+            )
+            strip = lambda v: re.sub(rb";damageEffects=\[\w*\]", b"", compact(v))
+            assert strip(old) == strip(new), uid
+    return {
+        "采集规则等值": True,
+        "生产时间分组": {
+            k.decode(): [x.decode() for x in v] for k, v in GROUPS.items()
+        },
+        "建筑提示弹药": {
+            k.decode(): [x.decode() for x in v] for k, v in IMPACTS.items()
+        },
+        "本轮启用": sorted(x.decode() for x in NEW_ENABLED),
+        "保留未启用": sorted(x.decode() for x in DEFS.keys() - ENABLED),
+    }

@@ -526,7 +526,7 @@ UnitType GuidedMissile
 	}
 	abilities [
 		ProjectileMissileMove { type = GuidedMissile; speed = 15; accel = 15; angSpeed = 180 }
-		PayloadAttack { weaponType = Missile }
+		PayloadAttack { weaponType = Missile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //=========================================================
@@ -1581,7 +1581,7 @@ UnitType CannonBall02
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 10 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //=========================================================
@@ -1727,7 +1727,7 @@ UnitType RockAmmo
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 6 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShell_fallout ] }
 	]
 }
 
@@ -1760,7 +1760,7 @@ UnitType ProjectileRock
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 6 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShell_fallout ] }
 	]
 }
 
@@ -1931,7 +1931,7 @@ UnitType TankShell
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 15 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //---------------------------------------------------------------------------
@@ -2001,7 +2001,7 @@ UnitType TankShellBoat
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 15 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //---------------------------------------------------------------------------
@@ -2037,7 +2037,7 @@ UnitType TankShellSP
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 15 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //---------------------------------------------------------------------------
@@ -2072,7 +2072,7 @@ UnitType TankShell02
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 20 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 
@@ -2110,7 +2110,7 @@ UnitType TankShell03
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 30 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShell_fallout ] }
 	]
 }
 //---------------------------------------------------------------------------
@@ -2222,7 +2222,7 @@ UnitType TankShellB
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 10 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 		
 	]
 }
@@ -2288,7 +2288,7 @@ UnitType DapaoShell
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 12 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShellB_fallout ] }
 		
 	]
 }
@@ -2963,7 +2963,7 @@ UnitType CannonBall03
 	}
 	abilities [
 		ProjectileMissileMove { type = RegularProjectile; speed = 10 }
-		PayloadAttack { weaponType = MediumProjectile }
+		PayloadAttack { weaponType = MediumProjectile; damageEffects = [ TankShell_fallout ] }
 	]
 }
 //=========================================================
@@ -3439,7 +3439,7 @@ UnitType ScudNuke13
 		}
 		ProjectileMissileMove { type = ICBM; speed = 10;accel = 20;angSpeed = 720  }
 		LOS { range = 5 }
-            PayloadAttack { weaponType = Nuke; damageEffects = [  ] }
+            PayloadAttack { weaponType = Nuke; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //============================================
@@ -4264,7 +4264,7 @@ UnitType AntankMissile
 	}
 	abilities [
 		ProjectileMissileMove { type = GuidedMissile; speed = 20; accel = 8; angSpeed = 720 }
-		PayloadAttack { weaponType = Missile }
+		PayloadAttack { weaponType = Missile; damageEffects = [ TankShell_fallout ] }
 	]
 }
 //=========================================================
@@ -4625,7 +4625,7 @@ UnitType AmericanRocket
 		}
 		ProjectileMissileMove { type = GuidedMissile; speed = 20; accel = 15; angSpeed = 180 }
 		LOS { range = 5 }
-		PayloadAttack { weaponType = Missile }
+		PayloadAttack { weaponType = Missile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 
@@ -4670,7 +4670,7 @@ UnitType A054Rocket
 		}
 		ProjectileMissileMove { type = GuidedMissile; speed = 20; accel = 15; angSpeed = 180 }
 		LOS { range = 5 }
-		PayloadAttack { weaponType = Missile }
+		PayloadAttack { weaponType = Missile; damageEffects = [ TankShellB_fallout ] }
 	]
 }
 //=========================================================

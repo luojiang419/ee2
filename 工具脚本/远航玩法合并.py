@@ -313,6 +313,8 @@ def merge(pub, yh, patch):
                         updated = old[: before.start()] + after[0] + old[before.end() :]
             if key == (b"unittype", b"destroyeratago"):
                 updated = ext.power_slot(updated)
+            if typ == b"unittype":
+                updated = ext.bind_effect(uid, updated)
             if updated != old:
                 edits.append((start, end, updated))
                 notes[k]["更新 " + typ.decode()] += 1
@@ -337,6 +339,11 @@ def merge(pub, yh, patch):
                 }
             ):
                 occupied.add(key)
+                if uid == b"tt_militaryproducers7":
+                    append.append(ext.OTHER_GROUP)
+                    notes[k]["生产补充分组"] += 1
+                if typ == b"dbareaeffectinfo":
+                    block = ext.adapt_effect(uid, block)
                 append.append(
                     re.sub(rb"[ \t]+(?=\r?\n)", b"", block)
                     if uid in ext.DEFS
@@ -373,10 +380,11 @@ def verify(pub, result, notes, assets):
                 (path, gameplay(d)) for path, d in sorted(entries, key=lambda x: x[0])
             ]
 
-        expected = blocks
+        expected = [(path, ext.bind_effect(key[1], block)) for path, block in blocks]
         if key == (b"unittype", b"destroyeratago"):
             expected = [(path, ext.power_slot(data)) for path, data in blocks]
         assert by_file(expected) == by_file(final[key]), key
+    balance = ext.check_balance(original, final)
     for k in notes:
         if k.endswith(".ddf"):
             assert ddf(result[k][1])[1] == 0 and b"\r" not in result[k][1], k
@@ -477,6 +485,7 @@ def verify(pub, result, notes, assets):
     return {
         "补齐模型": required,
         "模型引用贴图": sorted(textures),
+        **balance,
         "原单位规则校验": sum(
             len(v) for x, v in original.items() if x[0] == b"unittype"
         ),
@@ -592,6 +601,7 @@ def sync_sources(result, paths):
         previous = archive(BytesIO(backup.read("上轮候选.zip")))
         baseline = (WORK / "EE2X_db.zip").read_bytes()
         if digest(baseline) in {
+            "8456ec17af896241a1824131bbe87759e835fc0afb5bf71a88ef19b9c84e83aa",
             "2b0d938716d39a49a2cc86f80a5a61e29caf20f9cb8edc620dd7b34eb306036f",
             "86a93c19d9fcedee2cf7c6daad4d45f82fd4fa4f2bef3b4f88db877f1a895f19",
             "eb37bebbebd3952f06f68ff8c6b42dc14457245fb391244b1875133b5fde0add",

@@ -451,9 +451,23 @@ def audit(work):
                 set(re.findall(rb"\w+", lib.ext.active(data).lower()))
                 & lib.ext.DEFS.keys()
             )
-    assert linked == {
-        uid for uid, reason in lib.ext.DEFS.items() if reason == "新科技启用"
-    }, linked
+    # 只展开已经从单位或科技表挂接的定义，孤立定义的引用不算生效。
+    pending = list(linked)
+    while pending:
+        uid = pending.pop()
+        (block,) = [
+            block
+            for (_, name), blocks in cur.items()
+            if name == uid
+            for _, block in blocks
+        ]
+        refs = (
+            set(re.findall(rb"\w+", lib.ext.active(block).lower()))
+            & lib.ext.DEFS.keys()
+        )
+        pending.extend(refs - linked)
+        linked.update(refs)
+    assert linked == lib.ext.ENABLED, linked
     summary["默认启用新定义"] = sorted(x.decode() for x in linked)
     sound = "audio/dbsound.csv"
     entries = rows(after, sound)

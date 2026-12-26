@@ -4231,6 +4231,19 @@ UnitTypeAttribute TT_MilitaryProducers6 {
 	]
 }
 
+UnitTypeAttribute TT_ModOtherProducers
+{
+	UnitTypeFamilies = [
+		CityCenter
+		Fortress
+		Outpost
+		Barracks
+		Mill
+		Stable
+		Airport2
+	]
+}
+
 UnitTypeAttribute TT_MilitaryProducers7 {
 	UnitTypeFamilies = [
 		Airport

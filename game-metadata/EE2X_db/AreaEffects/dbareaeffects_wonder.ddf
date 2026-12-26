@@ -391,7 +391,21 @@ DbAreaEffectInfo ProducersPower
 		// decrease built time for military vessels by 15%
 		EffectProductionTime {
 			range = SelfClaimedTerritoryUnitIsIn
-			mask = TT_MilitaryProducers
+			mask = TT_MilitaryProducers6
+			player = Self
+			affected = Anything
+			scale = 0.8
+		}
+		EffectProductionTime {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = TT_MilitaryProducers7
+			player = Self
+			affected = Anything
+			scale = 0.8
+		}
+		EffectProductionTime {
+			range = SelfClaimedTerritoryUnitIsIn
+			mask = TT_ModOtherProducers
 			player = Self
 			affected = Anything
 			scale = 0.8
