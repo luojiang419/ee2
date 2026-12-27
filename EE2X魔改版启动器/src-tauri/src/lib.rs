@@ -129,8 +129,8 @@ const MATCHMAKING_URL: &str = "http://115.231.35.105:4002/matchmaking";
 const RANKINGS_URL: &str = "http://115.231.35.105:4002/";
 const LIVE_LOBBY_URL: &str = "http://115.231.35.105:4012/";
 // 魔改版继续使用原账号服务，不迁往远航账号系统。
-const DEFAULT_USER_SERVER: &str = "http://115.231.35.105:3001";
-const OLD_USER_SERVER: &str = "http://115.231.35.105:3101";
+const DEFAULT_USER_SERVER: &str = "http://115.231.35.105:3101";
+const OLD_USER_SERVER: &str = "http://115.231.35.105:3001";
 const DEFAULT_UPDATE_SERVER: &str =
     "https://www.modelscope.cn/api/v1/datasets/wanglili157/ee2x-mod-updates/repo";
 #[cfg(test)]

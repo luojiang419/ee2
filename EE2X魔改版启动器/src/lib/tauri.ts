@@ -68,7 +68,7 @@ const defaultConfig: AppConfig = {
   closeAction: "minimize",
   networkServer: DEFAULT_NETWORK_SERVER,
   autoConnect: true,
-  userServerUrl: "http://115.231.35.105:3001",
+  userServerUrl: "http://115.231.35.105:3101",
   updateServerHttp: "https://www.modelscope.cn/api/v1/datasets/wanglili157/ee2x-mod-updates/repo",
   updateServerWs: "",
   matchmakingUrl: "http://115.231.35.105:4002/matchmaking",
@@ -1015,7 +1015,7 @@ export async function fetchBattleReports(): Promise<BattleReportPayload> {
   const [historyJson, reportsJson, liveJson] = await Promise.all([
     readReportJson<{ matches?: BattleReportPayload["matches"]; tierChanges?: BattleReportPayload["tierChanges"] }>("http://115.231.35.105:4002/api/admin/history"),
     readReportJson<{ reports?: Array<{ id?: number | string; content?: string; created_at?: string; createdAt?: string }> }>("http://115.231.35.105:4002/api/admin/reports").catch(() => null),
-    readReportJson<{ sessions?: BattleReportPayload["liveSessions"] }>(`http://115.231.35.105:3001/api/live-match/sessions?_t=${Date.now()}`).catch(() => null)
+    readReportJson<{ sessions?: BattleReportPayload["liveSessions"] }>(`http://115.231.35.105:3101/api/live-match/sessions?_t=${Date.now()}`).catch(() => null)
   ]);
 
   let reports: BattleReportAnnouncement[] = [];

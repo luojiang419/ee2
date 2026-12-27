@@ -1,6 +1,6 @@
 [package]
 name = "ee2x_mod_launcher"
-version = "2.0.15"
+version = "2.2.4"
 edition = "2021"
 
 [features]
