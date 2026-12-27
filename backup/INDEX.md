@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-27 17:47
+> 最后更新: 2026-12-27 17:51
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -235,7 +235,7 @@
 | 207 | EE2X_db-207-游戏2.0.0首页-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 版本：远航魔改版2.0.0 | 测试通过（用户确认正常） | 2026-12-27 14:38 |
 | 208 | EE2X_db-208-启动器强制更新与安装器-pre.zip | pre | 顶栏强制更新和安装器 | App.tsx、lib.rs、editions.rs、发布脚本、版本源和安装器配置等 16 个文件 | 2.2.4 与在线安装器 1.0.2 修改前 | — | 2026-12-27 15:01 |
 | 209 | EE2X_db-209-矿点十二人与关闭天气-pre.zip | pre | 矿点及天气 | Units/resources.ddf、Terrain/dbclimate.ddf、AreaEffects/dbareaeffects_weather.ddf | 修改前备份 | — | 2026-12-27 16:48 |
-| 210 | EE2X_db-210-矿点十二人与关闭天气-runtime.zip | runtime | 游戏运行态 | EE2X_db.zip 完整 | 九种矿点同时采集人数从 6 改为 12，关闭自然天气和天气减益 | 待测试 | 2026-12-27 16:48 |
+| 210 | EE2X_db-210-矿点十二人与关闭天气-runtime.zip | runtime | 游戏运行态 | EE2X_db.zip 完整 | 九种矿点同时采集人数从 6 改为 12，关闭自然天气和天气减益 | 异常（虚拟机 E14 仍见飘雪并崩溃，207 对照也崩溃，原因待查） | 2026-12-27 16:48 |
 | 211 | EE2X_db-211-启动器顶栏游戏版本与卡片切换-pre.zip | pre | 启动器顶栏 | App.tsx、styles.css、lib/tauri.ts、lib.rs | 显示已安装游戏版本，直接打开版本卡片与强制更新 | 待测试 | 2026-12-27 17:20 |
 | 212 | EE2X_db-212-启动器226版本递增-pre.zip | pre | 启动器 2.2.5 | package.json、package-lock.json、Cargo.toml、Cargo.lock、tauri.conf.json | 本地正式构建前备份 | 待测试 | 2026-12-27 17:27 |
 | 213 | EE2X_db-213-缩小顶栏版本按钮-pre.zip | pre | 顶栏版本按钮 | src/styles.css | 缩小按钮字号、徽章和留白 | 待测试 | 2026-12-27 17:47 |
