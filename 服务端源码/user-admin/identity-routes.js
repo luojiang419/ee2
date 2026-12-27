@@ -42,6 +42,13 @@ const KNOWN_GAME_ENTRY_HASHES = new Set([
   'C47BD38EE7C9DC0804BA87746D5EDD2CE34B654C6D6751EA327D6FC2A3492ED8',
   ...LOCAL_GAME_HASHES
 ]);
+// 共用入口下经探针布局校验的 UP1.7 子进程，依次为魔改、远航的 Enabled / Disabled。
+const UP17_CHILD_HASHES = new Set([
+  'DF82944EA0DD19DB6580685687E33F2DC7F2269183A627691E0A911BD4C081F8',
+  '81700272991014C35BD0841AC1CF5A3D9D89A7B7B15EB3295E3CBB9055DCC886',
+  '41C541E658A41B81BE6F0FBB72F237707D40F9AA5EFE276C8CE437BE7B582585',
+  'C5399A9CAFC3A279D8708274DBC8902FD3D87A0E0941F5C6D8B87455F76CEB81'
+]);
 const LOCAL_VALIDATIONS = new Set([
   'code_sections_match_runtime_structures_double_read_cross_client_unverified',
   'controller_vtable_method_slot_player_array_cache_id_name_double_read'
@@ -267,6 +274,7 @@ function compatibleLocalGameHash(gameExeHash, lease) {
   if (!validHexHash(gameExeHash)) return false;
   if (LOCAL_GAME_HASHES.has(gameExeHash)) return true;
   const entryHash = String(lease?.exe_hash || '').trim().toUpperCase();
+  if (entryHash === 'CDE61197BA89E1753AAAE35F25D51AD07DF8A241444AAB029644A641D120F71F' && UP17_CHILD_HASHES.has(gameExeHash)) return true;
   // UP1.7 EnabledUP15Units pairs the installed launcher with a separate game process.
   if (entryHash === '2A37FF9FBFD95DB3D1470E32DC9F71D5FE36D779877937F94A17723A62215EDF'
       && (gameExeHash === '13D6542C8C322D39C0BD634D8678FDB8EFE86706C7EEC7F239EF6E2248661C07'

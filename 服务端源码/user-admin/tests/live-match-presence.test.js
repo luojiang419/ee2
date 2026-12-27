@@ -17,7 +17,7 @@ class SqliteAdapter {
 }
 const originalLoad = Module._load;
 Module._load = function(request, parent, isMain) { if (request === 'sqlite3') return { verbose: () => ({ Database: SqliteAdapter }) }; return originalLoad.call(this, request, parent, isMain); };
-const { registerIdentityRoutes, supersededLiveGroup } = require('../identity-routes');
+const { registerIdentityRoutes, supersededLiveGroup, validateLocalClaim } = require('../identity-routes');
 Module._load = originalLoad;
 
 test('新战斗换阵容后移除旧的待确认房间，同时保留无关旧房间', () => {
@@ -330,9 +330,9 @@ test('没有新鲜地图内状态的冻结计时不维持房间，真实计时�
   const service = registerIdentityRoutes(instance, { dbPath, historyPath: path.join(directory, 'history.json'), tiersPath: path.join(directory, 'tiers.json') });
   try {
     await service.ready;
-    const hash = '7806D0821DB6D29A37F881D24199AB5880438226964DA5208D18FB20BBF315D9';
+    const hash = 'DF82944EA0DD19DB6580685687E33F2DC7F2269183A627691E0A911BD4C081F8';
     const lease = await request(instance, '/api/identity/lease', 'token-001', {
-      deviceId: 'frozen-room-device', launchNonce: 'frozen-room-nonce', exeHash: hash, gamePid: 17
+      deviceId: 'frozen-room-device', launchNonce: 'frozen-room-nonce', exeHash: 'CDE61197BA89E1753AAAE35F25D51AD07DF8A241444AAB029644A641D120F71F', gamePid: 17
     });
     const leaseId = lease.body.leaseId;
     assert.equal((await request(instance, '/api/identity/lease/:leaseId/local-player', 'token-001', {
@@ -692,4 +692,23 @@ test('实时会话只接受已验证租约的递增序列，并以 ETag 支持�
     const afterAllClosed = await request(instance, '/api/live-match/sessions', '', {});
     assert.equal(afterAllClosed.status, 200); assert.equal(afterAllClosed.body.sessions.length, 0);
   } finally { service.db.close(); fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('共用 UP1.7 入口仅新增已验证的魔改和远航子进程组合', () => {
+  const players = [{ slot: 1, normalizedGameName: '江', isComputer: false }];
+  const claim = (exe_hash, gameExeHash) => validateLocalClaim({
+    localSlot: 1, localGamePid: 17, localGameName: '江', gameExeHash,
+    localIdentityValidation: 'controller_vtable_method_slot_player_array_cache_id_name_double_read'
+  }, players, { exe_hash });
+  const entry = 'CDE61197BA89E1753AAAE35F25D51AD07DF8A241444AAB029644A641D120F71F';
+  for (const child of [
+    'DF82944EA0DD19DB6580685687E33F2DC7F2269183A627691E0A911BD4C081F8',
+    '81700272991014C35BD0841AC1CF5A3D9D89A7B7B15EB3295E3CBB9055DCC886',
+    '41C541E658A41B81BE6F0FBB72F237707D40F9AA5EFE276C8CE437BE7B582585',
+    'C5399A9CAFC3A279D8708274DBC8902FD3D87A0E0941F5C6D8B87455F76CEB81'
+  ]) {
+    assert.equal(claim(entry, child).slot, 1);
+    assert.ok(claim('A'.repeat(64), child).error);
+  }
+  assert.ok(claim(entry, 'B'.repeat(64)).error);
 });
