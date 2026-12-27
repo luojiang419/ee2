@@ -14,7 +14,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import minisign
-from modelscope.hub.api import HubApi
+from urllib.parse import urlencode
+from modelscope_hub import HubApi
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,19 +119,23 @@ def main():
     digest = sha256_file(package)
     notes = args.notes_file.read_text(encoding="utf-8").strip() if args.notes_file else args.notes.strip()
 
-    api = HubApi()
+    token = (ROOT.parent / "doc/魔塔凭据.txt").read_text(encoding="utf-8-sig").strip()
+    api = HubApi(token=token)
     if not api.repo_exists(REPO_ID, repo_type="dataset"):
         raise RuntimeError(f"魔塔仓库不存在: {REPO_ID}")
-    owner, name = REPO_ID.split("/", 1)
+    def dataset_url(path):
+        return f"https://www.modelscope.cn/api/v1/datasets/{REPO_ID}/repo?" + urlencode(
+            dict(Source="SDK", Revision="master", FilePath=path, View="False")
+        )
     remote_package = f"releases/{version}/updater.nsis.zip"
-    package_url = api.get_dataset_file_url(remote_package, name, owner)
-    latest_url = api.get_dataset_file_url("latest.json", name, owner)
+    package_url = dataset_url(remote_package)
+    latest_url = dataset_url("latest.json")
     current_version = published_version(latest_url)
     if current_version and tuple(map(int, version.split("."))) <= tuple(map(int, current_version.split("."))):
         raise RuntimeError(f"发布版本 {version} 必须高于远端版本 {current_version}")
 
     # 同时提供旧客户端手动覆盖升级入口，全部资源核验后才允许切换latest。
-    installer_url = api.get_dataset_file_url(f"releases/{version}/{installer.name}", name, owner)
+    installer_url = dataset_url(f"releases/{version}/{installer.name}")
     if not remote_file_exists(installer_url):
         api.upload_file(path_or_fileobj=installer, path_in_repo=f"releases/{version}/{installer.name}",
                         repo_id=REPO_ID, repo_type="dataset", commit_message=f"Stage launcher installer {version}")
@@ -196,4 +201,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        # 避免把 SDK 临时上传地址或认证信息打印到构建日志。
+        print("发布失败", type(exc).__name__, getattr(getattr(exc, "response", None), "status_code", ""))
+        raise SystemExit(1)

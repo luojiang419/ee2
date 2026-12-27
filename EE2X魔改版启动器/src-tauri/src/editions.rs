@@ -103,6 +103,21 @@ pub(super) fn incremental_chain(
     Ok(chain)
 }
 
+// 已是最新版时只重装最后一个增量，不下载安装基线，也不允许降级。
+pub(super) fn update_chain(
+    history: &[HistoryRelease], current: &str, latest: &str, force: bool, floor: &str,
+) -> Result<Vec<HistoryRelease>> {
+    let chain = incremental_chain(history, current, latest)?;
+    if force && patch_number(current)? == patch_number(latest)?
+        && patch_number(latest)? > patch_number(floor)?
+    {
+        let last = history.last().context("缺少可重装的更新包")?;
+        anyhow::ensure!(last.version == latest, "最新版本与更新目录不符");
+        return Ok(vec![last.clone()]);
+    }
+    Ok(chain)
+}
+
 // 与游戏主菜单读取同一条文本。安装包初始版本与服务器补丁游标分开保存。
 fn menu_version(root: &Path) -> Option<String> {
     let file = fs::File::open(root.join("zips_ee2x/EE2X_db.zip")).ok()?;
@@ -412,6 +427,16 @@ mod tests {
             version: v.to_string(), release_id: v.to_string(),
             published_at: String::new(), notes: String::new(),
         }).collect::<Vec<_>>();
+        let mg = history(&["1.0.78", "2.0.0"]);
+        for (current, latest, force, count) in [
+            ("1.0.78", "2.0.0", true, 1), ("2.0.0", "2.0.0", true, 1),
+            ("2.0.0", "2.0.0", false, 0), ("2.0.1", "2.0.0", true, 0),
+            ("1.0.78", "1.0.78", true, 0),
+        ] {
+            let chain = update_chain(&mg, current, latest, force, "1.0.78").unwrap();
+            assert_eq!(chain.len(), count);
+            assert!(chain.iter().all(|r| r.version == "2.0.0"));
+        }
         let h = history(&["8.63.3", "8.63.08", "8.63.09", "8.63.10"]);
         assert_eq!(incremental_chain(&h, "8.63.8", "8.63.10").unwrap().len(), 2);
         for current in ["8.63.10", "8.64.0"] {

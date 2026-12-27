@@ -1636,6 +1636,10 @@ export default function App() {
         setUpdateProgressModalOpen(false);
         setUpdateLogModalOpen(true);
       }
+      if (result.ok && boot?.bundled) {
+        // 顶栏显示的是游戏首页文字，更新落盘后重新读取。
+        await refreshBootstrap().catch(error => console.error("更新后刷新版本失败", error));
+      }
       await refreshUpdateInfo(false);
       return result;
     } catch (error) {
@@ -2579,7 +2583,12 @@ export default function App() {
               <small>按应用数据量统计，沙盘按压缩后上传量计。</small>
             </div>
           </div>
-          {boot?.bundled ? <button className="version-pill glass-lite" type="button" onClick={() => setActivePage("updates")} title={boot.gameVersion}>{boot.gameVersion || (config?.edition === "mod" ? "魔改版" : "远航版")} · 更新</button> : <button aria-label="更新中心" title="游戏更新与更新源" className="version-pill glass-lite" onClick={() => setActivePage("updates")} type="button">{`版本 ${resolvedVersion} · 更新`}</button>}
+          {boot?.bundled ? <button className="version-pill glass-lite" type="button" disabled={updateRunning || updateChecking || Boolean(busyMessage) || !boot.gamePath.valid}
+            onClick={() => {
+              setActivePage("updates");
+              void handleRunUpdate(true);
+            }}
+            title={`强制更新当前游戏 · ${boot.gameVersion}`}>{boot.gameVersion || (config?.edition === "mod" ? "魔改版" : "远航版")} · 更新</button> : <button aria-label="更新中心" title="游戏更新与更新源" className="version-pill glass-lite" onClick={() => setActivePage("updates")} type="button">{`版本 ${resolvedVersion} · 更新`}</button>}
           {session ? (
             <button
               className="user-pill glass-lite interactive"

@@ -22,3 +22,5 @@ backup/*
 /EE2X魔改版启动器/docs/服务器.md
 /EE2X魔改版启动器/backup/**/*.zip
 /EE2X魔改版启动器/remote_work/ee2x_user-admin/server.js
+
+/doc/.tauri/

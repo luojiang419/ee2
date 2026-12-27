@@ -6258,13 +6258,15 @@ async fn fetch_manifest(url: &str) -> Result<ReleaseManifest> {
 }
 
 fn planned_updates(
+    edition: &str,
     history: &[HistoryRelease],
     current: &str,
     latest: &str,
     force: bool,
 ) -> Result<Vec<HistoryRelease>, String> {
     if editions::bundled() {
-        return editions::incremental_chain(history, current, latest).map_err(|e| e.to_string());
+        let floor = editions::baseline(edition).map_err(|e| e.to_string())?;
+        return editions::update_chain(history, current, latest, force, &floor).map_err(|e| e.to_string());
     }
     Ok(build_chain(history, current, latest, force))
 }
@@ -6719,7 +6721,7 @@ async fn check_updates_inner<R: Runtime>(
             notes: vec!["服务器当前没有游戏更新包，已跳过更新检查。".into()],
         });
     };
-    let game_chain = planned_updates(&history, &state.game.version, &latest.version, force)?;
+    let game_chain = planned_updates(&config.edition, &history, &state.game.version, &latest.version, force)?;
     let chain_versions = game_chain.iter().map(|item| item.version.clone()).collect();
     Ok(UpdateCheckResult {
         current_launcher_version: current_launcher,
@@ -6801,6 +6803,7 @@ async fn run_update_inner<R: Runtime>(
     );
 
     let game_chain = planned_updates(
+        &config.edition,
         &history,
         &release_state.game.version,
         &latest.version,
@@ -6848,7 +6851,15 @@ async fn run_update_inner<R: Runtime>(
                 .await
                 .map_err(|e| e.to_string())?;
             if editions::bundled() {
-                let expected = if index == 0 { &release_state.game.version } else { &game_chain[index - 1].version };
+                let expected = if index > 0 {
+                    &game_chain[index - 1].version
+                } else if force && history.len() >= 2
+                    && editions::patch_number(&release_state.game.version).ok() == editions::patch_number(&release.version).ok()
+                {
+                    &history[history.len() - 2].version
+                } else {
+                    &release_state.game.version
+                };
                 if manifest.version != release.version
                     || manifest.base_version.as_deref().is_some_and(|v| {
                         editions::patch_number(v).ok() != editions::patch_number(expected).ok()
