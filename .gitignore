@@ -1,4 +1,5 @@
 /.local/
+/doc/魔塔凭据.txt
 /Empire Earth II/
 __pycache__/
 backup/*
