@@ -15,7 +15,7 @@ UnitType TRE_BANANA2
         HitPoints = 1500
         mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_BANANA2
 }
 
@@ -73,7 +73,7 @@ UnitType TRE_ORANGE2
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_ORANGE2
 }
 
@@ -112,7 +112,7 @@ UnitType TRE_MANGO2
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 		icon = icon_TRE_MANGO2
 }
 
@@ -150,7 +150,7 @@ UnitType TRE_POMEGRANATE2
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 		icon = icon_TRE_POMEGRANATE2
 }
 
@@ -188,7 +188,7 @@ UnitType TRE_APPLE2
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+		abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 		icon = icon_TRE_APPLE2
 }
 
@@ -222,7 +222,7 @@ UnitType TRE_OAK_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_OAK_15
 }
 
@@ -256,7 +256,7 @@ UnitType TRE_BAOBAB2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_BAOBAB2_15
 }
 
@@ -290,7 +290,7 @@ UnitType TRE_BIRCH2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_BIRCH2_15
 }
 
@@ -323,7 +323,7 @@ UnitType TRE_BIRCH_DEAD2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-    abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+    abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
     icon = icon_TRE_BIRCH_DEAD2_15
 }
 
@@ -356,7 +356,7 @@ UnitType TRE_MAPLE_012_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_MAPLE_012_15
 }
 
@@ -389,7 +389,7 @@ UnitType TRE_PINE2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_PINE2_15
 }
 
@@ -410,7 +410,7 @@ UnitType TRE_PALM_032_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_PALM_032_15
 }
 
@@ -435,7 +435,7 @@ UnitType TRE_PALM2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_PALM2_15
 }
 
@@ -456,7 +456,7 @@ UnitType TRE_MULTIPALM2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_MULTIPALM2_15
 }
 
@@ -477,7 +477,7 @@ SizeX = 0.5
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_PALMETTO2_15
 }
 
@@ -512,7 +512,7 @@ UnitType TRE_PALM_042_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-    abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+    abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
     icon = icon_TRE_PALM_042_15
 }
 
@@ -547,7 +547,7 @@ UnitType TRE_CYPRESS2_15
 		HitPoints = 1500
 		mmColor = [128,128,128,255]		
 		}
-	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 6} ]
+	abilities = [ Resource { type = kResourceType_Food; amount = 6000; maxNumOfWorkers = 12} ]
 	icon = icon_TRE_CYPRESS2_15
 }
 ////////////////////////////

@@ -74,7 +74,7 @@ UnitType DeadAnimal_NoFood
 	}
 	fullMapOverlay { sprite = spr_fullmap_resource }
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 0; maxNumOfWorkers = 6 }
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 0; maxNumOfWorkers = 12 }
 	]
 }
 
@@ -93,7 +93,7 @@ UnitType DeadAnimal_LowFood
 	}
 	fullMapOverlay { sprite = spr_fullmap_resource }
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6 }
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12 }
 	]
 }
 
@@ -112,7 +112,7 @@ UnitType DeadAnimal_MediumFood
 	}
 	fullMapOverlay { sprite = spr_fullmap_resource }
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6 }
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12 }
 	]
 }
 
@@ -131,7 +131,7 @@ UnitType DeadAnimal_HighFood
 	}
 	fullMapOverlay { sprite = spr_fullmap_resource }
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 2000; maxNumOfWorkers = 6 }
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 2000; maxNumOfWorkers = 12 }
 	]
 }
 
@@ -153,7 +153,7 @@ UnitType DeadAnimal_SuperFood
 	}
 	fullMapOverlay { sprite = spr_fullmap_fish }
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 3000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 3000; maxNumOfWorkers = 12}
 	]
 }
 

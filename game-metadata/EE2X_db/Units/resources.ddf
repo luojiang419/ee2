@@ -198,7 +198,7 @@ UnitType Tree
 	}
 	abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -967,7 +967,7 @@ UnitType ForageTree
 	}
 	abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Food; amount = 3000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; amount = 3000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1041,7 +1041,7 @@ UnitType TRE_MUSH
 		UndertextureOffsetX = 0.12 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1083,7 +1083,7 @@ UnitType TRE_BREE
 		UndertextureOffsetX = 0.12 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1299,7 +1299,7 @@ UnitType ResourceForagePatch
 		VerboseTooltip = vtt_unit_ForagePatch
 	}
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -1733,7 +1733,7 @@ UnitType ResourceWoody
 		 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -2001,7 +2001,7 @@ UnitType ResourceOil
 		VerboseTooltip = vtt_unit_UnknownResource
 	}
 	abilities [ 
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -2080,7 +2080,7 @@ UnitType ResourceUranium
 		VerboseTooltip = vtt_unit_UnknownResource
 	}
 	abilities [ 
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -2162,7 +2162,7 @@ UnitType ResourceFish
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 6000; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 6000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -2190,7 +2190,7 @@ UnitType OilRig
 	abilities = [
 		Garrison { 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
-			numOfSlots = 6;
+			numOfSlots = 12;
 			gatherRate = 0.7;	// 1 tech point every second for each garrisoned UnitType
 			gatherType = Oil;
 			rightClickToGarrison = 1;
@@ -2236,7 +2236,7 @@ UnitType UraniumMine
 	abilities = [
 		Garrison { 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
-			numOfSlots = 6;
+			numOfSlots = 12;
 			gatherRate = 0.7;	// 1 tech point every second for each garrisoned UnitType
 			gatherType = Uranium;
 			rightClickToGarrison = 1;

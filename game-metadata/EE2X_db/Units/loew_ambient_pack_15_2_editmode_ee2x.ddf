@@ -1094,7 +1094,7 @@ UnitType CarbonWood
 	}
 	abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 2277; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 2277; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1345,7 +1345,7 @@ UnitType RES_woodresource
 		VerboseTooltip = vtt_res_woodresourcee
 	}
 		abilities [
-		Resource { type = kResourceType_Wood; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Wood; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1373,7 +1373,7 @@ UnitType RES_quarry1
 		VerboseTooltip = vtt_unit_Stone
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_resource }
 }
@@ -1401,7 +1401,7 @@ UnitType RES_mine1
 		VerboseTooltip = vtt_unit_Gold
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_resource }
 }
@@ -2119,7 +2119,7 @@ UnitType BaseTree_x512
 	}
 	abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 1277; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 1277; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -6585,7 +6585,7 @@ UnitType ResourceUraninite
 		 }
       abilities [
 		// change alwaysExhaustible to make the Uraninite exhaustible
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -6628,7 +6628,7 @@ UnitType ResourceMushrooms
 		UndertextureOffsetX = 0.12 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -6671,7 +6671,7 @@ UnitType Resource_birdeggs
 		UndertextureOffsetX = 0.12 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -6711,7 +6711,7 @@ UnitType Resource_Gold2
 		DisplayNameScenEdit = tx_ed_Resource_Gold2
 	}
 	abilities [ 
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6752,7 +6752,7 @@ UnitType Resource_Silver01
 		UndertextureSizeY = 3.0
 	}
 	abilities [ 
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6793,7 +6793,7 @@ UnitType Resource_Silver02
 		UndertextureSizeY = 2.0
 	}
 	abilities [ 
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6832,7 +6832,7 @@ UnitType Resource_Aluminum
 		DisplayNameScenEdit = tx_ed_aluminum
 	}
 	abilities [ 
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6873,7 +6873,7 @@ UnitType Resource_Copper
 		DisplayNameScenEdit = tx_ed_Resource_Copper
 	}
 	abilities [ 
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6914,7 +6914,7 @@ UnitType Resource_Marble
 		DisplayNameScenEdit = tx_ed_Resource_Marble
 	}
 	abilities [ 
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6955,7 +6955,7 @@ UnitType Resource_Iron2
 		DisplayNameScenEdit = tx_ed_Resource_Iron2
 	}
 	abilities [ 
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 0; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 0; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -6996,7 +6996,7 @@ UnitType Resource_Saltpeter2
 		DisplayNameScenEdit = tx_ed_Resource_Saltpeter2
 	}
 	abilities [ 
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 0; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 0; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7032,7 +7032,7 @@ UnitType Resource_Clam
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -7069,7 +7069,7 @@ UnitType Resource_Crab
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -7106,7 +7106,7 @@ UnitType Resource_Shrimp
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -7148,7 +7148,7 @@ UnitType ResourceFish2
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 2000; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -7186,7 +7186,7 @@ UnitType Resource_Whale
 		hitpoints = 1000
 	}
 	abilities [
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 4}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_fish }
 }
@@ -7201,7 +7201,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7215,7 +7215,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7229,7 +7229,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7243,7 +7243,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7257,7 +7257,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7271,7 +7271,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7285,7 +7285,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7299,7 +7299,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7313,7 +7313,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7327,7 +7327,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_500
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7341,7 +7341,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_250
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7355,7 +7355,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Uraninite_100
 	}
 		abilities [
-		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Uranium; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7369,7 +7369,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7383,7 +7383,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7397,7 +7397,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7411,7 +7411,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7425,7 +7425,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7439,7 +7439,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7453,7 +7453,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7467,7 +7467,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7481,7 +7481,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7495,7 +7495,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_500
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7509,7 +7509,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_250
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7523,7 +7523,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Coal_100
 	}
 		abilities [
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7537,7 +7537,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7551,7 +7551,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7565,7 +7565,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7579,7 +7579,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7593,7 +7593,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7607,7 +7607,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7621,7 +7621,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7635,7 +7635,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7649,7 +7649,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7663,7 +7663,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_500
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7677,7 +7677,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_250
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7691,7 +7691,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Stone_100
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7705,7 +7705,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7719,7 +7719,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7733,7 +7733,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7747,7 +7747,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7761,7 +7761,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7775,7 +7775,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7789,7 +7789,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7803,7 +7803,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7817,7 +7817,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7831,7 +7831,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_500
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7845,7 +7845,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_250
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7859,7 +7859,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Tin_100
 	}
 		abilities [
-		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7873,7 +7873,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7887,7 +7887,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7901,7 +7901,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7915,7 +7915,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7929,7 +7929,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7943,7 +7943,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7957,7 +7957,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7971,7 +7971,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7985,7 +7985,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -7999,7 +7999,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_500
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8013,7 +8013,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_250
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8027,7 +8027,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Gold_100
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8041,7 +8041,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8055,7 +8055,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8069,7 +8069,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8083,7 +8083,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8097,7 +8097,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8111,7 +8111,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8125,7 +8125,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8139,7 +8139,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8153,7 +8153,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8167,7 +8167,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_500
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8181,7 +8181,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_250
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8195,7 +8195,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Saltpeter_100
 	}
 		abilities [
-		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8209,7 +8209,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_300000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 300000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8223,7 +8223,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_150000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 150000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8237,7 +8237,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_100000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 100000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8251,7 +8251,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_50000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 50000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8265,7 +8265,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_25000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 25000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8279,7 +8279,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_10000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8293,7 +8293,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_5000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8307,7 +8307,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_2500
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 2500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8321,7 +8321,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_1000
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8335,7 +8335,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_500
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 500; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8349,7 +8349,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_250
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 250; maxNumOfWorkers = 12}
 	]
 }
 
@@ -8363,7 +8363,7 @@ properties {
 		DisplayNameScenEdit = tx_ed_Iron_100
 	}
 		abilities [
-		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; alwaysExhaustible = 1; amount = 100; maxNumOfWorkers = 12}
 	]
 }
 

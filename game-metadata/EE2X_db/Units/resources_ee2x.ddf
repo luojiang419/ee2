@@ -27,6 +27,6 @@ UnitType ResourceHumanPatch
 		VerboseTooltip = vtt_unit_UUEgypt1
 	}
 	abilities [ 
-		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 6000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Food; alwaysExhaustible = 1; amount = 6000; maxNumOfWorkers = 12}
 	]
 }

@@ -21,7 +21,7 @@ UnitType Farm
     	}
 	abilities [
 		LOS { range = 0 }
-		resourceFarm { type = Food; amount = 100; maxNumOfWorkers = 1 }	
+		resourceFarm { type = Food; amount = 100; maxNumOfWorkers = 12 }	
 			// farm will keep producing resource as long as someone works on it
 	]
 	fullMapOverlay { sprite = spr_fullmap_building }

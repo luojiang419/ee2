@@ -1094,7 +1094,7 @@ UnitType CarbonWood
 	}
 	abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 2277; maxNumOfWorkers = 3}
+		Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 2277; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1345,7 +1345,7 @@ UnitType RES_woodresource
 		VerboseTooltip = vtt_res_woodresourcee
 	}
 		abilities [
-		Resource { type = kResourceType_Wood; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Wood; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
 }
@@ -1373,7 +1373,7 @@ UnitType RES_quarry1
 		VerboseTooltip = vtt_unit_Stone
 	}
 		abilities [
-		Resource { type = kResourceType_Stone; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_resource }
 }
@@ -1401,7 +1401,7 @@ UnitType RES_mine1
 		VerboseTooltip = vtt_unit_Gold
 	}
 		abilities [
-		Resource { type = kResourceType_Gold; amount = 2000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; amount = 2000; maxNumOfWorkers = 12}
 	]
 	fullMapOverlay { sprite = spr_fullmap_resource }
 }
