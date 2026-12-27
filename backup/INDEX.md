@@ -223,7 +223,7 @@
 | 195 | EE2X_db-195-IL76通用E14替代大型运输机-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 194修改应用后的完整游戏ZIP | 待测试 | 2026-09-03 22:27 |
 | 196 | EE2X_db-196-同步远航合并后魔改数据库-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 同步 main 的 512 项数据库文件到项目本体 | 待测试 | 2026-12-27 10:23 |
 | 197 | EE2X_db-197-UP17兵种克制表扩展-pre.zip | pre | UP1.7 兼容 | Simulation/dbcombat.csv | 保留原 35×35 表 | — | 2026-12-27 11:59 |
-| 198 | EE2X_db-198-UP17兼容数据库-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 新增 UP16RPS1 至 UP16RPS10，扩展到 45×45 | 待测试 | 2026-12-27 11:59 |
+| 198 | EE2X_db-198-UP17兼容数据库-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 新增 UP16RPS1 至 UP16RPS10，扩展到 45×45 | 测试通过（用户确认 DX9 可运行，未验证全对局） | 2026-12-27 11:59 |
 | 149 | EE2X_db-149-三攻击机E14溅射AOE减70-pre.zip | pre | JH7A/A10/su25 E14溅射AOE | Chinese_army.ddf, American_army.ddf, Russian_army.ddf | 三款专用对地攻击机E14溅射AOE减70%(JH7A 1.0→0.3, A10 1.3→0.39, su25 1.3→0.39) | — | 2026-05-30 16:00 |
 | 150 | EE2X_db-150-三攻击机E14溅射AOE减70-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 149修改应用后的完整游戏ZIP | 待测试 | 2026-05-30 16:00 |
 
