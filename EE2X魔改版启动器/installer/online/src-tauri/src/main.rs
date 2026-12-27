@@ -1,4 +1,6 @@
 #![windows_subsystem = "windows"]
+#[cfg(feature = "full")]
+mod full;
 mod installed;
 mod package;
 use anyhow::{ensure, Context, Result};
@@ -16,6 +18,24 @@ use std::{
 use tauri::{AppHandle, Emitter, Manager};
 
 include!("release.rs");
+#[cfg(feature = "full")]
+const ARCHIVE_HASH: &str = env!("EE2X_FULL_SHA");
+#[cfg(not(feature = "full"))]
+const ARCHIVE_HASH: &str = HASH;
+#[cfg(feature = "full")]
+const FORMAT: &str = "-t7z";
+#[cfg(not(feature = "full"))]
+const FORMAT: &str = "-tzip";
+fn archive_size() -> u64 {
+    #[cfg(feature = "full")]
+    {
+        env!("EE2X_FULL_SIZE").parse().expect("完整包大小")
+    }
+    #[cfg(not(feature = "full"))]
+    {
+        SIZE
+    }
+}
 static BUSY: AtomicBool = AtomicBool::new(false);
 static PAUSED: AtomicBool = AtomicBool::new(false);
 static INSTALLING: AtomicBool = AtomicBool::new(false);
@@ -280,12 +300,12 @@ fn verify(app: &AppHandle, p: &Path) -> Result<File> {
                 "verify",
                 "正在校验安装包",
                 "正在检查文件完整性",
-                Some(n as f64 * 100. / SIZE as f64),
+                Some(n as f64 * 100. / archive_size() as f64),
                 "SHA-256",
             );
         }
     }
-    if format!("{:x}", h.finalize()) != HASH {
+    if format!("{:x}", h.finalize()) != ARCHIVE_HASH {
         drop(f);
         fs::remove_file(p)?;
         anyhow::bail!("文件校验失败，已清除损坏的下载，请重试")
@@ -400,54 +420,70 @@ async fn install(app: AppHandle, approved: serde_json::Value, dir: String) -> Re
         return Err("已有安装正在运行，请等待完成".into());
     }
     PAUSED.store(false, SeqCst);
-    let p = stage.join(PACKAGE);
+    let p = stage.join(package::stage_name());
     let result = async {
         check_choice(&app, &approved, &game)?;
         fs::create_dir_all(cache())?;
         package::prepare(&game, &stage)?;
-        // 同目录完整包只读使用。校验失败或清理时只能操作暂存副本。
-        let local_zip = std::env::current_exe()?.with_file_name(PACKAGE.trim_end_matches(".part"));
-        if !p.exists() && local_zip.is_file() && size(&local_zip) == SIZE {
-            progress(
-                &app,
-                "verify",
-                "正在读取本地完整包",
-                "无需再次下载",
-                None,
-                "",
-            );
-            let mut source = package::locked(&local_zip)?;
-            let mut copy = tempfile::NamedTempFile::new_in(&stage)?;
-            std::io::copy(&mut source, &mut copy)?;
-            copy.persist_noclobber(&p)?;
-        }
-        let mut failures = 0;
-        while !PAUSED.load(SeqCst) {
-            let before = size(&p);
-            match download(&app, &p).await {
-                Ok(()) => break,
-                Err(_) if PAUSED.load(SeqCst) => break,
-                Err(e) if e.downcast_ref::<std::io::Error>().is_some() => return Err(e),
-                Err(e) => {
-                    let n = size(&p);
-                    // 本轮有明显进度说明网络可用，失败计数重新开始。
-                    failures = if n >= before + PROGRESS_RESET {
-                        1
-                    } else {
-                        failures + 1
-                    };
-                    if failures > RETRIES {
-                        return Err(hint(e));
+        if cfg!(feature = "full") {
+            #[cfg(feature = "full")]
+            {
+                progress(
+                    &app,
+                    "verify",
+                    "正在读取内置游戏和启动器",
+                    "正在校验完整安装包",
+                    None,
+                    "",
+                );
+                full::extract(&stage, &p)?;
+            }
+        } else {
+            // 同目录完整包只读使用。校验失败或清理时只能操作暂存副本。
+            let local_zip =
+                std::env::current_exe()?.with_file_name(PACKAGE.trim_end_matches(".part"));
+            if !p.exists() && local_zip.is_file() && size(&local_zip) == SIZE {
+                progress(
+                    &app,
+                    "verify",
+                    "正在读取本地完整包",
+                    "无需再次下载",
+                    None,
+                    "",
+                );
+                let mut source = package::locked(&local_zip)?;
+                let mut copy = tempfile::NamedTempFile::new_in(&stage)?;
+                std::io::copy(&mut source, &mut copy)?;
+                copy.persist_noclobber(&p)?;
+            }
+            let mut failures = 0;
+            while !PAUSED.load(SeqCst) {
+                let before = size(&p);
+                match download(&app, &p).await {
+                    Ok(()) => break,
+                    Err(_) if PAUSED.load(SeqCst) => break,
+                    Err(e) if e.downcast_ref::<std::io::Error>().is_some() => return Err(e),
+                    Err(e) => {
+                        let n = size(&p);
+                        // 本轮有明显进度说明网络可用，失败计数重新开始。
+                        failures = if n >= before + PROGRESS_RESET {
+                            1
+                        } else {
+                            failures + 1
+                        };
+                        if failures > RETRIES {
+                            return Err(hint(e));
+                        }
+                        progress(
+                            &app,
+                            "download",
+                            "正在重新连接",
+                            &format!("已保留 {}　·　自动重试 {}/{}", amount(n), failures, RETRIES),
+                            percent(n),
+                            &e.to_string(),
+                        );
+                        tokio::time::sleep(Duration::from_secs(2 * u64::from(failures))).await;
                     }
-                    progress(
-                        &app,
-                        "download",
-                        "正在重新连接",
-                        &format!("已保留 {}　·　自动重试 {}/{}", amount(n), failures, RETRIES),
-                        percent(n),
-                        &e.to_string(),
-                    );
-                    tokio::time::sleep(Duration::from_secs(2 * u64::from(failures))).await;
                 }
             }
         }
@@ -475,6 +511,13 @@ async fn install(app: AppHandle, approved: serde_json::Value, dir: String) -> Re
         }
     })
 }
+#[tauri::command]
+fn full_mode() -> bool {
+    cfg!(feature = "full")
+}
+#[cfg(feature = "full")]
+use full::runtime;
+#[cfg(not(feature = "full"))]
 fn runtime() -> Result<()> {
     if tauri::webview_version().is_ok() {
         return Ok(());
@@ -487,8 +530,15 @@ fn runtime() -> Result<()> {
     Ok(())
 }
 fn main() {
+    #[cfg(feature = "full")]
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|a| a == "--verify-bundle")
+    {
+        std::process::exit(i32::from(full::verify_bundle().is_err()));
+    }
     if runtime().is_err() {
-        let msg: Vec<u16> = "请联网安装 Microsoft Edge WebView2 后重试。\0"
+        let msg: Vec<u16> = "Microsoft Edge WebView2 安装失败，请检查运行库后重试。\0"
             .encode_utf16()
             .collect();
         #[link(name = "user32")]
@@ -515,6 +565,7 @@ fn main() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            full_mode,
             pick_folder,
             inspect_install,
             install,

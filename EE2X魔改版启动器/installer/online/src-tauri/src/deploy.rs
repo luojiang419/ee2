@@ -1,4 +1,4 @@
-// 仅部署由 pack.py 创建且已固定完整 SHA-256 的 ZIP64 整包。
+// 仅部署由 pack.py 创建且已固定完整 SHA-256 的 ZIP64 或 7z 整包。
 pub fn guard(game: &Path) -> Result<()> {
     ensure!(
         !game.join("远航版启动界面").exists(),
@@ -9,6 +9,11 @@ pub fn guard(game: &Path) -> Result<()> {
         "无法确认已有游戏为魔改版，请选择空目录"
     );
     for ancestor in game.ancestors().filter(|p| p.exists()) {
+        ensure!(
+            !ancestor.join("远航版启动界面").exists()
+                && !ancestor.join("ee2x_yuanhang_launcher.exe").exists(),
+            "不能安装到远航版目录或其子目录"
+        );
         ensure!(
             fs::symlink_metadata(ancestor)?.file_attributes() & 0x400 == 0,
             "请选择普通目录，不能经过目录联接"
@@ -72,6 +77,16 @@ fn deploy(source: &Path, target: &Path, same_volume: bool) -> Result<()> {
 
 fn apply(root: &Path, game: &Path, install: &Path, cfg_path: &Path) -> Result<()> {
     guard(game)?;
+    for path in [install, cfg_path] {
+        for dir in path.ancestors().filter(|p| p.exists()) {
+            ensure!(
+                fs::symlink_metadata(dir)?.file_attributes() & 0x400 == 0
+                    && !dir.join("远航版启动界面").exists()
+                    && !dir.join("ee2x_yuanhang_launcher.exe").exists(),
+                "启动器或配置目录指向其他安装位置，已停止"
+            );
+        }
+    }
     let paths_file = install.join("edition-paths.json");
     let mut paths = object(&paths_file)?;
     let mut cfg = object(cfg_path)?;
@@ -154,7 +169,7 @@ pub fn unpack(app: &AppHandle, archive: &Path, work: &Path, game: &Path, log: &F
         include_bytes!("../../../../src-tauri/resources/media-tools/7z.dll"),
     )?;
     let mut cmd = Command::new(work.join("7z.exe"));
-    cmd.args(["x", "-tzip", "-y", "-bso0", "-ounpacked"])
+    cmd.args(["x", FORMAT, "-y", "-bso0", "-ounpacked"])
         .arg(archive);
     execute(app, work, log, "正在解压魔改版游戏与启动器", &mut cmd)?;
     let system = PathBuf::from(std::env::var_os("SystemRoot").context("系统目录不可用")?);
@@ -211,6 +226,7 @@ mod deploy_tests {
         )?;
         fs::create_dir_all(game.join("远航版启动界面"))?;
         assert!(guard(&game).is_err());
+        assert!(guard(&game.join("MG/Empire Earth II")).is_err());
         fs::remove_dir(game.join("远航版启动界面"))?;
         for name in [
             "launcher/ee2x_mod_launcher.exe",
@@ -260,13 +276,13 @@ fn staged_install() -> Result<()> {
         std::io::copy(&mut File::open(path)?, &mut sha)?;
         Ok(format!("{:x}", sha.finalize()))
     };
-    ensure!(digest(&archive)? == HASH, "整包校验失败");
+    ensure!(digest(&archive)? == ARCHIVE_HASH, "整包校验失败");
     let exe = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../../src-tauri/resources/media-tools/7z.exe");
     ensure!(
         Command::new(exe)
             .current_dir(dir)
-            .args(["x", "-tzip", "-y", "-bso0", "-ounpacked"])
+            .args(["x", FORMAT, "-y", "-bso0", "-ounpacked"])
             .arg(archive)
             .status()?
             .success(),

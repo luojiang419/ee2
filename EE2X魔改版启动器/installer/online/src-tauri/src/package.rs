@@ -36,6 +36,13 @@ pub fn paths(dir: &str) -> Result<(PathBuf, PathBuf)> {
     ))
 }
 
+pub fn stage_name() -> &'static str {
+    if cfg!(feature = "full") {
+        "EE2X-Mod-Full.7z.part"
+    } else {
+        PACKAGE
+    }
+}
 pub fn prepare(game: &Path, stage: &Path) -> Result<()> {
     guard(game)?;
     for path in [game, stage] {
@@ -48,7 +55,7 @@ pub fn prepare(game: &Path, stage: &Path) -> Result<()> {
         tempfile::NamedTempFile::new_in(path)
             .with_context(|| format!("无法写入 {}", path.display()))?;
     }
-    let p = stage.join(PACKAGE);
+    let p = stage.join(stage_name());
     if let Ok(m) = fs::symlink_metadata(&p) {
         ensure!(
             m.is_file() && m.file_attributes() & 0x400 == 0,
@@ -56,7 +63,13 @@ pub fn prepare(game: &Path, stage: &Path) -> Result<()> {
         );
     }
     let cached = size(&p);
-    let remaining = if cached > SIZE { SIZE } else { SIZE - cached };
+    let remaining = if cfg!(feature = "full") {
+        archive_size()
+    } else if cached > SIZE {
+        SIZE
+    } else {
+        SIZE - cached
+    };
     let gib = 1u64 << 30;
     let same = stage.components().next() == local().components().next();
     let need = remaining + EXPANDED + gib + if same { gib } else { 0 };
@@ -123,6 +136,10 @@ fn selected_paths() {
     assert_eq!(
         paths(r"D:\GAME\MG\Empire Earth II").unwrap(),
         paths(r"D:\GAME\MG").unwrap()
+    );
+    assert_eq!(
+        paths(r"D:\game\Empire Earth II").unwrap(),
+        paths(r"D:\game\MG").unwrap()
     );
     for bad in [
         "",

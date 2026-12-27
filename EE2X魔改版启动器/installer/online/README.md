@@ -29,3 +29,9 @@
 安装器优先使用 EXE 同目录下同名完整 ZIP 的暂存副本，否则从魔塔下载。已存在断点时继续下载。两种方式均在校验整包 SHA-256 后解压，保留用户原 ZIP。单独解压 ZIP 不会自动执行安装。
 
 安装器检查 SysWOW64 下的 d3dx9_31.dll、d3dx9_43.dll 和 D3DCompiler_43.dll。缺项时只取整包 DX9SupportForUP15 内的 8 个离线安装文件，逐一核验微软签名，再通过系统授权运行 DXSETUP /silent 并复检。取消授权会停止安装并保留整包供重试。系统自带的 d3d9.dll 缺失时需修复 Windows。不会从第三方 DLL 站下载文件。
+
+## 单文件完整安装包
+
+在已配置 MSVC 的 PowerShell 7 中运行 `pwsh -File ./build-full.ps1`。脚本复用与 release.rs 匹配的 ZIP64，在项目内 .local/validation/mod-online 中生成 7z，并核对全部文件名、大小、CRC 和压缩流。首次构建下载微软签名的 WebView2 x64 离线运行库，可用 -WebView 指定本机文件。通过 full 特性编译，使用 64 位偏移读取内置文件，生成小于 4 GiB 的单文件 EXE。执行成品加 --verify-bundle 可以独立验证两个内置文件的 SHA-256，不会安装。仅单文件版使用内置 7z，在线版继续使用魔塔 ZIP64。
+
+启动器使用 %LOCALAPPDATA%\EE2X魔改版启动器，配置使用 %APPDATA%\com.ee2x.modlauncher。游戏安装至 D:\GAME\MG\Empire Earth II。拒绝远航版目录、下级目录和目录联接。不要在开发机直接覆盖安装，以免将开发版路径改为发行目录。

@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const api=window.__TAURI__;
+let full=false;
 let phase='ready', timer, slide=0, done=0;
 function select(i){
   slide=i;
@@ -53,7 +54,7 @@ const target=()=>{
 };
 function selectPath(){
   hideChoice();
-  show({stage:'select',title:'选择安装位置',detail:'游戏目录　'+target(),folder:'支持断点续传 · 安装后清理暂存包'});
+  show({stage:'select',title:'选择安装位置',detail:'游戏目录　'+target(),folder:full?'已内置游戏本体、启动器和 DX9 组件':'支持断点续传 · 安装后清理暂存包'});
 }
 $('dir').oninput=selectPath;
 $('browse').onclick=async()=>{
@@ -66,7 +67,7 @@ $('browse').onclick=async()=>{
 $('cancel').textContent='返回修改';
 $('cancel').onclick=selectPath;
 let approved=null;
-const error=e=>show({stage:'error',title:'安装未完成',detail:String(e),percent:done,folder:'同一位置可继续下载或重新安装'});
+const error=e=>show({stage:'error',title:'安装未完成',detail:String(e),percent:done,folder:full?'请检查安装目录后重试':'同一位置可继续下载或重新安装'});
 async function run(){
   hideChoice();
   show({stage:'ready',title:'正在准备安装',detail:'正在检查磁盘空间…',folder:target()});
@@ -105,7 +106,15 @@ if(api){
   const win=api.window.getCurrentWindow();
   $('min').onclick=()=>win.minimize();
   $('close').onclick=()=>win.close();
-  api.event.listen('progress',e=>show(e.payload)).then(selectPath).catch(error);
+  Promise.all([api.event.listen('progress',e=>show(e.payload)),api.core.invoke('full_mode')]).then(([,mode])=>{
+    full=mode;
+    if(full){
+      document.title='地球帝国 II · 魔改版完整安装';
+      document.querySelector('header span').textContent='魔改版 · 完整安装';
+      win.setTitle(document.title).catch(()=>{});
+    }
+    selectPath();
+  }).catch(error);
 }else{
   document.querySelector('.tools').hidden=true;
   selectPath();
