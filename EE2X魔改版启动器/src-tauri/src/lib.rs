@@ -467,6 +467,7 @@ struct UserProfile {
 struct OnlinePlayer {
     launcher_version: Option<String>,
     game_version: Option<String>,
+    game_edition: Option<String>,
     username: String,
     avatar: String,
     combat_power: i64,
@@ -4721,7 +4722,8 @@ async fn report_launcher_presence(app: &AppHandle, launcher_status: &str) -> boo
             "token": session.token,
             "sessionId": session.session_id,
             "launcherStatus": launcher_status,
-            "gameVersion": load_release_state(app).ok().map(|state| editions::display_version(&config, &state)),
+            "gameVersion": load_release_state(app).ok().map(|state| state.game.version),
+            "gameEdition": config.edition,
             "launcherVersion": format!("v{}", env!("CARGO_PKG_VERSION")),
         }))
         .metered()
@@ -5952,6 +5954,7 @@ async fn fetch_online_players(app: AppHandle) -> Result<Vec<OnlinePlayer>, Strin
         .map(|item| OnlinePlayer {
             launcher_version: item["launcher_version"].as_str().map(str::to_owned),
             game_version: item["game_version"].as_str().map(str::to_owned),
+            game_edition: item["game_edition"].as_str().map(str::to_owned),
             username: item
                 .get("username")
                 .and_then(Value::as_str)

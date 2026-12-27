@@ -813,6 +813,8 @@ function initDatabase() {
 
         last_login TEXT,
         launcher_version TEXT,
+        game_version TEXT,
+        game_edition TEXT,
 
 
 
@@ -1044,6 +1046,8 @@ function initDatabase() {
       try { db.run('ALTER TABLE users ADD COLUMN security_question TEXT', [], function(err){}); } catch {}
       try { db.run("ALTER TABLE users ADD COLUMN launcher_status TEXT NOT NULL DEFAULT '在线'", [], function(err){}); } catch {}
       try { db.run('ALTER TABLE users ADD COLUMN launcher_version TEXT', [], function(err){}); } catch {}
+      try { db.run('ALTER TABLE users ADD COLUMN game_version TEXT', [], function(err){}); } catch {}
+      try { db.run('ALTER TABLE users ADD COLUMN game_edition TEXT', [], function(err){}); } catch {}
       try { db.run('ALTER TABLE users ADD COLUMN security_answer TEXT', [], function(err){}); } catch {}
       try { db.run('ALTER TABLE users ADD COLUMN password_reset_count INTEGER DEFAULT 0', [], function(err){}); } catch {}
       console.log('Database initialized');
@@ -12009,7 +12013,7 @@ app.post('/api/login', async (req, res) => {
 
 
 
-      await runQuery('UPDATE users SET last_login = ?, previous_token = token, previous_token_issued_at = ?, token = ?, ip = ?, is_online = 1, last_seen = ?, launcher_status = \'在线\', launcher_version = NULL WHERE id = ?', [currentTime, currentTime, token, ip, currentTime, user.id]);
+      await runQuery('UPDATE users SET last_login = ?, previous_token = token, previous_token_issued_at = ?, token = ?, ip = ?, is_online = 1, last_seen = ?, launcher_status = \'在线\', launcher_version = NULL, game_version = NULL, game_edition = NULL WHERE id = ?', [currentTime, currentTime, token, ip, currentTime, user.id]);
 
 
 
@@ -12749,6 +12753,14 @@ app.post('/api/user/heartbeat', async (req, res) => {
     const scopedSession = sessionId !== undefined && sessionId !== null && sessionId !== '';
     if (scopedSession && !validSessionId(sessionId)) return res.status(400).json({ success:false, message:'会话标识无效' });
     const normalizedLauncherStatus = normalizeLauncherStatus(launcherStatus);
+    const rawGame = typeof req.body.gameVersion === 'string' ? req.body.gameVersion.trim() : '';
+    const legacy = rawGame.length <= 96 ? rawGame.match(/^(?:(魔改版|远航魔改版|远航版)\s*(?:·\s*)?(?:远航魔改版)?)?v?(\d+\.\d+\.\d+)$/) : null;
+    const gameVersion = legacy && legacy[2].length <= 32 ? legacy[2] : null;
+    let gameEdition = ['mod', 'yuanhang'].includes(req.body.gameEdition) ? req.body.gameEdition : null;
+    if (!gameEdition && rawGame.length <= 96) {
+      if (/^(魔改版|远航魔改版)/.test(rawGame) || gameVersion?.startsWith('2.')) gameEdition = 'mod';
+      else if (/^远航版/.test(rawGame) || gameVersion?.startsWith('8.')) gameEdition = 'yuanhang';
+    }
     const versionText = typeof launcherVersion === 'string' ? launcherVersion.trim() : '';
     const normalizedLauncherVersion = versionText.length <= 32 && /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(versionText) ? versionText : null;
 
@@ -12778,7 +12790,7 @@ app.post('/api/user/heartbeat', async (req, res) => {
     if (scopedSession && !await touchLoginSession(runQuery, { userId: hbUser.id, sessionId, at: now })) {
       return res.status(401).json({ success: false, kicked: true, message: '本次登录会话已关闭' });
     }
-    await runQuery('UPDATE users SET is_online = 1, last_seen = ?, ip = COALESCE(?, ip), launcher_status = ?, launcher_version = ? WHERE username = ? AND token = ?', [now, ip, normalizedLauncherStatus, normalizedLauncherVersion, username, token]);
+    await runQuery('UPDATE users SET is_online = 1, last_seen = ?, ip = COALESCE(?, ip), launcher_status = ?, launcher_version = ?, game_version = ?, game_edition = ? WHERE username = ? AND token = ?', [now, ip, normalizedLauncherStatus, normalizedLauncherVersion, gameVersion, gameEdition, username, token]);
     res.json({ success:true });
   } catch (e) {
     console.error('heartbeat error:', e);
@@ -26212,6 +26224,7 @@ app.get('/api/user/online/list', async (req, res) => {
     const users = await allQuery(
       `SELECT id, username, avatar, virtual_ip, last_seen, last_login, total_runtime_seconds, rank_tier, combat_power,
         rank_wins as wins, rank_losses as losses, rank_index,
+        launcher_version, game_version, game_edition,
         CASE WHEN launcher_status IN ('在线', '大厅', '房间内', '游戏中', '人机局') THEN launcher_status ELSE '在线' END AS launcher_status
        FROM users WHERE is_online = 1 AND last_seen > ?`,
       [cutoff]
@@ -33824,7 +33837,7 @@ app.post('/api/user/confirm-login', async (req, res) => {
 
     const ip = (String(bodyIp || '').trim()) || getClientIP(req);
     const newToken = crypto.createHash('sha256').update(crypto.randomBytes(32)).digest('hex');
-    await runQuery('UPDATE users SET previous_token = token, previous_token_issued_at = ?, token = ?, ip = COALESCE(?, ip), is_online = 1, last_seen = ?, launcher_version = NULL WHERE id = ?', [new Date().toISOString(), newToken, ip, new Date().toISOString(), user.id]);
+    await runQuery('UPDATE users SET previous_token = token, previous_token_issued_at = ?, token = ?, ip = COALESCE(?, ip), is_online = 1, last_seen = ?, launcher_version = NULL, game_version = NULL, game_edition = NULL WHERE id = ?', [new Date().toISOString(), newToken, ip, new Date().toISOString(), user.id]);
 
     res.json({ success: true, message: '已确认登录', newToken: newToken });
   } catch (e) {

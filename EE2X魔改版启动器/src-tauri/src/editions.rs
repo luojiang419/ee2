@@ -385,6 +385,7 @@ pub(super) async fn select_edition(app: AppHandle, id: String) -> Result<Bootstr
     config.setup_completed = true;
     write_json_atomic(&config_path(&app).map_err(|e| e.to_string())?, &config)
         .map_err(|e| e.to_string())?;
+    wake_presence();
     bootstrap_state_internal(&app).map_err(|e| e.to_string())
 }
 

@@ -422,6 +422,22 @@ function resolveLauncherInstallerStatusLabel(update: LauncherInstallerUpdateStat
   }
 }
 
+function playerEdition(player: OnlinePlayer) {
+  if (player.gameEdition === "mod" || player.gameEdition === "yuanhang") return player.gameEdition;
+  // 兼容只返回游戏版本文本的旧服务。
+  const value = player.gameVersion?.trim() || "";
+  if (/^(?:魔改版|远航魔改版|v?2\.\d+\.\d+$)/.test(value)) return "mod";
+  if (/^(?:远航版|v?8\.\d+\.\d+$)/.test(value)) return "yuanhang";
+  return null;
+}
+
+function PlayerEdition({ player, local }: { player: OnlinePlayer; local?: Edition | "" }) {
+  const edition = local || playerEdition(player);
+  return <span className="players-edition">
+    {edition ? <span className={"edition-tag " + edition}>{edition === "mod" ? "魔改" : "远航"}</span> : "未上报"}
+  </span>;
+}
+
 function computeWinRate(player: OnlinePlayer) {
   const total = player.wins + player.losses;
   if (total <= 0) {
@@ -2927,6 +2943,7 @@ export default function App() {
                   <span>战力</span>
                   <span>等级</span>
                   <span>胜率</span>
+                  <span>游戏版本</span>
                   <span>状态</span>
                 </div>
                 {sortOnlinePlayers(players, session?.username)
@@ -2947,6 +2964,7 @@ export default function App() {
                       <span>{player.combatPower}</span>
                       <span>{player.rankTier || "-"}</span>
                       <span>{computeWinRate(player)}</span>
+                      <PlayerEdition player={player} local={player.username === session?.username ? config?.edition : undefined} />
                       <span className={player.launcherStatus === "游戏中" ? "text-red-300" : player.launcherStatus === "人机局" ? "launcher-status-ai" : player.launcherStatus === "状态待确认" ? "text-amber-300" : player.launcherStatus === "房间内" ? "text-sky-300" : player.launcherStatus === "大厅" ? "text-yellow-300" : "text-green-300"}>{player.launcherStatus}</span>
                     </div>
                   ))}

@@ -57,7 +57,7 @@ test('真实登录与登出路由返回 sessionId，并仅闭合本次记录', a
     id INTEGER PRIMARY KEY, username TEXT, password TEXT, avatar TEXT,
     token TEXT, previous_token TEXT, previous_token_issued_at TEXT,
     last_login TEXT, last_seen TEXT, is_online INTEGER, ip TEXT,
-    launcher_status TEXT, launcher_version TEXT
+    launcher_status TEXT, launcher_version TEXT, game_version TEXT, game_edition TEXT
   )`);
   db.exec(`CREATE TABLE login_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
@@ -190,6 +190,7 @@ test('带 sessionId 的旧 token 不走同 IP 自动续期', async () => {
     getQuery: async () => ({ id: 7, token: 'current-token', ip: '127.0.0.1' }),
     runQuery: async () => { writes++; },
     validSessionId, touchLoginSession,
+    normalizeLauncherStatus: require('../online-status.cjs').normalizeLauncherStatus,
     crypto: require('node:crypto'), console
   });
   let status = 200;

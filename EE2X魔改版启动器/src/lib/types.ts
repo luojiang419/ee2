@@ -202,6 +202,7 @@ export interface UserProfile {
 export interface OnlinePlayer {
   launcherVersion?: string | null;
   gameVersion?: string | null;
+  gameEdition?: Edition | null;
   username: string;
   avatar: string;
   combatPower: number;
