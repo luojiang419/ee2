@@ -993,7 +993,7 @@ pub fn run() {
         .and_then(|profile| profile["identifier"].as_str().map(str::to_owned))
         .filter(|identifier| ["com.ee2x.modlauncher.modelcandidate.modelpreview", "com.ee2x.modlauncher.modelpreview"].contains(&identifier.as_str()));
     if let Some(identifier) = legacy_model_profile.as_ref() { context.config_mut().identifier = identifier.clone(); }
-    if editions::bundled() {
+    if install_dir().is_ok_and(|p| p.join("library").is_dir() && !p.join("edition-paths.json").is_file()) {
         context.config_mut().identifier = "com.ee2x.multilauncher".into();
         context.config_mut().product_name = Some("EE2X多版本启动器".into());
         if let Some(window) = context.config_mut().app.windows.first_mut() {
@@ -2569,6 +2569,7 @@ fn ensure_default_background<R: Runtime>(app: &AppHandle<R>) -> Result<String> {
 
 fn bootstrap_state_internal<R: Runtime>(app: &AppHandle<R>) -> Result<BootstrapState> {
     let mut config = load_config(app)?;
+    editions::init_paths(&config)?;
 
     // 更换安装位置后不能继续使用上次安装的运行目录。
     if editions::bundled() && editions::check_active(&config).is_err() {

@@ -460,7 +460,7 @@ export default function App() {
   const [profileLoading, setProfileLoading] = useState(false);
   const [players, setPlayers] = useState<OnlinePlayer[]>([]);
   const [homePanelTab, setHomePanelTab] = useState<HomePanelTab>("players");
-  const [editionChoice, setEditionChoice] = useState<Edition>("yuanhang");
+  const [editionChoice, setEditionChoice] = useState<Edition>("mod");
   const [editionOpen, setEditionOpen] = useState(false);
   const [editionError, setEditionError] = useState("");
   const [preparing, setPreparing] = useState(false);
@@ -1589,10 +1589,10 @@ export default function App() {
   function editionForm(first: boolean) {
     return <div className="edition-form">
       <div className="wizard-title">{first ? "选择游戏版本" : "更换版本"}</div>
-      <div className="wizard-copy">两个版本使用独立目录，可随时在首页切换。</div>
+        <div className="wizard-copy">选择要使用的版本。未找到时，请选择包含 EE2X.exe 的游戏根目录。</div>
       <EditionCards value={editionChoice} disabled={preparing} onChange={setEditionChoice} />
       <div className="wizard-copy wizard-copy-subtle" role="status">
-        {preparing ? "正在准备并校验游戏文件，请勿关闭启动器…" : "共享游戏资源，设置、存档和更新分别保存。"}
+          {preparing ? "正在准备并校验游戏文件，请勿关闭启动器…" : "各版本的游戏目录、存档和更新记录独立保存。"}
       </div>
       {editionError && <div role="alert" className="error-text">{editionError}</div>}
       <div className="edition-buttons">
