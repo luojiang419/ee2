@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>地球帝国 II · 魔改版安装</title><link rel="stylesheet" href="style.css?v=146"></head>
+<body>
+<main>
+<div id="art"><div class="scene first active"></div><div class="scene second"></div></div>
+<header data-tauri-drag-region>
+<svg viewBox="0 0 44 44" width="36" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="16"/><path d="M22 0V7M22 37V44M0 22H7M37 22H44M9 9L35 35"/><path fill="currentColor" d="M34 7L25 25L10 36L19 18Z"/><path fill="#432e19" d="M34 7L22 22L10 36L25 25Z"/></svg>
+<span>魔改版 · 在线安装</span><div class="tools"><button id="min" title="最小化">─</button><button id="close" title="关闭">×</button></div></header>
+<section>
+<div class="kicker">EMPIRE EARTH <b>II</b></div>
+<h1>地球帝国 <i>II</i></h1>
+<div class="edition"><em></em>魔 改 版<em></em></div>
+</section>
+<aside><span id="caption">烽火战场</span><button class="dot on" title="烽火战场"></button><button class="dot" title="铁骑交锋"></button></aside>
+<div id="choice" hidden role="region" aria-labelledby="question">
+ <div class="found">安装检查　 /　已发现本机文件</div>
+ <h2 id="question">已安装魔改版，是否覆盖安装？</h2>
+ <div id="location"></div>
+ <p id="warning"></p>
+ <div class="choices"><button id="cancel">退出安装</button><button id="overwrite">覆盖安装</button><button id="open">打开启动器</button></div>
+ <div id="message" role="alert"></div>
+</div>
+<footer>
+<div class="row"><h2 id="status">正在准备安装</h2><strong id="percent"></strong><button id="action" disabled>准备中</button></div>
+<div id="picker" hidden><label for="dir">安装位置</label><input id="dir" spellcheck="false" value="D:\GAME\MG"><button id="browse">浏览…</button></div>
+<div class="track"><div id="bar"></div></div>
+<div class="row info"><span id="detail">正在检查本机游戏和启动器…</span><span id="rate"></span></div>
+<div class="row base"><span>魔改版 · UP1.7 · DX9 <small>◆</small> 启动器 2.2.4</span><span id="note">自动安装 · 创建桌面快捷方式</span></div>
+</footer></main><script src="ui.js?v=146"></script></body></html>

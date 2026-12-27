@@ -1,0 +1,7 @@
+{
+ "productName":"魔改版在线安装器","version":"1.0.2","identifier":"com.ee2x.modonlineinstaller",
+ "build":{"frontendDist":"../ui","devUrl":"http://127.0.0.1:15466"},
+ "app":{"withGlobalTauri":true,"windows":[{"title":"地球帝国 II · 魔改版安装","width":940,"height":590,"center":true,"resizable":false,"decorations":false,"maximizable":false,"zoomHotkeysEnabled":false}],
+ "security":{"csp":"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost","capabilities":[{"identifier":"main","windows":["main"],"permissions":["core:event:allow-listen","core:event:allow-unlisten","core:window:allow-start-dragging","core:window:allow-minimize","core:window:allow-close"]}]}},
+ "bundle":{"active":false,"icon":["icons/icon.ico"]}
+}
