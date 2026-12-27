@@ -2591,7 +2591,12 @@ fn bootstrap_state_internal<R: Runtime>(app: &AppHandle<R>) -> Result<BootstrapS
     let user = load_user(app)?;
     let state = load_release_state(app)?;
     let default_background_path = ensure_default_background(app).unwrap_or_default();
-    let game_version = editions::display_version(&config, &state);
+    // 顶栏与更新中心共用已安装补丁号，旧版首页可能仍显示固定文案。
+    let game_version = if state.game.version.is_empty() {
+        editions::display_version(&config, &state)
+    } else {
+        state.game.version.clone()
+    };
     Ok(BootstrapState {
         bundled: editions::bundled(),
         game_path: validate_game_dir(&config.game_dir),
@@ -3767,7 +3772,12 @@ fn set_game_directory(app: AppHandle, path: String) -> Result<BootstrapState, St
     let user = load_user(&app).map_err(|e| e.to_string())?;
     let state = load_release_state(&app).map_err(|e| e.to_string())?;
     let default_background_path = ensure_default_background(&app).unwrap_or_default();
-    let game_version = editions::display_version(&config, &state);
+    // 顶栏与更新中心共用已安装补丁号，旧版首页可能仍显示固定文案。
+    let game_version = if state.game.version.is_empty() {
+        editions::display_version(&config, &state)
+    } else {
+        state.game.version.clone()
+    };
     Ok(BootstrapState {
         bundled: editions::bundled(),
         game_path: validate_game_dir(&config.game_dir),

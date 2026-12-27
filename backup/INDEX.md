@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-27 16:48
+> 最后更新: 2026-12-27 17:20
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -236,6 +236,7 @@
 | 208 | EE2X_db-208-启动器强制更新与安装器-pre.zip | pre | 顶栏强制更新和安装器 | App.tsx、lib.rs、editions.rs、发布脚本、版本源和安装器配置等 16 个文件 | 2.2.4 与在线安装器 1.0.2 修改前 | — | 2026-12-27 15:01 |
 | 209 | EE2X_db-209-矿点十二人与关闭天气-pre.zip | pre | 矿点及天气 | Units/resources.ddf、Terrain/dbclimate.ddf、AreaEffects/dbareaeffects_weather.ddf | 修改前备份 | — | 2026-12-27 16:48 |
 | 210 | EE2X_db-210-矿点十二人与关闭天气-runtime.zip | runtime | 游戏运行态 | EE2X_db.zip 完整 | 九种矿点同时采集人数从 6 改为 12，关闭自然天气和天气减益 | 待测试 | 2026-12-27 16:48 |
+| 211 | EE2X_db-211-启动器顶栏游戏版本与卡片切换-pre.zip | pre | 启动器顶栏 | App.tsx、styles.css、lib/tauri.ts、lib.rs | 显示已安装游戏版本，直接打开版本卡片与强制更新 | 待测试 | 2026-12-27 17:20 |
 | 149 | EE2X_db-149-三攻击机E14溅射AOE减70-pre.zip | pre | JH7A/A10/su25 E14溅射AOE | Chinese_army.ddf, American_army.ddf, Russian_army.ddf | 三款专用对地攻击机E14溅射AOE减70%(JH7A 1.0→0.3, A10 1.3→0.39, su25 1.3→0.39) | — | 2026-05-30 16:00 |
 | 150 | EE2X_db-150-三攻击机E14溅射AOE减70-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 149修改应用后的完整游戏ZIP | 待测试 | 2026-05-30 16:00 |
 

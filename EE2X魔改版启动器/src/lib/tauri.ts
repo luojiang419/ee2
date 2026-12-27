@@ -332,7 +332,7 @@ function buildMockBootstrap(): BootstrapState {
     user: loadMockUser(),
     gamePath: validateMockGamePath(config.gameDir),
     launcherVersion: release.launcherVersion,
-    gameVersion: config.edition === "mod" ? "魔改版 · 远航改进1.0" : "远航版8.63.08",
+    gameVersion: release.gameVersion,
     installDir: "浏览器预览模式",
     defaultBackgroundPath: ""
   };

@@ -3711,6 +3711,8 @@ button {
 .traffic-detail strong:first-child, .traffic-row span:first-child { text-align: left; }
 .traffic-detail small { grid-column: 1 / -1; text-align: left; color: #b1c6d9; border-top: 1px solid #405669; padding-top: 9px; }
 
+.version-action { margin-left: .45em; padding-left: .65em; border-left: 1px solid #425970; color: #91dcff; }
+.edition-select:not(:disabled):hover { background: #20394e; border-color: #83c4e7; }
 .edition-select {
   color: #eaf5ff;
   background: #152433;
@@ -3718,6 +3720,7 @@ button {
   border-radius: 12px;
   padding: .38em .75em;
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
   -webkit-app-region: no-drag;
 }

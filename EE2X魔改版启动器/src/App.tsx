@@ -1578,12 +1578,15 @@ export default function App() {
   }
 
   function editionSelect(value: Edition, change: (id: Edition) => void) {
-    return <span className="edition-quick"><EditionBadge id={value} /><select className="edition-select" aria-label="游戏版本" value={value}
+    return <button type="button" className="edition-quick edition-select" aria-haspopup="dialog"
       disabled={preparing || updateRunning || updateChecking || Boolean(busyMessage)}
-      onChange={e => change(e.target.value as Edition)}>
-      <option value="yuanhang">远航版</option>
-      <option value="mod">魔改版</option>
-    </select></span>;
+      onClick={() => change(value)}>
+      <EditionBadge id={value} />
+      {value === "mod" ? "魔改版" : "远航版"}
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    </button>;
   }
 
   function editionForm(first: boolean) {
@@ -1636,9 +1639,14 @@ export default function App() {
         setUpdateProgressModalOpen(false);
         setUpdateLogModalOpen(true);
       }
-      if (result.ok && boot?.bundled) {
-        // 顶栏显示的是游戏首页文字，更新落盘后重新读取。
-        await refreshBootstrap().catch(error => console.error("更新后刷新版本失败", error));
+      if (result.ok) {
+        // 先显示已落盘的补丁号，即使随后联网检查失败也不会退回旧版本。
+        setUpdateInfo(null);
+        if (result.targetVersion) {
+          setBoot(current => current ? { ...current, gameVersion: result.targetVersion } : current);
+        } else {
+          await refreshBootstrap().catch(error => console.error("更新后刷新版本失败", error));
+        }
       }
       await refreshUpdateInfo(false);
       return result;
@@ -1998,10 +2006,12 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [recordingHotkeyCapturing]);
 
-  const resolvedVersion =
-    updateInfo?.currentGameVersion || boot?.gameVersion || updateInfo?.currentLauncherVersion || boot?.launcherVersion || "v1.0.0";
+  const installedVersion = updateInfo?.currentGameVersion || boot?.gameVersion || "版本未识别";
+  const editionName = config?.edition === "mod" ? "魔改版" : "远航版";
+  const versionLabel = boot?.bundled && !installedVersion.startsWith(editionName)
+    ? `${editionName} · ${installedVersion}` : installedVersion;
   const launcherInstallerCurrentVersion =
-    launcherInstallerUpdate.currentVersion || updateInfo?.currentLauncherVersion || boot?.launcherVersion || resolvedVersion;
+    launcherInstallerUpdate.currentVersion || updateInfo?.currentLauncherVersion || boot?.launcherVersion || "v1.0.0";
   const launcherInstallerLatestVersion =
     launcherInstallerUpdate.availableVersion ||
     (launcherInstallerUpdate.status === "idle" || launcherInstallerUpdate.status === "done"
@@ -2583,12 +2593,15 @@ export default function App() {
               <small>按应用数据量统计，沙盘按压缩后上传量计。</small>
             </div>
           </div>
-          {boot?.bundled ? <button className="version-pill glass-lite" type="button" disabled={updateRunning || updateChecking || Boolean(busyMessage) || !boot.gamePath.valid}
+          <button className="version-pill glass-lite" type="button"
+            disabled={preparing || updateRunning || updateChecking || Boolean(busyMessage) || !boot?.gamePath.valid}
             onClick={() => {
               setActivePage("updates");
               void handleRunUpdate(true);
             }}
-            title={`强制更新当前游戏 · ${boot.gameVersion}`}>{boot.gameVersion || (config?.edition === "mod" ? "魔改版" : "远航版")} · 更新</button> : <button aria-label="更新中心" title="游戏更新与更新源" className="version-pill glass-lite" onClick={() => setActivePage("updates")} type="button">{`版本 ${resolvedVersion} · 更新`}</button>}
+            title={`强制更新当前游戏 · ${versionLabel}`}>
+            {versionLabel} <span className="version-action">{updateRunning ? "更新中" : "更新"}</span>
+          </button>
           {session ? (
             <button
               className="user-pill glass-lite interactive"
@@ -2962,7 +2975,7 @@ export default function App() {
                 <div className="summary-block glass-lite">
                   <div>
                     <div className="summary-title">当前游戏版本</div>
-                    <div className="summary-value">{updateInfo?.currentGameVersion || boot?.gameVersion || "-"}</div>
+                    <div className="summary-value">{installedVersion}</div>
                   </div>
                 </div>
                 <div className="summary-block glass-lite">
