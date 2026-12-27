@@ -95,6 +95,8 @@ fn apply(root: &Path, game: &Path, install: &Path, cfg_path: &Path) -> Result<()
     ensure!(
         app.join("ee2x_mod_launcher.exe").is_file()
             && content.join("EE2X.exe").is_file()
+            && ["myconfig.cfg", "myconfig_EE2X.cfg", "myconfig_sim.cfg", "myconfig_sim_EE2X.cfg"]
+                .iter().all(|name| content.join(name).metadata().is_ok_and(|m| m.is_file() && m.len() > 0))
             && content.join("zips_ee2x/EE2X_db.zip").is_file()
             && content
                 .join("魔改版启动界面/启动地球帝国魔改版.exe")
@@ -246,6 +248,10 @@ mod deploy_tests {
             &config,
             b"DirectXWrapperMode=1\r\nEnableDirectX9Support=1\r\nUseD3D9On12InDirectX9=0\r\n",
         )?;
+        assert!(apply(&root, &game, &app, &cfg).is_err());
+        for name in ["myconfig.cfg", "myconfig_EE2X.cfg", "myconfig_sim.cfg", "myconfig_sim_EE2X.cfg"] {
+            fs::write(root.join("game").join(name), b"1")?;
+        }
         apply(&root, &game, &app, &cfg)?;
         let v = object(&cfg)?;
         assert_eq!(v["nickname"], "保留");

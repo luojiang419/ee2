@@ -1,6 +1,6 @@
 [package]
 name = "ee2x_mod_online_setup"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 
 [build-dependencies]
