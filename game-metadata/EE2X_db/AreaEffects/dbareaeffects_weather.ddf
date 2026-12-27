@@ -8,16 +8,16 @@ DbAreaEffectInfo RainLight
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 10% less
-			scale = 0.9
+
+			scale = 1.0
 		}
 		
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% slower
-			scale = 0.85
+
+			scale = 1.0
 		}
 	]
 }
@@ -28,16 +28,16 @@ DbAreaEffectInfo RainHeavy
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% less
-			scale = 0.85
+
+			scale = 1.0
 		}
 		
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 30% slower
-			scale = 0.70
+
+			scale = 1.0
 		}
 
 		EffectShotSuccessRate {
@@ -51,8 +51,8 @@ DbAreaEffectInfo RainHeavy
 				GuidedMissile,		// self-guided missile
 			]
 			
-			// allow 80% of shots to succeed
-			successRate = 0.8
+
+			successRate = 1.0
 		}
 	]
 }
@@ -65,16 +65,16 @@ DbAreaEffectInfo SnowLight
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% less
-			scale = 0.85
+
+			scale = 1.0
 		}
 
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% slower
-			scale = 0.85
+
+			scale = 1.0
 		}
 	]
 }	
@@ -88,16 +88,16 @@ DbAreaEffectInfo SnowHeavy
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 20% less
-			scale = 0.8
+
+			scale = 1.0
 		}
 
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 30% slower
-			scale = 0.70
+
+			scale = 1.0
 		}
 		
 		EffectShotSuccessRate {
@@ -111,8 +111,8 @@ DbAreaEffectInfo SnowHeavy
 				GuidedMissile,		// self-guided missile
 			]
 			
-			// allow 80% of shots to succeed
-			successRate = 0.8
+
+			successRate = 1.0
 		}
 	]
 }	
@@ -125,16 +125,16 @@ DbAreaEffectInfo DustLight
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% less
-			scale = 0.85
+
+			scale = 1.0
 		}
 
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 15% slower
-			scale = 0.85
+
+			scale = 1.0
 		}
 	]
 }	
@@ -147,16 +147,16 @@ DbAreaEffectInfo DustHeavy
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 20% less
-			scale = 0.8
+
+			scale = 1.0
 		}
 
 		EffectWeatherSpeed {
 			range = Global
 			mask = Anything
 			player = Anybody
-			// 30% slower
-			scale = 0.70
+
+			scale = 1.0
 		}
 
 
@@ -171,8 +171,8 @@ DbAreaEffectInfo DustHeavy
 				GuidedMissile,		// self-guided missile
 			]
 			
-			// allow 80% of shots to succeed
-			successRate = 0.8
+
+			successRate = 1.0
 		}
 	]
 }

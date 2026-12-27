@@ -340,3 +340,14 @@ _暂无记录_
 
 ## 全局参数
 - [UP1.7 克制表](全局参数/UP17克制表.md) · 1 次 · 2026-12-27
+
+- [ResourceGold](通用/全时代/资源/ResourceGold/ResourceGold.md) · 1 次 · 2026-12-27
+- [ResourceStone](通用/全时代/资源/ResourceStone/ResourceStone.md) · 1 次 · 2026-12-27
+- [ResourceRubies](通用/全时代/资源/ResourceRubies/ResourceRubies.md) · 1 次 · 2026-12-27
+- [ResourceCoal](通用/全时代/资源/ResourceCoal/ResourceCoal.md) · 1 次 · 2026-12-27
+- [ResourceEmeralds](通用/全时代/资源/ResourceEmeralds/ResourceEmeralds.md) · 1 次 · 2026-12-27
+- [ResourceSapphires](通用/全时代/资源/ResourceSapphires/ResourceSapphires.md) · 1 次 · 2026-12-27
+- [ResourceTin](通用/全时代/资源/ResourceTin/ResourceTin.md) · 1 次 · 2026-12-27
+- [ResourceIron](通用/全时代/资源/ResourceIron/ResourceIron.md) · 1 次 · 2026-12-27
+- [ResourceSaltPeter](通用/全时代/资源/ResourceSaltPeter/ResourceSaltPeter.md) · 1 次 · 2026-12-27
+- [天气](全局参数/天气.md) · 1 次 · 2026-12-27

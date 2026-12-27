@@ -1432,7 +1432,7 @@ UnitType ResourceGold
 		VerboseTooltip = vtt_unit_Gold
 	}
 	abilities [ 
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -1474,7 +1474,7 @@ UnitType ResourceStone
 		VerboseTooltip = vtt_unit_Stone
 	}
 	abilities [ 
-		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Stone; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -1526,7 +1526,7 @@ UnitType ResourceRubies
 		 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -1578,7 +1578,7 @@ UnitType ResourceCoal
 		 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Oil; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -1630,7 +1630,7 @@ UnitType ResourceEmeralds
 		 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -1682,7 +1682,7 @@ UnitType ResourceSapphires
 		 }
       abilities [
 		// change alwaysExhaustible to make tree exhaustible
-		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Gold; alwaysExhaustible = 1; amount = 10000; maxNumOfWorkers = 12}
 	]
 	
 }
@@ -1776,7 +1776,7 @@ UnitType ResourceTin
 		VerboseTooltip = vtt_unit_Tin
 	}
 	abilities [ 
-		Resource { type = kResourceType_Tin; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Tin; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -1843,7 +1843,7 @@ UnitType ResourceIron
 		VerboseTooltip = vtt_unit_UnknownResource
 	}
 	abilities [ 
-		Resource { type = kResourceType_Iron; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Iron; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 
@@ -1922,7 +1922,7 @@ UnitType ResourceSaltPeter
 		VerboseTooltip = vtt_unit_UnknownResource
 	}
 	abilities [ 
-		Resource { type = kResourceType_Saltpeter; amount = 1000; maxNumOfWorkers = 6}
+		Resource { type = kResourceType_Saltpeter; amount = 1000; maxNumOfWorkers = 12}
 	]
 }
 

@@ -6,30 +6,30 @@
 // Temperate
 DbClimateWeatherInfo ClimateWeatherTemperate
 {
-	RainySeasonStart = 3
-	RainySeasonStop = 6
+	RainySeasonStart = -1
+
 	
-	SnowySeasonStart = 11
-	SnowySeasonStop = 3
+	SnowySeasonStart = -1
+
 	SnowRequiredLeadTime = 5
 	SnowRequiredMonths = 3
 
 	DustySeasonStart = -1
 
-	LeafySeasonStart = 9
-	LeafySeasonStop = 11
+	LeafySeasonStart = -1
+
 }
 
 // Arid
 DbClimateWeatherInfo ClimateWeatherArid
 {
-	RainySeasonStart = 11
-	RainySeasonStop = 0
+	RainySeasonStart = -1
+
 
 	SnowySeasonStart = -1
 
-	DustySeasonStart = 4
-	DustySeasonStop = 9
+	DustySeasonStart = -1
+
 
 	LeafySeasonStart = -1
 }
@@ -37,8 +37,8 @@ DbClimateWeatherInfo ClimateWeatherArid
 // Tropical
 DbClimateWeatherInfo ClimateWeatherTropical
 {
-	RainySeasonStart = 10
-	RainySeasonStop = 5
+	RainySeasonStart = -1
+
 	
 	SnowySeasonStart = -1
 
@@ -50,11 +50,11 @@ DbClimateWeatherInfo ClimateWeatherTropical
 // Tundra
 DbClimateWeatherInfo ClimateWeatherTundra
 {
-	RainySeasonStart = 5
-	RainySeasonStop = 7
+	RainySeasonStart = -1
+
 	
-	SnowySeasonStart = 10
-	SnowySeasonStop = 5
+	SnowySeasonStart = -1
+
 	SnowRequiredLeadTime = 5
 	SnowRequiredMonths = 4
 
