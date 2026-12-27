@@ -7640,6 +7640,47 @@ mod update_regression_tests {
     }
 
     #[test]
+    fn edition_overlay_keeps_other_game_intact() -> Result<()> {
+        let temp = TempDir::new("edition-overlay");
+        let base = &temp.0;
+        let mg = base.join("MG/Empire Earth II");
+        let yh = base.join("Empire Earth II");
+        let source = base.join("extracted");
+        fs::create_dir_all(&source)?;
+        for (root, label) in [(&mg, "魔改版"), (&yh, "远航版")] {
+            fs::create_dir_all(root.join("zips_ee2x"))?;
+            fs::create_dir_all(root.join(format!("{label}启动界面")))?;
+            fs::write(root.join(format!("{label}启动界面/启动地球帝国{label}.exe")), [])?;
+            fs::write(root.join("EE2X.exe"), [])?;
+        }
+        write_json(&base.join("edition-paths.json"), &serde_json::json!({"mod":mg,"yuanhang":yh}))?;
+        let name = "UnofficialVersionConfig.txt";
+        fs::write(mg.join(name), b"old")?;
+        fs::hard_link(mg.join(name), yh.join(name))?;
+        for (id, other, repo) in [
+            ("mod", &yh, "ee2x-mod-updates"),
+            ("yuanhang", &mg, "ee2x-game-updates"),
+            ("mod", &yh, "ee2x-mod-updates"),
+        ] {
+            let mut config = AppConfig::default();
+            config.update_server_http = editions::server(id).into();
+            let url = game_update_file_url(&config, "updates/stable/catalog.json")?;
+            assert!(url.contains(&format!("/wanglili157/{repo}/repo?")));
+            let root = editions::external(base, id)?.unwrap();
+            let before = fs::read(other.join(name))?;
+            fs::write(source.join(name), id)?;
+            apply_manifest_overlay(&source, &root, &manifest_for(name, id.as_bytes()), "test")?;
+            assert_eq!(fs::read(root.join(name))?, id.as_bytes());
+            assert_eq!(fs::read(other.join(name))?, before);
+        }
+        write_json(&base.join("edition-paths.json"), &serde_json::json!({"mod":yh,"yuanhang":mg}))?;
+        for id in ["mod", "yuanhang"] {
+            assert!(editions::external(base, id).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
     #[ignore = "独占进程，测试多版本安装目录与配置覆盖变量"]
     fn edition_update_state_roundtrip() {
         let temp = TempDir::new("ee2x-editions");

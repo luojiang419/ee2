@@ -20,11 +20,15 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+STARTUP_CONFIGS = ("myconfig.cfg", "myconfig_EE2X.cfg", "myconfig_sim.cfg", "myconfig_sim_EE2X.cfg")
+STARTUP_NAMES = {name.lower() for name in STARTUP_CONFIGS}
+
+
 def include(path):
     rel = path.relative_to(GAME).as_posix().lower()
     return (path.name.lower() != 'desktop.ini' and not any(x.startswith('.') for x in rel.split('/'))
             and rel.split('/')[0] not in SKIP and rel not in SKIP
-            and not rel.startswith('myconfig') and ' - 副本.' not in rel
+            and (not rel.startswith('myconfig') or rel in STARTUP_NAMES) and ' - 副本.' not in rel
             and not rel.endswith(('.log', '.dmp', '.lnk', '.bak', '_autofonts_backup.zip')))
 
 
@@ -89,6 +93,10 @@ def main():
     for key in ('game/EE2X.exe','game/zips_ee2x/EE2X_db.zip','game/魔改版启动界面/启动地球帝国魔改版.exe'):
         if key not in entries:
             raise ValueError(key)
+    for name in STARTUP_CONFIGS:
+        path = entries.get("game/" + name)
+        if path is None or not path.read_bytes().strip():
+            raise ValueError(f"缺少启动配置或文件为空 {name}")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     temp = OUTPUT / 'payload.building'
     if entries["game/Unofficial Patch Files/MinorVersion-data"].read_bytes().strip() != b"MinorVersion=170015;":
