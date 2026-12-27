@@ -45,6 +45,7 @@
       "icons/EE2X.ico"
     ],
     "resources": [
+      "resources/offline-plugins/*.zip",
       "resources/default-background.png",
       "resources/endgame/Read-EndgameScore.ps1",
       "resources/endgame/Read-CompatibleLocalCandidate.ps1",

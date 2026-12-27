@@ -70,12 +70,21 @@ async fn install_at<F: Fn(Value) + Send + Sync>(data:&Path,id:&str,emit:F) -> Re
     fs::create_dir_all(&stage)?;
     let archive_path = stage.join("download.zip");
     let result: Result<()> = async {
+        let offline = install_dir()?.join("resources/offline-plugins").join(format!("{id}.zip"));
+        if offline.is_file() {
+            let source = offline.clone();
+            let sha = tauri::async_runtime::spawn_blocking(move || sha256_file(&source)).await??;
+            anyhow::ensure!(sha == spec["sha256"].as_str().unwrap_or_default(), "本地插件损坏，请修复启动器：{id}");
+            tokio::fs::copy(offline, &archive_path).await?;
+        } else {
         let client = reqwest::Client::builder().user_agent(concat!("EE2X-Yuanhang-Launcher/", env!("CARGO_PKG_VERSION"))).connect_timeout(Duration::from_secs(30)).timeout(Duration::from_secs(1800)).build()?;
         let url = spec["url"].as_str().ok_or_else(|| anyhow!("插件下载地址无效"))?;
         #[cfg(test)]
         let url = super::mirror_tests::local_url(url);
         // 魔塔LFS会缓存带时效签名的302；每次下载独立刷新，避免复用过期签名导致403。
-        let response = client.get(format!("{url}&download_nonce={}", Utc::now().timestamp_nanos_opt().unwrap_or_default())).metered().await
+        anyhow::ensure!(!url.is_empty(), "离线插件缺失，请修复启动器：{id}");
+        let separator = if url.contains('?') { '&' } else { '?' };
+        let response = client.get(format!("{url}{separator}download_nonce={}", Utc::now().timestamp_nanos_opt().unwrap_or_default())).metered().await
             .map_err(|_| anyhow!("插件下载连接失败，请检查网络后重试"))?;
         if !response.status().is_success() { return Err(anyhow!("插件下载失败（HTTP {}），请重试", response.status().as_u16())); }
         let total = spec["bytes"].as_u64().ok_or_else(|| anyhow!("插件大小无效"))?;
@@ -96,6 +105,7 @@ async fn install_at<F: Fn(Value) + Send + Sync>(data:&Path,id:&str,emit:F) -> Re
         drop(output);
         if downloaded != total || format!("{:x}", digest.finalize()) != spec["sha256"].as_str().unwrap_or("") {
             return Err(anyhow!("插件下载校验失败，请重试"));
+        }
         }
         let stage_copy = stage.clone();
         let archive_copy = archive_path.clone();

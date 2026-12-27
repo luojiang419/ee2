@@ -210,7 +210,8 @@ function syncReleaseArtifacts(version) {
   console.log(`单安装包产物已同步到 dist: ${distDir}`);
 }
 
-// 可选插件由 package-optional-plugins.py 独立打包，不再塞入基础安装器。
+// 先校验完整离线包，依赖缺失时不递增版本。
+run(resolvePythonExe(), ["-X", "utf8", "scripts/prepare-offline-plugins.py"]);
 // 与日常构建共用接收引擎校验，防止正式安装包沿用过期产物。
 if (!process.env.EE2X_REPACKAGE_ONLY) {
   run(resolvePythonExe(), ["-X", "utf8", "scripts/build-game-update-engine.py"]);

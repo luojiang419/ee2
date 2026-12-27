@@ -5,6 +5,8 @@ import {spawnSync} from 'node:child_process';
 
 // 唯一日常构建入口：主项目默认包含快捷键、背景库、武备库和全部业务接口。
 const root = path.resolve(import.meta.dirname, '..');
+const plugins = spawnSync(process.env.EE2X_PYTHON || 'python', ['-X', 'utf8', 'scripts/prepare-offline-plugins.py'], {cwd: root, stdio: 'inherit'});
+if (plugins.status !== 0) throw plugins.error || new Error('离线插件校验失败');
 const engine = spawnSync(process.env.EE2X_PYTHON || 'python', ['-X', 'utf8', path.join(root, 'scripts/build-game-update-engine.py')], {cwd: root, stdio: 'inherit'});
 if (engine.error) throw engine.error;
 if (engine.status !== 0) throw new Error('游戏更新接收引擎构建失败，请检查Python与PyInstaller依赖。');
@@ -26,8 +28,21 @@ function copy(source, relative) {
   files.push({path: relative.replaceAll('\\', '/'), bytes: fs.statSync(target).size, sha256});
 }
 copy(path.join(root, 'src-tauri/target/release/ee2x_mod_launcher.exe'), 'ee2x_mod_launcher.exe');
+function resourcePaths(pattern) {
+  if (!pattern.includes('*')) return [pattern];
+  const folder = path.posix.dirname(pattern);
+  const leaf = path.posix.basename(pattern);
+  if (folder.includes('*') || !/^\*(?:\.[\w-]+)?$/.test(leaf)) {
+    throw new Error('不支持的资源匹配模式: ' + pattern);
+  }
+  const matches = fs.readdirSync(path.join(root, 'src-tauri', folder), {withFileTypes: true})
+    .filter(entry => entry.isFile() && entry.name.endsWith(leaf.slice(1)))
+    .map(entry => path.posix.join(folder, entry.name));
+  if (!matches.length) throw new Error('构建资源缺失: ' + pattern);
+  return matches;
+}
 for (const pattern of config.bundle.resources) {
-  for (const relative of fs.globSync(pattern, {cwd: path.join(root, 'src-tauri')})) {
+  for (const relative of resourcePaths(pattern)) {
     const source = path.join(root, 'src-tauri', relative);
     if (fs.statSync(source).isFile()) copy(source, relative);
   }
