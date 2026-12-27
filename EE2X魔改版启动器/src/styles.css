@@ -3717,10 +3717,13 @@ button {
   color: #eaf5ff;
   background: #152433;
   border: 1px solid #537492;
-  border-radius: 12px;
-  padding: .38em .75em;
-  font: inherit;
+  border-radius: 10px;
+  height: 50px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 22px;
   font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
   -webkit-app-region: no-drag;
 }

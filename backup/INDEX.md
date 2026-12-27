@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-27 17:27
+> 最后更新: 2026-12-27 17:47
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -238,6 +238,7 @@
 | 210 | EE2X_db-210-矿点十二人与关闭天气-runtime.zip | runtime | 游戏运行态 | EE2X_db.zip 完整 | 九种矿点同时采集人数从 6 改为 12，关闭自然天气和天气减益 | 待测试 | 2026-12-27 16:48 |
 | 211 | EE2X_db-211-启动器顶栏游戏版本与卡片切换-pre.zip | pre | 启动器顶栏 | App.tsx、styles.css、lib/tauri.ts、lib.rs | 显示已安装游戏版本，直接打开版本卡片与强制更新 | 待测试 | 2026-12-27 17:20 |
 | 212 | EE2X_db-212-启动器226版本递增-pre.zip | pre | 启动器 2.2.5 | package.json、package-lock.json、Cargo.toml、Cargo.lock、tauri.conf.json | 本地正式构建前备份 | 待测试 | 2026-12-27 17:27 |
+| 213 | EE2X_db-213-缩小顶栏版本按钮-pre.zip | pre | 顶栏版本按钮 | src/styles.css | 缩小按钮字号、徽章和留白 | 待测试 | 2026-12-27 17:47 |
 | 149 | EE2X_db-149-三攻击机E14溅射AOE减70-pre.zip | pre | JH7A/A10/su25 E14溅射AOE | Chinese_army.ddf, American_army.ddf, Russian_army.ddf | 三款专用对地攻击机E14溅射AOE减70%(JH7A 1.0→0.3, A10 1.3→0.39, su25 1.3→0.39) | — | 2026-05-30 16:00 |
 | 150 | EE2X_db-150-三攻击机E14溅射AOE减70-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 149修改应用后的完整游戏ZIP | 待测试 | 2026-05-30 16:00 |
 
