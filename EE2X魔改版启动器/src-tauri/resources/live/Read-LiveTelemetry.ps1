@@ -9,7 +9,11 @@ $ErrorActionPreference = 'Stop'
 $liveProbe = Join-Path $PSScriptRoot 'Read-EndgameScore.ps1'
 $unitProbe = Join-Path $PSScriptRoot 'Read-LiveUnitTelemetry.ps1'
 $sampleJson = & $liveProbe -GameRoot $GameRoot -LiveSample -GamePid $GamePid
-$sample = $sampleJson | ConvertFrom-Json -DateKind String
+# 内置 PowerShell 7.4 没有 -DateKind。保留 UTC 七位小数，避免本局指纹与启动器不一致。
+$sample = $sampleJson | ConvertFrom-Json
+if ($sample.processStartedAt -is [datetime]) {
+    $sample.processStartedAt = $sample.processStartedAt.ToUniversalTime().ToString('o')
+}
 if ($sample.phase -notin @('playing', 'endgame')) { throw "Game is not in a live match: $($sample.phase)" }
 if (@($sample.players).Count -lt 2 -or -not $sample.gameInstance -or -not $sample.processStartedAt) { throw 'Incomplete match identity' }
 if (@($sample.players | Where-Object { $null -eq $_.teamCandidate }).Count -gt 0) { throw 'Unverified team identity' }
@@ -129,7 +133,7 @@ if ($sample.processId) {
                         }
                     }
                 } catch { [Console]::Error.WriteLine("Map names withheld: $($_.Exception.Message)") }
-                # 每格 12 字节，仅发布首字段区域编号。按 y、x 升序编码为格式 2：[编号 u16, 长度 u16]，均为小端。
+                # 每格 12 字节，仅发布首字段区域编号。按 y、x 升序编码为线上远航格式：[编号 u8, 长度 u16]，均为小端。
                 $width=[int]$sample.details.mapWidth
                 $height=[int]$sample.details.mapHeight
                 $cells=$width*$height
@@ -141,17 +145,17 @@ if ($sample.processId) {
                 for($i=0;$i -lt $tiles.Length;$i+=12){
                     $region=[BitConverter]::ToInt32($tiles,$i)
                     if($region -eq -1){$region=0}
-                    if($region -lt 0 -or $region -gt $n){throw 'Unknown territory tile'}
+                    if($region -lt 0 -or $region -gt $n -or $region -gt 255){throw 'Unknown territory tile'}
                     if($region -ne $last -or $length -eq 65535){
                         if($length){
-                            $runs.WriteByte($last -band 255);$runs.WriteByte($last -shr 8);$runs.WriteByte($length -band 255);$runs.WriteByte($length -shr 8)
+                            $runs.WriteByte($last);$runs.WriteByte($length -band 255);$runs.WriteByte($length -shr 8)
                             if($runs.Length -gt 480000){throw 'Territory grid exceeds budget'}
                         }
                         $length=0;$last=$region
                     }
                     $length++
                 }
-                $runs.WriteByte($last -band 255);$runs.WriteByte($last -shr 8);$runs.WriteByte($length -band 255);$runs.WriteByte($length -shr 8)
+                $runs.WriteByte($last);$runs.WriteByte($length -band 255);$runs.WriteByte($length -shr 8)
                 if($reader.U32(0xDAB9BC) -ne $manager -or $reader.U32($manager+0x160) -ne $table){throw 'Territory grid changed'}
                 $territoryGrid=[Convert]::ToBase64String($runs.ToArray())
             } catch { [Console]::Error.WriteLine("Territory scan withheld: $($_.Exception.Message)") }
@@ -558,6 +562,6 @@ $frame = [ordered]@{
     units = $units
 }
 if ($territories) { $frame.territories = $territories }
-if ($territoryGrid) { $frame.territoryGrid = $territoryGrid; $frame.territoryGridFormat = 2 }
+if ($territoryGrid) { $frame.territoryGrid = $territoryGrid }
 if ($openingCities.Count) { $frame.openingCities = $openingCities }
 $frame | ConvertTo-Json -Depth 8 -Compress

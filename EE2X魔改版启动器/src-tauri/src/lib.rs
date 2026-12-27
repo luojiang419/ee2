@@ -4845,7 +4845,12 @@ fn maybe_start_isolated_live_sidecar(app: AppHandle, game_root: String, lease_id
     if round_id.len() != 64 || !round_id.bytes().all(|byte| byte.is_ascii_hexdigit()) { return; }
     let Some(executable) = resource_candidates(&app, "live/live_sidecar.exe").into_iter().find(|path| path.is_file()) else { return; };
     let Some(pwsh_path) = resource_candidates(&app, "live/pwsh/pwsh.exe").into_iter().find(|path| path.is_file()) else { return; };
-    let Some(probe_script) = resource_candidates(&app, "live/Read-LiveTelemetry.ps1").into_iter().find(|path| path.is_file()) else { return; };
+    // 采集脚本随启动器更新。旧离线插件中的脚本要求 PowerShell 7.5，但随包运行时为 7.4。
+    let Some(probe_script) = resource_candidates(&app, "resources/live/Read-LiveTelemetry.ps1")
+        .into_iter().find(|path| path.is_file()) else {
+        append_identity_watch_log(&app, "沙盘直播探针缺失，请修复启动器");
+        return;
+    };
     static SIDECARS: OnceLock<Mutex<HashMap<String, (bool, Instant)>>> = OnceLock::new();
     let key = format!("{lease_id}:{round_id}");
     let registry = SIDECARS.get_or_init(|| Mutex::new(HashMap::new()));
@@ -4952,6 +4957,7 @@ async fn watch_live_match(
     let mut sequence = initial_sequence;
     let mut last_probe_failure = None;
     let mut confirmed_player: Option<(Value, Value, Value)> = None;
+    let mut logged_name_conflict = false;
     let mut last_full_signature: Option<String> = None;
     let mut last_room_fingerprint: Option<String> = None;
     let mut previous_live_result = None;
@@ -5060,6 +5066,10 @@ async fn watch_live_match(
                 Ok(response) if matches!(response.status().as_u16(), 403 | 404 | 409) => {
                     if response.status().as_u16() == 409 && response.json::<Value>().await
                         .is_ok_and(|body| body["code"] == "GAME_NAME_ACCOUNT_CONFLICT") {
+                        if !logged_name_conflict {
+                            append_identity_watch_log(&app, format!("live identity GAME_NAME_ACCOUNT_CONFLICT pid={game_pid}"));
+                            logged_name_conflict = true;
+                        }
                         // 等下一次完整开局采样和同房来源，继续使用本次租约。
                         continue;
                     }
