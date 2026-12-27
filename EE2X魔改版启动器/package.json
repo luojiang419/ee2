@@ -1,28 +1,36 @@
 {
   "name": "ee2x-mod-launcher",
   "private": true,
-  "version": "1.0.30",
+  "version": "2.0.15",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 1420",
     "bump:version": "node ./scripts/bump-version.mjs",
-    "build:frontend": "tsc && vite build",
+    "sync:segra": "node ./scripts/sync-segra-runtime.mjs",
+    "validate:segra": "node ./scripts/validate-segra-runtime.mjs",
+    "build:frontend": "node ./scripts/verify-bundled-icons.mjs && tsc && vite build && node ./scripts/verify-viewport-units.mjs && node ./scripts/verify-bundled-icons.mjs --dist",
     "build": "npm run build:frontend",
+    "build:single-installer": "node ./scripts/build-single-installer.mjs",
     "build:release": "node ./scripts/build-release.mjs",
-    "publish:installer-update": "node ./scripts/publish-installer-update.mjs",
+    "publish:installer-update": "python ./scripts/publish-modelscope-update.py",
+    "publish:modelscope-update": "python ./scripts/publish-modelscope-update.py",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "build:local": "node ./scripts/build-local.mjs"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-autostart": "^2.0.0",
-    "@tauri-apps/plugin-dialog": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "2.9.0",
     "@tauri-apps/plugin-updater": "^2.0.0",
+    "livekit-client": "2.17.2",
+    "lucide-react": "^0.562.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "three": "0.170.0"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0",
+    "@tauri-apps/cli": "2.13.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.2",

@@ -1,0 +1,19 @@
+Epic Games, Inc. EULA:
+
+This EULA grants you the limited, non-exclusive rights to install and use the RAD Video Tools.
+
+Restrictions:
+a) You cannot redistribute this software physically or electronically -  link to our website instead.
+b) You may not rent, lease, resell this software.
+c) You may not alter, modify, decompile, or reverse engineer this software.
+d) This software cannot be used for commercial purposes of any kind without first obtaining a separate license.
+
+Copyright and Intellectual Property Rights:
+Our software is protected by copyright laws and international copyright laws and treaties. Our software is licensed, not sold. This EULA does not grant any rights to any other RAD software or trademarks.
+
+No Warranties and Limitations of Liability:
+You accept our software "as is" and Epic Games makes no warranties as to its use, performance or otherwise.  The entire risk using this software remains with you.  This limitation of liability is to the maximum extent permitted by law, and in no event shall Epic Games be liable for any costs of substitute products or any special, incidental, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profiles, business interruption or loss of business information).
+
+Privacy Policy:
+The RAD Video Tools does not gather any user information.  When you check for updates within the RAD Video Tools, we just open a browser page with your version number on the URL line (to compare if there are newer versions).  Nothing is stored other than the normal website logs.
+

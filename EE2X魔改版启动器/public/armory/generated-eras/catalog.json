@@ -1,0 +1,1239 @@
+{
+  "schema": 1,
+  "source": "用户选定的8张生成方案板",
+  "note": "按方案板原始像素提取，未伪造高清或物理标定PBR贴图；无官方UI皮肤。",
+  "eras": [
+    {
+      "epoch": 1,
+      "id": "generated-01",
+      "name": "石器时代",
+      "accent": "#b8aa8d",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "embers",
+      "files": {
+        "page": "/armory/generated-eras/01/page.webp",
+        "viewport": "/armory/generated-eras/01/viewport.webp",
+        "top": "/armory/generated-eras/01/top.png",
+        "side": "/armory/generated-eras/01/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            48,
+            34,
+            536,
+            372
+          ],
+          "size": [
+            488,
+            338
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            549,
+            34,
+            1022,
+            372
+          ],
+          "size": [
+            473,
+            338
+          ]
+        },
+        {
+          "type": "top",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            445,
+            67,
+            732,
+            383
+          ],
+          "size": [
+            287,
+            316
+          ]
+        },
+        {
+          "type": "side",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            750,
+            67,
+            1015,
+            383
+          ],
+          "size": [
+            265,
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 2,
+      "id": "generated-02",
+      "name": "铜器时代",
+      "accent": "#c79c70",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "embers",
+      "files": {
+        "page": "/armory/generated-eras/02/page.webp",
+        "viewport": "/armory/generated-eras/02/viewport.webp",
+        "top": "/armory/generated-eras/02/top.png",
+        "side": "/armory/generated-eras/02/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            48,
+            384,
+            536,
+            750
+          ],
+          "size": [
+            488,
+            366
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            549,
+            384,
+            1022,
+            750
+          ],
+          "size": [
+            473,
+            366
+          ]
+        },
+        {
+          "type": "top",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            445,
+            405,
+            732,
+            734
+          ],
+          "size": [
+            287,
+            329
+          ]
+        },
+        {
+          "type": "side",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            750,
+            405,
+            1015,
+            734
+          ],
+          "size": [
+            265,
+            329
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 3,
+      "id": "generated-03",
+      "name": "青铜时代",
+      "accent": "#c3a26b",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "embers",
+      "files": {
+        "page": "/armory/generated-eras/03/page.webp",
+        "viewport": "/armory/generated-eras/03/viewport.webp",
+        "top": "/armory/generated-eras/03/top.png",
+        "side": "/armory/generated-eras/03/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            48,
+            764,
+            536,
+            1132
+          ],
+          "size": [
+            488,
+            368
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            549,
+            764,
+            1022,
+            1132
+          ],
+          "size": [
+            473,
+            368
+          ]
+        },
+        {
+          "type": "top",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            445,
+            755,
+            732,
+            1094
+          ],
+          "size": [
+            287,
+            339
+          ]
+        },
+        {
+          "type": "side",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            750,
+            755,
+            1015,
+            1094
+          ],
+          "size": [
+            265,
+            339
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 4,
+      "id": "generated-04",
+      "name": "铁器时代",
+      "accent": "#aaa38d",
+      "roughness": 0.88,
+      "metalness": 0.5,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/04/page.webp",
+        "viewport": "/armory/generated-eras/04/viewport.webp",
+        "top": "/armory/generated-eras/04/top.png",
+        "side": "/armory/generated-eras/04/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            48,
+            1146,
+            536,
+            1516
+          ],
+          "size": [
+            488,
+            370
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "01-背景方案-时代01至04.png",
+          "boardSha256": "4ff2be58f6805eb9370768851c2e64fe19ab7761805c37d67be8be3bfe98dd32",
+          "rect": [
+            549,
+            1146,
+            1022,
+            1516
+          ],
+          "size": [
+            473,
+            370
+          ]
+        },
+        {
+          "type": "top",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            445,
+            1119,
+            732,
+            1475
+          ],
+          "size": [
+            287,
+            356
+          ]
+        },
+        {
+          "type": "side",
+          "board": "05-展台材质-时代01至04.png",
+          "boardSha256": "4fbe99cb1f669cba101fffff3ab5878c05ea458b98d83c88aaf0a267071e01a0",
+          "rect": [
+            750,
+            1119,
+            1015,
+            1475
+          ],
+          "size": [
+            265,
+            356
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 5,
+      "id": "generated-05",
+      "name": "黑暗时期",
+      "accent": "#b9a785",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/05/page.webp",
+        "viewport": "/armory/generated-eras/05/viewport.webp",
+        "top": "/armory/generated-eras/05/top.png",
+        "side": "/armory/generated-eras/05/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            71,
+            43,
+            544,
+            379
+          ],
+          "size": [
+            473,
+            336
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            553,
+            43,
+            1022,
+            379
+          ],
+          "size": [
+            469,
+            336
+          ]
+        },
+        {
+          "type": "top",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            444,
+            59,
+            714,
+            351
+          ],
+          "size": [
+            270,
+            292
+          ]
+        },
+        {
+          "type": "side",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            735,
+            81,
+            1014,
+            332
+          ],
+          "size": [
+            279,
+            251
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 6,
+      "id": "generated-06",
+      "name": "中古世纪",
+      "accent": "#c5b58c",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/06/page.webp",
+        "viewport": "/armory/generated-eras/06/viewport.webp",
+        "top": "/armory/generated-eras/06/top.png",
+        "side": "/armory/generated-eras/06/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            71,
+            391,
+            544,
+            750
+          ],
+          "size": [
+            473,
+            359
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            553,
+            391,
+            1022,
+            750
+          ],
+          "size": [
+            469,
+            359
+          ]
+        },
+        {
+          "type": "top",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            444,
+            390,
+            714,
+            681
+          ],
+          "size": [
+            270,
+            291
+          ]
+        },
+        {
+          "type": "side",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            735,
+            407,
+            1014,
+            664
+          ],
+          "size": [
+            279,
+            257
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 7,
+      "id": "generated-07",
+      "name": "文艺复兴",
+      "accent": "#b8a67b",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/07/page.webp",
+        "viewport": "/armory/generated-eras/07/viewport.webp",
+        "top": "/armory/generated-eras/07/top.png",
+        "side": "/armory/generated-eras/07/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            71,
+            768,
+            544,
+            1121
+          ],
+          "size": [
+            473,
+            353
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            553,
+            768,
+            1022,
+            1121
+          ],
+          "size": [
+            469,
+            353
+          ]
+        },
+        {
+          "type": "top",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            444,
+            720,
+            714,
+            1011
+          ],
+          "size": [
+            270,
+            291
+          ]
+        },
+        {
+          "type": "side",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            735,
+            741,
+            1014,
+            993
+          ],
+          "size": [
+            279,
+            252
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 8,
+      "id": "generated-08",
+      "name": "帝王时代",
+      "accent": "#c49e70",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/08/page.webp",
+        "viewport": "/armory/generated-eras/08/viewport.webp",
+        "top": "/armory/generated-eras/08/top.png",
+        "side": "/armory/generated-eras/08/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            71,
+            1138,
+            544,
+            1527
+          ],
+          "size": [
+            473,
+            389
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "02-背景方案-时代05至08.png",
+          "boardSha256": "8ddb91619cdd071fd88b45cfbb37ed4f3ac23f87e45aa3b033429a12dd16d41f",
+          "rect": [
+            553,
+            1138,
+            1022,
+            1527
+          ],
+          "size": [
+            469,
+            389
+          ]
+        },
+        {
+          "type": "top",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            444,
+            1048,
+            714,
+            1353
+          ],
+          "size": [
+            270,
+            305
+          ]
+        },
+        {
+          "type": "side",
+          "board": "06-展台材质-时代05至08.png",
+          "boardSha256": "dcc12a334e95037900613fde6a14e38526789aec203c3352ec5358573cb1debb",
+          "rect": [
+            735,
+            1067,
+            1014,
+            1342
+          ],
+          "size": [
+            279,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 9,
+      "id": "generated-09",
+      "name": "启蒙时期",
+      "accent": "#c7b287",
+      "roughness": 0.88,
+      "metalness": 0.08,
+      "atmosphere": "dust",
+      "files": {
+        "page": "/armory/generated-eras/09/page.webp",
+        "viewport": "/armory/generated-eras/09/viewport.webp",
+        "top": "/armory/generated-eras/09/top.png",
+        "side": "/armory/generated-eras/09/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            51,
+            32,
+            538,
+            390
+          ],
+          "size": [
+            487,
+            358
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            548,
+            32,
+            1021,
+            390
+          ],
+          "size": [
+            473,
+            358
+          ]
+        },
+        {
+          "type": "top",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            420,
+            66,
+            703,
+            352
+          ],
+          "size": [
+            283,
+            286
+          ]
+        },
+        {
+          "type": "side",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            726,
+            75,
+            1013,
+            334
+          ],
+          "size": [
+            287,
+            259
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 10,
+      "id": "generated-10",
+      "name": "工业革命",
+      "accent": "#bda28a",
+      "roughness": 0.62,
+      "metalness": 0.5,
+      "atmosphere": "steam",
+      "files": {
+        "page": "/armory/generated-eras/10/page.webp",
+        "viewport": "/armory/generated-eras/10/viewport.webp",
+        "top": "/armory/generated-eras/10/top.png",
+        "side": "/armory/generated-eras/10/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            51,
+            402,
+            538,
+            758
+          ],
+          "size": [
+            487,
+            356
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            548,
+            402,
+            1021,
+            758
+          ],
+          "size": [
+            473,
+            356
+          ]
+        },
+        {
+          "type": "top",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            420,
+            376,
+            703,
+            663
+          ],
+          "size": [
+            283,
+            287
+          ]
+        },
+        {
+          "type": "side",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            726,
+            390,
+            1013,
+            651
+          ],
+          "size": [
+            287,
+            261
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 11,
+      "id": "generated-11",
+      "name": "第一次世界大战",
+      "accent": "#a4aaa4",
+      "roughness": 0.62,
+      "metalness": 0.5,
+      "atmosphere": "steam",
+      "files": {
+        "page": "/armory/generated-eras/11/page.webp",
+        "viewport": "/armory/generated-eras/11/viewport.webp",
+        "top": "/armory/generated-eras/11/top.png",
+        "side": "/armory/generated-eras/11/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            51,
+            776,
+            538,
+            1129
+          ],
+          "size": [
+            487,
+            353
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            548,
+            776,
+            1021,
+            1129
+          ],
+          "size": [
+            473,
+            353
+          ]
+        },
+        {
+          "type": "top",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            420,
+            688,
+            703,
+            997
+          ],
+          "size": [
+            283,
+            309
+          ]
+        },
+        {
+          "type": "side",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            726,
+            702,
+            1013,
+            967
+          ],
+          "size": [
+            287,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 12,
+      "id": "generated-12",
+      "name": "第二次世界大战",
+      "accent": "#abb4a3",
+      "roughness": 0.62,
+      "metalness": 0.5,
+      "atmosphere": "steam",
+      "files": {
+        "page": "/armory/generated-eras/12/page.webp",
+        "viewport": "/armory/generated-eras/12/viewport.webp",
+        "top": "/armory/generated-eras/12/top.png",
+        "side": "/armory/generated-eras/12/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            51,
+            1144,
+            538,
+            1527
+          ],
+          "size": [
+            487,
+            383
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "03-背景方案-时代09至12.png",
+          "boardSha256": "ae74b00b0f356a2e44081a2d81db80152d60656c6a108195457623874d3ae79a",
+          "rect": [
+            548,
+            1144,
+            1021,
+            1527
+          ],
+          "size": [
+            473,
+            383
+          ]
+        },
+        {
+          "type": "top",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            420,
+            1019,
+            703,
+            1368
+          ],
+          "size": [
+            283,
+            349
+          ]
+        },
+        {
+          "type": "side",
+          "board": "07-展台材质-时代09至12.png",
+          "boardSha256": "008dca1b0d4ac4a0a70aa691eebf4eda9491a23305b6aca4258bfa6c5da7c43a",
+          "rect": [
+            726,
+            1045,
+            1013,
+            1341
+          ],
+          "size": [
+            287,
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 13,
+      "id": "generated-13",
+      "name": "冷战时期",
+      "accent": "#99b1b3",
+      "roughness": 0.62,
+      "metalness": 0.5,
+      "atmosphere": "steam",
+      "files": {
+        "page": "/armory/generated-eras/13/page.webp",
+        "viewport": "/armory/generated-eras/13/viewport.webp",
+        "top": "/armory/generated-eras/13/top.png",
+        "side": "/armory/generated-eras/13/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            68,
+            46,
+            538,
+            400
+          ],
+          "size": [
+            470,
+            354
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            549,
+            46,
+            1021,
+            400
+          ],
+          "size": [
+            472,
+            354
+          ]
+        },
+        {
+          "type": "top",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            437,
+            48,
+            721,
+            339
+          ],
+          "size": [
+            284,
+            291
+          ]
+        },
+        {
+          "type": "side",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            736,
+            79,
+            1014,
+            314
+          ],
+          "size": [
+            278,
+            235
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 14,
+      "id": "generated-14",
+      "name": "信息时代",
+      "accent": "#a7becb",
+      "roughness": 0.48,
+      "metalness": 0.5,
+      "atmosphere": "signal",
+      "files": {
+        "page": "/armory/generated-eras/14/page.webp",
+        "viewport": "/armory/generated-eras/14/viewport.webp",
+        "top": "/armory/generated-eras/14/top.png",
+        "side": "/armory/generated-eras/14/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            68,
+            413,
+            538,
+            765
+          ],
+          "size": [
+            470,
+            352
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            549,
+            413,
+            1021,
+            765
+          ],
+          "size": [
+            472,
+            352
+          ]
+        },
+        {
+          "type": "top",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            437,
+            382,
+            722,
+            673
+          ],
+          "size": [
+            285,
+            291
+          ]
+        },
+        {
+          "type": "side",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            736,
+            410,
+            1014,
+            661
+          ],
+          "size": [
+            278,
+            251
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 15,
+      "id": "generated-15",
+      "name": "合成时代",
+      "accent": "#9bbdbb",
+      "roughness": 0.48,
+      "metalness": 0.5,
+      "atmosphere": "signal",
+      "files": {
+        "page": "/armory/generated-eras/15/page.webp",
+        "viewport": "/armory/generated-eras/15/viewport.webp",
+        "top": "/armory/generated-eras/15/top.png",
+        "side": "/armory/generated-eras/15/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            68,
+            782,
+            538,
+            1142
+          ],
+          "size": [
+            470,
+            360
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            549,
+            782,
+            1021,
+            1142
+          ],
+          "size": [
+            472,
+            360
+          ]
+        },
+        {
+          "type": "top",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            437,
+            718,
+            722,
+            1013
+          ],
+          "size": [
+            285,
+            295
+          ]
+        },
+        {
+          "type": "side",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            736,
+            752,
+            1014,
+            995
+          ],
+          "size": [
+            278,
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "epoch": 16,
+      "id": "generated-16",
+      "name": "扩展装备（非正式时代名）",
+      "accent": "#bbb39e",
+      "roughness": 0.48,
+      "metalness": 0.5,
+      "atmosphere": "signal",
+      "files": {
+        "page": "/armory/generated-eras/16/page.webp",
+        "viewport": "/armory/generated-eras/16/viewport.webp",
+        "top": "/armory/generated-eras/16/top.png",
+        "side": "/armory/generated-eras/16/side.png"
+      },
+      "evidence": [
+        {
+          "type": "page",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            68,
+            1158,
+            538,
+            1528
+          ],
+          "size": [
+            470,
+            370
+          ]
+        },
+        {
+          "type": "viewport",
+          "board": "04-背景方案-时代13至16.png",
+          "boardSha256": "ae470ce9e7c0c5f7a99cbf47388dca330fecf6aac731c7b705209dce891df67d",
+          "rect": [
+            549,
+            1158,
+            1021,
+            1528
+          ],
+          "size": [
+            472,
+            370
+          ]
+        },
+        {
+          "type": "top",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            437,
+            1066,
+            721,
+            1372
+          ],
+          "size": [
+            284,
+            306
+          ]
+        },
+        {
+          "type": "side",
+          "board": "08-展台材质-时代13至16.png",
+          "boardSha256": "7f050f33e99a46cc9c862e7577a378eb37749e41e56e001d049d52801c91834c",
+          "rect": [
+            736,
+            1096,
+            1014,
+            1392
+          ],
+          "size": [
+            278,
+            296
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+.voice-controls,.voice-lobby,.voice-settings,.voice-action {
+ --voice-text:var(--ui-text,#f3f7ff); --voice-muted:var(--ui-muted,#8b93a7);
+ --voice-accent:var(--ui-accent,#f3f7ff); --voice-panel:rgb(var(--ui-deep-rgb,6 11 19) / .96);
+ --voice-surface:var(--panel-bg); --voice-line:var(--ui-quiet,rgba(136,188,255,.12));
+}
+.home-mode .summary-block.compact-status { display:flex; flex-wrap:nowrap; }
+.compact-status .network-copy { flex:1; min-width:0; }
+.compact-status .network-update { flex:0 0 auto; padding:8px 12px; font-size:18px; border:1px solid var(--ui-quiet); border-radius:10px; background:rgb(var(--ui-panel-rgb) / .65); color:var(--ui-text); }
+.home-mode .stack-action.voice-active { color:var(--voice-accent); background:var(--button-bg); border-color:var(--voice-accent); }
+.voice-action { position:relative; }
+.stack-action:has(>.stack-action-icon) { display:flex; align-items:center; justify-content:center; gap:12px; }
+.stack-action-icon { width:1em; height:1em; flex:none; stroke-width:1.7; }
+.voice-panel-hint { margin-top:7px; color:var(--voice-muted); font-size:12px; }
+.voice-settings-mode-label { margin:6px 0 7px; font-size:12px; color:var(--voice-muted); }
+.voice-settings-hint { margin:8px 0 0; color:var(--voice-muted); font-size:11px; line-height:1.5; }
+.voice-legacy-options:has(summary) { margin-top:9px; border-top:1px solid var(--voice-line); padding-top:7px; }
+.voice-legacy-options summary { color:var(--voice-muted); cursor:pointer; font-size:11px; }
+.voice-legacy-options:not(:has(summary)) { display:contents; }
+.audio-compact .voice-settings { display:grid; grid-template-columns:minmax(175px,.9fr) minmax(200px,1.4fr); gap:3px 12px; align-items:center; }
+.audio-compact .voice-settings>.audio-toggle-row { grid-column:1; grid-row:1/3; }
+.audio-compact .voice-settings-mode-label { grid-column:2; margin:0; font-size:11px; }
+.audio-compact .voice-settings>.voice-mode-group { grid-column:2; }
+.audio-compact .voice-settings .voice-mode-group button { min-height:28px; padding:5px 4px; font-size:12px; }
+.audio-compact .voice-settings-hint { grid-column:1/-1; margin:3px 0 0; }
+.voice-controls { position:absolute; right:calc(100% + 14px); top:0; width:320px; z-index:25; box-sizing:border-box; padding:12px 14px; border:1px solid var(--voice-line); border-radius:16px; background:var(--voice-panel); color:var(--voice-text); font-size:16px; }
+.voice-channel { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.voice-mode-group { display:flex; gap:6px; }
+.voice-mode-group button { flex:1; padding:6px 4px; color:inherit; border:1px solid var(--voice-line); border-radius:7px; background:var(--voice-surface); }
+.voice-mode-group button[aria-pressed=true] { border-color:var(--voice-accent); background:var(--voice-surface); color:var(--voice-text); }
+.voice-status { margin-top:8px; color:var(--voice-muted); }
+.voice-status.speaking { color:var(--voice-accent); }
+.voice-extra { display:flex; justify-content:space-between; margin-top:6px; gap:8px; }
+.voice-extra button { border:0; background:transparent; color:var(--voice-accent); font-size:14px; padding:4px 0; }
+.voice-error { margin-top:6px; color:var(--voice-accent); overflow-wrap:anywhere; font-size:14px; }
+.voice-speakers { margin-top:5px; color:var(--voice-accent); overflow-wrap:anywhere; }
+.voice-controls button:focus-visible,.network-update:focus-visible { outline:2px solid var(--ui-accent); outline-offset:2px; }
+
+.voice-lobby { display:flex; flex:1; flex-direction:column; min-height:0; min-width:0; gap:10px; color:var(--voice-text); overflow:hidden; }
+.voice-lobby button { display:inline-flex; justify-content:center; align-items:center; gap:5px; border:1px solid var(--voice-line); border-radius:7px; padding:6px 9px; background:var(--voice-surface); color:inherit; font-size:12px; white-space:nowrap; }
+.voice-lobby button:hover:not(:disabled) { border-color:var(--voice-accent); }
+.voice-lobby button:disabled { opacity:.45; cursor:default; }
+.voice-lobby button:focus-visible,.voice-lobby input:focus-visible,.voice-lobby select:focus-visible { outline:2px solid var(--voice-accent); outline-offset:2px; }
+.voice-lobby button.voice-primary { border-color:var(--voice-accent); color:var(--voice-accent); }
+.voice-lobby-heading,.voice-section-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; min-width:0; }
+.voice-lobby-heading { padding:2px 1px; flex-shrink:0; }
+.voice-eyebrow { font-size:10px; letter-spacing:1.5px; color:var(--voice-muted); }
+.voice-lobby-heading h2 { display:flex; align-items:center; gap:8px; margin:3px 0; font-size:22px; font-weight:600; }
+.voice-lobby-heading h2 svg { width:22px; height:22px; color:var(--voice-accent); }
+.voice-lobby-heading p { margin:0; color:var(--voice-muted); font-size:12px; }
+.voice-boundary { display:flex; align-items:center; gap:7px; padding:8px 10px; border:1px solid var(--voice-line); border-radius:8px; color:var(--voice-muted); font-size:11px; flex-shrink:0; }
+.voice-boundary svg { color:var(--voice-accent); flex-shrink:0; }
+.voice-feedback { font-size:12px; overflow-wrap:anywhere; color:var(--voice-accent); flex-shrink:0; }
+.voice-feedback:empty { display:none; }
+.voice-lobby-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; flex:1; min-height:0; min-width:0; }
+.voice-room-browser,.voice-current-room { display:flex; flex-direction:column; min-height:0; min-width:0; border:1px solid var(--voice-line); background:var(--voice-panel); border-radius:10px; padding:12px; gap:9px; }
+.voice-section-heading { flex-shrink:0; }
+.voice-section-heading h3 { display:flex; align-items:center; gap:6px; margin:0; font-size:14px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
+.voice-section-heading h3>span { color:var(--voice-muted); font-size:12px; }
+.voice-section-heading button { padding:4px 6px; font-size:11px; flex-shrink:0; }
+.voice-lobby input,.voice-lobby select { display:block; background:var(--voice-surface); color:var(--voice-text); border:1px solid var(--voice-line); border-radius:6px; padding:7px 9px; min-width:0; width:100%; font-size:12px; }
+.voice-lobby input::placeholder { color:var(--voice-muted); opacity:.8; }
+.voice-search { flex-shrink:0; }
+.voice-search .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.voice-room-list { display:flex; flex-direction:column; gap:8px; min-height:0; flex:1; overflow:auto; }
+.voice-room-card { padding:10px; border:1px solid var(--voice-line); border-radius:8px; background:var(--voice-surface); flex-shrink:0; }
+.voice-room-card.current { border-color:var(--voice-accent); }
+.voice-room-card-heading { display:flex; align-items:center; gap:8px; }
+.voice-room-card-heading>div { flex:1; min-width:0; }
+.voice-room-card-heading h4 { margin:0 0 2px; font-size:13px; overflow-wrap:anywhere; }
+.voice-room-card-heading>div>span { font-size:10px; color:var(--voice-muted); }
+.voice-room-symbol { color:var(--voice-accent); flex-shrink:0; }
+.voice-room-preview { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; font-size:10px; color:var(--voice-muted); }
+.voice-room-preview>span { display:flex; align-items:center; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.voice-lobby .battle-player-avatar { width:23px; height:23px; flex-shrink:0; }
+.voice-room-preview .battle-player-avatar { width:16px; height:16px; }
+.voice-empty { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; text-align:center; padding:22px 12px; margin:auto; min-height:120px; color:var(--voice-muted); font-size:12px; }
+.voice-empty strong { color:var(--voice-text); font-size:14px; font-weight:500; }
+.voice-empty>svg { color:var(--voice-accent); opacity:.65; }
+.voice-empty span { line-height:1.8; }
+.voice-current-room { overflow:auto; }
+.voice-connection { display:flex; align-items:center; gap:6px; color:var(--voice-muted); font-size:11px; }
+.voice-connection-dot { width:6px; height:6px; border:1px solid currentColor; border-radius:50%; flex-shrink:0; }
+.voice-connection.connected { color:var(--voice-accent); }
+.voice-connection.connected .voice-connection-dot { background:currentColor; }
+.voice-lobby .voice-mode-group { flex-shrink:0; }
+.voice-lobby .voice-mode-group button { padding:6px 4px; font-size:11px; }
+.voice-lobby .voice-mode-group button[aria-pressed=true] { color:var(--voice-accent); border-color:var(--voice-accent); }
+.voice-room-audio-actions { display:flex; gap:6px; }
+.voice-room-audio-actions button { flex:1; font-size:10px; padding:4px; }
+.voice-members { display:flex; flex-direction:column; max-height:168px; overflow:auto; flex-shrink:0; }
+.voice-person { display:flex; align-items:center; gap:7px; padding:6px 0; font-size:12px; min-width:0; }
+.voice-person>span:not(.battle-player-avatar) { min-width:0; flex:1; overflow-wrap:anywhere; }
+.voice-person small { display:block; font-size:10px; color:var(--voice-muted); }
+.voice-person button { font-size:10px; padding:4px 6px; }
+.voice-person.speaking,.voice-person.speaking small { color:var(--voice-accent); }
+.voice-person.speaking .battle-player-avatar { outline:1px solid var(--voice-accent); outline-offset:2px; }
+.voice-invite-heading { border-top:1px solid var(--voice-line); padding-top:9px; }
+.voice-online-list { overflow:auto; min-height:70px; flex:1; }
+.voice-team-hint { font-size:10px; color:var(--voice-muted); margin:0; }
+.voice-create { display:flex; align-items:flex-end; flex-wrap:wrap; gap:8px; padding:10px; border:1px solid var(--voice-line); border-radius:8px; background:var(--voice-panel); flex-shrink:0; }
+.voice-create label { display:flex; flex-direction:column; gap:4px; font-size:11px; min-width:100px; flex:1; }
+.voice-create button { min-height:33px; }
+.voice-create small { width:100%; font-size:10px; color:var(--voice-muted); }
+.voice-invitations { display:flex; flex-direction:column; gap:6px; max-height:112px; overflow:auto; flex-shrink:0; }
+.voice-invitation { display:flex; align-items:center; gap:7px; padding:8px 10px; background:var(--voice-panel); border:1px solid var(--voice-accent); border-radius:7px; font-size:11px; }
+.voice-invitation>span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.voice-invitation>svg { color:var(--voice-accent); flex-shrink:0; }
+@media(max-width:1050px) { .voice-lobby-columns { gap:8px; }.voice-room-browser,.voice-current-room { padding:9px; }.voice-room-card { padding:8px; }.voice-room-symbol { display:none; } }
+@media(max-height:650px) { .voice-lobby { gap:7px; }.voice-lobby-heading h2 { font-size:18px; }.voice-eyebrow { display:none; }.voice-boundary { padding:5px 8px; }.voice-members { max-height:112px; } }
+
+.voice-lobby .battle-player-avatar-fallback { background:var(--voice-surface); color:var(--voice-accent); border-color:var(--voice-line); }
+
+@media(max-width:720px) { .voice-lobby { overflow:auto; }.voice-lobby-columns { grid-template-columns:minmax(0,1fr); flex:none; }.voice-room-browser { max-height:340px; }.voice-current-room { min-height:200px; max-height:460px; }.voice-lobby-heading h2 { font-size:18px; }.voice-boundary { align-items:flex-start; } }
+
+/* 顶层模态不受首页画布缩放影响；颜色仅复用启动器及现有时代主题。 */
+.voice-lobby-fullscreen { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:transparent; }
+.voice-lobby-fullscreen:not([open]) { display:none; }
+.voice-lobby-fullscreen::backdrop { background:transparent; }
+.voice-lobby-background { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(2px) brightness(.34) saturate(.92); pointer-events:none; }
+.voice-lobby-body { position:relative; display:flex; flex-direction:column; flex:1; min-height:0; gap:14px; width:100%; max-width:1440px; margin:0 auto; }
+.voice-lobby-fullscreen .voice-lobby-columns { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+.voice-heading-actions { display:flex; gap:8px; flex-shrink:0; }
+.voice-lobby-fullscreen button { min-height:34px; font-size:13px; padding:7px 12px; }
+.voice-lobby-fullscreen .voice-person { padding:8px 0; font-size:14px; }
+.voice-lobby-fullscreen .voice-person small,.voice-lobby-fullscreen .voice-team-hint { font-size:12px; }
+.voice-lobby-fullscreen .voice-room-card-heading h4 { font-size:15px; }
+.voice-lobby-fullscreen .voice-room-card-heading>div>span,.voice-lobby-fullscreen .voice-room-preview { font-size:12px; }
+.voice-lobby-fullscreen .voice-person .battle-player-avatar { width:28px; height:28px; }
+.voice-lobby-fullscreen .voice-room-preview .battle-player-avatar { width:20px; height:20px; }
+.voice-lobby-fullscreen .voice-room-browser,.voice-lobby-fullscreen .voice-current-room { padding:16px; background:var(--panel-bg); }
+.voice-lobby-footer { display:flex; justify-content:space-between; gap:12px; color:var(--voice-muted); font-size:11px; flex-shrink:0; }
+@media(max-height:650px) { .voice-lobby-fullscreen { padding:16px 20px; }.voice-lobby-body { gap:9px; }.voice-lobby-fullscreen .voice-room-browser,.voice-lobby-fullscreen .voice-current-room { padding:12px; } }
+@media(max-width:720px) { .voice-lobby-fullscreen { padding:14px; }.voice-lobby-fullscreen .voice-lobby-columns { grid-template-columns:minmax(0,1fr); }.voice-lobby-body { flex:none; }.voice-heading-actions { flex-wrap:wrap; justify-content:flex-end; }.voice-lobby-footer { flex-direction:column; } }
+
+.voice-invite-count { margin-left:8px; font-size:.55em; color:inherit; }
+
+/* 与首页共享同一背景层；仅隐藏首页控件，模型、图片和视频不换源。 */
+.app-viewport.voice-lobby-open .app-stage,
+.app-viewport.voice-lobby-open .tank-preview-controls,
+.app-viewport.voice-lobby-open .tank-preview-notice { visibility:hidden; }
+.voice-lobby-fullscreen { --voice-glass:var(--panel-bg); --voice-surface:rgb(var(--ui-panel-rgb,9 14 21) / .12); }
+.voice-lobby-fullscreen .voice-lobby-heading,
+.voice-lobby-fullscreen .voice-boundary,
+.voice-lobby-fullscreen .voice-room-browser,
+.voice-lobby-fullscreen .voice-current-room,
+.voice-lobby-fullscreen .voice-create,
+.voice-lobby-fullscreen .voice-invitation,
+.voice-lobby-fullscreen .voice-lobby-footer { background:var(--voice-glass); border:1px solid var(--voice-line); backdrop-filter:blur(2px) saturate(115%); -webkit-backdrop-filter:blur(2px) saturate(115%); box-shadow:0 14px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.02); }
+.voice-lobby-fullscreen .voice-lobby-heading { padding:14px 16px; border-radius:14px; }
+.voice-lobby-fullscreen .voice-lobby-footer { padding:9px 12px; border-radius:10px; }
+.voice-lobby-fullscreen .voice-room-browser,
+.voice-lobby-fullscreen .voice-current-room { border-radius:16px; }
+.voice-lobby-fullscreen .voice-room-card { background:var(--voice-surface); }
+.voice-room-module { display:flex; flex-direction:column; gap:9px; padding:12px; border:1px solid var(--voice-line); border-radius:12px; background:var(--voice-surface); flex-shrink:0; }
+.voice-room-module .voice-status { margin:0; }
+.voice-room-module .voice-invite-heading { border:0; padding:0; }
+.voice-room-module .voice-online-list { min-height:0; flex:none; }
+.voice-room-module .voice-connection { font-size:12px; }
+.voice-lobby-fullscreen .voice-session-module button { min-height:32px; }
+.voice-lobby-fullscreen .voice-members { max-height:176px; }
+.voice-lobby-fullscreen .voice-room-module .voice-person { padding:7px 0; }
+.voice-lobby-fullscreen .voice-room-card.current { border-color:var(--voice-accent); }
+@media(max-height:650px) { .voice-lobby-fullscreen .voice-lobby-heading { padding:10px 13px; }.voice-room-module { padding:10px; gap:8px; }.voice-lobby-fullscreen .voice-lobby-footer { padding:6px 10px; } }
+
+.voice-footer-message { min-width:0; overflow-wrap:anywhere; flex:1; }
+.voice-lobby-footer>span:last-child:not(.voice-footer-message) { flex-shrink:0; }
+
+/* 创建房间使用独立顶层弹窗，不改变房间列表的高度。 */
+.voice-create-dialog { position:fixed; inset:0; width:min(460px,calc(100vw - 40px)); max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); margin:auto; padding:22px; border:1px solid var(--voice-line); border-radius:16px; background:var(--voice-glass); color:var(--voice-text); backdrop-filter:blur(2px) saturate(115%); -webkit-backdrop-filter:blur(2px) saturate(115%); box-shadow:0 14px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.02); overflow:auto; }
+.voice-create-dialog::backdrop { background:rgb(var(--ui-deep-rgb,6 11 19) / .48); backdrop-filter:blur(2px) brightness(.65); -webkit-backdrop-filter:blur(2px) brightness(.65); }
+.voice-create-dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.voice-create-dialog-heading h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:18px; font-weight:600; }
+.voice-create-dialog .voice-create { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:0; border:0; border-radius:0; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none; }
+.voice-create-dialog .voice-create label { min-width:0; gap:7px; font-size:13px; }
+.voice-create-dialog .voice-create input,.voice-create-dialog .voice-create select { min-height:40px; font-size:14px; }
+.voice-create-dialog .voice-create small { color:var(--voice-muted); font-size:12px; }
+.voice-create-dialog-actions { display:flex; justify-content:flex-end; gap:10px; padding-top:4px; }
+.voice-create-dialog-actions button { min-width:88px; }
+
+/* 使用主题内的原生单选组，避免Windows下拉弹出层覆盖文字/背景颜色。 */
+.voice-visibility { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; border:0; padding:0; margin:0; min-width:0; }
+.voice-visibility legend { padding:0; margin-bottom:7px; font-size:13px; color:var(--voice-text); }
+.voice-create-dialog .voice-visibility label { position:relative; display:block; min-width:0; }
+.voice-create-dialog .voice-visibility input { position:absolute; width:1px; height:1px; min-height:0; opacity:0; padding:0; margin:0; }
+.voice-visibility label>span { display:flex; align-items:center; justify-content:center; min-height:40px; padding:7px; border:1px solid var(--voice-line); border-radius:7px; background:var(--voice-surface); color:var(--voice-text); font-size:13px; cursor:pointer; }
+.voice-visibility input:checked+span { border-color:var(--voice-accent); color:var(--voice-accent); }
+.voice-visibility input:focus-visible+span { outline:2px solid var(--voice-accent); outline-offset:2px; }
+.voice-visibility:disabled label>span { opacity:.45; cursor:default; }
+.voice-password-room { margin:0; color:var(--voice-text); font-size:14px; overflow-wrap:anywhere; }

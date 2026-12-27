@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
 const bundleDirDefault = path.join(projectRoot, "src-tauri", "target", "release", "bundle", "nsis");
@@ -76,18 +77,54 @@ function basicAuth(username, password) {
   return Buffer.from(`${username}:${password}`, "utf8").toString("base64");
 }
 
+function normalizeUpdaterSignature(filePath) {
+  const raw = fs.readFileSync(filePath);
+  const text = raw.toString("utf8").trim();
+  if (text.startsWith("untrusted comment:")) {
+    return Buffer.from(makeUpdaterSignatureCompatText(text), "utf8");
+  }
+
+  if (!/^[A-Za-z0-9+/=\r\n]+$/.test(text)) {
+    return raw;
+  }
+
+  try {
+    const decoded = Buffer.from(text, "base64");
+    const decodedText = decoded.toString("utf8").trim();
+    if (decodedText.startsWith("untrusted comment:")) {
+      return Buffer.from(makeUpdaterSignatureCompatText(decodedText), "utf8");
+    }
+  } catch {
+    // keep original bytes if the content is not valid base64 minisign text
+  }
+
+  return raw;
+}
+
+function makeUpdaterSignatureCompatText(signatureText) {
+  const lines = signatureText.trim().split(/\r?\n/);
+  if (
+    lines[0]?.startsWith("untrusted comment:")
+    && lines[0].includes("signature from tauri secret key")
+    && !lines[0].includes("minisign signature")
+  ) {
+    lines[0] = "untrusted comment: minisign signature tauri-updater compatibility";
+  }
+  return lines.join("\n");
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const version = String(args.version || readPackageVersion()).trim();
   const notes = readNotes(args);
   const baseUrl = String(
-    args["base-url"] || process.env.EE2X_LAUNCHER_UPDATE_BASE_URL || "http://115.231.35.105:3011"
+    args["base-url"] || process.env.EE2X_YH_LAUNCHER_UPDATE_BASE_URL || "http://115.231.35.105:3015"
   ).replace(/\/+$/, "");
   const username = String(
-    args.username || process.env.EE2X_LAUNCHER_UPDATE_USERNAME || "ee2x"
+    args.username || process.env.EE2X_YH_LAUNCHER_UPDATE_USERNAME || "ee2x"
   );
   const password = String(
-    args.password || process.env.EE2X_LAUNCHER_UPDATE_PASSWORD || "ee2x"
+    args.password || process.env.EE2X_YH_LAUNCHER_UPDATE_PASSWORD || "REDACTED_CONFIGURE_LOCALLY"
   );
   const bundleDir = path.resolve(projectRoot, args["bundle-dir"] || bundleDirDefault);
 
@@ -108,6 +145,9 @@ async function main() {
     new RegExp(`${versionPattern}.*\\.nsis\\.zip\\.sig$`, "i"),
     /\.nsis\.zip\.sig$/i
   ]);
+  const zipCheck = spawnSync(process.env.EE2X_PYTHON_EXE || "python", ["-c", "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert all(i.compress_type==zipfile.ZIP_STORED for i in z.infolist()), 'Updater ZIP must use Stored compression'", updaterPackage], { encoding: "utf8" });
+  if (zipCheck.status !== 0) throw new Error(zipCheck.stderr || "更新ZIP兼容性检查失败");
+  const updaterSignatureContent = normalizeUpdaterSignature(updaterSignature);
 
   const form = new FormData();
   form.set("version", version);
@@ -119,7 +159,7 @@ async function main() {
   );
   form.set(
     "updaterSignature",
-    new File([fs.readFileSync(updaterSignature)], path.basename(updaterSignature))
+    new File([updaterSignatureContent], path.basename(updaterSignature))
   );
 
   console.log(`发布版本: ${version}`);

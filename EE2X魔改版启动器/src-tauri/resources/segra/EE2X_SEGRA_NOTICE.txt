@@ -1,0 +1,10 @@
+EE2X Segra Runtime Notice
+
+This directory contains the customized Segra runtime bundled as an internal component of EE2X魔改版启动器.
+Segra is licensed under GPLv2. See LICENSE.GPL2 in this directory.
+
+This installation package intentionally includes the runtime only, not the full Segra source tree.
+Corresponding source for the customized Segra build must be provided separately when distributing this package.
+
+Corresponding source must be provided as the customized Segra source repository or source package for this EE2X release.
+Bundled at: 2026-07-12T03:42:14.771Z

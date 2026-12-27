@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -10,7 +11,7 @@ const outputDir = path.join(projectRoot, "output");
 function run(command, args, extraEnv = {}, { allowFailure = false } = {}) {
   const result = spawnSync(command, args, {
     cwd: projectRoot,
-    shell: process.platform === "win32",
+    shell: process.platform === "win32" && /\.(cmd|bat)$/i.test(command),
     stdio: "inherit",
     env: {
       ...process.env,
@@ -21,7 +22,7 @@ function run(command, args, extraEnv = {}, { allowFailure = false } = {}) {
     console.error(result.error);
   }
   if (!allowFailure && result.status !== 0) {
-    process.exit(result.status ?? 1);
+    throw new Error(`命令执行失败: ${command}, exit=${result.status ?? 1}`);
   }
   return result;
 }
@@ -77,6 +78,12 @@ function readPackageVersion() {
   return String(packageJson.version).trim();
 }
 
+function readProductName() {
+  const tauriConfigPath = path.join(projectRoot, "src-tauri", "tauri.conf.json");
+  const tauriConfig = JSON.parse(fs.readFileSync(tauriConfigPath, "utf-8"));
+  return String(tauriConfig.productName).trim();
+}
+
 function resolvePythonExe() {
   const candidates = [
     process.env.EE2X_PYTHON_EXE,
@@ -89,7 +96,7 @@ function resolvePythonExe() {
   for (const candidate of candidates) {
     const result = spawnSync(candidate, ["-c", "print('ok')"], {
       cwd: projectRoot,
-      shell: process.platform === "win32",
+      shell: false,
       encoding: "utf-8"
     });
     if (result.status === 0) {
@@ -103,7 +110,7 @@ function resolvePythonExe() {
 function ensurePythonModule(pythonExe, moduleName, packageName = moduleName) {
   const result = spawnSync(pythonExe, ["-c", `import ${moduleName}`], {
     cwd: projectRoot,
-    shell: process.platform === "win32",
+    shell: false,
     stdio: "ignore"
   });
   if (result.status === 0) {
@@ -115,11 +122,12 @@ function ensurePythonModule(pythonExe, moduleName, packageName = moduleName) {
 
 function artifactPaths(version) {
   const bundleDir = path.join(projectRoot, "src-tauri", "target", "release", "bundle", "nsis");
+  const productName = readProductName();
   return {
     bundleDir,
-    setupExe: path.join(bundleDir, `EE2X魔改版启动器_${version}_x64-setup.exe`),
-    updaterZip: path.join(bundleDir, `EE2X魔改版启动器_${version}_x64-setup.nsis.zip`),
-    updaterSig: path.join(bundleDir, `EE2X魔改版启动器_${version}_x64-setup.nsis.zip.sig`)
+    setupExe: path.join(bundleDir, `${productName}_${version}_x64-setup.exe`),
+    updaterZip: path.join(bundleDir, `${productName}_${version}_x64-setup.nsis.zip`),
+    updaterSig: path.join(bundleDir, `${productName}_${version}_x64-setup.nsis.zip.sig`)
   };
 }
 
@@ -140,13 +148,21 @@ function signUpdaterArtifact(version) {
       "from pathlib import Path",
       "import sys",
       "import minisign",
+      "import zipfile",
+      "import os",
       "",
       "key_path = Path(sys.argv[1])",
       "zip_path = Path(sys.argv[2])",
       "sig_path = Path(sys.argv[3])",
+      "with zipfile.ZipFile(zip_path) as source:",
+      "    entries = [(item.filename, source.read(item)) for item in source.infolist()]",
+      "temporary = zip_path.with_suffix('.stored.tmp')",
+      "with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_STORED) as target:",
+      "    for name, data in entries: target.writestr(name, data)",
+      "os.replace(temporary, zip_path)",
       "sk = minisign.SecretKey.from_file(key_path)",
       "sk.decrypt('')",
-      "sig = sk.sign_file(zip_path, prehash=False)",
+      "sig = sk.sign_file(zip_path, prehash=False, trusted_comment=\"EE2X launcher updater\")",
       "sig_path.write_bytes(bytes(sig))"
     ].join("\n"),
     "utf-8"
@@ -167,7 +183,10 @@ function signUpdaterArtifact(version) {
 
 function syncReleaseArtifacts(version) {
   const { setupExe, updaterZip, updaterSig } = artifactPaths(version);
+  const launcherExe = path.join(projectRoot, "src-tauri", "target", "release", "ee2x_mod_launcher.exe");
+  const distDir = path.join(projectRoot, "dist", `${version}-lightweight`);
   fs.mkdirSync(outputDir, { recursive: true });
+  fs.mkdirSync(distDir, { recursive: true });
 
   const artifacts = [
     [setupExe, path.join(outputDir, path.basename(setupExe))],
@@ -182,17 +201,75 @@ function syncReleaseArtifacts(version) {
     fs.copyFileSync(source, target);
     console.log(`已同步到 output: ${target}`);
   }
+
+  if (!fs.existsSync(launcherExe)) {
+    throw new Error(`启动器 release exe 缺失: ${launcherExe}`);
+  }
+  fs.copyFileSync(setupExe, path.join(distDir, path.basename(setupExe)));
+  fs.copyFileSync(launcherExe, path.join(distDir, path.basename(launcherExe)));
+  console.log(`单安装包产物已同步到 dist: ${distDir}`);
 }
 
-run(npmCommand, ["run", "bump:version"]);
-const buildResult = run(
-  npmCommand,
-  ["exec", "tauri", "build"],
-  {},
-  { allowFailure: true }
-);
+// 可选插件由 package-optional-plugins.py 独立打包，不再塞入基础安装器。
+// 与日常构建共用接收引擎校验，防止正式安装包沿用过期产物。
+if (!process.env.EE2X_REPACKAGE_ONLY) {
+  run(resolvePythonExe(), ["-X", "utf8", "scripts/build-game-update-engine.py"]);
+}
+if (!process.env.EE2X_SKIP_VERSION_BUMP) {
+  run(npmCommand, ["run", "bump:version"]);
+}
+if (process.argv.includes("--multi")) {
+  const version = readPackageVersion();
+  const library = path.join(projectRoot, "staging/multi/library/manifest.json");
+  if (!process.argv.includes("--reuse-library")) {
+    run(resolvePythonExe(), ["-X", "utf8", "scripts/build-editions.py"]);
+  }
+  if (!fs.existsSync(library)) throw new Error("缺少双版本清单");
+  const editions = JSON.parse(fs.readFileSync(library, "utf8"));
+  const checked = new Map();
+  for (const id of ["yuanhang", "mod"]) {
+    const models = Object.keys(editions[id]).filter(key => key.toLowerCase().endsWith(".nifcache"));
+    if (models.length < 2727 || !models.includes("zips/graphics/bld_fix_farm_wheat_EE2X.nifcache")) {
+      throw new Error(`${id} 模型不完整，请重新生成双版本素材`);
+    }
+    for (const key of models) {
+      const layer = editions.mod[key] === editions.yuanhang[key] ? "common" : id;
+      const file = path.join(path.dirname(library), layer, key);
+      if (!checked.has(file)) {
+        checked.set(file, createHash("sha256").update(fs.readFileSync(file)).digest("hex"));
+      }
+      if (checked.get(file) !== editions[id][key]) throw new Error(`模型校验失败：${file}`);
+    }
+  }
+  const lock = path.join(projectRoot, "src-tauri/Cargo.lock");
+  const original = fs.readFileSync(lock, "utf8");
+  fs.writeFileSync(lock, original.replace(/(name = "ee2x_mod_launcher"\r?\nversion = ")[^"]+/, `$1${version}`));
+  run(process.execPath, ["scripts/build-local.mjs"], {
+    EE2X_LOCAL_OUTPUT: path.join(projectRoot, "staging/multi/launcher")
+  });
+  run("ISCC.exe", ["/Q", "/DMultiLauncher=1", "/DVersion=" + version, "installer/ee2x-multi.iss"]);
+  process.exit(0);
+}
+const buildStartedAt = Date.now();
+const buildResult = process.env.EE2X_REPACKAGE_ONLY
+  ? { status: 0 }
+  : run(
+      npmCommand,
+      ["exec", "tauri", "build"],
+      {},
+      { allowFailure: true }
+    );
 
 const version = readPackageVersion();
+if (buildResult.status !== 0) {
+  const { setupExe, updaterZip } = artifactPaths(version);
+  const launcherExe = path.join(projectRoot, "src-tauri/target/release/ee2x_mod_launcher.exe");
+  for (const file of [setupExe, updaterZip, launcherExe]) {
+    if (!fs.existsSync(file) || fs.statSync(file).mtimeMs < buildStartedAt - 2000) {
+      throw new Error(`构建未生成本轮完整产物，拒绝对旧文件补签：${file}`);
+    }
+  }
+}
 signUpdaterArtifact(version);
 syncReleaseArtifacts(version);
 

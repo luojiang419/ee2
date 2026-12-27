@@ -1,0 +1,23 @@
+diff --git a/vnt/src/tun_tap_device/create_device.rs b/vnt/src/tun_tap_device/create_device.rs
+index 819b14a..13bcd9f 100644
+--- a/vnt/src/tun_tap_device/create_device.rs
++++ b/vnt/src/tun_tap_device/create_device.rs
+@@ -85,5 +85,17 @@ fn create_device0(config: &DeviceConfig) -> io::Result<Arc<SyncDevice>> {
+     }
+ 
+-    let device = tun_builder.mtu(config.mtu as u16).build_sync()?;
++    let mtu = config.mtu as u16;
++    #[cfg(target_os = "windows")]
++    let device = {
++        let device = tun_builder.mtu_v4(mtu).build_sync()?;
++        match device.mtu_v6() {
++            Ok(_) => device.set_mtu_v6(mtu)?,
++            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
++            Err(error) => return Err(error),
++        }
++        device
++    };
++    #[cfg(not(target_os = "windows"))]
++    let device = tun_builder.mtu(mtu).build_sync()?;
+     Ok(Arc::new(device))
+ }

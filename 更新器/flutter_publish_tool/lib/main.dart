@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
@@ -26,6 +27,13 @@ const _buildTime = String.fromEnvironment(
 );
 const _buildMarker = 'Build $_buildId · $_buildTime';
 const _defaultVersion = '1.0.0';
+const _defaultChannel = 'stable';
+const _defaultModBackendId = 'mod';
+const _defaultModBackendName = '魔改版';
+const _defaultModBackendUrl = 'http://115.231.35.105:3010';
+const _defaultYuanhangBackendId = 'yuanhang';
+const _defaultYuanhangBackendName = '远航版';
+const _defaultYuanhangBackendUrl = 'http://115.231.35.105:3014';
 
 enum PublishThemeMode { dark, light }
 
@@ -43,6 +51,268 @@ const _launcherProtectedPrefixes = <String>[
   '地球帝国二代远航版启动器/data/Settlement-img',
   '地球帝国二代远航版启动器/update/runtime',
 ];
+
+String _trimTrailingSlash(String value) => value.trim().replaceAll(
+  RegExp(r'/+$'),
+  '',
+);
+
+class BackendProfile {
+  const BackendProfile({
+    required this.id,
+    required this.name,
+    required this.backendBaseUrl,
+    required this.adminUsername,
+    required this.adminPassword,
+    required this.channel,
+    this.publishToken = '',
+  });
+
+  final String id;
+  final String name;
+  final String backendBaseUrl;
+  final String adminUsername;
+  final String adminPassword;
+  final String channel;
+  final String publishToken;
+
+  bool get isPreset =>
+      id == _defaultModBackendId || id == _defaultYuanhangBackendId;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'backendBaseUrl': backendBaseUrl,
+    'adminUsername': adminUsername,
+    'adminPassword': adminPassword,
+    'channel': channel,
+    if (publishToken.trim().isNotEmpty) 'publishToken': publishToken.trim(),
+  };
+
+  BackendProfile copyWith({
+    String? id,
+    String? name,
+    String? backendBaseUrl,
+    String? adminUsername,
+    String? adminPassword,
+    String? channel,
+    String? publishToken,
+  }) {
+    return BackendProfile(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      backendBaseUrl: backendBaseUrl ?? this.backendBaseUrl,
+      adminUsername: adminUsername ?? this.adminUsername,
+      adminPassword: adminPassword ?? this.adminPassword,
+      channel: channel ?? this.channel,
+      publishToken: publishToken ?? this.publishToken,
+    );
+  }
+}
+
+class BackendConfigState {
+  const BackendConfigState({
+    required this.backends,
+    required this.selectedBackendId,
+  });
+
+  final List<BackendProfile> backends;
+  final String selectedBackendId;
+
+  BackendProfile get currentBackend {
+    for (final backend in backends) {
+      if (backend.id == selectedBackendId) {
+        return backend;
+      }
+    }
+    return backends.first;
+  }
+
+  BackendConfigState copyWith({
+    List<BackendProfile>? backends,
+    String? selectedBackendId,
+  }) {
+    return BackendConfigState(
+      backends: backends ?? this.backends,
+      selectedBackendId: selectedBackendId ?? this.selectedBackendId,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'selectedBackendId': selectedBackendId,
+    'backends': backends.map((backend) => backend.toJson()).toList(),
+  };
+
+  static List<BackendProfile> defaultBackends() => const [
+    BackendProfile(
+      id: _defaultModBackendId,
+      name: _defaultModBackendName,
+      backendBaseUrl: _defaultModBackendUrl,
+      adminUsername: 'ee2x',
+      adminPassword: 'ee2x',
+      channel: _defaultChannel,
+    ),
+    BackendProfile(
+      id: _defaultYuanhangBackendId,
+      name: _defaultYuanhangBackendName,
+      backendBaseUrl: _defaultYuanhangBackendUrl,
+      adminUsername: 'ee2x',
+      adminPassword: 'ee2x',
+      channel: _defaultChannel,
+    ),
+  ];
+
+  static BackendConfigState normalize(Map<String, dynamic>? payload) {
+    final rawPayload = payload ?? const <String, dynamic>{};
+    final backendMap = <String, BackendProfile>{};
+    final orderedIds = <String>[];
+    var legacySelectedBackendId = '';
+
+    BackendProfile? normalizeBackend(
+      Map<dynamic, dynamic>? raw, {
+      required String fallbackId,
+    }) {
+      if (raw == null) {
+        return null;
+      }
+      final backendBaseUrl = _trimTrailingSlash(
+        '${raw['backendBaseUrl'] ?? raw['publicBaseUrl'] ?? ''}',
+      );
+      if (backendBaseUrl.isEmpty) {
+        return null;
+      }
+      final backendId = '${raw['id'] ?? fallbackId}'.trim().isEmpty
+          ? fallbackId
+          : '${raw['id'] ?? fallbackId}'.trim();
+      final name = '${raw['name'] ?? backendId}'.trim();
+      return BackendProfile(
+        id: backendId,
+        name: name.isEmpty ? backendId : name,
+        backendBaseUrl: backendBaseUrl,
+        adminUsername: '${raw['adminUsername'] ?? 'ee2x'}'.trim().isEmpty
+            ? 'ee2x'
+            : '${raw['adminUsername'] ?? 'ee2x'}'.trim(),
+        adminPassword: '${raw['adminPassword'] ?? 'ee2x'}'.isEmpty
+            ? 'ee2x'
+            : '${raw['adminPassword'] ?? 'ee2x'}',
+        channel: '${raw['channel'] ?? _defaultChannel}'.trim().isEmpty
+            ? _defaultChannel
+            : '${raw['channel'] ?? _defaultChannel}'.trim(),
+        publishToken: '${raw['publishToken'] ?? ''}'.trim(),
+      );
+    }
+
+    final rawBackends = rawPayload['backends'];
+    if (rawBackends is List) {
+      for (var index = 0; index < rawBackends.length; index++) {
+        final item = rawBackends[index];
+        final backend = normalizeBackend(
+          item is Map ? item : null,
+          fallbackId: 'backend-${index + 1}',
+        );
+        if (backend == null) {
+          continue;
+        }
+        backendMap[backend.id] = backend;
+        orderedIds.add(backend.id);
+      }
+    } else {
+      final legacyUrl = _trimTrailingSlash(
+        '${rawPayload['backendBaseUrl'] ?? rawPayload['publicBaseUrl'] ?? ''}',
+      );
+      if (legacyUrl.isNotEmpty) {
+        final legacyId = switch (legacyUrl) {
+          _defaultModBackendUrl => _defaultModBackendId,
+          _defaultYuanhangBackendUrl => _defaultYuanhangBackendId,
+          _ => 'migrated',
+        };
+        final legacyName = switch (legacyId) {
+          _defaultModBackendId => _defaultModBackendName,
+          _defaultYuanhangBackendId => _defaultYuanhangBackendName,
+          _ => '${rawPayload['name'] ?? '迁移后端'}'.trim().isEmpty
+              ? '迁移后端'
+              : '${rawPayload['name'] ?? '迁移后端'}'.trim(),
+        };
+        final legacyBackend = BackendProfile(
+          id: legacyId,
+          name: legacyName,
+          backendBaseUrl: legacyUrl,
+          adminUsername:
+              '${rawPayload['adminUsername'] ?? 'ee2x'}'.trim().isEmpty
+              ? 'ee2x'
+              : '${rawPayload['adminUsername'] ?? 'ee2x'}'.trim(),
+          adminPassword: '${rawPayload['adminPassword'] ?? 'ee2x'}'.isEmpty
+              ? 'ee2x'
+              : '${rawPayload['adminPassword'] ?? 'ee2x'}',
+          channel: '${rawPayload['channel'] ?? _defaultChannel}'.trim().isEmpty
+              ? _defaultChannel
+              : '${rawPayload['channel'] ?? _defaultChannel}'.trim(),
+          publishToken: '${rawPayload['publishToken'] ?? ''}'.trim(),
+        );
+        backendMap[legacyBackend.id] = legacyBackend;
+        orderedIds.add(legacyBackend.id);
+        legacySelectedBackendId = legacyBackend.id;
+      }
+    }
+
+    for (final preset in defaultBackends()) {
+      final existing = backendMap[preset.id];
+      if (existing == null) {
+        backendMap[preset.id] = preset;
+        orderedIds.add(preset.id);
+        continue;
+      }
+      backendMap[preset.id] = preset.copyWith(
+        name: existing.name,
+        backendBaseUrl: existing.backendBaseUrl,
+        adminUsername: existing.adminUsername,
+        adminPassword: existing.adminPassword,
+        channel: existing.channel,
+        publishToken: existing.publishToken,
+      );
+    }
+
+    final dedupedIds = <String>[];
+    final seen = <String>{};
+    void pushBackendId(String backendId) {
+      if (seen.contains(backendId)) {
+        return;
+      }
+      final backend = backendMap[backendId];
+      if (backend == null) {
+        return;
+      }
+      seen.add(backendId);
+      dedupedIds.add(backendId);
+    }
+
+    pushBackendId(_defaultModBackendId);
+    pushBackendId(_defaultYuanhangBackendId);
+    for (final backendId in orderedIds) {
+      pushBackendId(backendId);
+    }
+
+    final backends = dedupedIds
+        .map((backendId) => backendMap[backendId]!)
+        .toList(growable: false);
+
+    final rawSelectedId =
+        '${rawPayload['selectedBackendId'] ?? ''}'.trim().isEmpty
+        ? legacySelectedBackendId
+        : '${rawPayload['selectedBackendId'] ?? ''}'.trim();
+    final validIds = backends.map((item) => item.id).toSet();
+    final selectedBackendId = validIds.contains(rawSelectedId)
+        ? rawSelectedId
+        : (validIds.contains(_defaultModBackendId)
+              ? _defaultModBackendId
+              : backends.first.id);
+
+    return BackendConfigState(
+      backends: backends,
+      selectedBackendId: selectedBackendId,
+    );
+  }
+}
 
 List<Map<String, Object>> scanCatalogPayload(String rootPath) {
   final rootDir = Directory(rootPath);
@@ -164,6 +434,8 @@ class WorkspaceContext {
     required this.publishConfigPath,
     required this.preferencePath,
     required this.pythonPath,
+    required this.runtimeDir,
+    required this.bridgeExecutable,
   });
 
   final Directory repoRoot;
@@ -172,21 +444,84 @@ class WorkspaceContext {
   final File publishConfigPath;
   final File preferencePath;
   final Directory pythonPath;
+  final Directory runtimeDir;
+  final File bridgeExecutable;
 }
 
 class WorkspaceLocator {
+  static const _portableWorkspaceName = 'EE2XUpdatePackTool';
+
   static File _resolvePublishConfigPath(Directory updaterDir) {
-    final localConfig = File(p.join(updaterDir.path, 'config', 'publish.local.json'));
+    final localConfig = File(
+      p.join(updaterDir.path, 'config', 'publish.local.json'),
+    );
     if (localConfig.existsSync()) {
       return localConfig;
     }
     return File(p.join(updaterDir.path, 'config', 'publish.example.json'));
   }
 
-  static Future<WorkspaceContext> locate() async {
+  static Directory _resolvedExecutableDir() =>
+      File(Platform.resolvedExecutable).parent.absolute;
+
+  static Directory _resolvePortableWorkspaceDir() {
+    final localAppData =
+        Platform.environment['LOCALAPPDATA'] ?? Platform.environment['APPDATA'];
+    if (localAppData != null && localAppData.trim().isNotEmpty) {
+      return Directory(p.join(localAppData, _portableWorkspaceName));
+    }
+    return Directory(p.join(Directory.systemTemp.path, _portableWorkspaceName));
+  }
+
+  static Directory _discoverDefaultGameRoot(Directory runtimeDir) {
+    final candidates = <Directory>[
+      Directory.current.absolute,
+      runtimeDir.absolute,
+      runtimeDir.parent.absolute,
+    ];
+    for (final base in candidates) {
+      if (!base.existsSync()) {
+        continue;
+      }
+      if (p.basename(base.path) == 'Empire Earth II') {
+        return base;
+      }
+      final nested = Directory(p.join(base.path, 'Empire Earth II'));
+      if (nested.existsSync()) {
+        return nested;
+      }
+    }
+    return Directory.current.absolute;
+  }
+
+  static Future<void> _preparePortableWorkspace({
+    required Directory runtimeDir,
+    required Directory workspaceDir,
+  }) async {
+    final configDir = Directory(p.join(workspaceDir.path, 'config'));
+    final dataZipDir = Directory(p.join(workspaceDir.path, 'data', 'zip'));
+    final tempDir = Directory(
+      p.join(workspaceDir.path, '.flutter_publish_tool_tmp'),
+    );
+    await configDir.create(recursive: true);
+    await dataZipDir.create(recursive: true);
+    await tempDir.create(recursive: true);
+
+    final bundledExample = File(
+      p.join(runtimeDir.path, 'config', 'publish.example.json'),
+    );
+    final portableExample = File(
+      p.join(configDir.path, 'publish.example.json'),
+    );
+    if (bundledExample.existsSync() && !portableExample.existsSync()) {
+      await bundledExample.copy(portableExample.path);
+    }
+  }
+
+  static WorkspaceContext? _locateRepoWorkspace() {
     final starts = <Directory>[
       Directory.current,
-      File(Platform.resolvedExecutable).parent,
+      _resolvedExecutableDir(),
       File(Platform.script.toFilePath()).parent,
     ];
     final visited = <String>{};
@@ -198,6 +533,7 @@ class WorkspaceLocator {
           final updaterDir = Directory(p.join(cursor.path, '更新器'));
           final gameRoot = Directory(p.join(cursor.path, 'Empire Earth II'));
           if (updaterDir.existsSync() && gameRoot.existsSync()) {
+            final runtimeDir = _resolvedExecutableDir();
             return WorkspaceContext(
               repoRoot: cursor,
               updaterDir: updaterDir,
@@ -207,6 +543,10 @@ class WorkspaceLocator {
                 p.join(updaterDir.path, 'config', 'flutter_publish_tool.json'),
               ),
               pythonPath: Directory(p.join(updaterDir.path, 'src')),
+              runtimeDir: runtimeDir,
+              bridgeExecutable: File(
+                p.join(runtimeDir.path, 'ee2x-bridge.exe'),
+              ),
             );
           }
         }
@@ -217,7 +557,65 @@ class WorkspaceLocator {
         cursor = parent;
       }
     }
-    throw StateError('未找到包含 “更新器” 与 “Empire Earth II” 的工程根目录。');
+    return null;
+  }
+
+  static Future<WorkspaceContext> locate() async {
+    final runtimeDir = _resolvedExecutableDir();
+    final bridgeExecutable = File(p.join(runtimeDir.path, 'ee2x-bridge.exe'));
+    final bundledExample = File(
+      p.join(runtimeDir.path, 'config', 'publish.example.json'),
+    );
+    final preferPortableMode =
+        bridgeExecutable.existsSync() && bundledExample.existsSync();
+    if (preferPortableMode) {
+      final portableWorkspace = _resolvePortableWorkspaceDir();
+      await _preparePortableWorkspace(
+        runtimeDir: runtimeDir,
+        workspaceDir: portableWorkspace,
+      );
+
+      return WorkspaceContext(
+        repoRoot: portableWorkspace,
+        updaterDir: portableWorkspace,
+        gameRoot: _discoverDefaultGameRoot(runtimeDir),
+        publishConfigPath: _resolvePublishConfigPath(portableWorkspace),
+        preferencePath: File(
+          p.join(portableWorkspace.path, 'config', 'flutter_publish_tool.json'),
+        ),
+        pythonPath: Directory(p.join(portableWorkspace.path, 'src')),
+        runtimeDir: runtimeDir,
+        bridgeExecutable: bridgeExecutable,
+      );
+    }
+
+    final repoWorkspace = _locateRepoWorkspace();
+    if (repoWorkspace != null) {
+      return repoWorkspace;
+    }
+
+    if (!bridgeExecutable.existsSync()) {
+      throw StateError('安装目录缺少 ee2x-bridge.exe，当前分发包不完整。');
+    }
+
+    final portableWorkspace = _resolvePortableWorkspaceDir();
+    await _preparePortableWorkspace(
+      runtimeDir: runtimeDir,
+      workspaceDir: portableWorkspace,
+    );
+
+    return WorkspaceContext(
+      repoRoot: portableWorkspace,
+      updaterDir: portableWorkspace,
+      gameRoot: _discoverDefaultGameRoot(runtimeDir),
+      publishConfigPath: _resolvePublishConfigPath(portableWorkspace),
+      preferencePath: File(
+        p.join(portableWorkspace.path, 'config', 'flutter_publish_tool.json'),
+      ),
+      pythonPath: Directory(p.join(portableWorkspace.path, 'src')),
+      runtimeDir: runtimeDir,
+      bridgeExecutable: bridgeExecutable,
+    );
   }
 }
 
@@ -460,7 +858,7 @@ class SelectionSummary {
   bool get hasContent => selectedPaths.isNotEmpty;
 }
 
-enum ActionMessageTone { success, warning, error }
+enum ActionMessageTone { success, info, warning, error }
 
 class ReleaseHistoryEntry {
   const ReleaseHistoryEntry({
@@ -554,6 +952,8 @@ class BridgeRunner {
 
   List<File> _bridgeSidecarCandidates() {
     final candidates = <String>[
+      workspace.bridgeExecutable.path,
+      p.join(workspace.runtimeDir.path, 'ee2x-bridge.exe'),
       p.join(File(Platform.resolvedExecutable).parent.path, 'ee2x-bridge.exe'),
       p.join(Directory.current.path, 'ee2x-bridge.exe'),
       p.join(
@@ -766,6 +1166,7 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
       GlobalKey<ScaffoldMessengerState>();
   WorkspaceContext? _workspace;
   BridgeRunner? _bridge;
+  BackendConfigState? _backendConfigState;
   PublishThemeMode _themeMode = PublishThemeMode.dark;
   RemoteInfo? _remoteInfo;
   BundleExportResult? _lastResult;
@@ -797,6 +1198,7 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
   bool _loadingWorkspace = true;
   bool _scanningCatalog = false;
   bool _loadingRemoteInfo = false;
+  bool _savingBackendConfig = false;
   bool _loadingHistory = false;
   bool _loadingLocalBundles = false;
   bool _loadingServerVersions = false;
@@ -842,6 +1244,7 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
       final workspace = await WorkspaceLocator.locate();
       _workspace = workspace;
       _bridge = BridgeRunner(workspace);
+      await _loadBackendConfig();
       await _loadPreferences();
       if (_rootController.text.trim().isEmpty) {
         _rootController.text = workspace.gameRoot.path;
@@ -916,6 +1319,73 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
     );
   }
 
+  Future<void> _loadBackendConfig() async {
+    final workspace = _workspace;
+    if (workspace == null) {
+      return;
+    }
+    Map<String, dynamic> payload = const {};
+    if (workspace.publishConfigPath.existsSync()) {
+      final decoded = jsonDecode(
+        await workspace.publishConfigPath.readAsString(encoding: utf8),
+      );
+      if (decoded is Map<String, dynamic>) {
+        payload = decoded;
+      }
+    }
+    final state = BackendConfigState.normalize(payload);
+    if (!mapEquals(payload, state.toJson())) {
+      await workspace.publishConfigPath.parent.create(recursive: true);
+      await workspace.publishConfigPath.writeAsString(
+        const JsonEncoder.withIndent('  ').convert(state.toJson()),
+        encoding: utf8,
+      );
+    }
+    if (!mounted) {
+      _backendConfigState = state;
+      return;
+    }
+    setState(() {
+      _backendConfigState = state;
+    });
+  }
+
+  Future<void> _saveBackendConfig(BackendConfigState state) async {
+    final workspace = _workspace;
+    if (workspace == null) {
+      throw StateError('发布环境尚未初始化。');
+    }
+    if (mounted) {
+      setState(() {
+        _savingBackendConfig = true;
+      });
+    } else {
+      _savingBackendConfig = true;
+    }
+    try {
+      await workspace.publishConfigPath.parent.create(recursive: true);
+      await workspace.publishConfigPath.writeAsString(
+        const JsonEncoder.withIndent('  ').convert(state.toJson()),
+        encoding: utf8,
+      );
+      if (!mounted) {
+        _backendConfigState = state;
+        return;
+      }
+      setState(() {
+        _backendConfigState = state;
+      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _savingBackendConfig = false;
+        });
+      } else {
+        _savingBackendConfig = false;
+      }
+    }
+  }
+
   Future<void> _refreshRemoteInfo() async {
     final bridge = _bridge;
     final workspace = _workspace;
@@ -950,6 +1420,520 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
         });
       }
     }
+  }
+
+  BackendProfile? get _currentBackend => _backendConfigState?.currentBackend;
+
+  String _makeCustomBackendId() =>
+      'custom-${DateTime.now().millisecondsSinceEpoch}';
+
+  String _uniqueBackendName(String rawName) {
+    final normalized = rawName.trim().isEmpty ? '自定义后端' : rawName.trim();
+    final existingNames = (_backendConfigState?.backends ?? const <BackendProfile>[])
+        .map((backend) => backend.name)
+        .toSet();
+    if (!existingNames.contains(normalized)) {
+      return normalized;
+    }
+    for (var index = 2; index < 1000; index++) {
+      final candidate = '$normalized $index';
+      if (!existingNames.contains(candidate)) {
+        return candidate;
+      }
+    }
+    return '${normalized}_${DateTime.now().millisecondsSinceEpoch}';
+  }
+
+  Future<void> _switchBackend(String backendId) async {
+    final state = _backendConfigState;
+    if (state == null || state.selectedBackendId == backendId) {
+      return;
+    }
+    final nextState = state.copyWith(selectedBackendId: backendId);
+    await _saveBackendConfig(nextState);
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _remoteInfo = null;
+      _serverHistoryEntries = const [];
+      _serverChannel = '';
+      _serverCurrentReleaseId = '';
+      _serverCurrentVersion = '';
+      _serverLatestUrl = '';
+      _serverHistoryTotalCount = 0;
+      _serverVersionsError = null;
+    });
+    await _refreshRemoteInfo();
+    if (_catalogTab == CatalogPanelTab.serverVersions) {
+      await _loadServerVersions();
+    }
+  }
+
+  Future<BackendProfile?> _showBackendEditorDialog({
+    BackendProfile? initialBackend,
+  }) async {
+    final isEditing = initialBackend != null;
+    final isPreset = initialBackend?.isPreset ?? false;
+    final nameController = TextEditingController(text: initialBackend?.name ?? '');
+    final urlController = TextEditingController(
+      text: initialBackend?.backendBaseUrl ?? '',
+    );
+    final usernameController = TextEditingController(
+      text: initialBackend?.adminUsername ?? 'ee2x',
+    );
+    final passwordController = TextEditingController(
+      text: initialBackend?.adminPassword ?? 'ee2x',
+    );
+    final channelController = TextEditingController(
+      text: initialBackend?.channel ?? _defaultChannel,
+    );
+
+    BackendProfile? result;
+    String? errorText;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            void submit() {
+              final name = nameController.text.trim();
+              final url = _trimTrailingSlash(urlController.text);
+              final username = usernameController.text.trim();
+              final password = passwordController.text;
+              final channel = channelController.text.trim();
+              final uri = Uri.tryParse(url);
+              if (!isPreset && name.isEmpty) {
+                setDialogState(() {
+                  errorText = '请填写后端名称。';
+                });
+                return;
+              }
+              if (url.isEmpty ||
+                  uri == null ||
+                  uri.scheme.isEmpty ||
+                  uri.host.isEmpty) {
+                setDialogState(() {
+                  errorText = '请填写合法的后端地址，例如 http://115.231.35.105:3010';
+                });
+                return;
+              }
+              if (username.isEmpty) {
+                setDialogState(() {
+                  errorText = '请填写管理员用户名。';
+                });
+                return;
+              }
+              if (channel.isEmpty) {
+                setDialogState(() {
+                  errorText = '请填写频道名。';
+                });
+                return;
+              }
+              result = BackendProfile(
+                id: initialBackend?.id ?? _makeCustomBackendId(),
+                name: isPreset ? (initialBackend?.name ?? '') : name,
+                backendBaseUrl: url,
+                adminUsername: username,
+                adminPassword: password.isEmpty ? 'ee2x' : password,
+                channel: channel,
+                publishToken: initialBackend?.publishToken ?? '',
+              );
+              Navigator.of(dialogContext).pop();
+            }
+
+            return AlertDialog(
+              backgroundColor: _palette.panel.withValues(alpha: 0.98),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(22),
+              ),
+              title: Text(
+                isEditing
+                    ? (isPreset ? '编辑预置后端' : '编辑自定义后端')
+                    : '新增自定义后端',
+                style: TextStyle(
+                  color: _palette.primaryText,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              content: SizedBox(
+                width: 520,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isPreset) ...[
+                        Text(
+                          '预置后端不可删除，名称固定，只允许修改连接信息。',
+                          style: TextStyle(
+                            color: _palette.secondaryText,
+                            height: 1.45,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+                      if (!isPreset) ...[
+                        _glassTextField(
+                          controller: nameController,
+                          hintText: '后端名称，例如 测试服',
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      _glassTextField(
+                        controller: urlController,
+                        hintText: '后端地址，例如 http://115.231.35.105:3014',
+                      ),
+                      const SizedBox(height: 12),
+                      _glassTextField(
+                        controller: usernameController,
+                        hintText: '管理员用户名',
+                      ),
+                      const SizedBox(height: 12),
+                      _glassTextField(
+                        controller: passwordController,
+                        hintText: '管理员密码',
+                      ),
+                      const SizedBox(height: 12),
+                      _glassTextField(
+                        controller: channelController,
+                        hintText: '频道，默认 stable',
+                      ),
+                      if (errorText != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          errorText!,
+                          style: const TextStyle(color: Color(0xFFD65A54)),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: const Text('取消'),
+                ),
+                FilledButton(
+                  onPressed: submit,
+                  child: Text(isEditing ? '保存' : '新增'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+    nameController.dispose();
+    urlController.dispose();
+    usernameController.dispose();
+    passwordController.dispose();
+    channelController.dispose();
+    return result;
+  }
+
+  Future<void> _openBackendManager() async {
+    final currentState = _backendConfigState;
+    if (currentState == null) {
+      _setActionMessage('后端配置尚未初始化。', tone: ActionMessageTone.error);
+      return;
+    }
+    var draft = currentState;
+    var currentSelection = currentState.selectedBackendId;
+    var changed = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            Future<void> addBackend() async {
+              final created = await _showBackendEditorDialog();
+              if (created == null) {
+                return;
+              }
+              setDialogState(() {
+                final createdWithName = created.copyWith(
+                  name: _uniqueBackendName(created.name),
+                );
+                draft = draft.copyWith(
+                  backends: [...draft.backends, createdWithName],
+                );
+                currentSelection = createdWithName.id;
+                changed = true;
+              });
+            }
+
+            Future<void> editBackend(BackendProfile backend) async {
+              final updated = await _showBackendEditorDialog(
+                initialBackend: backend,
+              );
+              if (updated == null) {
+                return;
+              }
+              setDialogState(() {
+                draft = draft.copyWith(
+                  backends: draft.backends
+                      .map(
+                        (item) => item.id == backend.id
+                            ? updated.copyWith(
+                                name: backend.isPreset ? backend.name : updated.name,
+                              )
+                            : item,
+                      )
+                      .toList(growable: false),
+                );
+                changed = true;
+              });
+            }
+
+            Future<void> deleteBackend(BackendProfile backend) async {
+              if (backend.isPreset) {
+                return;
+              }
+              final confirmed = await _confirmDialog(
+                title: '删除后端',
+                message: '确认删除 ${backend.name} 吗？\n\n删除后不会影响已发布版本，只会移除本地保存的后端配置。',
+                confirmLabel: '确认删除',
+              );
+              if (!confirmed) {
+                return;
+              }
+              setDialogState(() {
+                final remaining = draft.backends
+                    .where((item) => item.id != backend.id)
+                    .toList(growable: false);
+                final fallbackSelection =
+                    currentSelection == backend.id
+                    ? (remaining.any((item) => item.id == _defaultModBackendId)
+                          ? _defaultModBackendId
+                          : remaining.first.id)
+                    : currentSelection;
+                draft = draft.copyWith(
+                  backends: remaining,
+                  selectedBackendId: fallbackSelection,
+                );
+                currentSelection = fallbackSelection;
+                changed = true;
+              });
+            }
+
+            return Dialog(
+              backgroundColor: _palette.panel.withValues(alpha: 0.98),
+              insetPadding: const EdgeInsets.all(20),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: SizedBox(
+                width: 780,
+                height: 560,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '后端管理',
+                              style: TextStyle(
+                                color: _palette.primaryText,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 22,
+                              ),
+                            ),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: addBackend,
+                            icon: const Icon(Icons.add_rounded),
+                            label: const Text('新增自定义后端'),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                            icon: const Icon(Icons.close_rounded),
+                            color: _palette.secondaryText,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '切换后端后，远端版本信息、服务器历史和发布目标都会立即切到对应服务。',
+                        style: TextStyle(
+                          color: _palette.secondaryText,
+                          height: 1.45,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Expanded(
+                        child: ListView.separated(
+                          itemCount: draft.backends.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: 10),
+                          itemBuilder: (context, index) {
+                            final backend = draft.backends[index];
+                            final selected = currentSelection == backend.id;
+                            return Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? _palette.accentSoft
+                                    : _palette.inputFill,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                  color: selected
+                                      ? _palette.accent
+                                      : _palette.panelBorder,
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              children: [
+                                                Text(
+                                                  backend.name,
+                                                  style: TextStyle(
+                                                    color: _palette.primaryText,
+                                                    fontWeight: FontWeight.w700,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                                if (backend.isPreset)
+                                                  _inlineBadge(
+                                                    '预置',
+                                                    _palette.warningSoft,
+                                                    const Color(0xFFAF7A08),
+                                                  ),
+                                                if (selected)
+                                                  _inlineBadge(
+                                                    '当前',
+                                                    _palette.accentSoft,
+                                                    _palette.accent,
+                                                  ),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 6),
+                                            SelectableText(
+                                              backend.backendBaseUrl,
+                                              style: TextStyle(
+                                                color: _palette.secondaryText,
+                                                height: 1.4,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              '频道: ${backend.channel} · 用户名: ${backend.adminUsername}',
+                                              style: TextStyle(
+                                                color: _palette.secondaryText,
+                                                fontSize: 12.5,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          OutlinedButton(
+                                            onPressed: selected
+                                                ? null
+                                                : () {
+                                                    setDialogState(() {
+                                                      currentSelection = backend.id;
+                                                      changed = true;
+                                                    });
+                                                  },
+                                            child: const Text('设为当前'),
+                                          ),
+                                          OutlinedButton(
+                                            onPressed: () => editBackend(backend),
+                                            child: const Text('编辑'),
+                                          ),
+                                          FilledButton.tonal(
+                                            onPressed: backend.isPreset
+                                                ? null
+                                                : () => deleteBackend(backend),
+                                            child: const Text('删除'),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '当前选择会写入发布配置文件，下次打开工具自动恢复。',
+                              style: TextStyle(color: _palette.secondaryText),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                            child: const Text('取消'),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton(
+                            onPressed: () async {
+                              if (!changed) {
+                                Navigator.of(dialogContext).pop();
+                                return;
+                              }
+                              final nextState = draft.copyWith(
+                                selectedBackendId: currentSelection,
+                              );
+                              await _saveBackendConfig(nextState);
+                              if (!mounted || !dialogContext.mounted) {
+                                return;
+                              }
+                              Navigator.of(dialogContext).pop();
+                              setState(() {
+                                _remoteInfo = null;
+                                _serverHistoryEntries = const [];
+                                _serverChannel = '';
+                                _serverCurrentReleaseId = '';
+                                _serverCurrentVersion = '';
+                                _serverLatestUrl = '';
+                                _serverHistoryTotalCount = 0;
+                                _serverVersionsError = null;
+                              });
+                              await _refreshRemoteInfo();
+                              if (_catalogTab == CatalogPanelTab.serverVersions) {
+                                await _loadServerVersions();
+                              }
+                            },
+                            child: const Text('保存'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<void> _scanCatalog() async {
@@ -1802,35 +2786,19 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
   }
 
   Future<PublishBackendRuntimeConfig> _loadPublishRuntimeConfig() async {
-    final workspace = _workspace;
-    if (workspace == null) {
+    final currentBackend = _currentBackend;
+    if (currentBackend == null) {
       throw StateError('发布环境尚未初始化。');
     }
-    if (!workspace.publishConfigPath.existsSync()) {
-      throw StateError('发布配置不存在：${workspace.publishConfigPath.path}');
-    }
-    final payload =
-        jsonDecode(
-              await workspace.publishConfigPath.readAsString(encoding: utf8),
-            )
-            as Map<String, dynamic>;
-    final backendBaseUrl =
-        (payload['backendBaseUrl'] as String? ??
-                payload['publicBaseUrl'] as String? ??
-                '')
-            .trim()
-            .replaceAll(RegExp(r'/$'), '');
-    if (backendBaseUrl.isEmpty) {
+    if (currentBackend.backendBaseUrl.isEmpty) {
       throw StateError('发布配置缺少 backendBaseUrl。');
     }
     return PublishBackendRuntimeConfig(
-      backendBaseUrl: backendBaseUrl,
-      publishToken: (payload['publishToken'] as String? ?? '').trim(),
-      adminUsername: (payload['adminUsername'] as String? ?? 'ee2x').trim(),
-      adminPassword: (payload['adminPassword'] as String? ?? 'ee2x').trim(),
-      channel: (payload['channel'] as String? ?? 'stable').trim().isEmpty
-          ? 'stable'
-          : (payload['channel'] as String? ?? 'stable').trim(),
+      backendBaseUrl: currentBackend.backendBaseUrl,
+      publishToken: currentBackend.publishToken,
+      adminUsername: currentBackend.adminUsername,
+      adminPassword: currentBackend.adminPassword,
+      channel: currentBackend.channel,
     );
   }
 
@@ -2195,11 +3163,6 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
   }
 
   Directory _defaultBundleOutputDirectory(WorkspaceContext workspace) {
-    final executableDir = File(Platform.resolvedExecutable).parent;
-    final bundledBridge = File(p.join(executableDir.path, 'ee2x-bridge.exe'));
-    if (bundledBridge.existsSync()) {
-      return Directory(p.join(executableDir.path, 'data', 'zip'));
-    }
     return Directory(p.join(workspace.updaterDir.path, 'data', 'zip'));
   }
 
@@ -2634,6 +3597,8 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
   }
 
   Widget _buildHeader() {
+    final backendState = _backendConfigState;
+    final currentBackend = _currentBackend;
     return GlassPanel(
       palette: _palette,
       padding: const EdgeInsets.all(22),
@@ -2726,6 +3691,84 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
               ),
             ],
           ),
+          const SizedBox(height: 14),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: IgnorePointer(
+                  ignoring: backendState == null || _savingBackendConfig,
+                  child: Opacity(
+                    opacity: backendState == null || _savingBackendConfig
+                        ? 0.7
+                        : 1,
+                    child: DropdownButtonFormField<String>(
+                      initialValue: currentBackend?.id,
+                      decoration: InputDecoration(
+                        labelText: '当前发布后端',
+                        filled: true,
+                        fillColor: _palette.inputFill,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide(color: _palette.panelBorder),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide(color: _palette.panelBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide(color: _palette.accent),
+                        ),
+                      ),
+                      dropdownColor: _themeMode == PublishThemeMode.dark
+                          ? const Color(0xFF102033)
+                          : Colors.white,
+                      style: TextStyle(
+                        color: _palette.primaryText,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      items: (backendState?.backends ?? const <BackendProfile>[])
+                          .map(
+                            (backend) => DropdownMenuItem<String>(
+                              value: backend.id,
+                              child: Text(
+                                '${backend.name} · ${backend.channel}',
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          )
+                          .toList(growable: false),
+                      onChanged: (value) async {
+                        if (value == null) {
+                          return;
+                        }
+                        await _switchBackend(value);
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              OutlinedButton.icon(
+                onPressed: _savingBackendConfig ? null : _openBackendManager,
+                icon: const Icon(Icons.hub_rounded),
+                label: Text(_savingBackendConfig ? '保存中...' : '管理后端'),
+              ),
+            ],
+          ),
+          if (currentBackend != null) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                _statusChip('后端', currentBackend.name),
+                _statusChip('地址', currentBackend.backendBaseUrl),
+                _statusChip('频道', currentBackend.channel),
+              ],
+            ),
+          ],
           const SizedBox(height: 16),
           Wrap(
             spacing: 10,
@@ -2734,10 +3777,18 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
               _statusChip('工作模式', '纯本地打包'),
               _statusChip('输出格式', 'ZIP Bundle'),
               _statusChip('已勾选', '${_selectionSummary.selectedPaths.length} 项'),
-              _statusChip('发布范围', _selectionSummary.launcherEntries.isNotEmpty ? 'Game + Launcher' : 'Game'),
+              _statusChip(
+                '发布范围',
+                _selectionSummary.launcherEntries.isNotEmpty
+                    ? 'Game + Launcher'
+                    : 'Game',
+              ),
               _statusChip('Game', '${_selectionSummary.gameEntries.length} 项'),
               if (_selectionSummary.launcherEntries.isNotEmpty)
-                _statusChip('Launcher', '${_selectionSummary.launcherEntries.length} 项'),
+                _statusChip(
+                  'Launcher',
+                  '${_selectionSummary.launcherEntries.length} 项',
+                ),
             ],
           ),
         ],
@@ -3818,7 +4869,9 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
               Expanded(
                 child: _summaryCard(
                   '发布范围',
-                  _selectionSummary.launcherEntries.isNotEmpty ? 'Game + Launcher' : 'Game',
+                  _selectionSummary.launcherEntries.isNotEmpty
+                      ? 'Game + Launcher'
+                      : 'Game',
                   _palette.accentSoft,
                 ),
               ),
@@ -3844,8 +4897,8 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
           ),
           const SizedBox(height: 16),
           if (_actionMessage != null) ...[
-              _buildMessageCard(_actionMessage ?? '', tone: _actionMessageTone),
-              const SizedBox(height: 16),
+            _buildMessageCard(_actionMessage ?? '', tone: _actionMessageTone),
+            const SizedBox(height: 16),
           ],
           Text(
             '当前将按勾选的 game 路径打包发布；如需发布多个根目录文件，请直接一并勾选。',
@@ -3926,7 +4979,9 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
 
   Widget _buildTreeTile(VisibleTreeNode visibleNode) {
     final node = visibleNode.node;
-    final selectionDisabled = _isProtectedLauncherRelativePath(node.relativePath);
+    final selectionDisabled = _isProtectedLauncherRelativePath(
+      node.relativePath,
+    );
     final itemKey = _catalogItemKeys.putIfAbsent(
       node.relativePath,
       () => GlobalKey(),
@@ -4222,11 +5277,13 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
   Widget _buildMessageCard(String message, {required ActionMessageTone tone}) {
     final accentColor = switch (tone) {
       ActionMessageTone.error => const Color(0xFFD65A54),
+      ActionMessageTone.info => const Color(0xFF2F77D6),
       ActionMessageTone.warning => const Color(0xFFAF7A08),
       ActionMessageTone.success => const Color(0xFF3AB57C),
     };
     final fillColor = switch (tone) {
       ActionMessageTone.error => _palette.dangerSoft,
+      ActionMessageTone.info => _palette.accentSoft,
       ActionMessageTone.warning => _palette.warningSoft,
       ActionMessageTone.success => _palette.successSoft,
     };
@@ -4243,6 +5300,7 @@ class _Ee2xPublishToolAppState extends State<Ee2xPublishToolApp> {
         children: [
           Icon(switch (tone) {
             ActionMessageTone.error => Icons.error_outline_rounded,
+            ActionMessageTone.info => Icons.info_outline_rounded,
             ActionMessageTone.warning => Icons.warning_amber_rounded,
             ActionMessageTone.success => Icons.check_circle_outline_rounded,
           }, color: accentColor),

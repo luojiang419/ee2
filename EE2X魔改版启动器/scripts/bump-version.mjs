@@ -52,6 +52,11 @@ writeJson(packageLockPath, packageLock);
 
 const tauriConfig = readJson(tauriConfigPath);
 tauriConfig.version = nextVersion;
+const mainWindow = tauriConfig.app?.windows?.find((window) => window.label === "main");
+if (!mainWindow) {
+  throw new Error("tauri.conf.json 中未找到 main 窗口");
+}
+mainWindow.title = `地球帝国魔改版启动器V${nextVersion}`;
 writeJson(tauriConfigPath, tauriConfig);
 
 const cargoToml = fs.readFileSync(cargoTomlPath, "utf-8");

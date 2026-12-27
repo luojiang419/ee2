@@ -1,0 +1,1 @@
+@reboot su - mona -c "cd /home/mona/MonaNAT; /usr/bin/screen -dmS monanat ./monanat.sh" &

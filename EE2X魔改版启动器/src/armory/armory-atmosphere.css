@@ -1,0 +1,34 @@
+.armory-dialog{isolation:isolate;background:#08111b}
+.armory-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 70% 30%,#263c4b,#09111b 80%)}
+.armory-dialog>.armory-atmosphere~*{position:relative;z-index:1}
+.armory-photo-plane{position:absolute;inset:-28px;transform:translate3d(var(--armory-drift-x,0px),var(--armory-drift-y,0px),0);transition:transform 1.1s ease-out;filter:blur(3px) brightness(.8) saturate(.78)}
+.armory-photo-camera{position:absolute;inset:0;animation:armory-camera-drift 36s ease-in-out infinite alternate;transform-origin:64% 48%;will-change:transform}
+.armory-epic-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center}
+.armory-photo-outgoing{z-index:1;animation:armory-photo-dissolve 1.35s ease-in-out forwards}
+.armory-photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,#050d16a3,#07111b47 48%,#050d168c),linear-gradient(0deg,#040b15d9,transparent 70%,#040b153d)}
+.armory-ambient-fx{position:absolute;inset:-20px;overflow:hidden;transform:translate3d(calc(var(--armory-drift-x,0px)*-.35),calc(var(--armory-drift-y,0px)*-.35),0);transition:transform 1.5s ease-out}
+.armory-haze{position:absolute;left:-15%;bottom:0;width:130%;height:45%;background:radial-gradient(ellipse at 65% 65%,#9cbac93b,transparent 65%);filter:blur(20px);opacity:.3;animation:armory-fog-drift 38s ease-in-out infinite alternate}
+.armory-haze.far{bottom:30%;animation-duration:49s;animation-delay:-21s;opacity:.16}
+.armory-motes i{position:absolute;left:var(--mote-x);top:var(--mote-y);width:var(--mote-size);height:var(--mote-size);border-radius:50%;background:#d7c2a1;box-shadow:0 0 6px #d7b68870;opacity:0;animation:armory-mote-rise var(--mote-duration) linear var(--mote-delay) infinite}
+.armory-atmosphere[data-atmosphere=embers] .armory-motes i{background:#edbd86;box-shadow:0 0 7px #ef91577a}
+.armory-atmosphere[data-atmosphere=signal] .armory-motes i{background:#9bcbd2;box-shadow:0 0 6px #96ced99c}
+.armory-atmosphere[data-atmosphere=steam] .armory-haze{opacity:.4}
+.armory-atmosphere[data-running=false] .armory-photo-camera,.armory-atmosphere[data-running=false] .armory-haze,.armory-atmosphere[data-running=false] .armory-motes i{animation-play-state:paused;will-change:auto}
+.armory-atmosphere[data-running=false] .armory-photo-plane,.armory-atmosphere[data-running=false] .armory-ambient-fx{transform:none;transition:none}
+.armory-dialog .armory-header{background:linear-gradient(90deg,#07111a6b,#07111a19);text-shadow:0 2px 12px #0008}
+.armory-dialog .armory-type-tabs,.armory-dialog .armory-countries,.armory-dialog .armory-eras{background:#07101a1f}
+.armory-dialog .armory-browser{background:#07101a70}
+.armory-dialog .armory-stage-area{background:radial-gradient(ellipse at 50% 25%,#15334324,#07101a20)}
+.armory-dialog .armory-intro{background:linear-gradient(150deg,#09131bc9,#07101ad9)}
+.armory-dialog .armory-unit-card{background:rgb(18 36 48 / 35%)}
+.armory-dialog .armory-unit-card:hover{background:rgb(27 53 65 / 46%)}
+.armory-dialog .armory-unit-card.selected{background:rgb(29 59 70 / 54%)}
+.armory-dialog .armory-footer{background:#07111bc4}
+@keyframes armory-camera-drift{from{transform:scale(1.035) translate3d(-.4%,.3%,0)}to{transform:scale(1.1) translate3d(.4%,-.4%,0)}}
+@keyframes armory-photo-dissolve{from{opacity:1}to{opacity:0}}
+@keyframes armory-fog-drift{from{transform:translate3d(-4%,5%,0)}to{transform:translate3d(5%,-10%,0)}}
+@keyframes armory-mote-rise{0%{transform:translate3d(-12px,35px,0);opacity:0}20%{opacity:.6}75%{opacity:.2}100%{transform:translate3d(48px,-140px,0);opacity:0}}
+@media(max-width:900px),(pointer:coarse){.armory-photo-plane,.armory-ambient-fx{transform:none!important;transition:none}.armory-photo-camera{animation-duration:48s}.armory-motes i:nth-child(n+9),.armory-haze.far{display:none}.armory-haze{filter:none}.armory-photo-plane{filter:blur(2px) brightness(.8) saturate(.78)}}
+@media(prefers-reduced-motion:reduce){.armory-photo-plane,.armory-ambient-fx{transform:none!important;transition:none!important}.armory-photo-camera{animation:none;transform:scale(1.035);will-change:auto}.armory-ambient-fx{display:none}.armory-photo-outgoing{display:none;animation:none}}
+
+.armory-dialog .armory-stage-area{overflow:auto;scrollbar-width:thin;scrollbar-color:#34546b #0a151e}

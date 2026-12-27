@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>独立语音房间验收</title>
+<body><h1>独立语音房间验收</h1><pre id="state"></pre><script type="module">
+import { VoiceClient } from '/src/voice/VoiceClient.ts';
+if(location.hostname!=='127.0.0.1')throw Error('仅限本机隔离验收');
+const user=Number(new URLSearchParams(location.search).get('user')||1);
+window.roomRequest=async body=>{
+ const r=await fetch('http://127.0.0.1:17884/api/voice/session',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer room-test-${user}`},body:JSON.stringify({protocol:'rooms-v2',...body})});
+ const b=await r.json();if(!r.ok)throw Error(b.message);return b;
+};
+window.voice=new VoiceClient({authorize:(leave,membership)=>roomRequest({action:leave?'leave':'authorize',...membership}),arm:async()=>{}},
+ s=>document.querySelector('#state').textContent=JSON.stringify(s,null,2));
+window.join=async roomId=>{await voice.stop();window.membership=await roomRequest({action:'join',roomId});await voice.start(membership);};
+window.create=async(name,visibility='invite',password)=>{await voice.stop();window.membership=await roomRequest({action:'create',name,visibility,password});await voice.start(membership);return membership;};
+window.audioEnergy=async()=>{let energy=0;for(const p of voice.room?.remoteParticipants.values()||[]){for(const pub of p.audioTrackPublications.values()){const stats=await pub.track?.getRTCStatsReport();for(const row of stats?.values()||[])if(row.type==='inbound-rtp')energy+=row.totalAudioEnergy||0;}}return energy;};
+window.ready=true;
+</script></body></html>

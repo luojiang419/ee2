@@ -1,0 +1,217 @@
+.armory-dialog{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0b151e;color:#d3e1e8;font-family:"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden;box-shadow:0 35px 100px #000a}.armory-dialog[open]{display:flex;flex-direction:column}.armory-dialog::backdrop{background:#020810d9;backdrop-filter:blur(14px)}.armory-header{display:flex;align-items:center;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid #7f9cad24;flex-shrink:0}.armory-header>div>span{font-size:8px;letter-spacing:2.5px;color:#6f8e9e}.armory-header h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:8px 0 0;letter-spacing:1px;font-weight:500}.armory-header h2 small{font-size:9px;font-weight:400;color:#648799;border-left:1px solid #5571844d;padding-left:15px;margin-left:7px;letter-spacing:1px}.armory-header>button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #80a4b236;border-radius:7px;background:#23405038;color:#98b6c5;cursor:pointer}.armory-type-tabs{display:flex;gap:5px;overflow-x:auto;padding:12px 23px 10px;flex-shrink:0;scrollbar-width:thin;scrollbar-color:#31576a transparent}.armory-type-tabs button{border:1px solid #779bab26;background:#8baeb807;color:#8ba8b7;white-space:nowrap;font:12px "Microsoft YaHei",sans-serif;border-radius:7px;padding:8px 14px;cursor:pointer}.armory-type-tabs button[aria-selected=true]{background:#7fb6bf20;border-color:#96cbd25c;color:#c8e5e7}.armory-eras{display:flex;align-items:center;gap:5px;padding:0 23px 12px;border-bottom:1px solid #7c9cad24;overflow:auto;flex-shrink:0;scrollbar-width:thin;scrollbar-color:#31576a transparent}.armory-eras>span{display:flex;align-items:center;gap:5px;font-size:10px;color:#668b9d;margin-right:6px;white-space:nowrap}.armory-eras>button{min-width:27px;border:1px solid transparent;border-radius:5px;background:transparent;color:#7594a6;font:10px "Microsoft YaHei",sans-serif;padding:5px 7px;cursor:pointer;white-space:nowrap}.armory-eras>button[aria-pressed=true]{border-color:#8bb8c350;background:#8bb8c315;color:#bbdae0}.armory-body{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(340px,1.35fr) minmax(245px,.9fr);min-height:0;flex:1}.armory-browser{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid #8aa8b722;padding:18px 16px 0}.armory-browser-options{display:flex;align-items:center;gap:10px;padding:12px 0 14px;color:#7899ab;font-size:9px;flex-shrink:0}.armory-browser-options label{display:flex;align-items:center;gap:4px;cursor:pointer}.armory-browser-options input{accent-color:#94c0c5;width:11px;height:11px;margin:0}.armory-browser-options>span{margin-left:auto;color:#5d8092}.armory-unit-groups{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34546b #0a151e;padding-right:5px}.armory-era-group{margin-bottom:19px}.armory-era-group>h3{position:sticky;top:0;z-index:2;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:400;letter-spacing:1px;color:#a0bdca;padding:7px 4px;background:#0d1c26f5;border-bottom:1px solid #91b2c02a}.armory-era-group>h3>span{font:9px "Segoe UI",sans-serif;color:#678b9c}.armory-unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.armory-unit-card{min-width:0;border:1px solid #86aabb20;background:#13232e;padding:10px 8px;border-radius:7px;color:#b4cbd6;text-align:center;cursor:pointer}.armory-unit-card:hover{border-color:#8bb8c15e;background:#1a2e3a}.armory-unit-card.selected{border-color:#9ed0d7;background:#1e3b46}.armory-unit-icon{height:56px;display:grid;place-items:center;color:#496e83}.armory-unit-icon img{width:65px;height:52px;object-fit:contain}.armory-unit-card>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;font-size:10px;font-weight:400;margin-top:7px;min-height:30px}.armory-unit-card>span{display:block;color:#65889c;font-size:8px;margin-top:5px;line-height:1.5}.armory-more{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;padding:8px;border:0;border-radius:6px;background:#34556c22;color:#6f96a9;cursor:pointer;font-size:9px;margin-top:9px}.armory-stage-area{min-width:0;min-height:0;display:flex;flex-direction:column;padding:18px 15px 10px;background:radial-gradient(ellipse at 50% 25%,#1631443d,transparent 72%)}.armory-stage-column{min-height:0;display:flex;flex-direction:column;flex:1}.armory-stage-heading{display:flex;justify-content:space-between;gap:8px;color:#7797a9;font-size:8px;letter-spacing:1px;margin:0 2px 11px;flex-shrink:0}.armory-stage-heading>span:last-child{color:#a0c4c9;letter-spacing:.3px}.armory-stage-viewport{position:relative;flex:1;min-height:240px;border:1px solid #8baeb92c;border-radius:11px;background:#09121b;overflow:hidden}.armory-stage-viewport canvas{display:block;height:100%;width:100%;touch-action:none;cursor:grab}.armory-stage-viewport canvas:active{cursor:grabbing}.armory-stage-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;font-size:11px;color:#88aabb;padding:24px;text-align:center;line-height:1.9;background:#09131bea}.armory-stage-message.error{color:#bdab96}.armory-stage-hint{position:absolute;bottom:13px;left:13px;font-size:8px;letter-spacing:1px;color:#67899b;pointer-events:none}.armory-reset{position:absolute;right:10px;bottom:9px;border:1px solid #87aaba30;background:#122b3ad9;color:#91b1bf;padding:7px;border-radius:6px;cursor:pointer;display:flex}.armory-motion-controls{display:flex;align-items:flex-end;gap:8px;padding-top:14px;flex-shrink:0}.armory-motion-controls label{display:flex;flex-direction:column;gap:6px;color:#7093a5;font-size:9px;min-width:0}.armory-motion-controls label:first-child{flex:1}.armory-motion-controls select,.armory-variant select{min-width:0;border:1px solid #7b9eae3b;border-radius:6px;padding:8px 9px;background:#132633;color:#a9c7d4;font:11px "Microsoft YaHei",sans-serif;outline:none}.armory-motion-controls>button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #7cabb64d;border-radius:6px;background:#34556155;color:#b1d5dd;cursor:pointer}.armory-motion-controls button:disabled,.armory-motion-controls select:disabled{opacity:.4;cursor:default}.armory-native-note{font-size:9px;color:#597f93;line-height:1.8;margin:10px 2px 0;flex-shrink:0}.armory-variant{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #7998a826;font-size:10px;color:#7496aa;flex-shrink:0}.armory-variant select{font-size:10px;max-width:65%}.armory-intro{padding:25px 22px 22px;border-left:1px solid #809daf26;overflow:auto;min-width:0;min-height:0;scrollbar-width:thin;scrollbar-color:#35536a #0b151e;background:linear-gradient(155deg,#1c354024,#09121a66)}.armory-intro-eyebrow{display:flex;align-items:center;gap:7px;color:#88acb8;font-size:11px;margin-bottom:25px;letter-spacing:2px}.armory-intro-code{font:9px/1.7 "Segoe UI",sans-serif;letter-spacing:1.2px;color:#547d94;overflow-wrap:anywhere}.armory-intro h1{font-size:24px;line-height:1.5;font-weight:400;letter-spacing:.8px;margin:8px 0 17px;color:#d2e5e9;overflow-wrap:anywhere}.armory-intro-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}.armory-intro-tags span{border:1px solid #8bb2be34;border-radius:4px;background:#86adb40a;color:#89adba;padding:3px 7px;font-size:9px}.armory-description{white-space:pre-line;line-height:2.1;color:#a1b9c6;font-size:12px;overflow-wrap:anywhere}.armory-intro-source{margin-top:35px;padding-top:16px;border-top:1px solid #809ca822;color:#557c90;font-size:9px;line-height:1.9}.armory-intro-source>span{color:#789cab;letter-spacing:1px}.armory-intro-source p{margin:7px 0;overflow-wrap:anywhere}.armory-intro-source details{margin-top:17px;font-size:8px}.armory-intro-source summary{cursor:pointer;color:#6b8f9f}.armory-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 23px;border-top:1px solid #7799ac26;background:#0a1721;font-size:9px;color:#577e92;flex-shrink:0}.armory-footer>span:last-child{color:#789fac}.armory-no-results,.armory-no-selection{padding:40px 20px;text-align:center;font-size:12px;line-height:1.8;color:#6f94a5}.armory-no-selection{grid-column:2/-1;align-self:center}.armory-launch-button{color:#aecbd7}
+@media(max-width:1100px){.armory-body{grid-template-columns:minmax(250px,.9fr) minmax(0,1.6fr);grid-template-rows:minmax(270px,1fr) minmax(200px,.7fr)}.armory-browser{grid-row:1/3}.armory-stage-area{grid-column:2;grid-row:1;padding:16px 16px 10px}.armory-intro{grid-column:2;grid-row:2;border-top:1px solid #829fac26;padding:20px 22px}.armory-stage-viewport{min-height:170px}.armory-stage-heading{margin-bottom:7px}.armory-motion-controls{padding-top:9px}.armory-native-note{display:none}.armory-variant{margin-top:7px;padding-top:7px}.armory-intro-eyebrow{margin-bottom:10px}.armory-intro h1{font-size:22px;margin:5px 0 10px}.armory-intro-tags{margin-bottom:17px}.armory-intro-source{margin-top:23px}.armory-unit-card>strong{font-size:10px}}@media(max-width:700px){.armory-header{padding:17px}.armory-header h2{font-size:20px}.armory-header h2 small{display:none}.armory-type-tabs{padding:10px 14px}.armory-eras{padding:0 14px 9px}.armory-body{grid-template-columns:minmax(170px,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(260px,.9fr) minmax(220px,1fr)}.armory-browser{padding:12px 9px 0}.armory-unit-grid{grid-template-columns:1fr}.armory-browser-options{gap:7px;flex-wrap:wrap}.armory-stage-area{padding:12px 9px 9px}.armory-stage-heading>span:first-child{display:none}.armory-motion-controls{gap:4px;flex-wrap:wrap}.armory-motion-controls select{padding:7px 5px;font-size:10px}.armory-motion-controls label:last-child{width:55px}.armory-intro{padding:17px 13px}.armory-intro h1{font-size:19px}.armory-description{font-size:11px}.armory-footer{padding:11px 14px;font-size:8px}.armory-footer>span:first-child{display:none}}
+
+.armory-motion-controls>button[aria-pressed=true]{border-color:#9bc8ce8a;background:#426e7666;color:#c9edf1}@media(max-width:1100px){.armory-stage-area{overflow:auto;scrollbar-width:thin;scrollbar-color:#34546b #0a151e}.armory-stage-column{min-height:250px;flex-shrink:0}}
+
+.armory-countries{display:flex;align-items:center;gap:16px;padding:0 23px 10px;flex-shrink:0}.armory-countries>label{display:flex;align-items:center;gap:12px;font-size:10px;color:#789aa9;white-space:nowrap}.armory-countries select{width:156px;padding:7px 11px;border:1px solid #87b2bd48;border-radius:6px;background:#11232e;color:#c4e2e7;font:11px "Microsoft YaHei",sans-serif;cursor:pointer;color-scheme:dark}.armory-countries>span{font-size:9px;color:#648797}.armory-intro-tags{flex-wrap:wrap}@media(max-width:700px){.armory-countries{padding:0 14px 9px}.armory-countries>span{display:none}}
+
+.armory-country-insignia{position:absolute;top:12px;right:12px;z-index:3;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;max-width:70%;pointer-events:none}.armory-country-badge{display:flex;align-items:center;gap:8px;padding:6px 9px 6px 6px;border:1px solid #a4c3d43d;border-radius:7px;background:linear-gradient(120deg,#152b39ee,#0a1723ee);box-shadow:0 3px 14px #0005;backdrop-filter:blur(8px);color:#d5e6ec;pointer-events:auto}.armory-country-badge img{display:block;width:40px;height:30px;object-fit:contain;border-radius:2px;box-shadow:0 0 0 1px #dce7eb26}.armory-country-badge>span{font-size:10px;letter-spacing:.5px;white-space:nowrap}.armory-country-badge.neutral{color:#9db7c4;gap:7px;padding:8px 10px}.armory-stage-heading>span:first-child{font-size:10px;letter-spacing:1px;color:#a5c1ce}@media(max-width:700px){.armory-stage-heading>span:first-child{display:inline}.armory-country-insignia{top:8px;right:8px;gap:4px;max-width:90%}.armory-country-badge{padding:4px 6px;gap:5px}.armory-country-badge img{width:30px;height:22.5px}.armory-country-badge>span{font-size:9px}}
+
+/* 单位标题合入预览，右侧采用大展台与紧凑介绍正文。 */
+.armory-body{grid-template-columns:minmax(250px,.8fr) minmax(0,1.9fr);grid-template-rows:minmax(300px,1fr) minmax(90px,.24fr)}
+.armory-browser{grid-column:1;grid-row:1/3}
+.armory-stage-area{grid-column:2;grid-row:1;padding:14px 16px 10px}
+.armory-dialog .armory-stage-column{min-height:0;flex:1;flex-shrink:1}
+.armory-stage-viewport{min-height:170px}
+.armory-intro{grid-column:2;grid-row:2;border-left:0;border-top:1px solid #829fac26;padding:15px 20px}
+.armory-description{font-size:12px;line-height:1.95}
+.armory-motion-controls{padding-top:9px}
+.armory-preview-title{position:absolute;top:18px;left:18px;z-index:3;max-width:calc(100% - 155px);pointer-events:none;text-shadow:0 2px 9px #000b}
+.armory-preview-code{display:block;font:10px/1.6 "Segoe UI",sans-serif;letter-spacing:1.3px;color:#b0cbd58c;overflow-wrap:anywhere}
+.armory-preview-title h1{margin:4px 0 7px;font:400 clamp(18px,2vw,25px)/1.45 "Microsoft YaHei",sans-serif;letter-spacing:.7px;color:#d2e5e9c7;overflow-wrap:anywhere}
+.armory-preview-meta{display:flex;flex-direction:column;gap:2px;font-size:10px;line-height:1.65;color:#a6c1cf99}
+.armory-country-insignia{max-width:38%}
+@media(max-width:1100px){.armory-body{grid-template-columns:minmax(250px,.85fr) minmax(0,1.65fr);grid-template-rows:minmax(300px,1fr) minmax(90px,.24fr)}.armory-intro{padding:14px 18px}.armory-stage-area{padding:12px 14px 9px}}
+@media(max-width:700px){.armory-body{grid-template-columns:minmax(170px,.75fr) minmax(0,1.25fr);grid-template-rows:minmax(270px,1fr) minmax(90px,.24fr)}.armory-stage-area{padding:10px 9px 8px}.armory-intro{padding:12px}.armory-description{font-size:11px}.armory-preview-title{top:12px;left:12px;max-width:calc(100% - 105px)}.armory-preview-title h1{font-size:17px}.armory-preview-code{font-size:8px}.armory-preview-meta{font-size:9px}}
+
+/* 紧凑工具栏：动作、模型样式与播放控制保持同排。 */
+.armory-motion-controls{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) repeat(3,32px) 58px;align-items:end;gap:7px}
+.armory-motion-controls label{width:auto!important;min-width:0}
+.armory-motion-controls label:first-child{flex:initial}
+.armory-motion-controls select{width:100%;height:34px;box-sizing:border-box;padding:6px 8px}
+.armory-motion-controls>button{width:32px;height:34px}
+.armory-motion-controls .armory-style-select select:disabled{opacity:.62}
+@media(max-width:700px){.armory-motion-controls{grid-template-columns:minmax(78px,1fr) minmax(82px,1fr) repeat(3,28px) 50px;gap:5px}.armory-motion-controls>button{width:28px}.armory-motion-controls select{padding:6px 5px;font-size:10px}}
+@media(max-width:580px){.armory-motion-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.armory-action-select{grid-column:1}.armory-style-select{grid-column:2}.armory-speed-select{grid-column:3;grid-row:1}.armory-motion-controls>button{width:100%;grid-row:2}}
+.armory-resource-note{margin:7px 2px 0;color:#c7b58b;font-size:10px;line-height:1.6;flex-shrink:0}
+
+/* 科技树档案：属性与升级关系在独立滚动区，保持模型展台可见。 */
+.armory-dialog .armory-body{grid-template-columns:minmax(240px,.85fr) minmax(195px,.65fr) minmax(0,2.4fr);grid-template-rows:minmax(0,1fr)}
+.armory-dialog .armory-intro{overflow:auto;min-width:0;min-height:0;scrollbar-width:thin;scrollbar-color:#34546b transparent}
+.armory-browser-options{flex-wrap:wrap;row-gap:8px}
+.armory-record-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#c4dce2;margin-bottom:10px}
+.armory-record-heading>span{font-size:10px;color:#8fa9b6}
+.armory-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0}
+.armory-stats>div{padding:8px 5px;background:#83abb710;border:1px solid #83abb720;border-radius:5px;text-align:center;min-width:0}
+.armory-stats dt{font-size:9px;color:#91aebb;line-height:1.6;overflow-wrap:anywhere}
+.armory-stats dd{margin:4px 0 0;font:15px/1.4 "Segoe UI",sans-serif;color:#d2e6ea}
+.armory-stat-note{font-size:10px;color:#86a4b3;margin:8px 0;line-height:1.7}
+.armory-costs{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:10px;color:#a3bec9;line-height:1.8;margin-bottom:10px}
+.armory-costs b{font-weight:500;color:#d1e2df}
+.armory-tech-chain{margin:12px 0 16px}
+.armory-tech-chain>strong{display:block;font-size:11px;font-weight:500;color:#bad4de;margin-bottom:8px}
+.armory-tech-chain>div{display:flex;gap:6px;overflow:auto;padding:0 0 5px;scrollbar-width:thin}
+.armory-tech-chain button{flex:0 0 112px;min-width:0;border:1px solid #84acb438;border-radius:5px;padding:8px 9px;background:#89b3bf0b;color:#a4bdc8;text-align:left;cursor:pointer;font-family:inherit}
+.armory-tech-chain button[aria-current=step]{background:#79adb827;border-color:#9ec8d1a0;color:#dfedf1}
+.armory-tech-chain button>span{display:block;font-size:9px;line-height:1.7;opacity:.75}
+.armory-tech-chain button>b{display:block;font-size:10px;font-weight:400;line-height:1.7;overflow-wrap:anywhere}
+.armory-definition-warnings{padding-left:17px;color:#c8b794;font-size:10px;line-height:1.8}
+.armory-evidence{margin-top:13px;color:#91afbd;font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.armory-evidence summary{cursor:pointer;color:#acc5d2}
+@media(max-width:900px){.armory-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.armory-dialog .armory-stage-area{overflow:auto}.armory-record-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(max-width:580px){.armory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 紧凑筛选与三栏布局：预览使用正文完整高度，属性位于预览左侧。 */
+.armory-header{gap:18px;padding:6px 16px;border-bottom:0}
+.armory-brand{flex:0 0 auto;min-width:0;font-size:8px;line-height:1.4}
+.armory-header>.armory-brand>span{display:block;font-size:7px;letter-spacing:1.6px}
+.armory-header h2{gap:7px;font-size:17px;line-height:1.4;letter-spacing:.6px;margin:3px 0}
+.armory-brand>small{display:block;font-size:8px;line-height:1.5;color:#7899aa;letter-spacing:.4px}
+.armory-header .armory-era-theme-label{font-size:8px;padding:3px 5px;letter-spacing:0}
+.armory-header>button{flex-shrink:0;width:30px;height:30px}
+.armory-header .armory-type-tabs{flex:1;min-width:0;padding:4px 0;gap:4px}
+.armory-type-tabs button{padding:7px 10px;font-size:11px}
+.armory-eras{padding:0 16px 8px}
+.armory-search-row{display:grid;grid-template-columns:minmax(0,1fr) 106px;align-items:stretch;gap:7px;flex-shrink:0}
+.armory-search-row .model-search{min-width:0;margin:0;gap:6px;padding:9px 8px}
+.armory-search-row .model-search svg{flex-shrink:0}
+.armory-search-row .model-search input{min-width:0;width:100%;font-size:10px}
+.armory-search-row .armory-countries{display:flex;min-width:0;padding:0;margin:0}
+.armory-search-row .armory-countries>label{display:flex;min-width:0;width:100%;height:100%}
+.armory-search-row .armory-countries select{width:100%;height:100%;min-width:0;padding:7px 5px;font-size:10px}
+.armory-dialog .armory-browser{grid-column:1;grid-row:1;padding:12px 12px 0}
+.armory-dialog .armory-intro{grid-column:2;grid-row:1;border:0;border-right:1px solid #809daf26;padding:14px 12px}
+.armory-dialog .armory-stage-area{grid-column:3;grid-row:1;overflow:hidden;padding:12px 14px 10px}
+.armory-dialog .armory-stage-viewport{min-height:0}
+.armory-dialog .armory-record-heading{align-items:flex-start;flex-direction:column;gap:4px}
+.armory-dialog .armory-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.armory-dialog .armory-stats>div:last-child{grid-column:1/-1}
+.armory-intro .armory-tech-chain>div{flex-direction:column;overflow:visible;padding:0}
+.armory-intro .armory-tech-chain button{flex:0 0 auto}
+.armory-intro .armory-description{font-size:11px;line-height:1.9}
+.armory-dialog .armory-no-selection{grid-column:2/-1}
+@media(max-width:1100px){
+  .armory-dialog .armory-body{grid-template-columns:250px 180px minmax(0,1fr)}
+  .armory-search-row{grid-template-columns:minmax(0,1fr) 94px}
+  .armory-header{gap:12px}
+  .armory-header h2{font-size:15px;gap:5px}
+  .armory-header .armory-era-theme-label{max-width:85px;overflow:hidden;text-overflow:ellipsis}
+  .armory-dialog .armory-stage-area{padding:12px 10px 10px}
+  .armory-motion-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) repeat(3,28px) 48px;gap:5px}
+  .armory-motion-controls>button{width:28px}
+  .armory-motion-controls select{padding:6px 4px;font-size:10px}
+  .armory-browser-options{gap:7px}
+}
+@media(max-width:760px){
+  .armory-header{padding:9px 12px;gap:10px}
+  .armory-header>.armory-brand>span{display:none}
+  .armory-header .armory-era-theme-label{display:none}
+  .armory-dialog .armory-body{grid-template-columns:190px minmax(0,1fr);grid-template-rows:minmax(160px,1fr) minmax(120px,.8fr)}
+  .armory-dialog .armory-browser{grid-column:1;grid-row:1;padding:10px 8px 0}
+  .armory-dialog .armory-intro{grid-column:1;grid-row:2;border-top:1px solid #809daf26}
+  .armory-dialog .armory-stage-area{grid-column:2;grid-row:1/3;padding:10px 8px}
+  .armory-search-row{grid-template-columns:minmax(0,1fr) 86px;gap:5px}
+  .armory-search-row .model-search{padding:8px 5px}
+  .armory-search-row .model-search svg{display:none}
+  .armory-dialog .armory-no-selection{grid-column:2;grid-row:1/3}
+  .armory-motion-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .armory-action-select{grid-column:1}
+  .armory-style-select{grid-column:2}
+  .armory-speed-select{grid-column:3;grid-row:1}
+  .armory-motion-controls>button{width:100%;grid-row:2}
+}
+
+/* 两栏：属性与模型共用完整场景，右侧保留模型取景/交互空间，下方为控制、介绍、升级。 */
+.armory-dialog .armory-body{grid-template-columns:clamp(220px,25%,310px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.armory-dialog .armory-browser{grid-column:1;grid-row:1}
+.armory-dialog .armory-stage-area{grid-column:2;grid-row:1;min-width:0;min-height:0;padding:10px 12px;overflow:hidden}
+.armory-dialog .armory-stage-column{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;height:100%;min-height:0}
+.armory-dialog .armory-stage-viewport{display:grid;grid-template-columns:clamp(138px,23%,210px) minmax(0,1fr);min-height:0}
+.armory-preview-info{position:relative;z-index:2;margin:12px 0 12px 12px;min-width:0;min-height:0;overflow:hidden;background:transparent;text-shadow:0 1px 3px #000b}
+.armory-info-inner{width:196px;transform-origin:top left}
+.armory-dialog .armory-preview-info .armory-preview-title{position:static;max-width:none;padding:0 0 12px;pointer-events:auto}
+.armory-dialog .armory-preview-info .armory-preview-title h1{font-size:22px;line-height:1.35;margin:5px 0 7px}
+.armory-preview-info .armory-preview-meta{font-size:11px;gap:8px}
+.armory-dialog .armory-preview-info .armory-record-heading{display:flex;flex-direction:row;align-items:center;font-size:12px;margin:0 0 8px}
+.armory-dialog .armory-preview-info .armory-record-heading>span{font-size:10px}
+.armory-dialog .armory-preview-info .armory-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.armory-dialog .armory-preview-info .armory-stats>div{padding:6px 5px}
+.armory-dialog .armory-preview-info .armory-stats dt{font-size:10px}
+.armory-dialog .armory-preview-info .armory-stats dd{font-size:16px;line-height:1.25;margin-top:3px}
+.armory-dialog .armory-preview-info .armory-stats>div:last-child{grid-column:1/-1}
+.armory-preview-info .armory-stat-note{font-size:11px;margin:8px 0;line-height:1.65}
+.armory-preview-info .armory-costs{font-size:11px;gap:3px 9px;line-height:1.65;margin:0}
+.armory-model-surface{display:flex;flex-direction:column;min-width:0;min-height:0}
+.armory-model-toolbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:34px;padding:6px 8px 0 10px}
+.armory-dialog .armory-model-toolbar .armory-country-insignia{position:static;max-width:75%;flex:0 1 auto;min-width:0;gap:4px}
+.armory-dialog .armory-model-toolbar .armory-country-badge{padding:4px 6px;gap:5px}
+.armory-model-toolbar .armory-country-badge img{width:28px;height:21px}
+.armory-model-toolbar .armory-country-badge>span{font-size:9px}
+.armory-dialog .armory-model-toolbar .armory-reset{position:static;padding:5px;flex-shrink:0}
+.armory-dialog .armory-model-toolbar .armory-stage-hint{position:static;flex:1;font-size:8px;line-height:1.5;white-space:nowrap}
+.armory-canvas-wrap{position:relative;flex:1;min-height:0;min-width:0;overflow:visible;touch-action:none;cursor:grab}
+.armory-canvas-wrap:active{cursor:grabbing}
+.armory-dialog .armory-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.armory-dialog .armory-canvas-wrap .armory-stage-message{padding:8px;overflow:hidden}
+.armory-canvas-wrap .war-chronicle{height:100%;min-height:0}
+.armory-canvas-wrap .war-chronicle-art{min-height:0;max-height:100%}
+.armory-dialog .armory-motion-controls{display:grid;grid-template-columns:minmax(90px,1.3fr) minmax(90px,1fr) repeat(3,30px) 60px;gap:6px;padding:8px 0;align-items:end;margin:0}
+.armory-dialog .armory-motion-controls label{font-size:9px;min-width:0}
+.armory-dialog .armory-motion-controls select{font-size:10px;padding:5px 6px;height:29px;width:100%}
+.armory-dialog .armory-motion-controls>button{width:30px;height:29px}
+.armory-description-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;height:clamp(42px,7.5vh,72px);min-height:0;padding:7px 0;border-top:1px solid #809daf26;overflow:hidden}
+.armory-description-row>strong{font-size:10px;font-weight:500;line-height:1.9;color:#bad4de}
+.armory-description-content{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34546b transparent}
+.armory-dialog .armory-description-row .armory-description{font-size:10px;line-height:1.9}
+.armory-description-row .armory-resource-note,.armory-description-row .armory-definition-warnings{font-size:9px;margin:4px 0}
+.armory-description-row .armory-evidence{font-size:9px;margin:5px 0}
+.armory-dialog .armory-tech-chain{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;height:60px;min-height:0;margin:0;padding:6px 0 0;border-top:1px solid #809daf26;overflow:hidden}
+.armory-dialog .armory-tech-chain>strong{font-size:10px;line-height:1.9;font-weight:500;margin:0}
+.armory-dialog .armory-tech-chain>div{display:flex;flex-direction:row;gap:6px;overflow:auto;padding:0 0 3px;min-width:0;min-height:0;align-items:stretch}
+.armory-dialog .armory-tech-chain button{flex:0 0 116px;padding:4px 7px}
+.armory-dialog .armory-tech-chain button>span{font-size:8px;line-height:1.5}
+.armory-dialog .armory-tech-chain button>b{font-size:9px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.armory-no-chain{font-size:10px;line-height:2;color:#7899ab;align-self:center}
+@media(max-width:760px){.armory-dialog .armory-body{grid-template-columns:170px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.armory-dialog .armory-stage-area{grid-column:2;grid-row:1;padding:7px}.armory-dialog .armory-stage-viewport{grid-template-columns:120px minmax(0,1fr)}.armory-preview-info{margin:8px 0 8px 8px}.armory-dialog .armory-motion-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.armory-dialog .armory-motion-controls>button{width:100%;grid-row:2}.armory-dialog .armory-action-select{grid-column:1;grid-row:1}.armory-dialog .armory-style-select{grid-column:2;grid-row:1}.armory-dialog .armory-speed-select{grid-column:3;grid-row:1}.armory-description-row,.armory-dialog .armory-tech-chain{grid-template-columns:48px minmax(0,1fr)}}
+
+/* 紧凑指标行保留可读字号，避免最小窗口将属性缩成细小侧栏。 */
+.armory-preview-info .armory-preview-meta{flex-direction:row;flex-wrap:wrap;gap:4px 8px;font-size:11px}
+.armory-dialog .armory-preview-info .armory-preview-title{padding-bottom:8px}
+.armory-dialog .armory-preview-info .armory-stats>div{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:29px;padding:4px 5px}
+.armory-dialog .armory-preview-info .armory-stats dt{font-size:12px;line-height:1.4;white-space:nowrap}
+.armory-dialog .armory-preview-info .armory-stats dd{font-size:16px;line-height:1.25;margin:0;white-space:nowrap}
+.armory-preview-info .armory-stat-note{font-size:10px;line-height:1.5;margin:6px 0}
+.armory-preview-info .armory-costs{font-size:10px;line-height:1.5;gap:2px 8px}
+
+/* 单位读取覆盖整个预览框，包含标题、属性与模型工具栏。 */
+.armory-dialog .armory-stage-viewport>.armory-model-loading.armory-stage-message{z-index:10;height:100%;min-height:0;padding:12px;overflow:hidden;container-type:size}
+.armory-stage-viewport>.armory-model-loading .war-chronicle-art{flex:0 0 auto;width:min(100cqw,calc(100cqh*1280/494));height:auto;min-height:0;max-height:none;aspect-ratio:1280/494}
+
+/* 全屏尺寸跟随视口，独立于启动器主界面的固定画幅缩放。 */
+.armory-dialog .armory-body{grid-template-columns:clamp(220px,22%,420px) minmax(0,1fr)}
+.armory-dialog .armory-unit-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr))}
+.armory-dialog .armory-browser-options{flex-wrap:wrap}
+.armory-dialog .armory-model-toolbar{flex-wrap:wrap}
+@media(max-width:760px){
+  .armory-dialog .armory-body{grid-template-columns:170px minmax(0,1fr)}
+  .armory-dialog .armory-unit-grid{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .armory-dialog .armory-header{flex-wrap:wrap;gap:4px 10px}
+  .armory-dialog .armory-brand{flex:1}
+  .armory-dialog .armory-header>button{order:1}
+  .armory-dialog .armory-header .armory-type-tabs{order:2;flex:1 0 100%}
+  .armory-dialog .armory-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100px,28%) minmax(0,1fr)}
+  .armory-dialog .armory-browser{grid-column:1;grid-row:1;padding:6px 8px 0;border-right:0;border-bottom:1px solid #8aa8b722}
+  .armory-dialog .armory-browser-options{padding:5px 0;gap:5px}
+  .armory-dialog .armory-unit-grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr))}
+  .armory-dialog .armory-stage-area{grid-column:1;grid-row:2;overflow:auto}
+  .armory-dialog .armory-stage-column{min-height:340px}
+  .armory-dialog .armory-stage-viewport{grid-template-columns:minmax(96px,28%) minmax(0,1fr)}
+  .armory-dialog .armory-no-selection{grid-column:1;grid-row:2}
+  .armory-dialog .armory-model-toolbar .armory-stage-hint{white-space:normal}
+}
+@media(max-height:500px){
+  .armory-dialog .armory-stage-area{overflow:auto}
+  .armory-dialog .armory-stage-column{min-height:340px}
+}

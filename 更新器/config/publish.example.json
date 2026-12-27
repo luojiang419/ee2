@@ -1,6 +1,21 @@
 {
-  "backendBaseUrl": "http://115.231.35.105:3010",
-  "adminUsername": "ee2x",
-  "adminPassword": "ee2x",
-  "channel": "stable"
+  "selectedBackendId": "mod",
+  "backends": [
+    {
+      "id": "mod",
+      "name": "魔改版",
+      "backendBaseUrl": "http://115.231.35.105:3010",
+      "adminUsername": "ee2x",
+      "adminPassword": "ee2x",
+      "channel": "stable"
+    },
+    {
+      "id": "yuanhang",
+      "name": "远航版",
+      "backendBaseUrl": "http://115.231.35.105:3014",
+      "adminUsername": "ee2x",
+      "adminPassword": "ee2x",
+      "channel": "stable"
+    }
+  ]
 }

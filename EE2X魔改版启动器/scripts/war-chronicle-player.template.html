@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="chronicle-design-sha256" content="{{DESIGN_SHA}}"><title>烽火长卷</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b191e}body{display:grid;place-items:center}body>svg{display:block;width:100%;height:auto;max-height:100%}</style></head><body>{{SCROLL_SVG}}<script>
+{{FOCUS_CAMERA_JS}}
+(()=>{
+ const svg=document.querySelector('svg'),world=svg.querySelector('#moving-world'),zoom=svg.querySelector('#focus-scale'),camera=createFocusCamera(svg,null),motion=matchMedia('(prefers-reduced-motion:reduce)');
+ svg.querySelectorAll('#scroll-motion,#scale-motion,[data-focus-control]').forEach(node=>node.remove());svg.pauseAnimations();
+ const animations=svg.getAnimations({subtree:true});for(const animation of animations)animation.pause();
+ const settings=[...svg.querySelectorAll('#setting-scenes>[data-environment]')],captions=[...svg.querySelectorAll('[data-focus-caption]')];
+ let seconds=0,accumulator=0,last=performance.now(),raf=0;
+ function render(){
+  svg.setCurrentTime(seconds);const frame=camera.frame(seconds*2,seconds*2),transform=frame.transform;
+  world.setAttribute('transform',`translate(${transform.x} ${transform.y})`);zoom.setAttribute('transform',`scale(${transform.scale})`);
+  for(let i=0;i<settings.length;i++){settings[i].style.opacity=String(frame.weights[i]);settings[i].setAttribute('transform',`translate(${frame.environmentOffsets[i]} 0)`);captions[i].style.opacity=String(i===frame.index?1:0);}
+  for(const animation of animations)animation.currentTime=seconds*1000;
+  svg.dataset.timelineFps='50';svg.dataset.playbackSeconds=seconds.toFixed(2);svg.dataset.activeEra=String(frame.index);
+ }
+ function tick(now){const delta=Math.min((now-last)/1000,.12);last=now;accumulator+=delta;const steps=Math.floor((accumulator+1e-8)/.02);if(steps){accumulator-=steps*.02;seconds=(seconds+steps*.02)%128;render();}raf=requestAnimationFrame(tick);}
+ function schedule(){cancelAnimationFrame(raf);accumulator=0;last=performance.now();if(!document.hidden&&!motion.matches)raf=requestAnimationFrame(tick);}
+ document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',schedule);window.addEventListener('pagehide',()=>cancelAnimationFrame(raf));render();schedule();
+})();
+</script></body></html>

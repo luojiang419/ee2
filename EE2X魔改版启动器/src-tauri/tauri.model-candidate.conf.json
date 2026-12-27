@@ -1,0 +1,26 @@
+{
+  "productName": "EE2远航启动器模型优化候选",
+  "identifier": "com.ee2x.yuanhanglauncher.modelcandidate",
+  "bundle": {
+    "createUpdaterArtifacts": false,
+    "resources": [
+      "resources/default-background.png",
+      "resources/endgame/Read-EndgameScore.ps1",
+      "resources/endgame/Read-CompatibleLocalCandidate.ps1",
+      "resources/endgame/Get-GameExeCompatibility.ps1",
+      "resources/vnt/vnt-cli.exe",
+      "resources/vnt/wintun.dll",
+      "resources/presence/*.ps1",
+      "resources/media-tools/7z.exe",
+      "resources/media-tools/7z.dll",
+      "resources/media-tools/Encode-Bink1.ps1",
+      "resources/media-tools/licenses/*",
+      "resources/candidate-model-runtime.zip"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/installer-model-candidate-hooks.nsh"
+      }
+    }
+  }
+}

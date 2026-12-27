@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101e33"/><stop offset=".6" stop-color="#3e5669"/><stop offset="1" stop-color="#74818a"/></linearGradient><filter id="cloud"><feGaussianBlur stdDeviation="28"/></filter><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#08111d" stop-opacity=".12"/><stop offset="1" stop-color="#08111d" stop-opacity=".45"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<g fill="#a7b4bd" opacity=".2" filter="url(#cloud)"><ellipse cx="220" cy="310" rx="400" ry="44"/><ellipse cx="1060" cy="415" rx="490" ry="52"/><ellipse cx="1500" cy="250" rx="240" ry="30"/><ellipse cx="490" cy="660" rx="640" ry="80"/><ellipse cx="1350" cy="790" rx="550" ry="110"/></g>
+<path fill="url(#shade)" d="M0 0h1600v900H0z"/>
+</svg>

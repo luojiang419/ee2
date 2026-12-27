@@ -1,0 +1,16 @@
+/* 只使用前面生成的时代场景和展台纹理，不加载官方UI皮肤。 */
+.armory-dialog[data-generated-era] .armory-header{background:linear-gradient(90deg,#08131e5c,#08131e10)}
+.armory-era-theme-label{font:9px "Microsoft YaHei",sans-serif;letter-spacing:.6px;color:var(--era-accent);padding:5px 8px;border:1px solid rgb(var(--era-accent-rgb) / .3);border-radius:5px;background:#0b172244;white-space:nowrap}
+.armory-dialog[data-generated-era] .armory-stage-viewport{isolation:isolate;border-color:rgb(var(--era-accent-rgb) / .35);background:#09121b}
+.armory-dialog[data-generated-era] .armory-stage-viewport::before{content:"";position:absolute;inset:-2px;z-index:0;background:linear-gradient(#07101b36,#07101b75),var(--era-viewport-image) center/cover no-repeat;filter:blur(.5px) brightness(.8) saturate(.85);pointer-events:none}
+.armory-dialog[data-generated-era] .armory-stage-viewport canvas{position:relative;z-index:1}
+.armory-dialog[data-generated-era] .armory-stage-message{z-index:2}
+.armory-dialog[data-generated-era] .armory-stage-hint,.armory-dialog[data-generated-era] .armory-reset{z-index:4}
+.armory-dialog[data-generated-era] .armory-unit-card.selected{border-color:var(--era-accent)}
+.armory-dialog[data-generated-era] .armory-type-tabs button[aria-selected=true],.armory-dialog[data-generated-era] .armory-eras>button[aria-pressed=true]{border-color:rgb(var(--era-accent-rgb) / .5);background:rgb(var(--era-accent-rgb) / .12);color:#d7e4e9}
+.armory-dialog[data-generated-era] .armory-browser-options input{accent-color:var(--era-accent)}
+@media(max-width:700px){.armory-era-theme-label{font-size:8px;padding:4px 6px}}
+.armory-dialog[data-service=air] .armory-photo-plane{filter:blur(3px) brightness(.58) saturate(.65)}
+.armory-dialog[data-service=naval] .armory-photo-plane{filter:blur(2px) brightness(.72) saturate(.7)}
+.armory-dialog:is([data-service=air],[data-service=naval]) .armory-stage-viewport::before{filter:brightness(.6) saturate(.7)}
+.armory-dialog:is([data-service=air],[data-service=naval]) .armory-motes{display:none}

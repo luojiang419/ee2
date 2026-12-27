@@ -1,0 +1,20 @@
+{
+  "merged": [
+    "game-metadata/EE2X_db/Units/aircraftCarrier_German.ddf",
+    "game-metadata/EE2X_db/Units/American_army_lujun.ddf",
+    "game-metadata/EE2X_db/Units/Chinese_army.ddf",
+    "game-metadata/EE2X_db/Units/Chinese_army_lujun.ddf",
+    "game-metadata/EE2X_db/Units/resources.ddf",
+    "game-metadata/EE2X_db/Units/Russian_army_lujun.ddf",
+    "game-metadata/EE2X_db/Units/trade_cart.ddf",
+    "game-metadata/EE2X_db/Units/Yuanhang_Tao_13air_units.ddf",
+    "game-metadata/EE2X_db/Units/Yuanhang_Tao_13naval_units.ddf",
+    "game-metadata/EE2X_db/Units/Yuanhang_Tao_740_units.ddf",
+    "game-metadata/EE2X_db/Text/dbtext_unittypenames.utf8"
+  ],
+  "conflicts": [
+    "game-metadata/EE2X_db/Units/Yuanhang_720_units.ddf",
+    "game-metadata/EE2X_db/Units/Yuanhang_Tao_13zhuangjia_units.ddf",
+    "game-metadata/EE2X_db/TechTree/upgrade_unittypes.csv"
+  ]
+}

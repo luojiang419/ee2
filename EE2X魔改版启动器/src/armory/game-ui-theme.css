@@ -1,0 +1,40 @@
+/* 颜色及图案来自原游戏三套meta-epoch界面；深色混色用于当前阅读层。 */
+.armory-dialog[data-ui-theme]{color:var(--ui-text);border-color:rgb(var(--ui-accent-rgb) / .36);background:rgb(var(--ui-deep-rgb))}
+.armory-dialog[data-ui-theme] .armory-header{background-image:linear-gradient(90deg,rgb(var(--ui-deep-rgb) / .62),rgb(var(--ui-deep-rgb) / .8)),var(--ui-header-texture);background-size:cover;background-position:center;border-color:rgb(var(--ui-accent-rgb) / .3)}
+.armory-dialog[data-ui-theme] .armory-header h2{color:var(--ui-text)}
+.armory-dialog[data-ui-theme] .armory-header>div>span,.armory-dialog[data-ui-theme] .armory-header h2 small{color:var(--ui-muted)}
+.armory-era-theme-label{font:10px "Microsoft YaHei",sans-serif!important;letter-spacing:1px;padding:5px 9px;border:1px solid rgb(var(--ui-accent-rgb) / .35);border-radius:4px;color:var(--ui-accent);background:rgb(var(--ui-deep-rgb) / .55);white-space:nowrap}
+.armory-dialog[data-ui-theme] .armory-header>button,.armory-dialog[data-ui-theme] .armory-reset,.armory-dialog[data-ui-theme] .armory-motion-controls>button{color:var(--ui-accent);border-color:rgb(var(--ui-accent-rgb) / .35);background:rgb(var(--ui-panel-rgb) / .65)}
+.armory-dialog[data-ui-theme] .armory-type-tabs,.armory-dialog[data-ui-theme] .armory-countries,.armory-dialog[data-ui-theme] .armory-eras{background:rgb(var(--ui-deep-rgb) / .18);border-color:rgb(var(--ui-accent-rgb) / .2)}
+.armory-dialog[data-ui-theme] .armory-type-tabs button{color:var(--ui-muted);border-color:rgb(var(--ui-accent-rgb) / .18);background:rgb(var(--ui-panel-rgb) / .3)}
+.armory-dialog[data-ui-theme] .armory-type-tabs button[aria-selected=true],.armory-dialog[data-ui-theme] .armory-eras>button[aria-pressed=true]{color:var(--ui-text);border-color:rgb(var(--ui-accent-rgb) / .65);background:rgb(var(--ui-accent-rgb) / .17);box-shadow:inset 0 1px rgb(var(--ui-accent-rgb) / .15)}
+.armory-dialog[data-ui-theme] .armory-eras>button,.armory-dialog[data-ui-theme] .armory-eras>span,.armory-dialog[data-ui-theme] .armory-countries>label,.armory-dialog[data-ui-theme] .armory-countries>span{color:var(--ui-muted)}
+.armory-dialog[data-ui-theme] .armory-countries select,.armory-dialog[data-ui-theme] .armory-motion-controls select,.armory-dialog[data-ui-theme] .armory-variant select,.armory-dialog[data-ui-theme] .model-search{color:var(--ui-text);border-color:rgb(var(--ui-accent-rgb) / .28);background:rgb(var(--ui-deep-rgb) / .85);color-scheme:dark}
+.armory-dialog[data-ui-theme] .model-search input{color:var(--ui-text)}
+.armory-dialog[data-ui-theme] .model-search input::placeholder{color:var(--ui-quiet)}
+.armory-dialog[data-ui-theme] .model-search svg{color:var(--ui-muted)}
+.armory-dialog[data-ui-theme] .armory-browser{background:rgb(var(--ui-deep-rgb) / .42);border-color:rgb(var(--ui-accent-rgb) / .18)}
+.armory-dialog[data-ui-theme] .armory-era-group>h3{color:var(--ui-accent);background:rgb(var(--ui-deep-rgb) / .95);border-color:rgb(var(--ui-accent-rgb) / .23)}
+.armory-dialog[data-ui-theme] .armory-era-group>h3>span,.armory-dialog[data-ui-theme] .armory-browser-options,.armory-dialog[data-ui-theme] .armory-browser-options>span{color:var(--ui-muted)}
+.armory-dialog[data-ui-theme] .armory-browser-options input{accent-color:var(--ui-accent)}
+.armory-dialog[data-ui-theme] .armory-unit-card{position:relative;isolation:isolate;color:var(--ui-text);background:rgb(var(--ui-panel-rgb) / .35);border-color:rgb(var(--ui-accent-rgb) / .22)}
+.armory-dialog[data-ui-theme] .armory-unit-card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:var(--ui-panel-texture) center/cover;opacity:.1}
+.armory-dialog[data-ui-theme] .armory-unit-card:hover{background:rgb(var(--ui-panel-rgb) / .46);border-color:rgb(var(--ui-accent-rgb) / .6)}
+.armory-dialog[data-ui-theme] .armory-unit-card.selected{background:rgb(var(--ui-panel-rgb) / .54);border-color:var(--ui-accent);box-shadow:inset 0 0 18px rgb(var(--ui-accent-rgb) / .08)}
+.armory-dialog[data-ui-theme] .armory-unit-card>span,.armory-dialog[data-ui-theme] .armory-unit-icon{color:var(--ui-quiet)}
+.armory-dialog[data-ui-theme] .armory-more{color:var(--ui-muted);background:rgb(var(--ui-panel-rgb) / .6)}
+.armory-dialog[data-ui-theme] .armory-stage-area{background:radial-gradient(ellipse at 50% 25%,rgb(var(--ui-panel-rgb) / .18),transparent 75%)}
+.armory-dialog[data-ui-theme] .armory-stage-viewport{border-color:rgb(var(--ui-accent-rgb) / .32);background:rgb(var(--ui-deep-rgb));box-shadow:inset 0 0 0 1px rgb(var(--ui-accent-rgb) / .09),0 2px 18px #0003}
+.armory-dialog[data-ui-theme] .armory-preview-code,.armory-dialog[data-ui-theme] .armory-preview-meta,.armory-dialog[data-ui-theme] .armory-stage-hint{color:var(--ui-muted);opacity:.72}
+.armory-dialog[data-ui-theme] .armory-preview-title h1{color:var(--ui-text);opacity:.8}
+.armory-dialog[data-ui-theme] .armory-country-badge{color:var(--ui-text);border-color:rgb(var(--ui-accent-rgb) / .3);background:rgb(var(--ui-panel-rgb) / .75)}
+.armory-dialog[data-ui-theme] .armory-motion-controls label,.armory-dialog[data-ui-theme] .armory-native-note,.armory-dialog[data-ui-theme] .armory-variant{color:var(--ui-muted);border-color:rgb(var(--ui-accent-rgb) / .2)}
+.armory-dialog[data-ui-theme] .armory-motion-controls>button[aria-pressed=true]{background:rgb(var(--ui-accent-rgb) / .18);border-color:rgb(var(--ui-accent-rgb) / .65)}
+.armory-dialog[data-ui-theme] .armory-intro{background:linear-gradient(135deg,rgb(var(--ui-deep-rgb) / .82),rgb(var(--ui-panel-rgb) / .75));border-color:rgb(var(--ui-accent-rgb) / .25)}
+.armory-dialog[data-ui-theme] .armory-description{color:var(--ui-text)}
+.armory-dialog[data-ui-theme] :is(button,select,input):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.armory-dialog[data-ui-theme] :is(.armory-unit-groups,.armory-stage-area,.armory-intro){scrollbar-color:rgb(var(--ui-accent-rgb) / .4) rgb(var(--ui-deep-rgb))}
+.armory-dialog[data-ui-theme=stone] .armory-stage-viewport{border-radius:6px}
+.armory-dialog[data-ui-theme=parch] .armory-stage-viewport{border-radius:9px;border-width:2px}
+.armory-dialog[data-ui-theme=metal] .armory-stage-viewport{border-radius:5px;box-shadow:inset 0 0 0 1px rgb(var(--ui-accent-rgb) / .16),0 0 0 1px #0006}
+@media(max-width:700px){.armory-era-theme-label{font-size:8px!important;padding:4px 6px;margin-left:auto}.armory-header h2{gap:7px}}

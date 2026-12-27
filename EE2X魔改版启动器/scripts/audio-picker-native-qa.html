@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>添加音乐原生链路验证</title>
+<body style="margin:0;background:#17212a;color:#eee"><div id="root" class="settings-scroll audio-settings-host" style="height:700px;padding:20px"></div>
+<script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';import '/src/styles.css';
+const baseInvoke=__TAURI_INTERNALS__.invoke;
+const report={dialogRequested:false,importRequested:false,renderedImportedTrack:false,calls:[],done:false};
+const {AudioSettings}=await import('/src/audio/AudioSettings.tsx');let started=false;
+createRoot(document.getElementById('root')).render(React.createElement(React.StrictMode,null,React.createElement(AudioSettings,{onSaveStateChange:state=>{
+ if(state.ready&&!state.busy&&!started){started=true;setTimeout(()=>{report.dialogRequested=true;document.querySelector('.audio-drop-copy').click();},500);}
+}})));
+setInterval(async()=>{Object.assign(report,await baseInvoke('audio_picker_probe_state'));report.pickerNotice=document.querySelector('.audio-picker-status')?.textContent;report.buttonText=document.querySelector('.audio-add')?.textContent;report.buttonDisabled=document.querySelector('.audio-add')?.disabled;report.error=document.querySelector('.audio-message-error')?.textContent||'';report.renderedImportedTrack=!!document.querySelector('[data-track-id="probe"]');if(report.renderedImportedTrack||report.error)report.done=true;await baseInvoke('audio_picker_report',{report});},300);
+</script></body></html>

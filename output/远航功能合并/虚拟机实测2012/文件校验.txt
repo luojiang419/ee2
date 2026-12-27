@@ -1,0 +1,35 @@
+2060 2060 0
+{'preferredResolution': '1280x800', 'backgroundBlur': 7.0, 'closeAction': 'minimize', 'autoConnect': False, 'userServerUrl': 'http://127.0.0.1:3001', 'setupCompleted': True, 'gameDir': 'C:\\qa\\EmptyGame'}
+{'username': 'ModLab', 'userId': 2012}
+2026-12-26T11:01:12.1377913+08:00 latest.json 200 757
+2026-12-26T11:01:14.2696815+08:00 releases/2.0.12/updater.nsis.zip 200 45281231
+2026-12-26T11:01:23.1370649+08:00 login-auto-ok 200 165
+2026-12-26T11:01:23.4394159+08:00 latest.json 200 757
+4475CF098E8A941E14C57F95DEE88440244F7C66B23AD0EF33B27AF252243A1B
+
+
+DisplayVersion  : 2.0.12
+InstallLocation : "C:\Users\Administrator\AppData\Local\Programs\EE2X魔改版启动器"
+DisplayIcon     : "C:\Users\Administrator\AppData\Local\Programs\EE2X魔改版启动器\ee2x_mod_launcher.exe"
+
+
+
+com.ee2x.modlauncher
+47 47 []
+58427714C6CFC23F9E7B2404D4B40178481A941404E88FE1A488AB46D0714EA0
+58427714C6CFC23F9E7B2404D4B40178481A941404E88FE1A488AB46D0714EA0
+58427714C6CFC23F9E7B2404D4B40178481A941404E88FE1A488AB46D0714EA0
+2026-12-26T11:01:19.7932502+08:00 [ee2x_mod_launcher 2764 2.0.12]
+2026-12-26T11:02:56.5019140+08:00 []
+2026-12-26T11:03:16.4926815+08:00 [ee2x_mod_launcher 8668 2.0.11]
+2026-12-26T11:03:23.6162612+08:00 [EE2X魔改版启动器_2.0.12_x64-setup 4820 2.0.12]
+2026-12-26T11:03:28.3037597+08:00 [ee2x_mod_launcher 5904 2.0.12]
+2026-12-26T11:03:20.8977610+08:00 login-auto-ok 200 165
+2026-12-26T11:03:21.2970536+08:00 latest.json 200 757
+2026-12-26T11:03:23.2665092+08:00 releases/2.0.12/updater.nsis.zip 200 45281231
+2026-12-26T11:03:31.7094333+08:00 login-auto-ok 200 165
+2026-12-26T11:03:31.9382242+08:00 latest.json 200 757
+resources\vnt\vnt-cli.exe
+resources\vnt\wintun.dll
+2026-12-26T11:01:23.1370649+08:00 login-auto-ok 200 165
+2026-12-26T11:01:23.4394159+08:00 latest.json 200 757

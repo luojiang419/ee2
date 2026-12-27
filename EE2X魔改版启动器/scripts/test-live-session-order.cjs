@@ -1,0 +1,20 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const code = ts.transpileModule(fs.readFileSync('src/lib/live-session-order.ts','utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const context={exports:{}};vm.runInNewContext(code,context);
+const sort=context.exports.stabilizeLiveSessions;
+const room=(sessionKey,gameSeconds)=>({sessionKey,gameSeconds});
+const keys=x=>Array.from(x,s=>s.sessionKey).join(',');
+let state=sort([], [room('old',500),room('new',20)]);
+assert.equal(keys(state),'new,old');
+state=sort(state,[room('old',510),room('new',30)]);
+assert.equal(keys(state),'new,old');assert.equal(state[0].gameSeconds,30);
+state=sort(state,[room('old',520),room('brand-new',1),room('new',40)]);
+assert.equal(keys(state),'brand-new,new,old');
+state=sort(state,[room('old',530),room('brand-new',11)]);
+assert.equal(keys(state),'brand-new,old');
+assert.equal(keys(sort([], [room('b',10),room('a',10)])),'a,b');
+console.log('PASS: initial newest first, heartbeat stability, new room first, removed room, deterministic tie');
+

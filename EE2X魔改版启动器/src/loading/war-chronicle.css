@@ -1,0 +1,13 @@
+.war-chronicle{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#c8c5a4}
+.war-chronicle-art{display:block;width:100%;aspect-ratio:1280/494;border:0;background:transparent;pointer-events:none;color-scheme:dark}
+.armory-body{position:relative}
+.armory-catalog-loading{position:absolute;inset:0;width:100%;height:100%;padding:24px 34px;z-index:5;background:#0b191e}
+.armory-catalog-loading .war-chronicle-art{max-width:1100px;max-height:100%}
+.armory-stage-message .war-chronicle{max-width:1100px}
+.armory-stage-message:has(.war-chronicle){padding:18px 8px;z-index:3}
+@media(max-width:760px){.armory-catalog-loading{padding:16px 10px}.armory-stage-message:has(.war-chronicle){padding:8px 2px}}
+
+.war-chronicle{opacity:1;transform:translateY(0);transition:opacity 440ms cubic-bezier(.22,.61,.36,1),transform 440ms cubic-bezier(.22,.61,.36,1);will-change:opacity}
+.war-chronicle.is-leaving{opacity:0;transform:translateY(-3px);pointer-events:none}
+.armory-model-loading{z-index:3;background:#09131b;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.war-chronicle{transition:none;transform:none}.war-chronicle.is-leaving{transform:none}}

@@ -1,0 +1,51 @@
+
+7-Zip 26.02 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-06-25
+
+Scanning the drive for archives:
+1 file, 39260557 bytes (38 MiB)
+
+Listing archive: F:\APP-backup\ee2\EE2Xħ�İ�������\src-tauri\target\release\bundle\nsis\EE2Xħ�İ�������_2.0.11_x64-setup.exe
+
+--
+Path = F:\APP-backup\ee2\EE2Xħ�İ�������\src-tauri\target\release\bundle\nsis\EE2Xħ�İ�������_2.0.11_x64-setup.exe
+Type = Nsis
+Physical Size = 39260557
+Method = LZMA:23
+Solid = +
+Headers Size = 81348
+Embedded Stub Size = 60416
+SubType = NSIS-3 Unicode
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+                    .....        12288     39200137  $PLUGINSDIR\System.dll
+2026-12-03 17:21:22 .....        26494               $PLUGINSDIR\modern-wizard.bmp
+                    .....         9728               $PLUGINSDIR\nsDialogs.dll
+                    .....        29184               $PLUGINSDIR\nsis_tauri_utils.dll
+                    .....        13316               $PLUGINSDIR\StartMenu.dll
+                    .....        15360               $PLUGINSDIR\NSISdl.dll
+2026-12-09 18:17:48 .....     41480704               ee2x_mod_launcher.exe
+2026-08-31 22:43:52 ....A      2330356               resources\default-background.png
+2026-12-04 18:52:40 ....A         8193               resources\endgame\Get-GameExeCompatibility.ps1
+2026-12-04 18:52:40 ....A         5361               resources\endgame\Read-CompatibleLocalCandidate.ps1
+2026-12-04 18:52:40 ....A        23647               resources\endgame\Read-EndgameScore.ps1
+2026-12-04 18:42:42 ....A         1245               resources\game-update\build-record.json
+2026-11-26 22:38:32 ....A     13161772               resources\game-update\game-update-engine.exe
+2026-06-30 10:24:10 ....A      1906688               resources\media-tools\7z.dll
+2026-06-30 10:24:10 ....A       576000               resources\media-tools\7z.exe
+2026-12-04 18:42:42 ....A         1020               resources\media-tools\Encode-Bink1.ps1
+2026-12-04 18:42:42 ....A         6031               resources\media-tools\licenses\7-Zip-License.txt
+2026-12-04 18:42:42 ....A        35149               resources\media-tools\licenses\FFmpeg-GPL-3.0.txt
+2026-12-04 18:42:42 ....A         1583               resources\media-tools\licenses\RAD-Video-Tools-EULA.txt
+2026-12-04 18:42:42 ....A         4145               resources\media-tools\licenses\������Դ������.md
+2026-12-04 18:52:40 ....A        24428               resources\presence\Read-CurrentMatch.ps1
+2026-12-04 18:52:40 ....A          907               resources\presence\Read-EpochRange.ps1
+2026-12-04 18:52:40 ....A         2842               resources\presence\Read-GamePresence.ps1
+2026-12-04 18:52:40 ....A         8260               resources\presence\Read-LobbyRooms.ps1
+2026-09-25 13:40:40 ....A      2296320               resources\vnt\vnt-cli.exe
+2026-09-25 13:40:40 ....A       427552               resources\vnt\wintun.dll
+2026-12-09 18:07:32 .....         1794               $PLUGINSDIR\repair-graphics-2.1.20.ps1
+                    .....         7168               $PLUGINSDIR\nsExec.dll
+                    .....                            uninstall.exe
+------------------- ----- ------------ ------------  ------------------------
+2026-12-09 18:17:48           62417535     39200137  29 files

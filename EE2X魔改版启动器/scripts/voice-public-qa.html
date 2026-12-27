@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>公网语音隔离验收</title>
+<body><pre id="state">等待隔离测试</pre><script type="module">
+import { Room, RoomEvent, Track, createLocalAudioTrack } from 'livekit-client';
+import { VoiceClient } from '/src/voice/VoiceClient.ts';
+if(location.hostname!=='127.0.0.1')throw Error('仅限本机隔离验收');
+window.connectVoice=async({url,token,relay,publish})=>{
+ const room=window.room=new Room({adaptiveStream:true,dynacast:true});
+ room.on(RoomEvent.TrackSubscribed,track=>{if(track.kind===Track.Kind.Audio)document.body.appendChild(track.attach());});
+ await room.connect(url,token,{rtcConfig:{iceTransportPolicy:relay?'relay':'all'}});
+ await room.startAudio();
+ if(publish){window.mic=await createLocalAudioTrack({channelCount:1,sampleRate:48000,echoCancellation:true,noiseSuppression:true,autoGainControl:true});
+ await room.localParticipant.publishTrack(mic,{audioPreset:{maxBitrate:24000},dtx:true,red:true,source:Track.Source.Microphone});}
+ return room.state;
+};
+window.voiceStats=async()=>{
+ const reports=[];
+ for(const pub of room.localParticipant.audioTrackPublications.values()){const report=await pub.track?.getRTCStatsReport();if(report)reports.push(...report.values());}
+ for(const p of room.remoteParticipants.values())for(const pub of p.audioTrackPublications.values()){const report=await pub.track?.getRTCStatsReport();if(report)reports.push(...report.values());}
+ return reports;
+};
+window.verifyMicrophoneWait=async(grant)=>{
+ const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+ let requested=false,release,stream;
+ navigator.mediaDevices.getUserMedia=(constraints)=>new Promise(resolve=>{
+  requested=true;release=async()=>{stream=await original(constraints);resolve(stream);};
+ });
+ const client=new VoiceClient({authorize:async()=>grant,arm:async()=>{}},()=>{});
+ const waitFor=async(test)=>{const end=Date.now()+15000;while(!test()){if(Date.now()>end)throw Error('麦克风取消回归超时');await new Promise(r=>setTimeout(r,20));}};
+ try {
+  const start=client.start();await waitFor(()=>requested);
+  const pendingStatus=client.state.status.includes('麦克风');
+  client.setMode('listen');await Promise.race([start,new Promise((_,reject)=>setTimeout(()=>reject(Error('收听未解除麦克风等待')),10000))]);
+  const connected=client.state.connected&&client.state.mode==='listen'&&!client.mic;
+  await Promise.race([release(),new Promise((_,reject)=>setTimeout(()=>reject(Error('测试合成设备未响应')),10000))]);await waitFor(()=>stream.getTracks().every(t=>t.readyState==='ended'));
+  return {pendingStatus,connected,lateCaptureStopped:stream.getTracks().every(t=>t.readyState==='ended')};
+ } finally {navigator.mediaDevices.getUserMedia=original;await client.stop();}
+};
+</script></body></html>

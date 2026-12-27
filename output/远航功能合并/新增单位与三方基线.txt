@@ -1,0 +1,138 @@
+
+UNIT il76
+pub [('yuanhang_720_units.ddf', 'unittype il76', 2046), ('yuanhang_720_units.ddf', 'unitmodel il76', 1536)]
+['icon = icon_unit_il76a', 'parent = Aircraft', 'rps = Bomber', 'HitPoints = 5800', 'Garrison {']
+local [('yuanhang_720_units.ddf', 'unittype il76', 992), ('yuanhang_720_units.ddf', 'unitmodel il76', 854)]
+['icon = icon_unit_il76a', 'parent = Aircraft', 'rps = Bomber', 'HitPoints = 5800', 'Garrison {']
+yh [('yuanhang_720_units.ddf', 'unittype il76', 992), ('yuanhang_720_units.ddf', 'unitmodel il76', 854)]
+['icon = icon_unit_il76a', 'parent = Aircraft', 'rps = Bomber', 'HitPoints = 5800', 'Garrison {']
+prior [('yuanhang_720_units.ddf', 'unittype il76', 992), ('yuanhang_720_units.ddf', 'unitmodel il76', 854)]
+['icon = icon_unit_il76a', 'parent = Aircraft', 'rps = Bomber', 'HitPoints = 5800', 'Garrison {']
+
+UNIT il76a
+
+UNIT hq22
+yh [('chinese_army_lujun.ddf', 'unittype hq22', 1272), ('chinese_army_lujun.ddf', 'unitmodel hq22', 1994)]
+['parent = Artillery', 'rps = AntiAircraft', 'HitPoints = 4400', 'icon = icon_unit_HQ22']
+prior [('chinese_army_lujun.ddf', 'unittype hq22', 1228), ('chinese_army_lujun.ddf', 'unitmodel hq22', 1941)]
+['parent = Artillery', 'rps = AntiAircraft', 'HitPoints = 4400', 'icon = icon_unit_HQ22']
+
+UNIT s500
+yh [('russian_army_lujun.ddf', 'unittype s500', 1326), ('russian_army_lujun.ddf', 'unitmodel s500', 1994)]
+['parent = Artillery', 'rps = AntiAircraft', 'HitPoints = 4600', 'icon = icon_unit_S500']
+prior [('russian_army_lujun.ddf', 'unittype s500', 1279), ('russian_army_lujun.ddf', 'unitmodel s500', 1941)]
+['parent = Artillery', 'rps = AntiAircraft', 'HitPoints = 4600', 'icon = icon_unit_S500']
+
+UNIT suicidedrone
+yh [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype suicidedrone', 829), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel suicidedrone', 1015)]
+['parent = Bomber', 'HitPoints = 500', 'rps = Bomber', 'icon = icon_unit_SuicideDrone']
+prior [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype suicidedrone', 801), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel suicidedrone', 995)]
+['parent = Bomber', 'HitPoints = 500', 'rps = Bomber', 'icon = icon_unit_SuicideDrone']
+
+UNIT uavsystem
+yh [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype uavsystem', 1156), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel uavsystem', 1212)]
+['parent = Artillery', 'rps = LightArtillery', 'HitPoints = 1500', 'icon = icon_unit_UAVSystem']
+prior [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype uavsystem', 1117), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel uavsystem', 1175)]
+['parent = Artillery', 'rps = LightArtillery', 'HitPoints = 1500', 'icon = icon_unit_UAVSystem']
+
+UNIT tejas
+yh [('yuanhang_tao_13air_units.ddf', 'unittype tejas', 950)]
+['parent = Aircraft', 'rps = Animal', 'HitPoints = 2000', 'icon = icon_unit_IndiaSu30']
+prior [('yuanhang_tao_13air_units.ddf', 'unittype tejas', 678)]
+['parent = Aircraft', 'rps = Animal', 'HitPoints = 2000', 'icon = icon_unit_IndiaSu30']
+
+UNIT asagiridestroyer
+pub [('yuanhang_tao_13naval_units.ddf', 'unittype asagiridestroyer', 990)]
+['parent = NavalDeep', 'rps = AntiAircraft', 'HitPoints = 8000', 'Garrison {', 'icon = icon_unit_Asagiri']
+local [('yuanhang_tao_13naval_units.ddf', 'unittype asagiridestroyer', 987)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 8000', 'Garrison {', 'icon = icon_unit_Asagiri']
+yh [('yuanhang_tao_13naval_units.ddf', 'unittype asagiridestroyer', 1269)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 8000', 'Garrison {', 'icon = icon_unit_Asagiri']
+prior [('yuanhang_tao_13naval_units.ddf', 'unittype asagiridestroyer', 987), ('yuanhang_tao_13naval_units.ddf', 'unittype asagiridestroyer', 950)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 8000', 'Garrison {', 'icon = icon_unit_Asagiri']
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 8000', 'Garrison {', 'icon = icon_unit_Asagiri']
+
+UNIT destroyerdelhi
+pub [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerdelhi', 884), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerdelhi', 707)]
+['parent = NavalDeep', 'rps = Battleship', 'HitPoints = 16000', 'Garrison {', 'icon = icon_unit_DestroyerDelhi']
+local [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerdelhi', 884), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerdelhi', 707)]
+['parent = NavalDeep', 'rps = Battleship', 'HitPoints = 16000', 'Garrison {', 'icon = icon_unit_DestroyerDelhi']
+yh [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerdelhi', 1166)]
+['parent = NavalDeep', 'rps = Battleship', 'HitPoints = 16000', 'Garrison {', 'icon = icon_unit_DestroyerDelhi']
+prior [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerdelhi', 884), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerdelhi', 707), ('yuanhang_tao_13naval_units.ddf', 'unittype destroyerdelhi', 852)]
+['parent = NavalDeep', 'rps = Battleship', 'HitPoints = 16000', 'Garrison {', 'icon = icon_unit_DestroyerDelhi']
+['parent = NavalDeep', 'rps = Battleship', 'HitPoints = 16000', 'Garrison {', 'icon = icon_unit_DestroyerDelhi']
+
+UNIT destroyerkolkata
+pub [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerkolkata', 956), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerkolkata', 874)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 10000', 'Garrison {', 'icon = icon_unit_DestroyerKolkata']
+local [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerkolkata', 956), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerkolkata', 874)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 10000', 'Garrison {', 'icon = icon_unit_DestroyerKolkata']
+yh [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerkolkata', 1238)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 10000', 'Garrison {', 'icon = icon_unit_DestroyerKolkata']
+prior [('yuanhang_tao_13naval_units.ddf', 'unittype destroyerkolkata', 956), ('yuanhang_tao_13naval_units.ddf', 'unitmodel destroyerkolkata', 874), ('yuanhang_tao_13naval_units.ddf', 'unittype destroyerkolkata', 919)]
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 10000', 'Garrison {', 'icon = icon_unit_DestroyerKolkata']
+['parent = NavalDeep', 'rps = Destroyer', 'HitPoints = 10000', 'Garrison {', 'icon = icon_unit_DestroyerKolkata']
+
+UNIT incaarjun
+pub [('yuanhang_720_units.ddf', 'unittype incaarjun', 2141), ('yuanhang_720_units.ddf', 'unitmodel incaarjun', 2014)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints =4800', 'icon = icon_unit_Arjun']
+local [('yuanhang_720_units.ddf', 'unittype incaarjun', 1025), ('yuanhang_720_units.ddf', 'unitmodel incaarjun', 960)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints =4800', 'icon = icon_unit_Arjun']
+yh [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype incaarjun', 908)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints =4800', 'icon = icon_unit_Arjun']
+prior [('yuanhang_720_units.ddf', 'unittype incaarjun', 1025), ('yuanhang_720_units.ddf', 'unitmodel incaarjun', 960)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints =4800', 'icon = icon_unit_Arjun']
+
+UNIT t90s
+pub [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype t90s', 902), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel t90s', 900)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints = 5100', 'icon = icon_unit_T90A']
+local [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype t90s', 902), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel t90s', 900)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints = 5100', 'icon = icon_unit_T90A']
+yh [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype t90s', 964)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints = 5100', 'icon = icon_unit_T90A']
+prior [('yuanhang_tao_13zhuangjia_units.ddf', 'unittype t90s', 902), ('yuanhang_tao_13zhuangjia_units.ddf', 'unitmodel t90s', 900)]
+['parent = HeavyMounted', 'rps = HeavyMounted', 'HitPoints = 5100', 'icon = icon_unit_T90A']
+
+UNIT ztz59d
+
+UNIT choehyon
+
+UNIT takats
+
+UNIT haruna
+
+UNIT kongoclass
+
+UNIT ztz88
+
+UNIT victor13
+ee2x_db/techtree/dbtechtreenode.csv
+Engineer,text_Citizen_name,,1,0,,,0,1,0,CityCenter,Engineer,,25,50,0,0,0,0,0,0,0,0,0,,[],(ScriptUnlock)
+Engineer2,text_Citizen_name,,1,0,,,0,2,0,CityCenter,Engineer2,,25,50,0,0,0,0,0,0,0,0,0,,[],(None)
+HQ22,text_SA9_name,,14,0,,,0,2,1,Mill,HQ22,,65,0,585,0,585,0,0,0,585,0,2,Chinese,[upAirDefense_14],(None)
+LightArtillery1_12_Elite,text_tt_upgrade_elite,,12,0,Improvement,icon_tech_upgrade_elite,0,1,3,LightArtillery1,,LightArtillery1Epoch12Elite,10,50,0,0,50,0,0,0,50,0,0,,[LightArtillery1_12_Veteran],(None)
+LightArtillery1_12_Veteran,text_tt_upgrade_veteran,,12,0,Improvement,icon_tech_upgrade_veteran,0,1,3,LightArtillery1,,LightArtillery1Epoch12Veteran,10,50,0,0,50,0,0,0,50,0,0,,[],(None)
+LightArtillery1_14_Elite,text_tt_upgrade_elite,,14,0,Improvement,icon_tech_upgrade_elite,0,1,3,LightArtillery1,,LightArtillery1Epoch14Elite,10,50,0,0,50,0,0,0,50,0,0,,[LightArtillery1_14_Veteran],(None)
+LightArtillery1_14_Veteran,text_tt_upgrade_veteran,,14,0,Improvement,icon_tech_upgrade_veteran,0,1,3,LightArtillery1,,LightArtillery1Epoch14Veteran,10,50,0,0,50,0,0,0,50,0,0,,[],(None)
+MyEngineer2,text_Citizen_name,,1,0,,,0,1,0,CityCenter,MyEngineer2,,25,50,0,0,0,0,0,0,0,0,0,,[],(None)
+NonCombatAir2,text_NonCombatAir2_12_name,,12,0,,,0,2,1,Airport,NonCombatAir2,NonCombatAir2UpgradeEpoch12,0,0,0,0,0,0,0,0,0,0,0,,[],(None)
+PHL191,text_SA9_name,,14,0,,,0,3,0,Mill,PHL191,,73,0,0,435,638,0,0,0,339,629,5,Chinese,[upHeavyArtillery_14],(None)
+S500,text_SA9_name,,14,0,,,0,2,1,Mill,S500,,72,0,618,0,618,0,0,0,618,0,2,Russian,[upAirDefense_14],(None)
+SuicideDrone,text_Fighter_11_name,,14,0,,,0,3,2,UAVSystem,SuicideDrone,,10,0,100,0,100,0,0,0,100,0,1,,[],(None)
+Tejas,text_Fighter_11_name,,13,0,,,1,3,0,Airport,Tejas,TejasUpgradeEpoch13,70,0,500,0,500,0,0,0,500,250,5,Inca,[upHelicopter_13],(None)
+UAVSystem,text_SA9_name,,14,0,,,0,2,0,Stable,UAVSystem,,70,0,350,0,350,0,0,0,350,0,2,,[upJ16_13],(None)
+Z20,text_Mi8_name,,14,0,,,0,1,0,Airport2,Z20,,60,0,550,0,550,0,0,0,550,200,2,Chinese,[upHelicopter_14],(None)
+ee2x_db/techtree/upgrade_unittypes.csv
+ee2x_db/units/yuanhang_720_units.ddf git/pub/local/oldcandidate LEN 1386084 1386084 648363 650547
+only git compared to both 0 only pub compared to both 0
+pub 857 Counter({b'unitmodel': 437, b'unittype': 384, b'upgradeabilities': 19, b'upgradeunittypeimprove': 12, b'shadowdata': 4, b'upgradeeffects': 1})
+local 857 Counter({b'unitmodel': 437, b'unittype': 384, b'upgradeabilities': 19, b'upgradeunittypeimprove': 12, b'shadowdata': 4, b'upgradeeffects': 1})
+git 857 Counter({b'unitmodel': 437, b'unittype': 384, b'upgradeabilities': 19, b'upgradeunittypeimprove': 12, b'shadowdata': 4, b'upgradeeffects': 1})
+ee2x_db/units/yuanhang_tao_13zhuangjia_units.ddf git/pub/local/oldcandidate LEN 169078 169078 167195 179335
+only git compared to both 0 only pub compared to both 0
+pub 169 Counter({b'unitmodel': 123, b'unittype': 38, b'upgradeabilities': 4, b'upgradeunittypeimprove': 4})
+local 165 Counter({b'unitmodel': 123, b'unittype': 38, b'upgradeunittypeimprove': 4})
+git 169 Counter({b'unitmodel': 123, b'unittype': 38, b'upgradeabilities': 4, b'upgradeunittypeimprove': 4})
+ee2x_db/techtree/upgrade_unittypes.csv git/pub/local/oldcandidate LEN 519624 521302 519582 526587
+only git compared to both 0 only pub compared to both 0

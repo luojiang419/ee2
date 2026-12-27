@@ -1,0 +1,8 @@
+{
+  "design": "V7 自然左侧退场",
+  "sha256": "f36fcb2baf6375be9dc81145d21f28d8eb37da9a2d47c0f924a6c191da8bddbb",
+  "playerSha256": "9f1c2de8516a1ae26808e72cd513f420d1929fd2b17e39567c7736d89c2dde6a",
+  "duration": 128,
+  "fps": 50,
+  "epochs": 15
+}

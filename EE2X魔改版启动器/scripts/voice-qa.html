@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>隔离语音实传验收</title>
+<body style="background:#10252b;color:#d4f0e8;font:18px system-ui;padding:24px">
+<h1>隔离语音实传验收</h1><button id="start">开启语音</button><button id="stop">关闭</button>
+<button id="ptt">按键T</button><button id="open">实时</button><button id="listen">仅收听</button>
+<pre id="state"></pre><script type="module">
+import { VoiceClient } from '/src/voice/VoiceClient.ts';
+if(location.hostname!=='127.0.0.1')throw Error('仅限本地验收');
+const user=new URLSearchParams(location.search).get('user')||'1';
+const connectDelay=Number(new URLSearchParams(location.search).get('connectDelay')||0);
+window.voiceAuthorizationCalls=0;
+window.voice = new VoiceClient({
+ authorize:async leave=>{window.voiceAuthorizationCalls++;const r=await fetch('http://127.0.0.1:17883/api/voice/session',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer test-player-${user}`},body:JSON.stringify({leave})});const b=await r.json();if(!r.ok)throw Error(b.message);return b;},
+ arm:async()=>{}
+},s=>document.querySelector('#state').textContent=JSON.stringify(s,null,2));
+if(connectDelay){let currentRoom,delayed=false;Object.defineProperty(voice,'room',{get:()=>currentRoom,set:room=>{currentRoom=room;if(room&&!delayed){delayed=true;const connect=room.connect;room.connect=async(...args)=>{await new Promise(r=>setTimeout(r,connectDelay));return connect(...args);};}}});}
+document.querySelector('#start').onclick=()=>voice.start();document.querySelector('#stop').onclick=()=>voice.stop();
+for(const mode of ['ptt','open','listen'])document.querySelector('#'+mode).onclick=()=>voice.setMode(mode);
+window.addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.repeat)voice.input(true);});
+window.addEventListener('keyup',e=>{if(e.code==='KeyT')voice.input(false);});
+window.addEventListener('blur',()=>voice.input(false));
+window.voiceStats=async()=>{
+ const pubs=[...(voice.room?.localParticipant.audioTrackPublications.values()||[])];
+ const local=await pubs[0]?.track?.getRTCStatsReport();
+ const result={out:[],in:[],codecs:[],remote:[],capture:pubs[0]?.track?.mediaStreamTrack.getSettings()};
+ for(const row of local?.values()||[]){if(row.type==='outbound-rtp')result.out.push(row);if(row.type==='codec')result.codecs.push(row);}
+ for(const p of voice.room?.remoteParticipants.values()||[]){for(const pub of p.audioTrackPublications.values()){
+  const stats=await pub.track?.getRTCStatsReport();for(const row of stats?.values()||[]){if(row.type==='inbound-rtp')result.in.push(row);if(row.type==='codec')result.codecs.push(row);}result.remote.push({id:p.identity,sid:pub.trackSid});
+ }}
+ return result;
+};
+</script></body></html>

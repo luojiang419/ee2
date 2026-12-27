@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>原生游戏语音验证</title>
+<body style="margin:0;background:#123039;color:#d9f6ed;font:16px system-ui;padding:24px">
+<h2>原生游戏语音验证</h2><p>只连接本机合成队伍，不录音。开启后切到游戏，按住 T，再松开。</p>
+<button id="start">开启本机语音</button><button id="stop">关闭语音</button>
+<button id="ptt">按键 T</button><button id="open">实时</button><button id="listen">仅收听</button>
+<button id="hide">隐藏窗口，保持通话</button><pre id="state"></pre><pre id="native"></pre>
+<script type="module">
+import { VoiceClient } from '/src/voice/VoiceClient.ts';
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+if(location.hostname!=='127.0.0.1'||!window.__TAURI_INTERNALS__)throw Error('仅限独立原生验收');
+const report={connectedEver:false,nativeInputSeen:false,gameForegroundSeen:false,pressedSeen:false,releasedAfterPress:false,focusLostAfterPress:false,phases:[],states:[],input:[],stats:[]};
+let lastPressed=false,previous='',controlSequence=0;
+new MutationObserver(()=>{for(const element of document.querySelectorAll('[data-ee2x-voice]'))element.volume=.15;}).observe(document.body,{childList:true});
+const voice=new VoiceClient({authorize:leave=>invoke('voice_session',{leave}),arm:enabled=>invoke('voice_set_enabled',{enabled})},state=>{
+ document.querySelector('#state').textContent=JSON.stringify(state,null,2);
+ report.connectedEver ||= state.connected;
+ const key=JSON.stringify([state.enabled,state.connected,state.transmitting,state.mode,state.channel,state.error]);
+ if(key!==previous){report.states.push({at:Date.now(),...state});previous=key;}
+},true);
+window.voice=voice;
+await listen('voice-input',({payload})=>{
+ report.nativeInputSeen=true;report.gameForegroundSeen ||= payload.inGame;report.pressedSeen ||= payload.pressed;
+ if(lastPressed&&!payload.pressed)report.releasedAfterPress=true;
+ if(report.pressedSeen&&!payload.inGame)report.focusLostAfterPress=true;
+ lastPressed=payload.pressed;
+ if(!report.phases.includes(payload.phase))report.phases.push(payload.phase);
+ const key=JSON.stringify(payload);if(report.input.at(-1)?.key!==key)report.input.push({at:Date.now(),key,...payload});
+ document.querySelector('#native').textContent=JSON.stringify(payload);
+ voice.input(payload.pressed,payload.phase);
+});
+document.querySelector('#start').onclick=()=>voice.start();document.querySelector('#stop').onclick=()=>voice.stop();
+for(const mode of ['ptt','open','listen'])document.querySelector('#'+mode).onclick=()=>voice.setMode(mode);
+document.querySelector('#hide').onclick=()=>getCurrentWindow().hide();
+setInterval(async()=>{
+ const publication=[...(voice.room?.localParticipant.audioTrackPublications.values()||[])][0];
+ const stats=await publication?.track?.getSenderStats();
+ if(stats){const s=publication.track.mediaStreamTrack.getSettings();report.stats.push({at:Date.now(),...stats,capture:{echoCancellation:s.echoCancellation,noiseSuppression:s.noiseSuppression,autoGainControl:s.autoGainControl,channelCount:s.channelCount,sampleRate:s.sampleRate},transmitting:voice.state.transmitting});if(report.stats.length>200)report.stats.shift();}
+ report.audioPlayback=voice.room?.canPlaybackAudio??false;
+ report.remoteAudio=[...document.querySelectorAll('[data-ee2x-voice]')].map(e=>({paused:e.paused,readyState:e.readyState,muted:e.muted,volume:e.volume}));
+ const control=await fetch('http://127.0.0.1:17883/qa/native-control').then(r=>r.json());
+ if(control.sequence>controlSequence){
+  controlSequence=control.sequence;
+  if(control.start)await voice.start();
+  if(control.mode)voice.setMode(control.mode);
+  if(control.hide)await getCurrentWindow().hide();
+  if(control.echoCancellation!==undefined&&voice.mic){await voice.mic.mediaStreamTrack.applyConstraints({echoCancellation:control.echoCancellation});setTimeout(()=>voice.mic?.mediaStreamTrack.applyConstraints({echoCancellation:true}),5000);}
+  if(control.stop){await voice.stop();report.done=true;}
+  report.lastControl=control;
+ }
+ await invoke('native_runtime_report',{report});
+},500);
+</script></body></html>

@@ -21,7 +21,10 @@
    - 选择整个启动器目录时，会自动排除 `Config / Logs / data/userdata / update/runtime` 等本地状态目录。
    - 如需下发公共启动器默认配置，改 `地球帝国二代远航版启动器/Defaults/launcher-public.json`，不要改 `Config/*.json` 发版。
 2. Python bridge 负责读取新更新后端状态、本地生成双包 `release-manifest.json`，再通过 HTTP 发布 API 推送到新后端；正式分发版通过同目录 `ee2x-bridge.exe` 调用，不依赖系统 Python。
-3. 新更新后端部署于 `http://115.231.35.105:3010`，负责版本历史、latest 描述、静态下载、服务端删除计算。
+3. 新更新后端支持多服务切换，当前默认预置：
+   - 魔改版：`http://115.231.35.105:3010`
+   - 远航版：`http://115.231.35.105:3014`
+   - Flutter 发布端会记住上次选中的后端，并据此读取版本历史、latest 与执行发布。
 4. 外部更新器读取统一 `latest.json`，按 `scope=launcher|game` 分别下载、校验、备份、应用、回滚。
 4. 启动器先完成自身升级，再强制完成游戏升级，最后只显示一次本次版本更新日志。
 
@@ -91,17 +94,17 @@ PYTHONPATH=更新器/src python -m ee2x_update_suite.bridge publish-http --relea
 
 说明：
 
-- `publish.local.json` 现已改为新后端配置，包含：
-  - `backendBaseUrl`
-  - `adminUsername`
-  - `adminPassword`
-  - `channel`
+- `publish.local.json` / `publish.example.json` 现已改为多后端结构，包含：
+  - `selectedBackendId`
+  - `backends[]`
+  - 每个后端项含 `id / name / backendBaseUrl / adminUsername / adminPassword / channel`
+- 兼容旧版单后端配置；首次读取时会自动迁移为多后端结构
 - 删除项由新后端在发布时基于上一版 `release_files` 服务端自动计算。
 - 启动器安全推送采用“公共默认配置 + 本地私有配置”分层：
   - 公共配置：`地球帝国二代远航版启动器/Defaults/launcher-public.json`
   - 本地私有状态：`地球帝国二代远航版启动器/Config/*.json`
 - 版本历史弹窗已支持删除远端版本；删除当前 latest 时会自动回退到上一版，没有剩余版本时该频道变为未发布状态。
-- Flutter 端已移除高频自动删除预览刷新，版本历史直接走 `3010` 的 HTTP API，启动和勾选时更流畅。
+- Flutter 端已支持多后端切换，版本历史会跟随当前后端自动切换。
 
 端到端烟雾测试：
 
@@ -124,6 +127,25 @@ PYTHONPATH=更新器/src python -m ee2x_update_suite.publisher.smoke_test --conf
 
 Flutter Windows 产物通过 `build_flutter_publish_tool.bat` 先构建 `ee2x-bridge.exe`，再镜像到 ASCII 临时路径打包 Flutter EXE，避免中文目录导致的 Flutter/Windows 构建异常。正式交付目录为 `dist/ee2x-flutter-publisher/`，其中必须同时包含 `ee2x_publish_tool.exe` 与 `ee2x-bridge.exe`。
 
+`build_flutter_publish_tool.bat` 现在会同时产出：
+
+- 目录版：`dist/ee2x-flutter-publisher/`
+- 安装版：`dist/installer/EE2X更新包打包工具-{version}-setup.exe`
+
+构建时会自动附带：
+
+- `ee2x-bridge.exe`
+- Flutter 运行时目录
+- `config/publish.example.json`
+- 魔改版 / 远航版双默认后端模板
+- `README-独立版更新包打包工具说明.md`
+
+安装版首次运行时会自动在当前 Windows 用户目录下创建独立工作区：
+
+- `%LOCALAPPDATA%\EE2XUpdatePackTool\`
+
+因此分发给其他开发者时，优先提供安装包，不再要求对方机器上存在完整仓库目录。
+
 `build_flutter_publish_tool.bat` 的 Flutter 查找顺序为：
 
 1. `FLUTTER_BIN` 环境变量
@@ -139,4 +161,5 @@ Flutter Windows 产物通过 `build_flutter_publish_tool.bat` 先构建 `ee2x-br
 - `flutter_publish_tool` 已通过 `flutter analyze`
 - `build_flutter_publish_tool.bat` 已完成 Windows 产物验证，输出 `dist/ee2x-flutter-publisher/ee2x_publish_tool.exe`
 - `ee2x-bridge.exe` 作为发布端 sidecar 一并分发，正式用户环境不再要求安装 Python
+- `ee2x_publish_tool.exe` 已支持安装版独立运行，不再依赖仓库内同时存在 `更新器/` 与 `Empire Earth II/`
 - `publisher.smoke_test` 已升级为 HTTP 双包端到端验证脚本

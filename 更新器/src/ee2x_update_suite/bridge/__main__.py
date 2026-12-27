@@ -22,6 +22,7 @@ from ee2x_update_suite.shared.manifest_builder import (
     write_release_bundle_zip,
 )
 from ee2x_update_suite.shared.path_utils import safe_join
+from ee2x_update_suite.shared.publish_backends import load_publish_backend_state
 
 
 def _looks_like_updater_root(path: Path) -> bool:
@@ -29,7 +30,12 @@ def _looks_like_updater_root(path: Path) -> bool:
         (path / "config" / "publish.local.json").exists()
         or (path / "config" / "publish.example.json").exists()
     )
-    return has_publish_config and (path / "src" / "ee2x_update_suite").exists()
+    has_source_tree = (path / "src" / "ee2x_update_suite").exists()
+    if has_publish_config and has_source_tree:
+        return True
+    # Frozen bridge already bundles Python sources, so standalone installs only
+    # need a writable workspace with config/.
+    return bool(getattr(sys, "frozen", False) and has_publish_config)
 
 
 def workspace_root() -> Path:
@@ -139,10 +145,14 @@ def parse_args() -> argparse.Namespace:
 def command_remote_info(args: argparse.Namespace) -> dict:
     config_path = resolve_config_path(args.config)
     config = load_publish_config(config_path)
+    backend_state = load_publish_backend_state(config_path)
+    current_backend = backend_state.current
     latest = fetch_remote_latest(config_path)
     return {
         "ok": True,
         "configPath": str(config_path),
+        "backendId": current_backend.id,
+        "backendName": current_backend.name,
         "channel": config.channel,
         "publicBaseUrl": config.backendBaseUrl,
         "latestUrl": f"{config.backendBaseUrl}/api/update/v1/channels/{config.channel}/latest",

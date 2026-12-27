@@ -12,6 +12,9 @@ import requests
 from ee2x_update_suite.shared.constants import DEFAULT_CHANNEL, LATEST_FILE_NAME, PACKAGE_SCOPE_GAME, PACKAGE_SCOPE_LAUNCHER, RELEASE_MANIFEST_NAME, RELEASE_NOTES_NAME
 from ee2x_update_suite.shared.json_utils import load_json
 from ee2x_update_suite.shared.models import LatestRelease, ReleasePackage
+from ee2x_update_suite.shared.publish_backends import (
+    load_publish_backend_state,
+)
 
 
 @dataclass(slots=True)
@@ -20,6 +23,7 @@ class PublishBackendConfig:
     adminUsername: str
     adminPassword: str
     channel: str = DEFAULT_CHANNEL
+    publishToken: str = ""
 
 
 class MultipartFormStreamer:
@@ -79,19 +83,19 @@ class MultipartFormStreamer:
 
 
 def load_publish_config(config_path: Path) -> PublishBackendConfig:
-    payload = load_json(config_path, default={}) or {}
-    backend_base_url = str(payload.get("backendBaseUrl", "")).rstrip("/")
-    if not backend_base_url:
-        backend_base_url = str(payload.get("publicBaseUrl", "")).rstrip("/")
+    current = load_publish_backend_state(config_path).current
     return PublishBackendConfig(
-        backendBaseUrl=backend_base_url,
-        adminUsername=str(payload.get("adminUsername", "ee2x")).strip() or "ee2x",
-        adminPassword=str(payload.get("adminPassword", "ee2x")) or "ee2x",
-        channel=str(payload.get("channel", DEFAULT_CHANNEL)).strip() or DEFAULT_CHANNEL,
+        backendBaseUrl=current.backendBaseUrl,
+        adminUsername=current.adminUsername,
+        adminPassword=current.adminPassword,
+        channel=current.channel,
+        publishToken=current.publishToken,
     )
 
 
 def _auth_headers(config: PublishBackendConfig) -> dict[str, str]:
+    if config.publishToken:
+        return {"Authorization": f"Bearer {config.publishToken}"}
     token = base64.b64encode(
         f"{config.adminUsername}:{config.adminPassword}".encode("utf-8")
     ).decode("ascii")

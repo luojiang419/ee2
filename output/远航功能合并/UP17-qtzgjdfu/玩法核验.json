@@ -1,0 +1,119 @@
+{
+  "补齐模型": {
+    "Perry13": [
+      "Perry13"
+    ],
+    "WestenCruiser": [
+      "WestenCruiser"
+    ],
+    "LightMounted13": [
+      "LightMounted13_af",
+      "LightMounted13_am",
+      "LightMounted13_fe",
+      "LightMounted13_me",
+      "LightMounted13_we"
+    ],
+    "MainBattleTank13": [
+      "MainBattleTank13_af",
+      "MainBattleTank13_am",
+      "MainBattleTank13_fe",
+      "MainBattleTank13_me",
+      "MainBattleTank13_we"
+    ]
+  },
+  "模型引用贴图": [
+    "coggpl.tga",
+    "lightmounted13_af.tga",
+    "lightmounted13_am.tga",
+    "lightmounted13_fe1.tga",
+    "lightmounted13_fe2.tga",
+    "lightmounted13_me.tga",
+    "lightmounted13_me1.tga",
+    "lightmounted13_we.tga",
+    "lightmounted13_we1.tga",
+    "m48a1_track.tga",
+    "m48a2.tga",
+    "m60a1.tga",
+    "perry13_1.tga",
+    "perry13_2.tga",
+    "perry13_3.tga",
+    "perry13_4.tga",
+    "strkwhl.tga",
+    "t55_fe.tga",
+    "t55_mesoamer.tga",
+    "t55_samo.tga",
+    "t55fe_paota.tga",
+    "t55korea_track.tga",
+    "t55mesoamer_paota.tga",
+    "t55mesoamer_wheel.tga",
+    "t55paota_samo.tga",
+    "t55samo_wheel.tga",
+    "westencruiser.tga"
+  ],
+  "采集规则等值": true,
+  "生产时间分组": {
+    "TT_MilitaryProducers6": [
+      "Dock"
+    ],
+    "TT_MilitaryProducers7": [
+      "Airport"
+    ],
+    "TT_ModOtherProducers": [
+      "CityCenter",
+      "Fortress",
+      "Outpost",
+      "Barracks",
+      "Mill",
+      "Stable",
+      "Airport2"
+    ]
+  },
+  "建筑提示弹药": {
+    "TankShell_fallout": [
+      "rockammo",
+      "projectilerock",
+      "tankshell03",
+      "cannonball03",
+      "antankmissile"
+    ],
+    "TankShellB_fallout": [
+      "guidedmissile",
+      "cannonball02",
+      "tankshell",
+      "tankshellboat",
+      "tankshellsp",
+      "tankshell02",
+      "tankshellb",
+      "dapaoshell",
+      "scudnuke13",
+      "americanrocket",
+      "a054rocket"
+    ]
+  },
+  "本轮启用": [
+    "tu16kitai14size",
+    "tu16kitai15size"
+  ],
+  "保留未启用": [
+    "aibuildingpower",
+    "citycenterepoch10attack",
+    "citycenterepoch13attack",
+    "citycenterepoch15attack",
+    "citycenterepoch1attack",
+    "citycenterepoch4attack",
+    "citycenterepoch7attack",
+    "df41nukefix2",
+    "scud2nukefix2"
+  ],
+  "原单位规则校验": 3032,
+  "生产与科技行校验": 1543,
+  "新增入口": [
+    "hq22",
+    "phl191",
+    "s500",
+    "suicidedrone",
+    "tejas",
+    "uavsystem",
+    "z20"
+  ]
+}

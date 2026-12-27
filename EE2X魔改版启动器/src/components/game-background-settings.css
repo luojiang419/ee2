@@ -1,0 +1,58 @@
+.game-background-settings { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.game-background-help { margin: 0; color: var(--muted, #9caeba); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.game-background-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.game-background-card { display: flex; flex-direction: column; gap: 13px; min-width: 0; padding: 18px; border: 1px solid rgba(147,178,204,.16); border-radius: 14px; background: rgba(8,14,21,.24); }
+.game-background-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.game-background-heading h3 { margin: 0; font-size: 16px; }
+.game-background-heading > span { color: #93b4c9; font-size: 11px; }
+.game-background-description, .game-background-current { margin: 0; color: #a4b4c4; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.game-background-current { color: #d6dfe8; }
+.game-background-file { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.game-background-file > span { flex: 1 1 100px; color: #9caeba; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.game-background-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.game-background-duration { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: #a4b4c4; font-size: 12px; }
+.game-background-duration select { padding: 5px 10px; width: auto; }
+.game-background-duration small { color: #9caeba; }
+.game-background-progress { display: grid; gap: 7px; color: #b9d4e4; font-size: 12px; overflow-wrap: anywhere; }
+.game-background-progress progress { width: 100%; height: 6px; accent-color: #78b4aa; }
+.game-background-notice { margin: 0; font-size: 13px; color: #9bd4bb; line-height: 1.6; }
+.game-background-settings .error-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.game-background-tool-setup { display: grid; gap: 12px; padding: 16px; border: 1px solid rgba(147,178,204,.16); border-radius: 12px; }
+.game-background-tool-setup > button { justify-self: start; }
+.game-background-license { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.7; }
+.game-background-license input { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 3px; }
+.game-background-license a { color: #9ad1e2; }
+.game-background-startup-switch { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid #a4bedc24; border-radius: 12px; background: linear-gradient(120deg,#a4bedc0b,#07131f24); transition: border-color .2s,background .2s; }
+.game-background-startup-switch.is-enabled { border-color: #8fc9b845; background: linear-gradient(120deg,#8fc9b811,#07131f24); }
+.game-background-switch-copy { min-width: 0; }
+.game-background-switch-copy strong { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: #d4e4ec; }
+.game-background-switch-control { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.game-background-switch-state { min-width: 4em; text-align: right; color: #879cae; font-size: 11px; }
+.is-enabled .game-background-switch-state { color: #a3d7c3; }
+.game-background-switch { position: relative; display: block; flex: 0 0 52px; width: 52px; height: 30px; padding: 0; border: 1px solid #a4bedc45; border-radius: 999px; background: linear-gradient(180deg,#425464,#263747); box-shadow: inset 0 2px 5px #0005; cursor: pointer; transition: background .2s,border-color .2s,box-shadow .2s; }
+.game-background-switch-thumb { position: absolute; inset: 3px auto auto 3px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #355548; background: linear-gradient(160deg,#f4f8fa,#c4d1db); box-shadow: 0 2px 5px #0006,inset 0 1px 1px #fff9; transition: transform .22s cubic-bezier(.2,.7,.25,1),background .2s; }
+.game-background-switch.is-on { border-color: #a5dfc87a; background: linear-gradient(150deg,#6cbaa0,#347d6a); box-shadow: inset 0 1px 4px #16372d66,0 0 12px #7abda51b; }
+.game-background-switch.is-on .game-background-switch-thumb { transform: translateX(22px); background: linear-gradient(160deg,#fff,#dceee7); }
+.game-background-switch:hover:not(:disabled) { border-color: #c4e8d9; box-shadow: 0 0 0 3px #a5dfc818; }
+.game-background-switch:focus-visible { outline: 2px solid #b2e1d1; outline-offset: 4px; }
+.game-background-switch:disabled { opacity: .55; cursor: default; }
+.game-background-switch[aria-busy=true] { opacity: .85; }
+.game-background-switch[aria-busy=true] svg { animation: game-background-saving .9s linear infinite; }
+@keyframes game-background-saving { to { transform: rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .game-background-switch,.game-background-switch-thumb,.game-background-startup-switch { transition: none; } .game-background-switch[aria-busy=true] svg { animation: none; } }
+@media(max-width:580px) { .game-background-startup-switch { flex-wrap: wrap; } .game-background-switch-control { margin-left: auto; } }
+.game-background-clip-summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: #b2c7d5; font-size: 12px; line-height: 1.7; }
+.app-viewport:not(.home-mode) .game-background-settings > .settings-section-header { margin-bottom: 0; }
+.app-viewport:not(.home-mode) .game-background-help,
+.app-viewport:not(.home-mode) .game-background-description,
+.app-viewport:not(.home-mode) .game-background-current,
+.app-viewport:not(.home-mode) .game-background-file > span,
+.app-viewport:not(.home-mode) .game-background-license,
+.app-viewport:not(.home-mode) .game-background-duration,
+.app-viewport:not(.home-mode) .game-background-progress { font-size: 17px; line-height: 1.65; }
+.app-viewport:not(.home-mode) .game-background-heading h3 { font-size: 22px; }
+.app-viewport:not(.home-mode) .game-background-heading > span { font-size: 15px; }
+.app-viewport:not(.home-mode) .game-background-tool-setup > strong,
+.app-viewport:not(.home-mode) .game-background-notice { font-size: 18px; }
+.app-viewport:not(.home-mode) .game-background-license input { width: 19px; height: 19px; flex-basis: 19px; margin-top: 5px; }
+@media (max-width: 1100px) { .game-background-grid { grid-template-columns: minmax(0, 1fr); } }

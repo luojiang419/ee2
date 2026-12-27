@@ -1,0 +1,19 @@
+{
+  "source": {
+    "agent_api.py": "b097eb62ca9c9fdfd0c6c197d792e9ce943c5324c04c7bd3d57c37945e5498ce",
+    "agent_contract.py": "86af54027de1375c77a2298026e3345e1b4e31e1be1c778755d7ec8ce1d282d3",
+    "launcher_worker.py": "c3283e93dd78c9eb3e2905e93bffe1c27db1d3a9c920939f5943383b4a259cab",
+    "official_history.py": "275df39d0b63f8f751b8812b2603a69e7853d9c0a36064e63f5a0a43fdee682d",
+    "official_publishing.py": "ac09cb197f2e25064751de73d7c11824e5c4e142a76648f1d44389fdfae78070",
+    "official_receiving.py": "6438212f66760795d3fc0506e82dd18f016e78c45ec38621aae0d0f0f9ab0015",
+    "package_testing.py": "7e8d7743ba5b3b64babd8b265ca4310b25fb751da7fdcdf11c6c74c23c8603a6",
+    "publishing.py": "aa5cf19ec06f43cbf4860c9f536ed9ccbc36571aa18fdf38f97d72caf1542d8a",
+    "receiving.py": "d86e63cbdffb8fa95815ccf80b4ec99bdc515e36e305f152e4e660d202043a82",
+    "runtime.py": "203eb73b783f73619056b092c473c537ecb6a6c0fd1829f18f07f0821c20b73f",
+    "self_update.py": "528f8893cd76e4ad6eef9838d2910d548c6becab61f17bacbec35aec22b23a67",
+    "withdrawal.py": "1d977d0aaa544408e57c9e0f8b89d381340429ae274a72d4331541fcd569777c",
+    "worker.py": "09c4e1d8579d43a48a54c5c08e8a4c35deda54df5d7c913d66551994a74712ed"
+  },
+  "engineSha256": "b345d1c4e28c006cccdecbb0a28be38f2494887472b162b936559bbff47a6f5c",
+  "receiverOnly": true
+}

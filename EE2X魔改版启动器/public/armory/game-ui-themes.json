@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "source": "Empire Earth II 本机游戏文件（只读解包与原始像素采样）",
+  "sourceArchive": "G:\\EE2XYH\\Empire Earth II\\zips_ee2x\\EE2X_db.zip",
+  "sourceArchiveSha256": "ee1af4a35327fb6521308037a9d447a69f48a529e9ae9f94322c99b5ef1023be",
+  "spriteTableSha256": "b35016d8feba53a13650276f7c5d0f25f79f2a5320155459535a7345f1dbf971",
+  "ranges": [
+    {
+      "id": "stone",
+      "name": "石雕 · 古典时代",
+      "start": 1,
+      "end": 4,
+      "originalMetaEpoch": 1,
+      "material": "灰绿岩石、深色刻槽、石雕纹饰",
+      "palette": {
+        "surface": "#9c9e91",
+        "shadow": "#8b8e7e",
+        "highlight": "#adb0a5",
+        "panel": "#919386",
+        "accent": "#848e84"
+      },
+      "textures": {
+        "header": "/armory/ui-themes/stone-header.png",
+        "panel": "/armory/ui-themes/stone-panel.png",
+        "resource": "/armory/ui-themes/stone-resource.png",
+        "button": "/armory/ui-themes/stone-button.png"
+      },
+      "samples": {
+        "header": {
+          "shadow": "#8b8e7e",
+          "surface": "#9c9e91",
+          "highlight": "#adb0a5",
+          "pixelCount": 21312,
+          "rect": [
+            204,
+            51,
+            492,
+            125
+          ]
+        },
+        "panel": {
+          "shadow": "#7e8273",
+          "surface": "#919386",
+          "highlight": "#a5a79c",
+          "pixelCount": 34731,
+          "rect": [
+            290,
+            190,
+            443,
+            417
+          ]
+        },
+        "button": {
+          "shadow": "#737c73",
+          "surface": "#848e84",
+          "highlight": "#9aa69c",
+          "pixelCount": 1408,
+          "rect": [
+            8,
+            6,
+            72,
+            28
+          ]
+        }
+      },
+      "evidence": {
+        "spriteTable": "zips_ee2x/EE2X_db.zip:EE2X_db/UI/PackedSprites/dbsprite_uigame_packed.csv",
+        "spriteLines": 67,
+        "intervalBasis": "RoadUpgradeEpoch1 / RoadUpgradeEpoch5 / RoadUpgradeEpoch10 与 road.ddf first/second/third meta-epoch 的交叉配置；UI 原生阈值函数尚未直接验证。",
+        "epoch16": null
+      }
+    },
+    {
+      "id": "parch",
+      "name": "羊皮纸 · 火药时代",
+      "start": 5,
+      "end": 9,
+      "originalMetaEpoch": 2,
+      "material": "赭金羊皮纸、卷边与磨损、暖褐描边",
+      "palette": {
+        "surface": "#d8c18e",
+        "shadow": "#ceb684",
+        "highlight": "#e1cb9c",
+        "panel": "#c6ba94",
+        "accent": "#9c7847"
+      },
+      "textures": {
+        "header": "/armory/ui-themes/parch-header.png",
+        "panel": "/armory/ui-themes/parch-panel.png",
+        "resource": "/armory/ui-themes/parch-resource.png",
+        "button": "/armory/ui-themes/parch-button.png"
+      },
+      "samples": {
+        "header": {
+          "shadow": "#ceb684",
+          "surface": "#d8c18e",
+          "highlight": "#e1cb9c",
+          "pixelCount": 21312,
+          "rect": [
+            204,
+            51,
+            492,
+            125
+          ]
+        },
+        "panel": {
+          "shadow": "#c6b28c",
+          "surface": "#c6ba94",
+          "highlight": "#cec0a1",
+          "pixelCount": 34731,
+          "rect": [
+            290,
+            190,
+            443,
+            417
+          ]
+        },
+        "button": {
+          "shadow": "#916a3e",
+          "surface": "#9c7847",
+          "highlight": "#ad8650",
+          "pixelCount": 1408,
+          "rect": [
+            8,
+            6,
+            72,
+            28
+          ]
+        }
+      },
+      "evidence": {
+        "spriteTable": "zips_ee2x/EE2X_db.zip:EE2X_db/UI/PackedSprites/dbsprite_uigame_packed.csv",
+        "spriteLines": 76,
+        "intervalBasis": "RoadUpgradeEpoch1 / RoadUpgradeEpoch5 / RoadUpgradeEpoch10 与 road.ddf first/second/third meta-epoch 的交叉配置；UI 原生阈值函数尚未直接验证。",
+        "epoch16": null
+      }
+    },
+    {
+      "id": "metal",
+      "name": "钢铁 · 工业与现代",
+      "start": 10,
+      "end": 16,
+      "originalMetaEpoch": 3,
+      "material": "冷银钢板、灰蓝内衬、齿轮与划痕",
+      "palette": {
+        "surface": "#393c42",
+        "shadow": "#313439",
+        "highlight": "#42494a",
+        "panel": "#a5aaad",
+        "accent": "#ced3d6"
+      },
+      "textures": {
+        "header": "/armory/ui-themes/metal-header.png",
+        "panel": "/armory/ui-themes/metal-panel.png",
+        "resource": "/armory/ui-themes/metal-resource.png",
+        "button": "/armory/ui-themes/metal-button.png"
+      },
+      "samples": {
+        "header": {
+          "shadow": "#313439",
+          "surface": "#393c42",
+          "highlight": "#42494a",
+          "pixelCount": 21312,
+          "rect": [
+            204,
+            51,
+            492,
+            125
+          ]
+        },
+        "panel": {
+          "shadow": "#9ca2a5",
+          "surface": "#a5aaad",
+          "highlight": "#afb2bd",
+          "pixelCount": 34731,
+          "rect": [
+            290,
+            190,
+            443,
+            417
+          ]
+        },
+        "button": {
+          "shadow": "#c6cbce",
+          "surface": "#ced3d6",
+          "highlight": "#dedcde",
+          "pixelCount": 1408,
+          "rect": [
+            8,
+            6,
+            72,
+            28
+          ]
+        }
+      },
+      "evidence": {
+        "spriteTable": "zips_ee2x/EE2X_db.zip:EE2X_db/UI/PackedSprites/dbsprite_uigame_packed.csv",
+        "spriteLines": 85,
+        "intervalBasis": "RoadUpgradeEpoch1 / RoadUpgradeEpoch5 / RoadUpgradeEpoch10 与 road.ddf first/second/third meta-epoch 的交叉配置；UI 原生阈值函数尚未直接验证。",
+        "epoch16": "扩展时代沿用金属风格，为武备库适配决定。"
+      }
+    }
+  ],
+  "intervalEvidence": {
+    "upgradeTable": "zips_ee2x/EE2X_db.zip:EE2X_db/TechTree/upgrade_unittypes.csv",
+    "upgradeTableSha256": "5b29c0e3798aabc68ce8a0fac8836cca467dcaaef1ace2d6f36b62965eb64184",
+    "roadRows": [
+      {
+        "id": "RoadUpgradeEpoch1",
+        "epoch": 1,
+        "visual": "Road"
+      },
+      {
+        "id": "RoadUpgradeEpoch5",
+        "epoch": 5,
+        "visual": "Road_2"
+      },
+      {
+        "id": "RoadUpgradeEpoch10",
+        "epoch": 10,
+        "visual": "Road_3"
+      }
+    ],
+    "roadDefinition": "zips_ee2x/EE2X_db.zip:EE2X_db/Units/road.ddf",
+    "roadDefinitionSha256": "74f9d45e5a0ed764a387e7f9604e0d31221c314fc13971ef1998f24195c990d7"
+  },
+  "samplingMethod": "固定原始像素框，排除 alpha<240 与近黑像素；按 Rec.709 亮度分位排序，20/50/85百分位±2.5%内取RGB中位数。不是截图取色，不含前端叠色。",
+  "rangeConfidence": "资源组 stone/parch/metal 有UI数据库明确注释；时代1/5/10边界由同库 meta-epoch 道路升级交叉配置支持，尚非原生UI切换函数或逐时代运行观测。",
+  "unknowns": [
+    "未运行原生游戏逐时代截图，未直接反编译UI切换函数。",
+    "第16时代没有独立第4套面板；沿用metal是武备库适配。",
+    "扩展增强纹理与运行时选择、改版加载优先级未由本脚本动态确认。"
+  ],
+  "textures": [
+    {
+      "theme": "stone",
+      "role": "header",
+      "sprite": "spr_game_dash_2T",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_stone.texcache",
+      "sourceSha256": "4998344be7a529015f84135a018bdb87534c68a5b400b6bee2c59fefdfa5929a",
+      "spriteRect": [
+        0,
+        0,
+        512,
+        135
+      ],
+      "output": "/armory/ui-themes/stone-header.png",
+      "outputSha256": "ce8813bd4095b673c133492517c804cf7654bf11fc842116960e267e2094b9de"
+    },
+    {
+      "theme": "stone",
+      "role": "panel",
+      "sprite": "spr_game_dash_4",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_stone.texcache",
+      "sourceSha256": "4998344be7a529015f84135a018bdb87534c68a5b400b6bee2c59fefdfa5929a",
+      "spriteRect": [
+        281,
+        136,
+        176,
+        308
+      ],
+      "output": "/armory/ui-themes/stone-panel.png",
+      "outputSha256": "5e5e96990a7cb377c24f82436053f740dce0226a45013f0790d9fb85dff108c0"
+    },
+    {
+      "theme": "stone",
+      "role": "resource",
+      "sprite": "spr_game_dash_res_1",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_stone.texcache",
+      "sourceSha256": "4998344be7a529015f84135a018bdb87534c68a5b400b6bee2c59fefdfa5929a",
+      "spriteRect": [
+        281,
+        445,
+        121,
+        34
+      ],
+      "output": "/armory/ui-themes/stone-resource.png",
+      "outputSha256": "e8601be0fb2f8b8556e17ec046b83cd9a41d9f6b068f818bea05c00e0fbe6630"
+    },
+    {
+      "theme": "stone",
+      "role": "button",
+      "sprite": "spr_game_epochbutton",
+      "origin": "zips/textures.zip:cache/texcache/ui_ingame_button_epoch_stone.texcache",
+      "sourceSha256": "13c22bbaf93651c2f5f7fcd0ee0ec2ce9cb2b122476067599a7f9833b0e4848f",
+      "spriteRect": [
+        0,
+        0,
+        80,
+        34
+      ],
+      "output": "/armory/ui-themes/stone-button.png",
+      "outputSha256": "7fc87f6f284594c288f9d0ac4ca1272a11223f8ab9b0f23cd43f82732d3ded8e"
+    },
+    {
+      "theme": "parch",
+      "role": "header",
+      "sprite": "spr_game_dash_2T_e2",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_parch.texcache",
+      "sourceSha256": "f35a18883fd8f133c52d87046228bba94cb377efb63ee7023e3439c0bb810c64",
+      "spriteRect": [
+        0,
+        0,
+        512,
+        135
+      ],
+      "output": "/armory/ui-themes/parch-header.png",
+      "outputSha256": "1802baf273f96e160c230dcdd0f477ef8abdb095c884dced111d469193852e84"
+    },
+    {
+      "theme": "parch",
+      "role": "panel",
+      "sprite": "spr_game_dash_4_e2",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_parch.texcache",
+      "sourceSha256": "f35a18883fd8f133c52d87046228bba94cb377efb63ee7023e3439c0bb810c64",
+      "spriteRect": [
+        281,
+        136,
+        176,
+        308
+      ],
+      "output": "/armory/ui-themes/parch-panel.png",
+      "outputSha256": "09a915bace1976c516543f69986524a336c0d4ac497ceed4188356fe71530679"
+    },
+    {
+      "theme": "parch",
+      "role": "resource",
+      "sprite": "spr_game_dash_res_1_e2",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_parch.texcache",
+      "sourceSha256": "f35a18883fd8f133c52d87046228bba94cb377efb63ee7023e3439c0bb810c64",
+      "spriteRect": [
+        281,
+        445,
+        121,
+        34
+      ],
+      "output": "/armory/ui-themes/parch-resource.png",
+      "outputSha256": "472c3049a90e1f250a972fa4849afaa947a528c145a50b61208c16d73ad83a40"
+    },
+    {
+      "theme": "parch",
+      "role": "button",
+      "sprite": "spr_game_epochbutton_e2",
+      "origin": "zips/textures.zip:cache/texcache/ui_ingame_button_epoch_parch.texcache",
+      "sourceSha256": "10389f071d4fe08dd5902c5701ce0934a55ec18b646f2adba7d65571076de4dc",
+      "spriteRect": [
+        0,
+        0,
+        80,
+        34
+      ],
+      "output": "/armory/ui-themes/parch-button.png",
+      "outputSha256": "b8eb68694b2c73a05bc1ced42e40a57b443be496a7baea5e8f9b464e0e264fa9"
+    },
+    {
+      "theme": "metal",
+      "role": "header",
+      "sprite": "spr_game_dash_2T_e3",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_metal.texcache",
+      "sourceSha256": "afba33cf23bf9bc09d2758f230971db3570d22e8cb5b9ad3f43aac69ffb4f302",
+      "spriteRect": [
+        0,
+        0,
+        512,
+        135
+      ],
+      "output": "/armory/ui-themes/metal-header.png",
+      "outputSha256": "b8c451d7533f50bc1cb646fab74f9a54537734870f67716a409ed28327a193f6"
+    },
+    {
+      "theme": "metal",
+      "role": "panel",
+      "sprite": "spr_game_dash_4_e3",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_metal.texcache",
+      "sourceSha256": "afba33cf23bf9bc09d2758f230971db3570d22e8cb5b9ad3f43aac69ffb4f302",
+      "spriteRect": [
+        281,
+        136,
+        176,
+        308
+      ],
+      "output": "/armory/ui-themes/metal-panel.png",
+      "outputSha256": "101a218fec74d9c0f826b4198403adaaf59bc30665c41297268b9b6b3de8c983"
+    },
+    {
+      "theme": "metal",
+      "role": "resource",
+      "sprite": "spr_game_dash_res_1_e3",
+      "origin": "zips/textures.zip:cache/texcache/InGame_Dash_01_metal.texcache",
+      "sourceSha256": "afba33cf23bf9bc09d2758f230971db3570d22e8cb5b9ad3f43aac69ffb4f302",
+      "spriteRect": [
+        281,
+        445,
+        121,
+        34
+      ],
+      "output": "/armory/ui-themes/metal-resource.png",
+      "outputSha256": "b73eb3fecaadc416a77de61ece195f694ba70dec7425db4376a4864bdb209b23"
+    },
+    {
+      "theme": "metal",
+      "role": "button",
+      "sprite": "spr_game_epochbutton_e3",
+      "origin": "zips/textures.zip:cache/texcache/ui_ingame_button_epoch_metal.texcache",
+      "sourceSha256": "55329b865de519b38db04965201dea678eabd21b772e6ece586439d348f1ce1c",
+      "spriteRect": [
+        0,
+        0,
+        80,
+        34
+      ],
+      "output": "/armory/ui-themes/metal-button.png",
+      "outputSha256": "60f0566d16cfa68965e3fd3520a33123d054ea965c03b58f95a28ac7f423748b"
+    }
+  ]
+}
