@@ -14,7 +14,7 @@ try {
     if($LASTEXITCODE){throw '编译失败'}
     $target=if($env:CARGO_TARGET_DIR){$env:CARGO_TARGET_DIR}else{"$root\target"}
     New-Item -ItemType Directory -Force $OutputDir | Out-Null
-    $out=Join-Path $OutputDir 'EE2X魔改版_在线安装器_1.0.4.exe'
+    $out=Join-Path $OutputDir 'EE2X魔改版_在线安装器_1.0.5.exe'
     Copy-Item "$target\release\ee2x_mod_online_setup.exe" $out
     Get-FileHash $out
 } finally { Pop-Location }
