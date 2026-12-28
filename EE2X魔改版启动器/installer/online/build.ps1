@@ -1,7 +1,7 @@
 param([string]$OutputDir = "$PSScriptRoot\..\..\output")
 $ErrorActionPreference='Stop'
 $root=Join-Path $PSScriptRoot 'src-tauri'
-if(!(Test-Path -LiteralPath "$root\src\release.rs")){throw '请先完成魔改版整包上传和公网校验'}
+# 在线安装器启动时读取已签名的整包索引。
 $edge=Join-Path $root 'bootstrap.exe'
 if(!(Test-Path -LiteralPath $edge)){
     Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $edge
@@ -14,7 +14,7 @@ try {
     if($LASTEXITCODE){throw '编译失败'}
     $target=if($env:CARGO_TARGET_DIR){$env:CARGO_TARGET_DIR}else{"$root\target"}
     New-Item -ItemType Directory -Force $OutputDir | Out-Null
-    $out=Join-Path $OutputDir 'EE2X魔改版_在线安装器_1.0.5.exe'
+    $out=Join-Path $OutputDir 'EE2X魔改版_在线安装器_1.0.6.exe'
     Copy-Item "$target\release\ee2x_mod_online_setup.exe" $out
     Get-FileHash $out
 } finally { Pop-Location }

@@ -270,6 +270,7 @@ mod deploy_tests {
 #[test]
 #[ignore = "需要已验证整包和独立临时目录"]
 fn staged_install() -> Result<()> {
+    load_test_release();
     let archive = PathBuf::from(std::env::var_os("EE2X_VERIFIED_PACKAGE").context("未指定整包")?);
     let tmp = tempfile::tempdir()?;
     let dir = tmp.path();
@@ -282,7 +283,7 @@ fn staged_install() -> Result<()> {
         std::io::copy(&mut File::open(path)?, &mut sha)?;
         Ok(format!("{:x}", sha.finalize()))
     };
-    ensure!(digest(&archive)? == ARCHIVE_HASH, "整包校验失败");
+    ensure!(digest(&archive)? == archive_hash(), "整包校验失败");
     let exe = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../../src-tauri/resources/media-tools/7z.exe");
     ensure!(

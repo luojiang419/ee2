@@ -24,7 +24,7 @@ function show({stage,title,detail,percent,rate,folder}){
   $('percent').textContent=percent==null?'':percent.toFixed(percent<10?2:1)+'%';
   $('bar').style.width=(percent==null?25:percent)+'%';
   document.body.classList.toggle('busy',percent==null);
-  const labels={select:'开始安装',download:'暂停下载',paused:'继续下载',cancelled:'重新检查',error:'返回选址',done:'打开启动器'};
+  const labels={indexError:'重新获取',select:'开始安装',download:'暂停下载',paused:'继续下载',cancelled:'重新检查',error:'返回选址',done:'打开启动器'};
   $('action').textContent=labels[stage]||'请稍候';
   $('action').disabled=!labels[stage];
   $('close').disabled=stage==='install';
@@ -89,6 +89,7 @@ $('action').onclick=async()=>{
     if(api)return api.core.invoke('pause');
     return show({stage:'paused',title:'下载已暂停',percent:42.6,detail:'界面预览'});
   }
+  if(phase==='indexError')return checkLatest();
   if(phase==='error')return selectPath();
   if(phase==='done')return launch();
   if(phase==='paused')return run();
@@ -102,6 +103,15 @@ $('action').onclick=async()=>{
     if(approved)choose(approved);else await run();
   }catch(e){error(e)}
 };
+async function checkLatest(){
+  $('versions').textContent='魔改版 · UP1.7 · DX9';
+  show({stage:'checking',title:'正在获取最新版本',detail:'正在检查魔塔整包索引…'});
+  try{
+    const r=await api.core.invoke('latest_release');
+    $('versions').textContent='魔改版 · UP1.7 · DX9 ◆ 游戏 '+r.game+' · 启动器 '+r.launcher;
+    selectPath();
+  }catch(e){show({stage:'indexError',title:'无法确认最新版本',detail:String(e),percent:0,folder:'请检查网络后重试'})}
+}
 if(api){
   const win=api.window.getCurrentWindow();
   $('min').onclick=()=>win.minimize();
@@ -113,9 +123,11 @@ if(api){
       document.querySelector('header span').textContent='魔改版 · 完整安装';
       win.setTitle(document.title).catch(()=>{});
     }
-    selectPath();
+    if(full)selectPath();else checkLatest();
+    $("versions").hidden=false;
   }).catch(error);
 }else{
+  $('versions').hidden=false;
   document.querySelector('.tools').hidden=true;
   selectPath();
 }

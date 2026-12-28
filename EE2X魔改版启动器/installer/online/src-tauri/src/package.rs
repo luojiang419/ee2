@@ -40,7 +40,7 @@ pub fn stage_name() -> &'static str {
     if cfg!(feature = "full") {
         "EE2X-Mod-Full.7z.part"
     } else {
-        PACKAGE
+        &current().package
     }
 }
 pub fn prepare(game: &Path, stage: &Path) -> Result<()> {
@@ -65,14 +65,14 @@ pub fn prepare(game: &Path, stage: &Path) -> Result<()> {
     let cached = size(&p);
     let remaining = if cfg!(feature = "full") {
         archive_size()
-    } else if cached > SIZE {
-        SIZE
+    } else if cached > current().size {
+        current().size
     } else {
-        SIZE - cached
+        current().size - cached
     };
     let gib = 1u64 << 30;
     let same = stage.components().next() == local().components().next();
-    let need = remaining + EXPANDED + gib + if same { gib } else { 0 };
+    let need = remaining + current().expanded + gib + if same { gib } else { 0 };
     ensure!(
         free(stage) >= need,
         "安装盘空间不足，请预留 {:.1} GB",

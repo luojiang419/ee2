@@ -4,15 +4,17 @@
 
 ## Windows x64 构建
 
-在当前目录使用 Rust MSVC、Windows SDK、PowerShell 7、Python 3.12 和项目的 7-Zip 运行文件。首次构建需要下载微软 WebView2 引导程序，脚本校验微软签名。已经发布过整包时，直接运行 `pwsh -File ./build.ps1` 即可使用已核验的 src-tauri/src/release.rs 重建安装器，不需要发布凭据。
+在当前目录使用 Rust MSVC、Windows SDK、PowerShell 7、Python 3.12 和项目的 7-Zip 运行文件。首次构建需要下载微软 WebView2 引导程序，脚本校验微软签名。运行 `pwsh -File ./build.ps1` 可重建在线安装器，无需发布凭据。
+
+从 1.0.6 起，每次启动从魔塔读取 `online/latest.json`。安装器用内置公钥验证 Ed25519 签名，并限定同一仓库下的整包文件名。索引不可用时可点击“重新获取”，不会静默回退旧包。每次运行锁定一个版本，重启后重新读取。暂存文件按版本和哈希分开，安装前校验完整 SHA-256。旧版 1.0.5 需手动换到新版一次。离线完整安装包继续读取内置数据。
 
 ### 换包步骤
 
 1. 在启动器根目录运行 `npm run build:local`。检查游戏根目录为魔改版，游戏数据库已同步，清除不应分发的个人文件。制作整包时不要启动游戏或修改游戏文件。
 2. 回到本目录运行 `python -X utf8 pack.py`。可用 `--launcher` 指定含文件校验.json 的单版启动器构建目录。脚本校验 3 个插件包和启动器文件，将游戏与启动器分开存入 ZIP64，输出到启动器的 output/online。存档、截图、录像、账号配置和日志不参与打包。
-3. 安装 `modelscope-hub==0.7.3` 及 requests。获得发布授权后运行 `python -X utf8 publish.py --upload`。脚本只读本机凭据，目标固定为 wanglili157/ee2x-mod-updates 的 online 子目录。去掉 --upload 可对已有整包重新进行公网验证。只有 ZIP、哈希、远端大小和尾部续传均通过才写入 release.rs。
-4. 运行 `pwsh -File ./build.ps1`，再在 src-tauri 运行 `cargo test --release --locked`。需要回归公网续传时，把 EE2X_VERIFIED_PACKAGE 指向对应整包，再执行 `cargo test --release --locked resume_from_public_source -- --ignored --nocapture`。isolated_install 会写正式配置及桌面快捷方式，只用于一次性虚拟机。
-5. 提交源码和 release.rs。不要提交认证文件、游戏整包、下载暂存、调试数据或 WebView2 引导程序。更新启动器或游戏基线时同步检查 ui/index.html 中显示的版本。
+3. 安装 `modelscope-hub==0.7.3` 、requests 及 py-minisign。获得发布授权后运行 `python -X utf8 publish.py --upload`。脚本只读本机凭据，目标固定为 wanglili157/ee2x-mod-updates 的 online 子目录。去掉 --upload 可对已有整包重新进行公网验证。ZIP、哈希、远端大小和尾部续传均通过后，保留离线构建所需的 release.rs。带 --upload 时，从游戏首页读取版本，使用本机更新签名密钥签署索引，最后上传 online/latest.json 并匿名回读。仅换整包无需重编在线安装器。请保留仍有下载中的旧包，不同时修改其他渠道。
+4. 仅修改安装器程序时才需运行 `pwsh -File ./build.ps1`。在 src-tauri 运行 `cargo test --release --locked`。需要回归公网续传时，把 EE2X_VERIFIED_PACKAGE 指向对应整包，再执行 `cargo test --release --locked resume_from_public_source -- --ignored --nocapture`。isolated_install 会写正式配置及桌面快捷方式，只用于一次性虚拟机。
+5. 提交源码和 release.rs。不要提交认证文件、游戏整包、下载暂存、调试数据或 WebView2 引导程序。在线版本文字由索引提供，离线完整包仍需核对 ui/index.html 的内置版本文字。
 
 ## 安装
 
@@ -26,7 +28,7 @@
 
 ### 自动补齐 DX9
 
-安装器优先使用 EXE 同目录下同名完整 ZIP 的暂存副本，否则从魔塔下载。已存在断点时继续下载。两种方式均在校验整包 SHA-256 后解压，保留用户原 ZIP。单独解压 ZIP 不会自动执行安装。
+在线安装器联网验证索引后优先使用 EXE 同目录下同名完整 ZIP 的暂存副本，否则从魔塔下载。已存在断点时继续下载。两种方式均在校验整包 SHA-256 后解压，保留用户原 ZIP。单独解压 ZIP 不会自动执行安装。
 
 安装器检查 SysWOW64 下的 d3dx9_31.dll、d3dx9_43.dll 和 D3DCompiler_43.dll。缺项时只取整包 DX9SupportForUP15 内的 8 个离线安装文件，逐一核验微软签名，再通过系统授权运行 DXSETUP /silent 并复检。取消授权会停止安装并保留整包供重试。系统自带的 d3d9.dll 缺失时需修复 Windows。不会从第三方 DLL 站下载文件。
 

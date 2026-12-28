@@ -17,11 +17,58 @@ use std::{
 };
 use tauri::{AppHandle, Emitter, Manager};
 
-include!("release.rs");
+#[cfg(not(feature = "full"))]
+mod catalog;
+#[cfg(feature = "full")]
+mod pinned {
+    include!("release.rs");
+}
+#[cfg(not(feature = "full"))]
+use catalog::current;
+#[cfg(feature = "full")]
+use pinned as offline;
+#[cfg(feature = "full")]
+fn current() -> &'static Offline {
+    &Offline {
+        size: offline::SIZE,
+        expanded: offline::EXPANDED,
+        package: offline::PACKAGE,
+        url: offline::URL,
+    }
+}
+#[cfg(feature = "full")]
+struct Offline {
+    size: u64,
+    expanded: u64,
+    package: &'static str,
+    url: &'static str,
+}
+#[tauri::command]
+async fn latest_release() -> Result<serde_json::Value, String> {
+    #[cfg(feature = "full")]
+    return Ok(json!(null));
+    #[cfg(not(feature = "full"))]
+    {
+        let r = catalog::load()
+            .await
+            .map_err(|e| format!("无法获取最新整包，请检查网络后重试。{e}"))?;
+        Ok(json!({"game":r.game,"launcher":r.launcher,"size":r.size}))
+    }
+}
+#[cfg(test)]
+fn load_test_release() {
+    #[cfg(not(feature = "full"))]
+    tauri::async_runtime::block_on(catalog::load()).unwrap();
+}
+
 #[cfg(feature = "full")]
 const ARCHIVE_HASH: &str = env!("EE2X_FULL_SHA");
-#[cfg(not(feature = "full"))]
-const ARCHIVE_HASH: &str = HASH;
+fn archive_hash() -> &'static str {
+    #[cfg(feature = "full")]
+    return ARCHIVE_HASH;
+    #[cfg(not(feature = "full"))]
+    &current().hash
+}
 #[cfg(feature = "full")]
 const FORMAT: &str = "-t7z";
 #[cfg(not(feature = "full"))]
@@ -33,7 +80,7 @@ fn archive_size() -> u64 {
     }
     #[cfg(not(feature = "full"))]
     {
-        SIZE
+        current().size
     }
 }
 static BUSY: AtomicBool = AtomicBool::new(false);
@@ -102,7 +149,7 @@ fn amount(n: u64) -> String {
     }
 }
 fn percent(n: u64) -> Option<f64> {
-    Some(n as f64 * 100.0 / SIZE as f64)
+    Some(n as f64 * 100.0 / current().size as f64)
 }
 fn transfer(app: &AppHandle, n: u64, speed: f64) {
     let paused = PAUSED.load(SeqCst);
@@ -111,7 +158,7 @@ fn transfer(app: &AppHandle, n: u64, speed: f64) {
     } else if speed > 0. && speed < 100_000. {
         format!("{:.0} KB/s　·　网络较慢", speed / 1000.)
     } else if speed > 0.0 {
-        let seconds = ((SIZE - n) as f64 / speed).ceil() as u64;
+        let seconds = ((current().size - n) as f64 / speed).ceil() as u64;
         format!(
             "{:.1} MB/s　·　剩余约 {}分{:02}秒",
             speed / 1e6,
@@ -129,7 +176,11 @@ fn transfer(app: &AppHandle, n: u64, speed: f64) {
         } else {
             "正在下载游戏"
         },
-        &format!("{} / {}　·　魔改版魔搭源", amount(n), amount(SIZE)),
+        &format!(
+            "{} / {}　·　魔改版魔搭源",
+            amount(n),
+            amount(current().size)
+        ),
         percent(n),
         &rate,
     )
@@ -139,7 +190,12 @@ fn connecting(app: &AppHandle, n: u64, secs: u64) {
         app,
         "download",
         "正在连接下载源",
-        &format!("{} / {}　·　已等待 {} 秒", amount(n), amount(SIZE), secs),
+        &format!(
+            "{} / {}　·　已等待 {} 秒",
+            amount(n),
+            amount(current().size),
+            secs
+        ),
         percent(n),
         if secs >= 10 {
             "连接较慢，请检查网络、DNS 或代理"
@@ -162,20 +218,20 @@ fn hint(e: anyhow::Error) -> anyhow::Error {
         anyhow::anyhow!("{e}。已自动重试 {RETRIES} 次，进度已保留，请检查网络后点击重试。")
     }
 }
-fn offset(code: u16, range: &str, start: u64) -> Result<u64> {
+fn offset(code: u16, range: &str, start: u64, total: u64) -> Result<u64> {
     match code {
         200 => Ok(0),
-        206 if range == format!("bytes {}-{}/{}", start, SIZE - 1, SIZE) => Ok(start),
+        206 if range == format!("bytes {}-{}/{}", start, total - 1, total) => Ok(start),
         _ => anyhow::bail!("下载源返回异常（HTTP {}），请稍后重试", code),
     }
 }
 async fn download(app: &AppHandle, p: &Path) -> Result<()> {
     let mut n = size(p);
-    if n > SIZE {
+    if n > current().size {
         fs::remove_file(p)?;
         n = 0;
     }
-    if n == SIZE {
+    if n == current().size {
         return Ok(());
     }
     transfer(app, n, 0.);
@@ -186,7 +242,8 @@ async fn download(app: &AppHandle, p: &Path) -> Result<()> {
         .read_timeout(Duration::from_secs(30))
         .build()?;
     let mut request = client.get(format!(
-        "{URL}&download_nonce={}",
+        "{}&download_nonce={}",
+        current().url,
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?
             .as_nanos()
@@ -200,7 +257,7 @@ async fn download(app: &AppHandle, p: &Path) -> Result<()> {
     let mut ticker = tokio::time::interval(Duration::from_secs(1));
     let mut response = loop {
         tokio::select! {
-            r = &mut send => break r.context("连接魔搭失败")?,
+            r = &mut send => break r.map_err(reqwest::Error::without_url).context("连接魔搭失败")?,
             _ = ticker.tick() => {
                 if PAUSED.load(SeqCst) {
                     return Ok(());
@@ -217,9 +274,12 @@ async fn download(app: &AppHandle, p: &Path) -> Result<()> {
             .and_then(|h| h.to_str().ok())
             .unwrap_or(""),
         n,
+        current().size,
     )?;
     ensure!(
-        response.content_length().is_none_or(|v| v == SIZE - n),
+        response
+            .content_length()
+            .is_none_or(|v| v == current().size - n),
         "下载大小异常，请检查网络"
     );
     let file = OpenOptions::new()
@@ -234,7 +294,7 @@ async fn download(app: &AppHandle, p: &Path) -> Result<()> {
     // 定时刷新与数据到达无关，下载源停顿时界面也会显示速度归零。
     let mut ticker = tokio::time::interval(Duration::from_millis(750));
     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
-    while !PAUSED.load(SeqCst) && n < SIZE {
+    while !PAUSED.load(SeqCst) && n < current().size {
         let next = response.chunk();
         tokio::pin!(next);
         let chunk = loop {
@@ -264,13 +324,16 @@ async fn download(app: &AppHandle, p: &Path) -> Result<()> {
         let Some(chunk) = chunk else {
             break;
         };
-        ensure!(n + chunk.len() as u64 <= SIZE, "下载内容超出预期");
+        ensure!(n + chunk.len() as u64 <= current().size, "下载内容超出预期");
         out.write_all(&chunk)
             .context("无法写入下载文件，请检查安装盘剩余空间")?;
         n += chunk.len() as u64;
     }
     out.flush()?;
-    ensure!(PAUSED.load(SeqCst) || n == SIZE, "下载中断，可继续下载");
+    ensure!(
+        PAUSED.load(SeqCst) || n == current().size,
+        "下载中断，可继续下载"
+    );
     Ok(())
 }
 
@@ -305,7 +368,7 @@ fn verify(app: &AppHandle, p: &Path) -> Result<File> {
             );
         }
     }
-    if format!("{:x}", h.finalize()) != ARCHIVE_HASH {
+    if format!("{:x}", h.finalize()) != archive_hash() {
         drop(f);
         fs::remove_file(p)?;
         anyhow::bail!("文件校验失败，已清除损坏的下载，请重试")
@@ -415,6 +478,7 @@ fn launch() -> Result<(), String> {
 }
 #[tauri::command]
 async fn install(app: AppHandle, approved: serde_json::Value, dir: String) -> Result<(), String> {
+    latest_release().await?;
     let (game, stage) = package::paths(&dir).map_err(|e| e.to_string())?;
     if BUSY.swap(true, SeqCst) {
         return Err("已有安装正在运行，请等待完成".into());
@@ -440,9 +504,9 @@ async fn install(app: AppHandle, approved: serde_json::Value, dir: String) -> Re
             }
         } else {
             // 同目录完整包只读使用。校验失败或清理时只能操作暂存副本。
-            let local_zip =
-                std::env::current_exe()?.with_file_name(PACKAGE.trim_end_matches(".part"));
-            if !p.exists() && local_zip.is_file() && size(&local_zip) == SIZE {
+            let local_zip = std::env::current_exe()?
+                .with_file_name(current().package.trim_end_matches(".part"));
+            if !p.exists() && local_zip.is_file() && size(&local_zip) == current().size {
                 progress(
                     &app,
                     "verify",
@@ -566,6 +630,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             full_mode,
+            latest_release,
             pick_folder,
             inspect_install,
             install,
@@ -577,13 +642,14 @@ fn main() {
 }
 #[test]
 fn resume() {
-    assert_eq!(offset(200, "", 55).unwrap(), 0);
+    let total = 5000u64;
+    assert_eq!(offset(200, "", 55, total).unwrap(), 0);
     assert_eq!(
-        offset(206, &format!("bytes 55-{}/{}", SIZE - 1, SIZE), 55).unwrap(),
+        offset(206, &format!("bytes 55-{}/{}", total - 1, total), 55, total).unwrap(),
         55
     );
-    assert!(offset(206, &format!("bytes 0-{}/{}", SIZE - 1, SIZE), 55).is_err());
-    assert!(offset(403, "", 0).is_err());
+    assert!(offset(206, &format!("bytes 0-{}/{}", total - 1, total), 55, total).is_err());
+    assert!(offset(403, "", 0, total).is_err());
 }
 #[test]
 fn amounts() {
@@ -591,7 +657,7 @@ fn amounts() {
     assert_eq!(amount(32_116_070), "32.1 MB");
     assert_eq!(amount(999_949_999), "999.9 MB");
     assert_eq!(amount(1_000_000_000), "1.00 GB");
-    assert!(amount(SIZE).ends_with("GB"));
+    assert!(amount(4_000_000_000).ends_with("GB"));
 }
 
 // 仅在一次性 Windows 虚拟机中显式运行，走正式的下载、校验和安装命令。
@@ -636,10 +702,11 @@ fn isolated_install() {
 #[test]
 #[ignore]
 fn resume_from_public_source() {
+    load_test_release();
     let source = File::open(std::env::var_os("EE2X_VERIFIED_PACKAGE").unwrap()).unwrap();
     let tmp = tempfile::tempdir().unwrap();
-    let path = tmp.path().join(PACKAGE);
-    let prefix = SIZE - (1 << 20);
+    let path = tmp.path().join(package::stage_name());
+    let prefix = current().size - (1 << 20);
     assert_eq!(
         std::io::copy(
             &mut source.take(prefix),
