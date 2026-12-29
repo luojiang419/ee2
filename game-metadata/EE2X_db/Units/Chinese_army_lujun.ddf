@@ -440,7 +440,7 @@ UnitModel T99A_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= T99a2.NIF
-	ForceScale      = 0.092
+	ForceScale      = 0.138
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -678,7 +678,7 @@ UnitModel China_T99A_14
 	parent 		= BaseHeavyMountedArmored
 	//DefaultModel 	= China_T99A.NIF
 	DefaultModel 	= ZTZ99A2.NIF
-	ForceScale      = 0.115
+	ForceScale      = 0.23
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -1751,7 +1751,7 @@ UnitModel Plz45_14
 {
 	Parent		= BaseArtillery
 	ScaleType 	= kScaleVehicle
-	ForceScale      = 0.15
+	ForceScale      = 0.24
 	DefaultModel 	= Plz45.nif
 	DefaultState 	= Idle
 	States 		= [
@@ -2072,7 +2072,7 @@ UnitModel PHL191
 {
 	Parent		= BaseArtillery
 	DefaultModel 	= PHL191.nif
-	ForceScale      = 0.22
+	ForceScale      = 0.352
 	DefaultState 	= Idle
 	States 		= [
 		{	StateName = Idle	AnimName = PHL03_idle.KF
@@ -2107,4 +2107,10 @@ UnitModel PHL191
 		scale = 1.92
 		angle = 45.00
 	}
+}
+
+UnitModel PHL191_E15Base
+{
+	Parent = PHL191
+	ForceScale = 0.22
 }

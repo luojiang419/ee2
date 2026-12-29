@@ -1392,7 +1392,7 @@ UnitModel Russ_katuysa2
       DefaultModel 	= russ_katyusa.nif
 	DefaultState 	= Idle
       ScaleType 	= kScaleVehicle
-      ForceScale = 0.25
+      ForceScale = 0.4
       States = [
 			{ StateName = Idle	AnimName = Hq61_Idle.kf	
 				}
@@ -1902,7 +1902,7 @@ UnitModel PHL_03
 {
 	Parent		= BaseArtillery
 	DefaultModel 	= CNPHL03.nif
-	ForceScale      = 0.22
+	ForceScale      = 0.352
 	DefaultState 	= Idle
 	States 		= [
 		{	StateName = Idle	AnimName = PHL03_idle.KF
@@ -1941,3 +1941,15 @@ UnitModel PHL_03
 ////////////////////////////////////
 //
 ////////////////////////////////////
+
+UnitModel Russ_katuysa2_E15Base
+{
+	Parent = Russ_katuysa2
+	ForceScale = 0.25
+}
+
+UnitModel PHL_03_E15Base
+{
+	Parent = PHL_03
+	ForceScale = 0.22
+}

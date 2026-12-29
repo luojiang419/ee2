@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2026-12-27 (UP1.7 克制表兼容)
+> 最后更新: 2026-12-29（E14 六类模型缩放）
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -15,17 +15,17 @@
 |:-----|:-----|:--------|:--------|
 | Ch054A | [中国/14时代/海军/Ch054A/](中国/14时代/海军/Ch054A/) | 13 | 2026-05-26 |
 | Ch052d | [中国/14时代/海军/Ch052d/](中国/14时代/海军/Ch052d/) | 1 | 2026-05-24 |
-| Ch055 | [中国/14时代/海军/Ch055/](中国/14时代/海军/Ch055/) | 2 | 2026-05-24 |
+| Ch055 | [中国/14时代/海军/Ch055.md](中国/14时代/海军/Ch055.md) | 3 | 2026-12-29 |
 | ChinaCarrier | [中国/14时代/海军/ChinaCarrier/](中国/14时代/海军/ChinaCarrier/) | 1 | 2026-05-18 |
 | Type039B | [中国/14时代/海军/Type039B/](中国/14时代/海军/Type039B/) | 1 | 2026-05-21 |
-| Ch055A | [中国/14时代/海军/Ch055A/](中国/14时代/海军/Ch055A/) | 1 | 2026-05-21 |
+| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 4 | 2026-12-29 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
 | ZSL92 | [中国/14时代/陆军/ZSL92/](中国/14时代/陆军/ZSL92/) | 2 | 2026-05-19 |
-| T99A | [中国/14时代/陆军/T99A/](中国/14时代/陆军/T99A/) | 3 | 2026-05-19 |
-| China_T99A | [中国/14时代/陆军/China_T99A/](中国/14时代/陆军/China_T99A/) | 3 | 2026-05-19 |
+| T99A | [中国/14时代/陆军/T99A/T99A.md](中国/14时代/陆军/T99A/T99A.md) | 4 | 2026-12-29 |
+| China_T99A | [中国/14时代/陆军/China_T99A/China_T99A.md](中国/14时代/陆军/China_T99A/China_T99A.md) | 4 | 2026-12-29 |
 
 ### 13时代
 
@@ -50,18 +50,18 @@
 |:-----|:-----|:--------|:--------|
 | FregattenFFG | [美国/14时代/海军/FregattenFFG/](美国/14时代/海军/FregattenFFG/) | 13 | 2026-05-26 |
 | DDG123 | [美国/14时代/海军/DDG123/](美国/14时代/海军/DDG123/) | 1 | 2026-05-24 |
-| Ticonderoga | [美国/14时代/海军/Ticonderoga/](美国/14时代/海军/Ticonderoga/) | 2 | 2026-05-24 |
+| Ticonderoga | [美国/14时代/海军/Ticonderoga.md](美国/14时代/海军/Ticonderoga.md) | 3 | 2026-12-29 |
 | AircraftCarrier | [美国/14时代/海军/AircraftCarrier/](美国/14时代/海军/AircraftCarrier/) | 1 | 2026-05-18 |
 | VirginiaSubmarine | [美国/14时代/海军/VirginiaSubmarine/](美国/14时代/海军/VirginiaSubmarine/) | 1 | 2026-05-21 |
-| DDG1001 | [美国/14时代/海军/DDG1001/](美国/14时代/海军/DDG1001/) | 1 | 2026-05-21 |
+| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 4 | 2026-12-29 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
 | Stryker | [美国/14时代/陆军/Stryker/](美国/14时代/陆军/Stryker/) | 1 | 2026-05-19 |
 | Am_M1A1 | [美国/14时代/陆军/Am_M1A1/](美国/14时代/陆军/Am_M1A1/) | 2 | 2026-05-19 |
-| American_M1A2 | [美国/14时代/陆军/American_M1A2/](美国/14时代/陆军/American_M1A2/) | 1 | 2026-05-19 |
-| American_M1A1 | [美国/14时代/陆军/American_M1A1/](美国/14时代/陆军/American_M1A1/) | 1 | 2026-05-19 |
+| American_M1A2 | [美国/14时代/陆军/American_M1A2.md](美国/14时代/陆军/American_M1A2.md) | 2 | 2026-12-29 |
+| American_M1A1 | [美国/14时代/陆军/American_M1A1/American_M1A1.md](美国/14时代/陆军/American_M1A1/American_M1A1.md) | 2 | 2026-12-29 |
 
 ### 12时代
 
@@ -91,17 +91,17 @@
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
 | Type22350 | [俄罗斯/14时代/海军/Type22350/](俄罗斯/14时代/海军/Type22350/) | 13 | 2026-05-26 |
-| Kirov | [俄罗斯/14时代/海军/Kirov/](俄罗斯/14时代/海军/Kirov/) | 2 | 2026-05-24 |
+| kirov | [俄罗斯/14时代/海军/Kirov/Kirov.md](俄罗斯/14时代/海军/Kirov/Kirov.md) | 3 | 2026-12-29 |
 | RussianCarrier | [俄罗斯/14时代/海军/RussianCarrier/](俄罗斯/14时代/海军/RussianCarrier/) | 1 | 2026-05-18 |
 | akula | [俄罗斯/14时代/海军/akula/](俄罗斯/14时代/海军/akula/) | 1 | 2026-05-21 |
-| Cruiser1164 | [俄罗斯/14时代/海军/Cruiser1164/](俄罗斯/14时代/海军/Cruiser1164/) | 1 | 2026-05-21 |
+| Cruiser1164 | [俄罗斯/14时代/海军/Cruiser1164/Cruiser1164.md](俄罗斯/14时代/海军/Cruiser1164/Cruiser1164.md) | 4 | 2026-12-29 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
 | BTR80 | [俄罗斯/14时代/陆军/BTR80/](俄罗斯/14时代/陆军/BTR80/) | 1 | 2026-05-19 |
 | t80u | [俄罗斯/14时代/陆军/t80u/](俄罗斯/14时代/陆军/t80u/) | 2 | 2026-05-19 |
-| T90M | [俄罗斯/14时代/陆军/T90M/](俄罗斯/14时代/陆军/T90M/) | 2 | 2026-05-19 |
+| T90M | [俄罗斯/14时代/陆军/T90M/T90M.md](俄罗斯/14时代/陆军/T90M/T90M.md) | 3 | 2026-12-29 |
 
 ### 12时代
 
@@ -141,7 +141,7 @@
 |:-----|:-----|:--------|:--------|
 | AsagiriDestroyer | [日本/14时代/海军/AsagiriDestroyer/](日本/14时代/海军/AsagiriDestroyer/) | 2 | 2026-07-14 |
 | DestroyerTakanami | [日本/14时代/海军/DestroyerTakanami/](日本/14时代/海军/DestroyerTakanami/) | 2 | 2026-07-14 |
-| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/](日本/14时代/海军/DestroyerAtago/) | 2 | 2026-07-14 |
+| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 3 | 2026-12-29 |
 | HarushioSubmarine | [日本/14时代/海军/HarushioSubmarine/](日本/14时代/海军/HarushioSubmarine/) | 2 | 2026-07-14 |
 | Zuikaku | [日本/14时代/海军/Zuikaku/](日本/14时代/海军/Zuikaku/) | 2 | 2026-07-14 |
 
@@ -149,15 +149,15 @@
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
 | Type87 | [日本/14时代/陆军/Type87/](日本/14时代/陆军/Type87/) | 1 | 2026-07-15 |
-| type90 | [日本/14时代/陆军/type90/](日本/14时代/陆军/type90/) | 1 | 2026-07-15 |
-| Type10MBT | [日本/14时代/陆军/Type10MBT/](日本/14时代/陆军/Type10MBT/) | 1 | 2026-07-15 |
+| type90 | [日本/14时代/陆军/type90/type90.md](日本/14时代/陆军/type90/type90.md) | 2 | 2026-12-29 |
+| Type10MBT | [日本/14时代/陆军/Type10MBT/Type10MBT.md](日本/14时代/陆军/Type10MBT/Type10MBT.md) | 2 | 2026-12-29 |
 | Type89mi | [日本/14时代/陆军/Type89mi/](日本/14时代/陆军/Type89mi/) | 1 | 2026-07-15 |
 
 #### 火炮
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
-| Type75_155m | [日本/14时代/火炮/Type75_155m/](日本/14时代/火炮/Type75_155m/) | 1 | 2026-07-15 |
-| Type75_Japan | [日本/14时代/火炮/Type75_Japan/](日本/14时代/火炮/Type75_Japan/) | 1 | 2026-07-15 |
+| Type75_155m | [日本/14时代/火炮/Type75_155m/Type75_155m.md](日本/14时代/火炮/Type75_155m/Type75_155m.md) | 4 | 2026-12-29 |
+| Type75_Japan | [日本/14时代/火炮/Type75_Japan/Type75_Japan.md](日本/14时代/火炮/Type75_Japan/Type75_Japan.md) | 2 | 2026-12-29 |
 
 #### 空军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -272,13 +272,13 @@
 #### 自行榴弹炮
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
-| HeavyArtillery | [通用/14时代/火炮/HeavyArtillery/](通用/14时代/火炮/HeavyArtillery/) | 1 | 2026-05-19 |
-| Plz45 | [中国/14时代/火炮/Plz45/](中国/14时代/火炮/Plz45/) | 2 | 2026-09-03 |
-| M109A6 | [美国/14时代/火炮/M109A6/](美国/14时代/火炮/M109A6/) | 2 | 2026-09-03 |
-| Rus_2s19 | [俄罗斯/14时代/火炮/Rus_2s19](俄罗斯/14时代/火炮/Rus_2s19) | 2 | 2026-09-03 |
-| As90 | [英国/14时代/火炮/As90/](英国/14时代/火炮/As90/) | 2 | 2026-09-03 |
-| AUF1 | [法国/14时代/火炮/AUF1/](法国/14时代/火炮/AUF1/) | 2 | 2026-09-03 |
-| Pzh2000 | [德国/14时代/火炮/Pzh2000/](德国/14时代/火炮/Pzh2000/) | 1 | 2026-09-03 |
+| HeavyArtillery | [通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md](通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md) | 2 | 2026-12-29 |
+| Plz45 | [中国/14时代/火炮/Plz45/Plz45.md](中国/14时代/火炮/Plz45/Plz45.md) | 3 | 2026-12-29 |
+| M109A6 | [美国/14时代/火炮/M109A6/M109A6.md](美国/14时代/火炮/M109A6/M109A6.md) | 3 | 2026-12-29 |
+| Rus_2s19 | [俄罗斯/14时代/火炮/Rus_2s19](俄罗斯/14时代/火炮/Rus_2s19) | 3 | 2026-12-29 |
+| As90 | [英国/14时代/火炮/As90/As90.md](英国/14时代/火炮/As90/As90.md) | 3 | 2026-12-29 |
+| AUF1 | [法国/14时代/火炮/AUF1/AUF1.md](法国/14时代/火炮/AUF1/AUF1.md) | 3 | 2026-12-29 |
+| Pzh2000 | [德国/14时代/火炮/Pzh2000/Pzh2000.md](德国/14时代/火炮/Pzh2000/Pzh2000.md) | 2 | 2026-12-29 |
 | Type75_155m | [日本/14时代/火炮/Type75_155m/](日本/14时代/火炮/Type75_155m/) | 3 | 2026-09-03 |
 
 #### 防御阵地
@@ -498,3 +498,28 @@ _暂无记录_
 - [TRE_POMEGRANATE2](通用/全时代/资源/TRE_POMEGRANATE2/TRE_POMEGRANATE2.md) · 1 次 · 2026-12-27
 - [Tree](通用/全时代/资源/Tree/Tree.md) · 1 次 · 2026-12-27
 - [UraniumMine](通用/全时代/资源/UraniumMine/UraniumMine.md) · 1 次 · 2026-12-27
+
+## E14 六类模型缩放新增索引
+
+| 单位 | 日志 | 修改次数 | 最近修改 |
+|---|---|---:|---|
+| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 1 | 2026-12-29 |
+| Cruiser_Eng | [英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md](英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md) | 1 | 2026-12-29 |
+| Cruiser_Ger | [德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md](德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md) | 1 | 2026-12-29 |
+| DestroyerHorizon | [法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md](法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md) | 1 | 2026-12-29 |
+| DestroyerFTI | [法国/14时代/海军/DestroyerFTI/DestroyerFTI.md](法国/14时代/海军/DestroyerFTI/DestroyerFTI.md) | 1 | 2026-12-29 |
+| DestroyerAkitsuki | [日本/14时代/海军/DestroyerAkitsuki/DestroyerAkitsuki.md](日本/14时代/海军/DestroyerAkitsuki/DestroyerAkitsuki.md) | 1 | 2026-12-29 |
+| DestroyerF217 | [德国/14时代/海军/DestroyerF217/DestroyerF217.md](德国/14时代/海军/DestroyerF217/DestroyerF217.md) | 1 | 2026-12-29 |
+| FregattenF124 | [德国/14时代/海军/FregattenF124/FregattenF124.md](德国/14时代/海军/FregattenF124/FregattenF124.md) | 1 | 2026-12-29 |
+| Leopard2A6 | [德国/14时代/陆军/Leopard2A6/Leopard2A6.md](德国/14时代/陆军/Leopard2A6/Leopard2A6.md) | 1 | 2026-12-29 |
+| Challenger2 | [英国/14时代/陆军/Challenger2/Challenger2.md](英国/14时代/陆军/Challenger2/Challenger2.md) | 1 | 2026-12-29 |
+| AMX56 | [法国/14时代/陆军/AMX56/AMX56.md](法国/14时代/陆军/AMX56/AMX56.md) | 1 | 2026-12-29 |
+| GermanLeopard2A5 | [德国/14时代/陆军/GermanLeopard2A5/GermanLeopard2A5.md](德国/14时代/陆军/GermanLeopard2A5/GermanLeopard2A5.md) | 1 | 2026-12-29 |
+| Challenger1 | [英国/14时代/陆军/Challenger1/Challenger1.md](英国/14时代/陆军/Challenger1/Challenger1.md) | 1 | 2026-12-29 |
+| Leclerc | [法国/14时代/陆军/Leclerc/Leclerc.md](法国/14时代/陆军/Leclerc/Leclerc.md) | 1 | 2026-12-29 |
+| T90A_Naval | [俄罗斯/14时代/陆军/T90A_Naval/T90A_Naval.md](俄罗斯/14时代/陆军/T90A_Naval/T90A_Naval.md) | 1 | 2026-12-29 |
+| MRLS_American | [西方共享/14时代/火炮/MRLS_American/MRLS_American.md](西方共享/14时代/火炮/MRLS_American/MRLS_American.md) | 1 | 2026-12-29 |
+| PHL191 | [中国/14时代/火炮/PHL191/PHL191.md](中国/14时代/火炮/PHL191/PHL191.md) | 1 | 2026-12-29 |
+| Russ_katuysa2 | [通用/14时代/火炮/Russ_katuysa2/Russ_katuysa2.md](通用/14时代/火炮/Russ_katuysa2/Russ_katuysa2.md) | 1 | 2026-12-29 |
+| BM30 | [俄罗斯/14时代/火炮/BM30/BM30.md](俄罗斯/14时代/火炮/BM30/BM30.md) | 1 | 2026-12-29 |
+| PHL_03 | [中国/14时代/火炮/PHL_03/PHL_03.md](中国/14时代/火炮/PHL_03/PHL_03.md) | 1 | 2026-12-29 |

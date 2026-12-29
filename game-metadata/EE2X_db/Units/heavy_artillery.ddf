@@ -829,3 +829,9 @@ UnitModel HeavyArtillery_15
 		angle = 47.37
 	}
 }
+
+UnitModel HeavyArtillery_E14Large
+{
+	Parent = HeavyArtillery_14
+	ForceScale = 0.24
+}

@@ -72,3 +72,13 @@
 
 ### 关联文件
 - `EE2X_db/TechTree/upgrade_unittypes.csv` — DestroyerAtagoUpgradeEpoch14行
+
+## 第3次修改 — 2026-12-29 19:45
+
+按 E14 超级战舰分类将模型放大至原来的 2 倍。 TechTree/upgrade_unittypes.csv 第 1149 行。
+
+| 原模型 | 属性 | 原值 | 新值 | 位置 |
+|---|---|---:|---:|---|
+| DestroyerAtago_14 | ForceScale | 0.14 | 0.28 | Units/Yuanhang_Tao_13naval_units.ddf:6843 |
+
+仅调整视觉大小，战斗属性和碰撞尺寸不变。备份 222、223，快照 170。运行包已核对，待玩家实测。

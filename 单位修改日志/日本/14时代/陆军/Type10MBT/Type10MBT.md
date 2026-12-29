@@ -49,3 +49,13 @@
 ### 备份
 - pre: `backup\EE2X_db-171-日本E14陆军坦克火炮对标中国-pre.zip`
 - runtime: `backup\EE2X_db-172-日本E14陆军修改后完整ZIP-runtime.zip`
+
+## 第2次修改 — 2026-12-29 19:45
+
+按 E14 重型坦克分类将模型放大至原来的 2 倍。 TechTree/upgrade_unittypes.csv 第 927 行。
+
+| 原模型 | 属性 | 原值 | 新值 | 位置 |
+|---|---|---:|---:|---|
+| Type10MBT_14 | ForceScale | 0.125 | 0.25 | Units/Yuanhang_Tao_13zhuangjia_units.ddf:432 |
+
+仅调整视觉大小，战斗属性和碰撞尺寸不变。备份 222、223，快照 170。运行包已核对，待玩家实测。

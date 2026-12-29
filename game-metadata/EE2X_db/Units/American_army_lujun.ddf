@@ -476,7 +476,7 @@ UnitModel American_M1A2_14
 {
 	parent 		= BaseHeavyMountedArmored
 	DefaultModel 	= M1A2Sepv3.NIF
-	ForceScale      = 0.105
+	ForceScale      = 0.21
 	States = [
 			{ StateName= Idle AnimName = T99_A2_idle.KF 
 			TextKeys = [ 
@@ -656,7 +656,7 @@ UnitModel M109A6_14
 {
 	Parent		= BaseArtillery
 	ScaleType 	= kScaleVehicle
-	ForceScale      = 0.13
+	ForceScale      = 0.208
     DefaultModel 	= M109A6.nif
 	DefaultState 	= Idle
 	States 		= [

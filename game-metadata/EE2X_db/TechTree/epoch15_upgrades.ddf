@@ -584,6 +584,14 @@ UpgradeRefSet MainEpoch15 {
 		UU_American3HeroUpgradeEp15
 		GermanCarrierEpoch15
 		T90SUpgradeEpoch15
+		American_M1A1RestoreVisual15
+		T90A_NavalRestoreVisual15
+		MRLS_AmericanRestoreVisual15
+		PHL191RestoreVisual15
+		Russ_katuysa2RestoreVisual15
+		BM30RestoreVisual15
+		PHL_03RestoreVisual15
+		Type75_JapanRestoreVisual15
 	]
 }
 
@@ -1133,4 +1141,53 @@ UpgradeVisual T90SUpgradeEpoch15
 {
 	unitType = T90S
 	newVisual = T90S_15
+}
+
+
+UpgradeVisual American_M1A1RestoreVisual15
+{
+	unitType = American_M1A1
+	newVisual = American_M1A1_E15Base
+}
+
+UpgradeVisual T90A_NavalRestoreVisual15
+{
+	unitType = T90A_Naval
+	newVisual = T90A_Naval_E15Base
+}
+
+UpgradeVisual MRLS_AmericanRestoreVisual15
+{
+	unitType = MRLS_American
+	newVisual = MRLS_American_E15Base
+}
+
+UpgradeVisual PHL191RestoreVisual15
+{
+	unitType = PHL191
+	newVisual = PHL191_E15Base
+}
+
+UpgradeVisual Russ_katuysa2RestoreVisual15
+{
+	unitType = Russ_katuysa2
+	newVisual = Russ_katuysa2_E15Base
+}
+
+UpgradeVisual BM30RestoreVisual15
+{
+	unitType = BM30
+	newVisual = BM30_E15Base
+}
+
+UpgradeVisual PHL_03RestoreVisual15
+{
+	unitType = PHL_03
+	newVisual = PHL_03_E15Base
+}
+
+UpgradeVisual Type75_JapanRestoreVisual15
+{
+	unitType = Type75_Japan
+	newVisual = Type75_Japan_E15Base
 }

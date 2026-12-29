@@ -247,6 +247,8 @@
 | 219 | EE2X_db-219-魔改整包重编-pre.zip | pre | 魔改整包重编 | 启动器与安装器版本清单、build.ps1、release.rs、index.html | 启动器 2.2.6、安装器 1.0.3 修改前 | 留存回退 | 2026-12-28 00:26 |
 | 220 | EE2X_db-220-在线安装器新版整包-pre.zip | pre | 在线安装器新版整包 | build.ps1、Cargo.lock、Cargo.toml、tauri.conf.json、release.rs、index.html | 在线安装器 1.0.4 源码，旧远程整包已删除 | 仅供源码回溯 | 2026-12-28 07:54 |
 | 221 | EE2X_db-221-在线安装器自动获取新版-pre.zip | pre | 在线安装器自动获取新版 | installer/online 的构建脚本、发布脚本、界面、Rust 源码和版本清单 | 1.0.5 固定整包地址 | 留存回退 | 2026-12-28 09:07 |
+| 222 | EE2X_db-222-E14六类模型缩放-pre.zip | pre | E14 六类模型缩放 | epoch15_upgrades.ddf、upgrade_unittypes.csv、American_army_lujun.ddf、Chinese_army_lujun.ddf、heavy_artillery.ddf、Russian_army_lujun.ddf、Yuanhang_730_units.ddf、Yuanhang_Tao_13naval_units.ddf、Yuanhang_Tao_13zhuangjia_units.ddf | 43 个单位调整前的 9 个文件 | 留存回退 | 2026-12-29 19:42 |
+| 223 | EE2X_db-223-E14六类模型缩放-runtime.zip | runtime | E14 六类模型缩放 | EE2X_db.zip | 43 个单位，虚拟机已进入 E14 对局并正常退出 | 待测试 | 2026-12-29 19:45 |
 | 149 | EE2X_db-149-三攻击机E14溅射AOE减70-pre.zip | pre | JH7A/A10/su25 E14溅射AOE | Chinese_army.ddf, American_army.ddf, Russian_army.ddf | 三款专用对地攻击机E14溅射AOE减70%(JH7A 1.0→0.3, A10 1.3→0.39, su25 1.3→0.39) | — | 2026-05-30 16:00 |
 | 150 | EE2X_db-150-三攻击机E14溅射AOE减70-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 149修改应用后的完整游戏ZIP | 待测试 | 2026-05-30 16:00 |
 

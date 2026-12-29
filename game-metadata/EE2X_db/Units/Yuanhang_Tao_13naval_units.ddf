@@ -1739,7 +1739,7 @@ UnitModel Ch055_14
 
 	  DefaultModel 	= Ch055.nif
 
-	  ForceScale = 0.11
+	  ForceScale = 0.165
 
 	  DefaultState 	= Idle
 
@@ -2050,7 +2050,7 @@ UnitModel Ch055A_14
 {
 	  parent		= BaseShip
       DefaultModel 	= Ch055A.nif
-	  ForceScale = 0.1
+	  ForceScale = 0.2
 	  DefaultState 	= Idle
       States = [
 		{ StateName = Idle 
@@ -3720,7 +3720,7 @@ UnitModel kirov_14
 
 	  DefaultModel 	= Russian_Kirov.nif
 
-	  ForceScale = 0.12
+	  ForceScale = 0.18
 
 	 States = [
 
@@ -4198,7 +4198,7 @@ UnitModel DestroyerLeader_14
 {
 	parent		= BaseShip
 	DefaultModel 	= destroyer_leader.nif
-	ForceScale = 0.13
+	ForceScale = 0.26
 	States = [
 		{ StateName = Idle }
 		{ 	StateName = Walk	
@@ -4541,7 +4541,7 @@ UnitModel Cruiser1164_14
 
 	  DefaultModel 	= Cruiser1164.nif
 
-	  ForceScale = 0.13
+	  ForceScale = 0.195
 
 	 States = [
 
@@ -6840,7 +6840,7 @@ UnitModel DestroyerAtago_14
 {
 	  parent		= BaseShip
 	  DefaultModel 	= KongoClass.nif
-	  ForceScale = 0.14
+	  ForceScale = 0.28
 	  DefaultState 	= Idle
      
       States = [
@@ -7446,7 +7446,7 @@ UnitModel DestroyerAkitsuki_14
 
 	  DefaultModel 	= DestroyerAkitsuki.nif
 
-	  ForceScale = 0.13
+	  ForceScale = 0.195
 
 	  DefaultState 	= Idle
 
@@ -9260,7 +9260,7 @@ UnitModel Ticonderoga_14
 
 	  DefaultModel 	= TiconderogaCruiser14.NIF
 
-	 ForceScale = 0.13
+	 ForceScale = 0.195
 
 	 States = [
 
@@ -10564,7 +10564,7 @@ UnitModel DDG1001_14
 {
 	parent		= BaseShip
 	  DefaultModel 	= DDG1000A.NIF
-	 ForceScale = 0.14
+	 ForceScale = 0.28
 	 States = [
 		{ StateName = Idle }
 		{ 	StateName = Walk	
@@ -11883,7 +11883,7 @@ UnitModel FregattenF124_14
 
 	  DefaultModel 	= F124.NIF
 
-	   ForceScale = 0.11
+	   ForceScale = 0.165
 
 	  DefaultState 	= Idle
 
@@ -12202,7 +12202,7 @@ UnitModel DestroyerF217_14
 
 	  DefaultModel 	= DestroyerF217.nif
 
-	  ForceScale = 0.14
+	  ForceScale = 0.21
 
 	  DefaultState 	= Idle
 
@@ -13759,7 +13759,7 @@ UnitModel DestroyerHorizon_14
 
 	  DefaultModel 	= DestroyerHorizon.nif
 
-	  ForceScale = 0.13
+	  ForceScale = 0.195
 
 	  DefaultState 	= Idle
 
@@ -14086,7 +14086,7 @@ UnitModel DestroyerFTI_14
 
 	  DefaultModel 	= FTI.nif
 
-	  ForceScale = 0.12
+	  ForceScale = 0.18
 
 	  DefaultState 	= Idle
 
@@ -18922,7 +18922,7 @@ UnitModel Cruiser_Ger_14
 {
 	parent		= BaseShip
 	DefaultModel 	= WestenCruiser.NIF
-    ForceScale = 0.12
+    ForceScale = 0.18
 	 States = [
 		{ StateName = Idle }
 		{ 	StateName = Walk
