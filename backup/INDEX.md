@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-29 20:23
+> 最后更新: 2026-12-29 21:03（游戏 2.0.1）
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -251,6 +251,8 @@
 | 223 | EE2X_db-223-E14六类模型缩放-runtime.zip | runtime | E14 六类模型缩放 | EE2X_db.zip | 43 个单位，虚拟机已进入 E14 对局并正常退出 | 待测试 | 2026-12-29 19:45 |
 | 224 | EE2X_db-224-三类防御建筑取消对空-pre.zip | pre | Fortress、Outpost、dapao | Units/fortress.ddf、Units/outpost.ddf、Units/dapao.ddf、Simulation/dbcombat.csv | 分离对空规则前的源文件 | — | 2026-12-29 20:17 |
 | 225 | EE2X_db-225-三类防御建筑取消对空-runtime.zip | runtime | Fortress、Outpost、dapao | EE2X_db.zip 完整 | 六类空中目标系数归零，虚拟机 E14 开局正常 | 待测试 | 2026-12-29 20:23 |
+| 226 | EE2X_db-226-游戏首页2.0.1-pre.zip | pre | 首页版本 | EE2X_db/Text/dbtext_fe_widgets.utf8、Text/dbtext_fe_widgets.utf8 | game-metadata 下两份首页 2.0.0 | — | 2026-12-29 20:58 |
+| 227 | EE2X_db-227-游戏首页2.0.1-runtime.zip | runtime | 游戏 2.0.1 | EE2X_db.zip 完整 | 首页同步 2.0.1，发布增量 | 待测试 | 2026-12-29 20:58 |
 | 149 | EE2X_db-149-三攻击机E14溅射AOE减70-pre.zip | pre | JH7A/A10/su25 E14溅射AOE | Chinese_army.ddf, American_army.ddf, Russian_army.ddf | 三款专用对地攻击机E14溅射AOE减70%(JH7A 1.0→0.3, A10 1.3→0.39, su25 1.3→0.39) | — | 2026-05-30 16:00 |
 | 150 | EE2X_db-150-三攻击机E14溅射AOE减70-runtime.zip | runtime | 游戏运行态快照 | EE2X_db.zip 完整 | 149修改应用后的完整游戏ZIP | 待测试 | 2026-05-30 16:00 |
 
