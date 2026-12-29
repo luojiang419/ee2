@@ -10,7 +10,7 @@ UnitType Fortress
 	//ownerType = PlayerOnly
 	parent = NoProduceBuilding
 	properties {
-		rps = BuildingCombat
+		rps = UP16RPS1
 		SizeX = 3
 		SizeY = 3
 		FootprintSizeX = 4.5

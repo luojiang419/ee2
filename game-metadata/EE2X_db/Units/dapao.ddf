@@ -5,7 +5,7 @@ UnitType dapao
 	ownerType = PlayerOnly
 	parent = NoProduceBuilding
 	properties {
-		rps = BuildingCombat
+		rps = UP16RPS1
 		SizeX = 1.0
 		SizeY = 1.0
 		FootprintSizeX = 1.5

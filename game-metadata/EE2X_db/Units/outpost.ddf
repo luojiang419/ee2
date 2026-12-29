@@ -12,7 +12,7 @@ UnitType Outpost
 		FootprintSizeY = 2.5
 		OffsetX = 0.75
 		OffsetY = 0.75
-		rps = BuildingCombat
+		rps = UP16RPS1
 		mass = 1
 		displayName = tx_utn_outpost_name
 		DisplayNameScenEdit = tx_utn_outpost_sname
