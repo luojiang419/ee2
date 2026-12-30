@@ -1,0 +1,7 @@
+# WittenbergChurch 修改日志
+
+## 第1次修改 — 2026-12-30 16:18
+
+关联快照 [173](../../../../../进度快照/173-E14七国奇观分配与验证.md)。为 E14 七国各保留三个独立建造入口。
+
+TechTree/epoch14_upgrades.ddf 的 MainEpoch14 原无 W14Off_WittenbergChurch，现引用同名 UpgradeObsoleteTech，退役 WittenbergChurch 旧节点。原科技树行及 E1–E13 不改。该升级全局生效，非七国也可能失去入口。

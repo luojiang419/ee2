@@ -45272,3 +45272,234 @@ UnitModel Cruiser_14
 		angle = 47.37
 	}
 }
+
+UnitType W14_GreatWall
+{
+	parent = GreatWall
+	properties { hitpoints = 50000 }
+	icon = icon_unit_GreatWall
+}
+UnitModel W14_GreatWall
+{
+	parent = GreatWall
+}
+
+UnitType W14_WonderFarEast_06
+{
+	parent = WonderFarEast_06
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderFarEast_06
+}
+UnitModel W14_WonderFarEast_06
+{
+	parent = WonderFarEast_06
+}
+
+UnitType W14_WonderMiddleEast_11
+{
+	parent = WonderMiddleEast_11
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMiddleEast_11
+}
+UnitModel W14_WonderMiddleEast_11
+{
+	parent = WonderMiddleEast_11
+}
+
+UnitType W14_statueofliberty
+{
+	parent = statueofliberty
+	properties { hitpoints = 50000 }
+	icon = icon_unit_statueofliberty
+}
+UnitModel W14_statueofliberty
+{
+	parent = statueofliberty
+}
+
+UnitType W14_WonderFarEast_01
+{
+	parent = WonderFarEast_01
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderFarEast_01
+}
+UnitModel W14_WonderFarEast_01
+{
+	parent = WonderFarEast_01
+}
+
+UnitType W14_WonderWestern_11
+{
+	parent = WonderWestern_11
+	properties { hitpoints = 50000 }
+	icon = icon_unit_wonderwestern_11
+}
+UnitModel W14_WonderWestern_11
+{
+	parent = WonderWestern_11
+}
+
+UnitType W14_motherland
+{
+	parent = motherland
+	properties { hitpoints = 50000 }
+	icon = icon_unit_motherland
+}
+UnitModel W14_motherland
+{
+	parent = motherland
+}
+
+UnitType W14_WonderAfrican_01
+{
+	parent = WonderAfrican_01
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderAfrican_01
+}
+UnitModel W14_WonderAfrican_01
+{
+	parent = WonderAfrican_01
+}
+
+UnitType W14_WonderMiddleEast_01
+{
+	parent = WonderMiddleEast_01
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMiddleEast_01
+}
+UnitModel W14_WonderMiddleEast_01
+{
+	parent = WonderMiddleEast_01
+}
+
+UnitType W14_bigben
+{
+	parent = bigben
+	properties { hitpoints = 50000 }
+	icon = icon_unit_bigben
+}
+UnitModel W14_bigben
+{
+	parent = bigben
+}
+
+UnitType W14_WonderAfrican_06
+{
+	parent = WonderAfrican_06
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderAfrican_06
+}
+UnitModel W14_WonderAfrican_06
+{
+	parent = WonderAfrican_06
+}
+
+UnitType W14_WonderMiddleEast_06
+{
+	parent = WonderMiddleEast_06
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMiddleEast_06
+}
+UnitModel W14_WonderMiddleEast_06
+{
+	parent = WonderMiddleEast_06
+}
+
+UnitType W14_eiffeltower
+{
+	parent = eiffeltower
+	properties { hitpoints = 50000 }
+	icon = icon_unit_eiffeltower
+}
+UnitModel W14_eiffeltower
+{
+	parent = eiffeltower
+}
+
+UnitType W14_WonderWestern_01
+{
+	parent = WonderWestern_01
+	properties { hitpoints = 50000 }
+	icon = icon_unit_wonderwestern_01
+}
+UnitModel W14_WonderWestern_01
+{
+	parent = WonderWestern_01
+}
+
+UnitType W14_WonderAfrican_11
+{
+	parent = WonderAfrican_11
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderAfrican_11
+}
+UnitModel W14_WonderAfrican_11
+{
+	parent = WonderAfrican_11
+}
+
+UnitType W14_WonderWestern_06
+{
+	parent = WonderWestern_06
+	properties { hitpoints = 50000 }
+	icon = icon_unit_wonderwestern_06
+}
+UnitModel W14_WonderWestern_06
+{
+	parent = WonderWestern_06
+}
+
+UnitType W14_WonderMesoAmerican_06
+{
+	parent = WonderMesoAmerican_06
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMesoAmerican_06
+}
+UnitModel W14_WonderMesoAmerican_06
+{
+	parent = WonderMesoAmerican_06
+}
+
+UnitType W14_WonderMesoAmerican_11
+{
+	parent = WonderMesoAmerican_11
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMesoAmerican_11
+}
+UnitModel W14_WonderMesoAmerican_11
+{
+	parent = WonderMesoAmerican_11
+}
+
+UnitType W14_osaka
+{
+	parent = osaka
+	properties { hitpoints = 50000 }
+	icon = icon_unit_osaka
+}
+UnitModel W14_osaka
+{
+	parent = osaka
+}
+
+UnitType W14_WonderMesoAmerican_01
+{
+	parent = WonderMesoAmerican_01
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderMesoAmerican_01
+}
+UnitModel W14_WonderMesoAmerican_01
+{
+	parent = WonderMesoAmerican_01
+}
+
+UnitType W14_WonderFarEast_11
+{
+	parent = WonderFarEast_11
+	properties { hitpoints = 50000 }
+	icon = icon_unit_WonderFarEast_11
+}
+UnitModel W14_WonderFarEast_11
+{
+	parent = WonderFarEast_11
+}

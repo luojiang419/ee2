@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2026-12-29 20:23（三类防御建筑取消对空）
+> 最后更新: 2026-12-30 16:18（E14 七国奇观）
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -525,3 +525,86 @@ _暂无记录_
 | Russ_katuysa2 | [通用/14时代/火炮/Russ_katuysa2/Russ_katuysa2.md](通用/14时代/火炮/Russ_katuysa2/Russ_katuysa2.md) | 1 | 2026-12-29 |
 | BM30 | [俄罗斯/14时代/火炮/BM30/BM30.md](俄罗斯/14时代/火炮/BM30/BM30.md) | 1 | 2026-12-29 |
 | PHL_03 | [中国/14时代/火炮/PHL_03/PHL_03.md](中国/14时代/火炮/PHL_03/PHL_03.md) | 1 | 2026-12-29 |
+
+## E14 七国奇观与旧入口
+
+| 单位 | 目录 | 修改次数 | 最后修改 |
+|---|---|---|---|
+| WonderWestern_01 | [通用 · 建筑](通用/14时代/建筑/WonderWestern_01/WonderWestern_01.md) | 1 | 2026-12-30 |
+| WonderWestern_06 | [通用 · 建筑](通用/14时代/建筑/WonderWestern_06/WonderWestern_06.md) | 1 | 2026-12-30 |
+| WonderWestern_11 | [通用 · 建筑](通用/14时代/建筑/WonderWestern_11/WonderWestern_11.md) | 1 | 2026-12-30 |
+| WonderMiddleEast_01 | [通用 · 建筑](通用/14时代/建筑/WonderMiddleEast_01/WonderMiddleEast_01.md) | 1 | 2026-12-30 |
+| WonderMiddleEast_06 | [通用 · 建筑](通用/14时代/建筑/WonderMiddleEast_06/WonderMiddleEast_06.md) | 1 | 2026-12-30 |
+| WonderMiddleEast_11 | [通用 · 建筑](通用/14时代/建筑/WonderMiddleEast_11/WonderMiddleEast_11.md) | 1 | 2026-12-30 |
+| WonderFarEast_01 | [通用 · 建筑](通用/14时代/建筑/WonderFarEast_01/WonderFarEast_01.md) | 1 | 2026-12-30 |
+| WonderFarEast_06 | [通用 · 建筑](通用/14时代/建筑/WonderFarEast_06/WonderFarEast_06.md) | 1 | 2026-12-30 |
+| WonderFarEast_11 | [通用 · 建筑](通用/14时代/建筑/WonderFarEast_11/WonderFarEast_11.md) | 1 | 2026-12-30 |
+| WonderMesoAmerican_01 | [通用 · 建筑](通用/14时代/建筑/WonderMesoAmerican_01/WonderMesoAmerican_01.md) | 1 | 2026-12-30 |
+| WonderMesoAmerican_06 | [通用 · 建筑](通用/14时代/建筑/WonderMesoAmerican_06/WonderMesoAmerican_06.md) | 1 | 2026-12-30 |
+| WonderMesoAmerican_11 | [通用 · 建筑](通用/14时代/建筑/WonderMesoAmerican_11/WonderMesoAmerican_11.md) | 1 | 2026-12-30 |
+| WonderAfrican_01 | [通用 · 建筑](通用/14时代/建筑/WonderAfrican_01/WonderAfrican_01.md) | 1 | 2026-12-30 |
+| WonderAfrican_06 | [通用 · 建筑](通用/14时代/建筑/WonderAfrican_06/WonderAfrican_06.md) | 1 | 2026-12-30 |
+| WonderAfrican_11 | [通用 · 建筑](通用/14时代/建筑/WonderAfrican_11/WonderAfrican_11.md) | 1 | 2026-12-30 |
+| arcdetriomphe | [通用 · 建筑](通用/14时代/建筑/arcdetriomphe/arcdetriomphe.md) | 1 | 2026-12-30 |
+| eiffeltower | [通用 · 建筑](通用/14时代/建筑/eiffeltower/eiffeltower.md) | 1 | 2026-12-30 |
+| novotel | [通用 · 建筑](通用/14时代/建筑/novotel/novotel.md) | 1 | 2026-12-30 |
+| TourEDF | [通用 · 建筑](通用/14时代/建筑/TourEDF/TourEDF.md) | 1 | 2026-12-30 |
+| TourMontparnasse | [通用 · 建筑](通用/14时代/建筑/TourMontparnasse/TourMontparnasse.md) | 1 | 2026-12-30 |
+| vyramid | [通用 · 建筑](通用/14时代/建筑/vyramid/vyramid.md) | 1 | 2026-12-30 |
+| WittenbergChurch | [通用 · 建筑](通用/14时代/建筑/WittenbergChurch/WittenbergChurch.md) | 1 | 2026-12-30 |
+| reihsstagg01 | [通用 · 建筑](通用/14时代/建筑/reihsstagg01/reihsstagg01.md) | 1 | 2026-12-30 |
+| b1Frankfurter | [通用 · 建筑](通用/14时代/建筑/b1Frankfurter/b1Frankfurter.md) | 1 | 2026-12-30 |
+| GoldenPavilion | [通用 · 建筑](通用/14时代/建筑/GoldenPavilion/GoldenPavilion.md) | 1 | 2026-12-30 |
+| Bld_torii | [通用 · 建筑](通用/14时代/建筑/Bld_torii/Bld_torii.md) | 1 | 2026-12-30 |
+| ShimabaraCastle | [通用 · 建筑](通用/14时代/建筑/ShimabaraCastle/ShimabaraCastle.md) | 1 | 2026-12-30 |
+| osaka | [通用 · 建筑](通用/14时代/建筑/osaka/osaka.md) | 1 | 2026-12-30 |
+| GreatWall | [通用 · 建筑](通用/14时代/建筑/GreatWall/GreatWall.md) | 1 | 2026-12-30 |
+| beijintam | [通用 · 建筑](通用/14时代/建筑/beijintam/beijintam.md) | 1 | 2026-12-30 |
+| anandatemple | [通用 · 建筑](通用/14时代/建筑/anandatemple/anandatemple.md) | 1 | 2026-12-30 |
+| FaMenSi | [通用 · 建筑](通用/14时代/建筑/FaMenSi/FaMenSi.md) | 1 | 2026-12-30 |
+| HeavenTemple | [通用 · 建筑](通用/14时代/建筑/HeavenTemple/HeavenTemple.md) | 1 | 2026-12-30 |
+| nanjing | [通用 · 建筑](通用/14时代/建筑/nanjing/nanjing.md) | 1 | 2026-12-30 |
+| bosan | [通用 · 建筑](通用/14时代/建筑/bosan/bosan.md) | 1 | 2026-12-30 |
+| hongkong | [通用 · 建筑](通用/14时代/建筑/hongkong/hongkong.md) | 1 | 2026-12-30 |
+| shunhing | [通用 · 建筑](通用/14时代/建筑/shunhing/shunhing.md) | 1 | 2026-12-30 |
+| Lavra | [通用 · 建筑](通用/14时代/建筑/Lavra/Lavra.md) | 1 | 2026-12-30 |
+| Bld_Santa_Sofia | [通用 · 建筑](通用/14时代/建筑/Bld_Santa_Sofia/Bld_Santa_Sofia.md) | 1 | 2026-12-30 |
+| SaintBasilsCathedral | [通用 · 建筑](通用/14时代/建筑/SaintBasilsCathedral/SaintBasilsCathedral.md) | 1 | 2026-12-30 |
+| HedvigChurch | [通用 · 建筑](通用/14时代/建筑/HedvigChurch/HedvigChurch.md) | 1 | 2026-12-30 |
+| hermitage | [通用 · 建筑](通用/14时代/建筑/hermitage/hermitage.md) | 1 | 2026-12-30 |
+| bolshoi | [通用 · 建筑](通用/14时代/建筑/bolshoi/bolshoi.md) | 1 | 2026-12-30 |
+| Gulag | [通用 · 建筑](通用/14时代/建筑/Gulag/Gulag.md) | 1 | 2026-12-30 |
+| kgb | [通用 · 建筑](通用/14时代/建筑/kgb/kgb.md) | 1 | 2026-12-30 |
+| motherland | [通用 · 建筑](通用/14时代/建筑/motherland/motherland.md) | 1 | 2026-12-30 |
+| ruministry | [通用 · 建筑](通用/14时代/建筑/ruministry/ruministry.md) | 1 | 2026-12-30 |
+| soyuz | [通用 · 建筑](通用/14时代/建筑/soyuz/soyuz.md) | 1 | 2026-12-30 |
+| Naberezhnaya | [通用 · 建筑](通用/14时代/建筑/Naberezhnaya/Naberezhnaya.md) | 1 | 2026-12-30 |
+| statueofliberty | [通用 · 建筑](通用/14时代/建筑/statueofliberty/statueofliberty.md) | 1 | 2026-12-30 |
+| Bld_Washington | [通用 · 建筑](通用/14时代/建筑/Bld_Washington/Bld_Washington.md) | 1 | 2026-12-30 |
+| hollywood | [通用 · 建筑](通用/14时代/建筑/hollywood/hollywood.md) | 1 | 2026-12-30 |
+| wallstreet | [通用 · 建筑](通用/14时代/建筑/wallstreet/wallstreet.md) | 1 | 2026-12-30 |
+| chrysler | [通用 · 建筑](通用/14时代/建筑/chrysler/chrysler.md) | 1 | 2026-12-30 |
+| hartford | [通用 · 建筑](通用/14时代/建筑/hartford/hartford.md) | 1 | 2026-12-30 |
+| johnhancockcenter | [通用 · 建筑](通用/14时代/建筑/johnhancockcenter/johnhancockcenter.md) | 1 | 2026-12-30 |
+| apolloprogram | [通用 · 建筑](通用/14时代/建筑/apolloprogram/apolloprogram.md) | 1 | 2026-12-30 |
+| W14_GreatWall | [中国 · 建筑](中国/14时代/建筑/W14_GreatWall/W14_GreatWall.md) | 1 | 2026-12-30 |
+| W14_WonderFarEast_06 | [中国 · 建筑](中国/14时代/建筑/W14_WonderFarEast_06/W14_WonderFarEast_06.md) | 1 | 2026-12-30 |
+| W14_WonderMiddleEast_11 | [中国 · 建筑](中国/14时代/建筑/W14_WonderMiddleEast_11/W14_WonderMiddleEast_11.md) | 1 | 2026-12-30 |
+| W14_statueofliberty | [美国 · 建筑](美国/14时代/建筑/W14_statueofliberty/W14_statueofliberty.md) | 1 | 2026-12-30 |
+| W14_WonderFarEast_01 | [美国 · 建筑](美国/14时代/建筑/W14_WonderFarEast_01/W14_WonderFarEast_01.md) | 1 | 2026-12-30 |
+| W14_WonderWestern_11 | [美国 · 建筑](美国/14时代/建筑/W14_WonderWestern_11/W14_WonderWestern_11.md) | 1 | 2026-12-30 |
+| W14_motherland | [俄罗斯 · 建筑](俄罗斯/14时代/建筑/W14_motherland/W14_motherland.md) | 1 | 2026-12-30 |
+| W14_WonderAfrican_01 | [俄罗斯 · 建筑](俄罗斯/14时代/建筑/W14_WonderAfrican_01/W14_WonderAfrican_01.md) | 1 | 2026-12-30 |
+| W14_WonderMiddleEast_01 | [俄罗斯 · 建筑](俄罗斯/14时代/建筑/W14_WonderMiddleEast_01/W14_WonderMiddleEast_01.md) | 1 | 2026-12-30 |
+| W14_bigben | [英国 · 建筑](英国/14时代/建筑/W14_bigben/W14_bigben.md) | 1 | 2026-12-30 |
+| W14_WonderAfrican_06 | [英国 · 建筑](英国/14时代/建筑/W14_WonderAfrican_06/W14_WonderAfrican_06.md) | 1 | 2026-12-30 |
+| W14_WonderMiddleEast_06 | [英国 · 建筑](英国/14时代/建筑/W14_WonderMiddleEast_06/W14_WonderMiddleEast_06.md) | 1 | 2026-12-30 |
+| W14_eiffeltower | [法国 · 建筑](法国/14时代/建筑/W14_eiffeltower/W14_eiffeltower.md) | 1 | 2026-12-30 |
+| W14_WonderWestern_01 | [法国 · 建筑](法国/14时代/建筑/W14_WonderWestern_01/W14_WonderWestern_01.md) | 1 | 2026-12-30 |
+| W14_WonderAfrican_11 | [法国 · 建筑](法国/14时代/建筑/W14_WonderAfrican_11/W14_WonderAfrican_11.md) | 1 | 2026-12-30 |
+| W14_WonderWestern_06 | [德国 · 建筑](德国/14时代/建筑/W14_WonderWestern_06/W14_WonderWestern_06.md) | 1 | 2026-12-30 |
+| W14_WonderMesoAmerican_06 | [德国 · 建筑](德国/14时代/建筑/W14_WonderMesoAmerican_06/W14_WonderMesoAmerican_06.md) | 1 | 2026-12-30 |
+| W14_WonderMesoAmerican_11 | [德国 · 建筑](德国/14时代/建筑/W14_WonderMesoAmerican_11/W14_WonderMesoAmerican_11.md) | 1 | 2026-12-30 |
+| W14_osaka | [日本 · 建筑](日本/14时代/建筑/W14_osaka/W14_osaka.md) | 1 | 2026-12-30 |
+| W14_WonderMesoAmerican_01 | [日本 · 建筑](日本/14时代/建筑/W14_WonderMesoAmerican_01/W14_WonderMesoAmerican_01.md) | 1 | 2026-12-30 |
+| W14_WonderFarEast_11 | [日本 · 建筑](日本/14时代/建筑/W14_WonderFarEast_11/W14_WonderFarEast_11.md) | 1 | 2026-12-30 |

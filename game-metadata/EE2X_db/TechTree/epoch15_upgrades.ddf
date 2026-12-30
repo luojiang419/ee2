@@ -392,6 +392,7 @@ UpgradeRefSet MainEpoch15 {
 		StableUpgradeEpoch15
 		TransHelicopterUpgradeEpoch15
 		WonderFarEastEpoch15AreaEffect
+		W14Automation15
 		dapaoUpgradeEpoch15
 		MarketUpgradeEpoch15
 		CityCenterUpgradeEpoch15
@@ -1190,4 +1191,11 @@ UpgradeVisual Type75_JapanRestoreVisual15
 {
 	unitType = Type75_Japan
 	newVisual = Type75_Japan_E15Base
+}
+
+UpgradeEffects W14Automation15
+{
+	unitType = W14_WonderFarEast_11
+	effectsToAdd = [ AutomationEpoch15 ]
+	effectsToRemove = [ AutomationEpoch11 ]
 }

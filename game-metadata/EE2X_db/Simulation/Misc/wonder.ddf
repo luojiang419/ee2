@@ -23,5 +23,8 @@ DbWonderInfo TheWonderInfo
 			typeName = WonderAfrican_06
 			effectName = WonderPowerAfrican_6
 		}
+		{ typeName = W14_WonderMiddleEast_11; effectName = LifeToTheDesert }
+		{ typeName = W14_WonderMesoAmerican_11; effectName = EnergyEfficiency }
+		{ typeName = W14_WonderAfrican_06; effectName = WonderPowerAfrican_6 }
 	]
 }
