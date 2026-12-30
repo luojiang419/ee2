@@ -21,3 +21,13 @@ UnitModel W14_osaka
 	parent = osaka
 }
 ```
+
+## 第2次修改 — 2026-12-31 02:17
+
+关联[快照 176](../../../../../进度快照/176-E14奇观建造菜单修复.md)。排查人民打开建造菜单时的访问冲突。
+
+TechTree/dbtechtreenode.csv 的 W14_osaka 行 ICON 由空改为 icon_unit_osaka，与单位图标一致。
+
+Text/dbtext_unittypenames.utf8 的 tx_utn_osaka_name 和 Text/dbtext_unittypetips.utf8 的 vtt_unit_osaka 均由缺失改为“大阪城”。原单位和 E14 入口共享文本。
+
+基础造价、HP、模型及能力未改。备份 232 / 233，待用户复测。

@@ -1390,3 +1390,8 @@ vtt_unit_LandingShip,"""登陆舰是一款现代军事海上登陆战最实用�
 vtt_unit_LandShip,"""登陆艇\n<b><color green>功能：海军作战单位，克制其他水面舰艇，血量：3500；攻击：250</color></b>"""
 vtt_unit_J10A,"""歼10A战斗机是我国自主研制的第三代空优战斗机\n<b><color green>功能：空优多用途战斗机，克制其他飞机、地面目标，血量：1950；攻击：880</color></b>"""
 vtt_unit_F22,"""F22战斗机是美国第四代战斗机，北约代号猛禽。\n<b><color green>功能：空天战斗机，克制其他飞机、地面/太空目标，血量：1980；攻击：990</color></b>"""
+vtt_unit_GreatWall,"""长城"""
+vtt_unit_statueofliberty,"""自由女神像"""
+vtt_unit_motherland,"""祖国母亲雕像"""
+vtt_unit_eiffeltower,"""埃菲尔铁塔"""
+vtt_unit_osaka,"""大阪城"""

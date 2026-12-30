@@ -25,3 +25,11 @@ UnitModel W14_WonderFarEast_11
 另有能力关联（Simulation/Misc/wonder.ddf 或 E15 升级）
 
 TechTree/epoch15_upgrades.ddf 的 MainEpoch15 新增 W14Automation15，将 AutomationEpoch11 换为 AutomationEpoch15。
+
+## 第2次修改 — 2026-12-31 02:17
+
+关联[快照 176](../../../../../进度快照/176-E14奇观建造菜单修复.md)。排查人民打开建造菜单时的访问冲突。
+
+TechTree/dbtechtreenode.csv 的 W14_WonderFarEast_11 行 ICON 由空改为 icon_unit_WonderFarEast_11，与单位图标一致。
+
+基础造价、HP、模型及能力未改。备份 232 / 233，待用户复测。

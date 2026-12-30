@@ -31,6 +31,16 @@ def audit(path):
         epoch = read("TechTree/epoch14_upgrades.ddf")
         next_epoch = read("TechTree/epoch15_upgrades.ddf")
         effects = read("Simulation/Misc/wonder.ddf")
+        def keys(files):
+            return {r[0].strip().casefold() for file in files
+                    for r in csv.reader(read(file).splitlines())
+                    if len(r) > 1 and r[1].strip(' "')}
+
+        titles = keys(["Text/dbtext_techtreenames.utf8", "Text/dbtext_techtreenames_ee2x.utf8",
+                       "Text/dbtext_unittypenames.utf8"])
+        tips = keys(["Text/dbtext_unittypetips.utf8"])
+        icons = keys(["UI/PackedSprites/dbsprite_unitIcons_packed" + suffix
+                      for suffix in (".csv", "_ee2x.csv")])
         upgrades = [read("TechTree/" + n) for n in ("upgrade_unittypes.csv", "upgrade_unittypes_EE2X.csv")]
 
     errors = []
@@ -45,6 +55,12 @@ def audit(path):
                 errors.append(f"{name} 缺失、重复或列数不足")
                 continue
             row = matches[0]
+            if row[1].casefold() not in titles:
+                errors.append(f"{name} 名称缺失 {row[1]}")
+            if not parent.startswith("Wonder") and ("vtt_unit_" + parent).casefold() not in tips:
+                errors.append(f"{name} 地标提示缺失")
+            if row[6] != "icon_unit_" + parent or row[6].casefold() not in icons:
+                errors.append(f"{name} 建造图标异常 {row[6]}")
             if (row[3] != "14" or row[24] != civ or
                     row[7:12] != ["1", "3", str(slot), "Citizen", name]):
                 errors.append(f"{name} 时代、国家、建造者或按钮错误")
