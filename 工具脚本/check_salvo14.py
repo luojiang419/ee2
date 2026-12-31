@@ -51,7 +51,7 @@ def audit(path):
         errors.append("E13 提前开放")
     for source, key, tokens in [
         (units, "UnitType SalvoBattery14", ["damage = 3000;", "ordnance = 20;", "reloadTime = 0.2;",
-                                          "areaDamageRadius = 3.0;", 'missileName = "GuidedMissile"', "speed = 12;", "accel = 60;"]),
+                                          "areaDamageRadius = 3.0;", 'missileName = "VLSMissile"', "speed = 12;", "accel = 60;"]),
         (power, "DbAreaEffectInfo SuperSalvo14", ["disableDuringCeasefire = true", "EffectSpawn",
                                                  '"SalvoBattery14"', "maxCount = 1", "duration = 1", "delay = 2"]),
         (epochs[14], "UpgradeRefSet upVLSTechSlot1_14", ["AtagoTechTreeUpgradeEpoch14"]),

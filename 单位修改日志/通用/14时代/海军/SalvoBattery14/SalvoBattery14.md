@@ -13,3 +13,9 @@
 ## 第2次修改 — 2026-12-31 15:42
 
 快照 180，备份 238 / 239。共用发射单元 SalvoBattery14 修复，舰体属性不变。Units/Yuanhang_Tao_13naval_units.ddf 第 19076、19078 行改用 GuidedMissile，移动速度 0.01 → 12，加速度 60。AreaEffects/dbareaeffects_unittype.ddf 第 3395 行生成窗口 3 → 1 秒，避免重复生成。隔离局两轮累计 120000 点导弹伤害，保持单枚 3000、半径 3.0、间隔 0.2 秒，普通炮继续开火。
+
+---
+
+## 第3次修改 — 2026-12-31 16:00
+
+快照 181，备份 240 / 241。Units/Yuanhang_Tao_13naval_units.ddf 第 19076 行，SalvoBattery14 弹种 GuidedMissile → VLSMissile，沿用原垂直发射 ICBM 弹道，其他参数不变。

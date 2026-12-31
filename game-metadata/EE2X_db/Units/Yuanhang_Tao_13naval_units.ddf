@@ -19073,7 +19073,7 @@ UnitType SalvoBattery14
     }
     attributes = [ NotSelectable ]
     abilities = [
-        Attack { damage = 3000; range = 41; angularRange = 360; reloadTime = 0.2; applyDamageTime = 0.01; attackOnTheMove = 1; ordnance = 20; missileName = "GuidedMissile"; ignoreBlocking = 1; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0 }
+        Attack { damage = 3000; range = 41; angularRange = 360; reloadTime = 0.2; applyDamageTime = 0.01; attackOnTheMove = 1; ordnance = 20; missileName = "VLSMissile"; ignoreBlocking = 1; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0 }
         LOS { range = 41 }
         NavalMove { speed = 12; accel = 60; angSpeed = 360 }
         AreaEffect { effects = [ SalvoBatteryTimeout14 ] }

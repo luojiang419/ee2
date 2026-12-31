@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2026-12-31 15:42（E14齐射自动索敌修复）
+> 最后更新: 2026-12-31 16:00（E14齐射垂直导弹）
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -18,7 +18,7 @@
 | Ch055 | [中国/14时代/海军/Ch055.md](中国/14时代/海军/Ch055.md) | 3 | 2026-12-29 |
 | ChinaCarrier | [中国/14时代/海军/ChinaCarrier/](中国/14时代/海军/ChinaCarrier/) | 1 | 2026-05-18 |
 | Type039B | [中国/14时代/海军/Type039B/](中国/14时代/海军/Type039B/) | 1 | 2026-05-21 |
-| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 6 | 2026-12-31 |
+| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 7 | 2026-12-31 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -53,7 +53,7 @@
 | Ticonderoga | [美国/14时代/海军/Ticonderoga.md](美国/14时代/海军/Ticonderoga.md) | 3 | 2026-12-29 |
 | AircraftCarrier | [美国/14时代/海军/AircraftCarrier/](美国/14时代/海军/AircraftCarrier/) | 1 | 2026-05-18 |
 | VirginiaSubmarine | [美国/14时代/海军/VirginiaSubmarine/](美国/14时代/海军/VirginiaSubmarine/) | 1 | 2026-05-21 |
-| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 6 | 2026-12-31 |
+| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 7 | 2026-12-31 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -141,7 +141,7 @@
 |:-----|:-----|:--------|:--------|
 | AsagiriDestroyer | [日本/14时代/海军/AsagiriDestroyer/](日本/14时代/海军/AsagiriDestroyer/) | 2 | 2026-07-14 |
 | DestroyerTakanami | [日本/14时代/海军/DestroyerTakanami/](日本/14时代/海军/DestroyerTakanami/) | 2 | 2026-07-14 |
-| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 5 | 2026-12-31 |
+| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 6 | 2026-12-31 |
 | HarushioSubmarine | [日本/14时代/海军/HarushioSubmarine/](日本/14时代/海军/HarushioSubmarine/) | 2 | 2026-07-14 |
 | Zuikaku | [日本/14时代/海军/Zuikaku/](日本/14时代/海军/Zuikaku/) | 2 | 2026-07-14 |
 
@@ -505,7 +505,7 @@ _暂无记录_
 
 | 单位 | 日志 | 修改次数 | 最近修改 |
 |---|---|---:|---|
-| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 3 | 2026-12-31 |
+| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 4 | 2026-12-31 |
 | Cruiser_Eng | [英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md](英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md) | 1 | 2026-12-29 |
 | Cruiser_Ger | [德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md](德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md) | 1 | 2026-12-29 |
 | DestroyerHorizon | [法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md](法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md) | 1 | 2026-12-29 |
@@ -608,6 +608,6 @@ _暂无记录_
 | W14_osaka | [日本 · 建筑](日本/14时代/建筑/W14_osaka/W14_osaka.md) | 3 | 2026-12-31 |
 | W14_WonderMesoAmerican_01 | [日本 · 建筑](日本/14时代/建筑/W14_WonderMesoAmerican_01/W14_WonderMesoAmerican_01.md) | 2 | 2026-12-31 |
 | W14_WonderFarEast_11 | [日本 · 建筑](日本/14时代/建筑/W14_WonderFarEast_11/W14_WonderFarEast_11.md) | 2 | 2026-12-31 |
-| SalvoBattery14 | [详情](通用/14时代/海军/SalvoBattery14/SalvoBattery14.md) | 2 | 2026-12-31 |
+| SalvoBattery14 | [详情](通用/14时代/海军/SalvoBattery14/SalvoBattery14.md) | 3 | 2026-12-31 |
 | Dock | [详情](通用/14时代/建筑/Dock/Dock.md) | 1 | 2026-12-31 |
 | MarderATGM | [详情](德国/14时代/陆军/MarderATGM/MarderATGM.md) | 1 | 2026-12-31 |
