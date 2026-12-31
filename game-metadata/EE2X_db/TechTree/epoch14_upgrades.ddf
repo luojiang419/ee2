@@ -68,18 +68,18 @@ UpgradeUndo UndoMilitary10_2 {
 UpgradeObsoleteTech W14Off_WonderWestern_01 { tech = WonderWestern_01 }
 UpgradeObsoleteTech W14Off_WonderWestern_06 { tech = WonderWestern_06 }
 UpgradeObsoleteTech W14Off_WonderWestern_11 { tech = WonderWestern_11 }
-UpgradeObsoleteTech W14Off_WonderMiddleEast_01 { tech = WonderMiddleEast_01 }
-UpgradeObsoleteTech W14Off_WonderMiddleEast_06 { tech = WonderMiddleEast_06 }
-UpgradeObsoleteTech W14Off_WonderMiddleEast_11 { tech = WonderMiddleEast_11 }
+
+
+
 UpgradeObsoleteTech W14Off_WonderFarEast_01 { tech = WonderFarEast_01 }
 UpgradeObsoleteTech W14Off_WonderFarEast_06 { tech = WonderFarEast_06 }
 UpgradeObsoleteTech W14Off_WonderFarEast_11 { tech = WonderFarEast_11 }
-UpgradeObsoleteTech W14Off_WonderMesoAmerican_01 { tech = WonderMesoAmerican_01 }
-UpgradeObsoleteTech W14Off_WonderMesoAmerican_06 { tech = WonderMesoAmerican_06 }
-UpgradeObsoleteTech W14Off_WonderMesoAmerican_11 { tech = WonderMesoAmerican_11 }
-UpgradeObsoleteTech W14Off_WonderAfrican_01 { tech = WonderAfrican_01 }
-UpgradeObsoleteTech W14Off_WonderAfrican_06 { tech = WonderAfrican_06 }
-UpgradeObsoleteTech W14Off_WonderAfrican_11 { tech = WonderAfrican_11 }
+
+
+
+
+
+
 UpgradeObsoleteTech W14Off_arcdetriomphe { tech = arcdetriomphe }
 UpgradeObsoleteTech W14Off_eiffeltower { tech = eiffeltower }
 UpgradeObsoleteTech W14Off_novotel { tech = novotel }
@@ -132,18 +132,18 @@ UpgradeRefSet MainEpoch14 {
 		W14Off_WonderWestern_01
 		W14Off_WonderWestern_06
 		W14Off_WonderWestern_11
-		W14Off_WonderMiddleEast_01
-		W14Off_WonderMiddleEast_06
-		W14Off_WonderMiddleEast_11
+
+
+
 		W14Off_WonderFarEast_01
 		W14Off_WonderFarEast_06
 		W14Off_WonderFarEast_11
-		W14Off_WonderMesoAmerican_01
-		W14Off_WonderMesoAmerican_06
-		W14Off_WonderMesoAmerican_11
-		W14Off_WonderAfrican_01
-		W14Off_WonderAfrican_06
-		W14Off_WonderAfrican_11
+
+
+
+
+
+
 		W14Off_arcdetriomphe
 		W14Off_eiffeltower
 		W14Off_novotel

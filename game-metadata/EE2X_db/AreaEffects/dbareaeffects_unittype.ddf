@@ -1522,6 +1522,7 @@ DbAreaEffectInfo DockHealing
 			mask = NavalHealingUnits
 			player = Self
 			healRate = 10
+            applyEffectHealRateModifier = true
 		}
             
 	]

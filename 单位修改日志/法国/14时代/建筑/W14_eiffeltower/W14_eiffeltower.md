@@ -31,3 +31,9 @@ TechTree/dbtechtreenode.csv 的 W14_eiffeltower 行 ICON 由空改为 icon_unit_
 Text/dbtext_unittypenames.utf8 的 tx_utn_eiffeltower_name 和 Text/dbtext_unittypetips.utf8 的 vtt_unit_eiffeltower 均由缺失改为“埃菲尔铁塔”。原单位和 E14 入口共享文本。
 
 基础造价、HP、模型及能力未改。备份 232 / 233，待用户复测。
+
+---
+
+## 第3次修改 — 2026-12-31 15:09
+
+快照 178，备份 236 / 237。Simulation/Misc/wonder.ddf 新增 Flag14_eiffeltower 玩家效果，对应 AreaEffects/dbareaeffects_wonder.ddf。原无此额外加成，现为Tech 采集速度乘 1.096。保留原能力和基础造价。

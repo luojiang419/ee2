@@ -4249,3 +4249,10 @@ UnitTypeAttribute TT_MilitaryProducers7 {
 		Airport
 	]
 }
+
+UnitTypeAttribute Flag14HeavyTanks {
+    UnitTypeInstances = [ "T90M" ]
+}
+UnitTypeAttribute Flag14MillVehicles {
+    UnitTypeInstances = [ "Pzh2000" "MarderATGM" ]
+}

@@ -26,5 +26,12 @@ DbWonderInfo TheWonderInfo
 		{ typeName = W14_WonderMiddleEast_11; effectName = LifeToTheDesert }
 		{ typeName = W14_WonderMesoAmerican_11; effectName = EnergyEfficiency }
 		{ typeName = W14_WonderAfrican_06; effectName = WonderPowerAfrican_6 }
+		{ typeName = W14_osaka; effectName = Flag14_osaka }
+		{ typeName = W14_WonderWestern_06; effectName = Flag14_WonderWestern_06 }
+		{ typeName = W14_eiffeltower; effectName = Flag14_eiffeltower }
+		{ typeName = W14_bigben; effectName = Flag14_bigben }
+		{ typeName = W14_motherland; effectName = Flag14_motherland }
+		{ typeName = W14_statueofliberty; effectName = Flag14_statueofliberty }
+		{ typeName = W14_GreatWall; effectName = Flag14_GreatWall }
 	]
 }

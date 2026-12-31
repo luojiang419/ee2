@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-31 15:01（E14四舰火力齐射）
+> 最后更新: 2026-12-31 15:08（E14旗舰奇观与区域入口）
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -276,3 +276,5 @@
 | 233 | EE2X_db-233-E14奇观菜单引用-runtime.zip | runtime | E14 七国奇观 | EE2X_db.zip 完整 | 补齐五座地标文本和 21 个图标引用 | 待测试 | 2026-12-31 02:07 |
 | 234 | EE2X_db-234-E14四舰火力齐射-pre.zip | pre | E14四舰火力齐射 | Units/Yuanhang_Tao_13naval_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, UI/dbuiunitactions.csv, Text/dbtext_powertips.utf8, Text/dbtext_areaeffects.utf8 | E14四舰火力齐射修改前 | — | 2026-12-31 15:01 |
 | 235 | EE2X_db-235-E14四舰火力齐射-runtime.zip | runtime | E14四舰火力齐射 | EE2X_db.zip 完整 | E14四舰火力齐射应用后 | 待测试 | 2026-12-31 15:01 |
+| 236 | EE2X_db-236-E14旗舰奇观与区域入口-pre.zip | pre | E14旗舰奇观与区域入口 | TechTree/dbtechtreenode.csv, TechTree/epoch14_upgrades.ddf, Simulation/Misc/wonder.ddf, AreaEffects/dbareaeffects_wonder.ddf, AreaEffects/dbareaeffects_unittype.ddf, Simulation/dbunittypeattributes.ddf, Text/dbtext_fe_widgets.utf8, Text/dbtext_fe_widgettips.utf8 | E14旗舰奇观与区域入口修改前 | — | 2026-12-31 15:08 |
+| 237 | EE2X_db-237-E14旗舰奇观与区域入口-runtime.zip | runtime | E14旗舰奇观与区域入口 | EE2X_db.zip 完整 | E14旗舰奇观与区域入口应用后 | 待测试 | 2026-12-31 15:08 |

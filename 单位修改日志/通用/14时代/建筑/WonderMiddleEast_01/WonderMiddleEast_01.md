@@ -5,3 +5,9 @@
 关联快照 [173](../../../../../进度快照/173-E14七国奇观分配与验证.md)。为 E14 七国各保留三个独立建造入口。
 
 TechTree/epoch14_upgrades.ddf 的 MainEpoch14 原无 W14Off_WonderMiddleEast_01，现引用同名 UpgradeObsoleteTech，退役 WonderMiddleEast_01 旧节点。原科技树行及 E1–E13 不改。该升级全局生效，非七国也可能失去入口。
+
+---
+
+## 第2次修改 — 2026-12-31 15:09
+
+快照 178，备份 236 / 237。原 E14 全局停用。TechTree/epoch14_upgrades.ddf 移除 W14Off_WonderMiddleEast_01 定义和全局引用，恢复原区域节点。

@@ -532,3 +532,95 @@ DbAreaEffectInfo CitizenResource
 		}
 	]
 }
+
+DbAreaEffectInfo Flag14_GreatWall
+{
+    effects = [
+        EffectMaxHitPoints {
+            range = SelfClaimedTerritory
+            player = Self
+            mask = StaticDefenseUnits
+
+            scale = 1.12
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_statueofliberty
+{
+    effects = [
+        EffectProductionTime {
+            range = Global
+            player = Self
+            mask = TT_AirportProducers
+            affected = Airplanes
+            scale = 0.904
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_motherland
+{
+    effects = [
+        EffectProductionTime {
+            range = Global
+            player = Self
+            mask = Stables
+            affected = Flag14HeavyTanks
+            scale = 0.904
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_bigben
+{
+    effects = [
+        EffectProductionTime {
+            range = Global
+            player = Self
+            mask = Docks
+            affected = Naval
+            scale = 0.904
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_eiffeltower
+{
+    effects = [
+        EffectResourceGatherRate {
+            range = Global
+            player = Self
+            mask = Anything
+            affectedResourceTypes = [ Tech ]
+            affectedResourceSources = Anything
+            scale = 1.096
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_WonderWestern_06
+{
+    effects = [
+        EffectProductionCost {
+            range = Global
+            player = Self
+            mask = Mills
+            affected = Flag14MillVehicles
+            scale = 0.94
+        }
+    ]
+}
+
+DbAreaEffectInfo Flag14_osaka
+{
+    effects = [
+        EffectHealRate {
+            range = Global
+            player = Self
+            mask = Docks
+
+            scale = 1.144
+        }
+    ]
+}

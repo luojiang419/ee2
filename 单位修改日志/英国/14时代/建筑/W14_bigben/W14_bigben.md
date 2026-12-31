@@ -29,3 +29,9 @@ UnitModel W14_bigben
 TechTree/dbtechtreenode.csv 的 W14_bigben 行 ICON 由空改为 icon_unit_bigben，与单位图标一致。
 
 基础造价、HP、模型及能力未改。备份 232 / 233，待用户复测。
+
+---
+
+## 第3次修改 — 2026-12-31 15:09
+
+快照 178，备份 236 / 237。Simulation/Misc/wonder.ddf 新增 Flag14_bigben 玩家效果，对应 AreaEffects/dbareaeffects_wonder.ddf。原无此额外加成，现为Dock 生产 Naval 时间乘 0.904。保留原能力和基础造价。

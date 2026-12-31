@@ -29,3 +29,9 @@ UnitModel W14_WonderWestern_06
 TechTree/dbtechtreenode.csv 的 W14_WonderWestern_06 行 ICON 由空改为 icon_unit_WonderWestern_06，与单位图标一致。
 
 基础造价、HP、模型及能力未改。备份 232 / 233，待用户复测。
+
+---
+
+## 第3次修改 — 2026-12-31 15:09
+
+快照 178，备份 236 / 237。Simulation/Misc/wonder.ddf 新增 Flag14_WonderWestern_06 玩家效果，对应 AreaEffects/dbareaeffects_wonder.ddf。原无此额外加成，现为Mill 生产 Pzh2000、MarderATGM 成本乘 0.94。保留原能力和基础造价。

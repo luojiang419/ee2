@@ -30,6 +30,7 @@ def audit(path):
         units = read("Units/Yuanhang_720_units.ddf")
         epoch = read("TechTree/epoch14_upgrades.ddf")
         next_epoch = read("TechTree/epoch15_upgrades.ddf")
+        flags = read("AreaEffects/dbareaeffects_wonder.ddf")
         effects = read("Simulation/Misc/wonder.ddf")
         def keys(files):
             return {r[0].strip().casefold() for file in files
@@ -87,8 +88,36 @@ def audit(path):
     regional = [r[0] for r in rows if r[0] in retired and r[24] in
                 {"Western", "MiddleEast", "FarEast", "MesoAmer", "African"}]
     print(f"新入口 {len(nodes)}，MainEpoch14 停用 {len(retired)}，其中区域入口 {len(regional)}")
-    if regional:
-        errors.append("区域入口全局停用，需验证非七国是否有替代入口：" + "、".join(regional))
+    # 西方、远东共用的原节点在 E14 退役。未参加改造的文明仍须能生产原单位。
+    expected_retired = set()
+    for region, civs in (("Western", ("Roman", "Greek")), ("FarEast", ("Korean",))):
+        for suffix in ("01", "06", "11"):
+            parent = f"Wonder{region}_{suffix}"
+            expected_retired.add(parent)
+            old = next(r for r in rows if r[0] == parent)
+            for civ in civs:
+                key = f"Keep14_{civ}_{suffix}"
+                want = old.copy()
+                want[0], want[3], want[6], want[24] = key, "14", "icon_unit_" + parent, civ
+                if [r for r in rows if r[0] == key] != [want] or want[6].casefold() not in icons:
+                    errors.append(f"{key} 未保留原区域建造选项")
+    if set(regional) != expected_retired:
+        errors.append("区域退役范围与补回入口不一致")
+    for name, kind, mask, scale in (
+        ("GreatWall", "MaxHitPoints", "StaticDefenseUnits", "1.12"),
+        ("statueofliberty", "ProductionTime", "TT_AirportProducers", "0.904"),
+        ("motherland", "ProductionTime", "Stables", "0.904"),
+        ("bigben", "ProductionTime", "Docks", "0.904"),
+        ("eiffeltower", "ResourceGatherRate", "Anything", "1.096"),
+        ("WonderWestern_06", "ProductionCost", "Mills", "0.94"),
+        ("osaka", "HealRate", "Docks", "1.144"),
+    ):
+        ref = "Flag14_" + name
+        block = flags.partition("DbAreaEffectInfo " + ref + "\n")[2].partition("\n}")[0]
+        if (effects.count(f"typeName = W14_{name}; effectName = {ref} ") != 1 or
+                not all(item in block for item in ("Effect" + kind + " {", "mask = " + mask + "\n",
+                                                    "player = Self", "scale = " + scale + "\n"))):
+            errors.append(f"{ref} 关联或效果异常")
     return errors
 
 
