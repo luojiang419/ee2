@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-31 15:58（E14齐射垂直导弹）
+> 最后更新: 2026-12-31 16:43（E14齐射甲板定位）
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -282,3 +282,5 @@
 | 239 | EE2X_db-239-E14齐射自动索敌修复-runtime.zip | runtime | E14齐射自动索敌修复 | EE2X_db.zip 完整 | E14齐射自动索敌修复应用后 | 待测试 | 2026-12-31 15:41 |
 | 240 | EE2X_db-240-E14齐射垂直导弹-pre.zip | pre | E14齐射垂直导弹 | Units/Yuanhang_Tao_13naval_units.ddf | E14齐射垂直导弹修改前 | — | 2026-12-31 15:58 |
 | 241 | EE2X_db-241-E14齐射垂直导弹-runtime.zip | runtime | E14齐射垂直导弹 | EE2X_db.zip 完整 | E14齐射垂直导弹应用后 | 待测试 | 2026-12-31 15:58 |
+| 242 | EE2X_db-242-E14齐射甲板定位-pre.zip | pre | E14齐射甲板定位 | Units/Yuanhang_Tao_13naval_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, Text/dbtext_areaeffects.utf8, Text/dbtext_powertips.utf8 | E14齐射甲板定位修改前 | — | 2026-12-31 16:42 |
+| 243 | EE2X_db-243-E14齐射甲板定位-runtime.zip | runtime | E14齐射甲板定位 | EE2X_db.zip 完整 | E14齐射甲板定位应用后 | 待测试 | 2026-12-31 16:43 |

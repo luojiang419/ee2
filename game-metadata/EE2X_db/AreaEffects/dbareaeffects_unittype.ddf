@@ -3392,12 +3392,13 @@ DbAreaEffectInfo SuperSalvo14
     desc = text_uarea_Salvo14_desc
     button = "unit_power_Salvo14"
     selectionType = None
-    duration = 1
+    duration = 7
     effects = [
+        EffectImmobilize { range = Unit; player = Self }
         EffectSpawn {
             range = Unit
             player = Self
-            delay = 2
+            delay = 10
             minCount = 1
             maxCount = 1
             unitTypes = [ "SalvoBattery14" ]

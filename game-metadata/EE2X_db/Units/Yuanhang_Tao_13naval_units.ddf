@@ -1931,7 +1931,7 @@ UnitType Ch055A
 
 		LOS { range = 27 }
 
-		Produce {}
+		Produce { NoRallyFlag = 1 }
 
 			Garrison { 
 
@@ -4004,7 +4004,7 @@ UnitType DestroyerLeader
 
 	abilities = [
 		PowerReserve { timeToRecharge = 180 }
-		Produce {}
+		Produce { NoRallyFlag = 1 }
 		SpecialPower { effects = [ ] }
 
 		Attack { damage = 1200; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; } 
@@ -6677,7 +6677,7 @@ UnitType DestroyerAtago
 
 	abilities = [
 		PowerReserve { timeToRecharge = 180 }
-		Produce {}
+		Produce { NoRallyFlag = 1 }
 		SpecialPower { effects = [ ] }
 
             Attack { damage = 1100; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; } //turretControllerName = sensordestroyerTurret;
@@ -10373,7 +10373,7 @@ UnitType DDG1001
 
 		}
 
-		Produce {}
+		Produce { NoRallyFlag = 1 }
 
 			Garrison { 
 
@@ -19058,31 +19058,33 @@ UnitModel DestroyerKolkata_14
 
 UnitType SalvoBattery14
 {
-    parent = NavalDeep
+
     visualName = SalvoBattery14
-    properties {
+    properties { FootprintType = Ellipse
         rps = Battleship
         SizeX = 0.15
         SizeY = 0.15
         mass = 1
         popCount = 0
         hitpoints = 600
-        stance = Aggressive
+        stance = HoldPosition
         displayName = text_uarea_Salvo14_name
         VerboseTooltip = vtt_power_Salvo14
     }
     attributes = [ NotSelectable ]
     abilities = [
-        Attack { damage = 3000; range = 41; angularRange = 360; reloadTime = 0.2; applyDamageTime = 0.01; attackOnTheMove = 1; ordnance = 20; missileName = "VLSMissile"; ignoreBlocking = 1; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0 }
+        Attack { damage = 3000; range = 41; angularRange = 360; reloadTime = 0.2; applyDamageTime = 0.01; ordnance = 20; missileName = "VLSMissile"; ignoreBlocking = 1; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0 }
         LOS { range = 41 }
-        NavalMove { speed = 12; accel = 60; angSpeed = 360 }
+
         AreaEffect { effects = [ SalvoBatteryTimeout14 ] }
     ]
     icon = icon_unit_055A
 }
 UnitModel SalvoBattery14
 {
-    parent = Ch055A_14
+    DefaultModel = Ch055A.nif
+    DefaultState = Idle
+    States = [ { StateName = Idle } { StateName = Death TextKeys = [ { Name = HIDE_VISUAL Data = MainModel KeyTime = 0 } ] } ]
     ForceScale = 0.008
 }
 

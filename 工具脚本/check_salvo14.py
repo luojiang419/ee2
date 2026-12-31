@@ -36,7 +36,7 @@ def audit(path):
     for ship in SHIPS:
         base = block(units, "UnitType " + ship)
         if ("timeToRecharge = 180" not in base or "SpecialPower" not in base or
-                "Produce" not in base or "Change_Miss" in base or "SuperSalvo14" in base):
+                "Produce { NoRallyFlag = 1 }" not in base or "Change_Miss" in base or "SuperSalvo14" in base):
             errors.append(ship + " 基础能力异常")
         for n, verb in [(14, "Add"), (15, "Remove")]:
             name = f"Salvo{n}_{ship}"
@@ -47,13 +47,16 @@ def audit(path):
                 errors.append(name + " 引用错误")
         if re.search(rf"^{ship},{ship},", quick, re.M):
             errors.append(ship + " 残留测试开局")
+    battery = block(units, "UnitType SalvoBattery14")
+    if re.search(r"\b(?:parent|NavalMove|AircraftMove|attackOnTheMove)\b", battery):
+        errors.append("齐射炮位不能继承舰船或自行移动")
     if "Salvo14_" in epochs[13]:
         errors.append("E13 提前开放")
     for source, key, tokens in [
         (units, "UnitType SalvoBattery14", ["damage = 3000;", "ordnance = 20;", "reloadTime = 0.2;",
-                                          "areaDamageRadius = 3.0;", 'missileName = "VLSMissile"', "speed = 12;", "accel = 60;"]),
+                                          "areaDamageRadius = 3.0;", 'missileName = "VLSMissile"', "stance = HoldPosition", "NotSelectable"]),
         (power, "DbAreaEffectInfo SuperSalvo14", ["disableDuringCeasefire = true", "EffectSpawn",
-                                                 '"SalvoBattery14"', "maxCount = 1", "duration = 1", "delay = 2"]),
+                                                 '"SalvoBattery14"', "maxCount = 1", "duration = 7", "delay = 10", "EffectImmobilize { range = Unit; player = Self }"]),
         (epochs[14], "UpgradeRefSet upVLSTechSlot1_14", ["AtagoTechTreeUpgradeEpoch14"]),
         (units, "UpgradePowers AtagoTechTreeUpgradeEpoch14", ["Change_Miss"]),
     ]:
