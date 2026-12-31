@@ -32,7 +32,7 @@ UnitType Su24
 
 		mass = 0
 
-		HitPoints = 2000
+		HitPoints = 4500
 
 		popCount = 3
 
@@ -48,11 +48,12 @@ UnitType Su24
 
 	abilities = [
 
-		AircraftMove {speed = 7; angSpeed = 88; CruisingHeight = 9.0; ElevChangeRate = 0.5}
+		AircraftMove {speed = 9; angSpeed = 110; CruisingHeight = 9.0; ElevChangeRate = 0.5}
 
-		Attack { damage = 0; range = 5; reloadTime = 1.0;  applyDamageTime = 0; missileName = "Ewpair_EMP";  attackOnTheMove = 1; ordnance = 1; areaDamageRadius = 10; areaDamageFriendlyRatio = 0.5 }
+		Attack { damage = 0; range = 32; reloadTime = 1.0;  applyDamageTime = 0; missileName = "EW24Pulse";  attackOnTheMove = 1; ordnance = 1; areaDamageRadius = 16; areaDamageFriendlyRatio = 0 }
 
-		LOS { range 12 }
+        LOS { range = 38 }
+        AreaEffect { effects = [ Su24_Jammer ] }
 
 	]
 

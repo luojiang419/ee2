@@ -611,3 +611,4 @@ _暂无记录_
 | SalvoBattery14 | [详情](通用/14时代/海军/SalvoBattery14/SalvoBattery14.md) | 4 | 2026-12-31 |
 | Dock | [详情](通用/14时代/建筑/Dock/Dock.md) | 1 | 2026-12-31 |
 | MarderATGM | [详情](德国/14时代/陆军/MarderATGM/MarderATGM.md) | 1 | 2026-12-31 |
+| 苏-24电子战机 (Su24) | [详情](通用/13时代/空军/苏-24电子战机/苏-24电子战机.md) | 1 | 2026-12-31 |

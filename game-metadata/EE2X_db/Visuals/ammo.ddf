@@ -4089,6 +4089,30 @@ StateDatabase Ewpair_EMP_States
 	]
 }
 
+CompositeModel EW24Pulse
+{
+	ScaleType 		= kScaleAmmo
+	StateDatabaseName 	= Ewpair_EMP_States
+	ChildNames 		= [ TheWaterSplash ExplSelectorEmp01 ]
+}
+
+UnitType EW24Pulse
+{
+	Parent = Ammo
+	properties {
+		SizeX = 0.05
+		SizeY = 0.05
+		mass = 0
+		hitpoints = 1
+	}
+	abilities [
+		ProjectileMissileMove { type = RegularProjectile; speed = 80 }
+
+		// set the damageEffect so that the detonation
+		// can spawn area effects that temporarily disables nearby units
+		PayloadAttack { damageEffects = [ Su24_EMP_Blast ] }
+	]
+}
 CompositeModel Ewpair_EMP
 {
 	ScaleType 		= kScaleAmmo

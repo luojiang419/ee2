@@ -4256,3 +4256,17 @@ UnitTypeAttribute Flag14HeavyTanks {
 UnitTypeAttribute Flag14MillVehicles {
     UnitTypeInstances = [ "Pzh2000" "MarderATGM" ]
 }
+
+UnitTypeAttribute Su24_GroundAA
+{
+    UnitTypeInstances = [
+        "AntiAir_Fkl03" "AntiAir_HQ9" "AntiAir_HQ61" "HQ22"
+        "PAC3" "American_THAAD" "BUKM1_2" "Ru_S400" "S500"
+        "Tracked_Antiaircraft" "AITracked_Antiaircraft" "MobileSAM"
+        "S300_greek" "SA9Irak"
+    ]
+}
+UnitTypeAttribute Su24_DefenseSites
+{
+    UnitTypeInstances = [ "Radar" "AMissileDefense" "AirDefense" "AIAirDefense" ]
+}

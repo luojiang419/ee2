@@ -1715,6 +1715,93 @@ DbAreaEffectInfo HERC_EMP_blast
 	]
 }
 
+DbAreaEffectInfo Su24_Jammer
+{
+    disableDuringCeasefire = true
+    selectionType = None
+    effects = [
+        EffectRange {
+            range = RadiusFromUnit
+            radius = 38
+            mask = Su24_GroundAA
+            player = Enemies
+            scale = 0.60
+        }
+        EffectAttack {
+            range = RadiusFromUnit
+            radius = 38
+            mask = Su24_GroundAA
+            player = Enemies
+            scale = 0.65
+        }
+        EffectAttackSpeed {
+            range = RadiusFromUnit
+            radius = 38
+            mask = Su24_GroundAA
+            player = Enemies
+            scale = 1.50
+        }
+        EffectVisualGlow {
+            range = RadiusFromUnit
+            radius = 38
+            mask = Su24_GroundAA
+            player = Enemies
+            GlowType = Bad
+            OwnerOnly = false
+            Icon = spr_game_unitinfo_icon_awacs
+            Tooltip = vtt_unit_Su24
+            VTooltip = vtt_unit_Su24
+        }
+    ]
+}
+
+DbAreaEffectInfo Su24_EMP_Blast
+{
+    disableDuringCeasefire = true
+    selectionType = None
+    playerSelection = NotTheWorld
+    duration = 12
+    effects = [
+        EffectPreventAttack {
+            range = RadiusFromLocation
+            radius = 16
+            mask = Su24_GroundAA
+            player = Enemies
+            updateOnce = 1
+        }
+        EffectSabotage {
+            range = RadiusFromLocation
+            radius = 16
+            mask = Su24_DefenseSites
+            player = Enemies
+            stateName = "Sabotage"
+        }
+        EffectVisualGlow {
+            range = RadiusFromLocation
+            radius = 16
+            mask = Su24_GroundAA
+            player = Enemies
+            updateOnce = 1
+            GlowType = Bad
+            OwnerOnly = false
+            Icon = icon_power_emp
+            Tooltip = tt_power_EMP
+            VTooltip = vtt_power_unitinfo_EMP
+        }
+        EffectVisualGlow {
+            range = RadiusFromLocation
+            radius = 16
+            mask = Su24_DefenseSites
+            player = Enemies
+            updateOnce = 1
+            GlowType = Bad
+            OwnerOnly = false
+            Icon = spr_game_unitinfo_icon_sabotage
+            Tooltip = tt_power_EMP
+            VTooltip = vtt_power_unitinfo_EMP
+        }
+    ]
+}
 DbAreaEffectInfo EWPAir_EMP_bombe
 {
 	disableDuringCeasefire = true
