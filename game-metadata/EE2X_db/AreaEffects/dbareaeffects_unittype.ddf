@@ -3392,7 +3392,7 @@ DbAreaEffectInfo SuperSalvo14
     desc = text_uarea_Salvo14_desc
     button = "unit_power_Salvo14"
     selectionType = None
-    duration = 3
+    duration = 1
     effects = [
         EffectSpawn {
             range = Unit
