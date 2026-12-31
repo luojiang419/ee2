@@ -383,6 +383,10 @@ UpgradeUndo UndoImperial10_4 {
 UpgradeRefSet MainEpoch15 {
 	upgrades = [
 		AdvanceEpoch15
+		Salvo15_Ch055A
+		Salvo15_DDG1001
+		Salvo15_DestroyerLeader
+		Salvo15_DestroyerAtago
 		TradeCartUpgradeEpoch15
 		LightInfantryUpgradeEpoch15
 		HeavyInfantry1UpgradeEpoch15

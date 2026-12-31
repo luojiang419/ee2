@@ -82,3 +82,11 @@
 | DestroyerAtago_14 | ForceScale | 0.14 | 0.28 | Units/Yuanhang_Tao_13naval_units.ddf:6843 |
 
 仅调整视觉大小，战斗属性和碰撞尺寸不变。备份 222、223，快照 170。运行包已核对，待玩家实测。
+
+---
+
+## 第4次修改 — 2026-12-31 15:02
+
+快照 177，备份 234 / 235。Units/Yuanhang_Tao_13naval_units.ddf、AreaEffects/dbareaeffects_unittype.ddf、TechTree/epoch14_upgrades.ddf 与 epoch15_upgrades.ddf。
+
+原无齐射，新增 PowerReserve（180 秒）、Produce。MainEpoch14 新增 Salvo14_DestroyerAtago，MainEpoch15 新增 Salvo15_DestroyerAtago 移除该技能。火力齐射（SuperSalvo14）停火禁用，180 秒蓄能，施放后 2 秒生成一个 SalvoBattery14。独立选敌，VLSMissile 弹药参数 20，间隔 0.2 秒，单枚基础伤害 3000，半径 3.0。原攻击和 upVLSTech_14 不变。

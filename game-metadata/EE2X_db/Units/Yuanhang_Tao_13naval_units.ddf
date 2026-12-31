@@ -1922,6 +1922,8 @@ UnitType Ch055A
 	}
 
 	abilities = [
+		PowerReserve { timeToRecharge = 180 }
+		SpecialPower { effects = [ ] }
 
             Attack { damage = 1200; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 3; } //turretControllerName = sensordestroyerTurret;
 
@@ -4001,6 +4003,9 @@ UnitType DestroyerLeader
 	}
 
 	abilities = [
+		PowerReserve { timeToRecharge = 180 }
+		Produce {}
+		SpecialPower { effects = [ ] }
 
 		Attack { damage = 1200; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; } 
 
@@ -6671,6 +6676,8 @@ UnitType DestroyerAtago
 	}
 
 	abilities = [
+		PowerReserve { timeToRecharge = 180 }
+		Produce {}
 		SpecialPower { effects = [ ] }
 
             Attack { damage = 1100; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; } //turretControllerName = sensordestroyerTurret;
@@ -10347,6 +10354,8 @@ UnitType DDG1001
 	}
 
 	abilities = [
+		PowerReserve { timeToRecharge = 180 }
+		SpecialPower { effects = [ ] }
 
             Attack { damage = 1200; range = 28; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.5; missileName = "AmericanRocket"; ignoreBlocking = 1; areaDamageRadius = 2;} //turretControllerName = sensordestroyerTurret;
 
@@ -19045,4 +19054,82 @@ UnitModel DestroyerKolkata_14
 		angle = 47.37
 	}
 
+}
+
+UnitType SalvoBattery14
+{
+    parent = NavalDeep
+    visualName = SalvoBattery14
+    properties {
+        rps = Battleship
+        SizeX = 0.15
+        SizeY = 0.15
+        mass = 1
+        popCount = 0
+        hitpoints = 600
+        stance = Aggressive
+        displayName = text_uarea_Salvo14_name
+        VerboseTooltip = vtt_power_Salvo14
+    }
+    attributes = [ NotSelectable ]
+    abilities = [
+        Attack { damage = 3000; range = 41; angularRange = 360; reloadTime = 0.2; applyDamageTime = 0.01; attackOnTheMove = 1; ordnance = 20; missileName = "VLSMissile"; ignoreBlocking = 1; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0 }
+        LOS { range = 41 }
+        NavalMove { speed = 0.01; angSpeed = 360 }
+        AreaEffect { effects = [ SalvoBatteryTimeout14 ] }
+    ]
+    icon = icon_unit_055A
+}
+UnitModel SalvoBattery14
+{
+    parent = Ch055A_14
+    ForceScale = 0.008
+}
+
+UpgradePowers Salvo14_Ch055A
+{
+	unitType = Ch055A
+	effectsToAdd = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo14_DDG1001
+{
+	unitType = DDG1001
+	effectsToAdd = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo14_DestroyerLeader
+{
+	unitType = DestroyerLeader
+	effectsToAdd = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo14_DestroyerAtago
+{
+	unitType = DestroyerAtago
+	effectsToAdd = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo15_Ch055A
+{
+	unitType = Ch055A
+	effectsToRemove = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo15_DDG1001
+{
+	unitType = DDG1001
+	effectsToRemove = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo15_DestroyerLeader
+{
+	unitType = DestroyerLeader
+	effectsToRemove = [ SuperSalvo14 ]
+}
+
+UpgradePowers Salvo15_DestroyerAtago
+{
+	unitType = DestroyerAtago
+	effectsToRemove = [ SuperSalvo14 ]
 }

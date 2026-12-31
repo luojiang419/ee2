@@ -238,5 +238,5 @@ text_uarea_airdefend_name,"""更换防空炮弹"""
 text_uarea_airdefend_desc,"""在此效果的持续时间内，此单位更换防空炮弹，射速变快，范围变大，攻击变小。"""
 text_SubmarineDiveing_name,"""潜艇下潜。\n<b><color green>功能：隐身10秒，免受伤害，不能攻击，移速下降20%</color></b>"""
 text_SubmarineDiveing_desc,"""潜艇下潜。\n<b><color green>功能：隐身10秒，免受伤害，不能攻击，移速下降20%</color></b>"""
-
-
+text_uarea_Salvo14_name,"""火力齐射"""
+text_uarea_Salvo14_desc,"""蓄能180秒。在舰旁部署独立发射单元，自动攻击附近敌人。弹药20枚，间隔0.2秒，单枚伤害3000，爆炸半径3.0。主舰可另选目标。"""

@@ -3383,3 +3383,37 @@ DbAreaEffectInfo TankShellB_fallout
 		}
 	]
 }
+
+DbAreaEffectInfo SuperSalvo14
+{
+    disableDuringCeasefire = true
+    name = text_uarea_Salvo14_name
+    desc = text_uarea_Salvo14_desc
+    button = "unit_power_Salvo14"
+    selectionType = None
+    duration = 3
+    effects = [
+        EffectSpawn {
+            range = Unit
+            player = Self
+            delay = 2
+            minCount = 1
+            maxCount = 1
+            unitTypes = [ "SalvoBattery14" ]
+            showImmigrationMsg = false
+            restrictToPopCap = false
+        }
+    ]
+}
+DbAreaEffectInfo SalvoBatteryTimeout14
+{
+    selectionType = None
+    effects = [
+        EffectCauseDamageOverTime {
+            range = Unit
+            player = Self
+            DamageAmount = 100
+            NoDamageSource = true
+        }
+    ]
+}

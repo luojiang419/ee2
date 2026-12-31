@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-31 02:07（E14 奇观菜单修复）
+> 最后更新: 2026-12-31 15:01（E14四舰火力齐射）
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -274,3 +274,5 @@
 
 | 232 | EE2X_db-232-E14奇观菜单引用-pre.zip | pre | E14 奇观菜单 | Text/dbtext_unittypenames.utf8, Text/dbtext_unittypetips.utf8, TechTree/dbtechtreenode.csv | 补齐名称和提示、显式指定菜单图标前 | — | 2026-12-31 01:36 |
 | 233 | EE2X_db-233-E14奇观菜单引用-runtime.zip | runtime | E14 七国奇观 | EE2X_db.zip 完整 | 补齐五座地标文本和 21 个图标引用 | 待测试 | 2026-12-31 02:07 |
+| 234 | EE2X_db-234-E14四舰火力齐射-pre.zip | pre | E14四舰火力齐射 | Units/Yuanhang_Tao_13naval_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, UI/dbuiunitactions.csv, Text/dbtext_powertips.utf8, Text/dbtext_areaeffects.utf8 | E14四舰火力齐射修改前 | — | 2026-12-31 15:01 |
+| 235 | EE2X_db-235-E14四舰火力齐射-runtime.zip | runtime | E14四舰火力齐射 | EE2X_db.zip 完整 | E14四舰火力齐射应用后 | 待测试 | 2026-12-31 15:01 |

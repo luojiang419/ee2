@@ -291,3 +291,5 @@ tt_power_SubmarineDiveing,"""下潜<b><color green>功能：隐身10秒，不能
 vtt_power_SubmarineDiveing,"""下潜<b><color green>功能：隐身10秒，不能攻击，移速下降20%</color></b>"""
 tt_power_Radardetectioning,"""雷达探测<b><color green>功能：探测15秒，可发现60距离飞机、军舰、防空系统</color></b>"""
 vtt_power_Radardetectioning,"""雷达探测<b><color green>功能：探测15秒，可发现60距离飞机、军舰、防空系统</color></b>"""
+tt_power_Salvo14,"""火力齐射"""
+vtt_power_Salvo14,"""蓄能180秒。在舰旁部署独立发射单元，自动攻击附近敌人。弹药20枚，间隔0.2秒，单枚伤害3000，爆炸半径3.0。主舰可另选目标。"""
