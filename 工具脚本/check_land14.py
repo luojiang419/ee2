@@ -19,7 +19,9 @@ def table(k, source=data):
 
 
 key = "TechTree/upgrade_unittypes.csv"
-before, after = table(key, old), table(key)
+from check_missile14 import prior_ms
+before = table(key, old)
+after = list(csv.reader(prior_ms(key, data[key].decode("latin1").replace("\r", "")).splitlines()))
 allowed = set("ZSL92 Stryker BTR80 Boxer Rosomak EBRC Type87 Hongjian10 StrykerATGM BTR80ATGM MarderATGM AMX56 Leclerc".split())
 diff = [(a, b) for a, b in zip(before, after) if a != b]
 assert len(diff) == 27

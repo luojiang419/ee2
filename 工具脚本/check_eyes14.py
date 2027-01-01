@@ -13,8 +13,10 @@ with ZipFile("Empire Earth II/zips_ee2x/EE2X_db.zip") as z:
         assert z.read("EE2X_db/"+k) == (db/k).read_bytes()
 
 
+from check_missile14 import prior_ms
+
 def read(key):
-    return (db/key).read_bytes().decode("latin1").replace("\r", "")
+    return prior_ms(key, (db/key).read_bytes().decode("latin1").replace("\r", ""))
 
 
 node = "TechTree/dbtechtreenode.csv"

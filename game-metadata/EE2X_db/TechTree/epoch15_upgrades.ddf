@@ -408,6 +408,7 @@ UpgradeRefSet MainEpoch15 {
 		Guns15_28
 		Guns15_35
 		Guns15_37
+		HQ22ReachEpoch15
 		// GunsEnd
 		// LandBegin
 		AMX56UpgradeEpoch15

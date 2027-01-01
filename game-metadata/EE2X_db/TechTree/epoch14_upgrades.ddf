@@ -197,6 +197,7 @@ UpgradeRefSet MainEpoch14 {
 		GP14_17
 		GP14_19
 		GP14_20
+		HQ22ReachEpoch14
 		// GunsEnd
 		// LandBegin
 		AMX56UpgradeEpoch14

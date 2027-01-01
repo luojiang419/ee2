@@ -10,7 +10,9 @@ with ZipFile("Empire Earth II/zips_ee2x/EE2X_db.zip") as z:
     assert not z.testzip()
     assert all(z.read(k) == (root.parent/k).read_bytes() for k in z.namelist() if not k.endswith("/"))
 data = {k: (root/k).read_bytes().decode("latin1").replace("\r","") for k in before}
+from check_missile14 import prior_ms
 for k in data:
+    data[k] = prior_ms(k, data[k])
     if k.startswith(("Units/", "Simulation/", "AreaEffects/")):
         assert data[k].startswith(before[k])
 nav = data["Units/Yuanhang_Tao_13naval_units.ddf"]

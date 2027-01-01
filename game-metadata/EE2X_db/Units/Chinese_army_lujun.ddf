@@ -2160,3 +2160,7 @@ UnitModel HTGun14
     ChildNames = [ Muzzle_Fkl03 ]
     ForceScale = 0.01
 }
+
+UpgradeEffects HQ22ReachEpoch14 { unitType = HQ22; effectsToAdd = [ HQ22Reach ]; effectsToRemove = [  ] }
+
+UpgradeEffects HQ22ReachEpoch15 { unitType = HQ22; effectsToAdd = [  ]; effectsToRemove = [ HQ22Reach ] }

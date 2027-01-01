@@ -5046,3 +5046,12 @@ DbAreaEffectInfo ASW14_Ka28Kitai
   EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = maskSubmarines }
  ]
 }
+
+DbAreaEffectInfo HQ22Reach
+{
+ selectionType = None
+ effects = [
+  EffectRange { range = Unit; player = Self; scale = 1.6 }
+  EffectAddLOS { range = Unit; player = Self; additionalLOS = 15 }
+ ]
+}
