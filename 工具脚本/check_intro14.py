@@ -19,7 +19,7 @@ if __name__ == "__main__":
         from check_navy14 import previous
         live_tips = (root/"game-metadata/EE2X_db"/key).read_bytes()
         assert raw == previous(key,live_tips)
-        assert live_tips.count(r"\n用法　".encode()) == 271
+        assert live_tips.count(r"\n用法　".encode()) == 325
         assert without_intro(raw) == old.read(key) == prev.read("EE2X_db/"+key)
         assert set(prev.namelist()) == set(game.namelist())
         assert [n for n in game.namelist() if prev.read(n) != game.read(n)] == ["EE2X_db/"+key]
@@ -27,4 +27,19 @@ if __name__ == "__main__":
         assert len(set(rows)) == len(rows) == 271
         with ZipFile(root/"Empire Earth II/zips_ee2x/EE2X_db.zip") as live:
             assert live.read("EE2X_db/"+key) == live_tips
-        print("271条介绍通过，原提示和其他文件保持不变")
+            with ZipFile(next((root/"backup").glob("*-296-*.zip"))) as prior:
+                assert set(live.namelist()) == set(prior.namelist())
+                assert [n for n in live.namelist() if live.read(n)!=prior.read(n)] == ["EE2X_db/"+key]
+                before = prior.read("EE2X_db/"+key)
+                assert without_intro(before) == without_intro(live_tips)
+        doc = (root/"单位属性文档/E14七国单位介绍.md").read_text(encoding="utf8")
+        use = {r.split("|")[2]:r.split("|")[3] for r in doc.splitlines() if r.startswith("|")}
+        def tips(data):
+            return {line.split(",")[0]:line for line in data.decode("utf8").splitlines() if r"\n用法　" in line}
+        old, current = tips(before), tips(live_tips)
+        changed = {k for k in current if current[k]!=old.get(k)}
+        assert len(current)==325 and len(changed)==61 and set(old)<=set(current)
+        for k in changed:
+            assert k.startswith(("vtt_Mar","vtt_S14_4_"))
+            assert current[k].endswith(r"\n用法　"+use[k]+'"""')
+        print("325条用法通过，61条海军简介与文档一致，游戏包仅提示文字变化")
