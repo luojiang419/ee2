@@ -926,6 +926,77 @@ UpgradeRefSet MainEpoch15 {
 		HorizonItalyUpgradeEpoch15
 		BattleshipUpgradeEpoch15
 		// AcademyAutoEnd
+		// DeckBegin
+		EndH14_0_0
+		EndH14_0_1
+		EndH14_0_2
+		EndH14_0_3
+		EndLH14_0
+		EndCV14_F
+		EndH14_1_0
+		EndH14_1_1
+		EndH14_1_2
+		EndH14_1_3
+		EndLH14_1
+		EndH14_2_0
+		EndH14_2_1
+		EndH14_2_2
+		EndH14_2_3
+		EndLH14_2
+		EndH14_3_0
+		EndH14_3_1
+		EndH14_3_2
+		EndH14_3_3
+		EndLH14_3
+		EndH14_4_0
+		EndH14_4_1
+		EndH14_4_2
+		EndH14_4_3
+		EndLH14_4
+		EndH14_5_0
+		EndH14_5_1
+		EndH14_5_2
+		EndH14_5_3
+		EndLH14_5
+		EndH14_6_0
+		EndH14_6_1
+		EndH14_6_2
+		EndH14_6_3
+		EndLH14_6
+		EndCV14_0
+		EndCV14_1
+		EndCV14_2
+		EndCV14_3
+		EndCV14_4
+		EndCV14_5
+		EndCV14_6
+		EndF14_F_0
+		EndF14_F_1
+		EndF14_F_2
+		EndF14_F_3
+		EndF14_0_0
+		EndF14_0_1
+		EndF14_0_2
+		EndF14_1_0
+		EndF14_1_1
+		EndF14_1_2
+		EndF14_1_3
+		EndF14_2_0
+		EndF14_2_1
+		EndF14_2_2
+		EndF14_3_0
+		EndF14_3_1
+		EndF14_3_2
+		EndF14_4_0
+		EndF14_4_1
+		EndF14_4_2
+		EndF14_5_0
+		EndF14_5_1
+		EndF14_5_2
+		EndF14_6_0
+		EndF14_6_1
+		EndF14_6_2
+		// DeckEnd
 	]
 }
 

@@ -3770,3 +3770,163 @@ DbAreaEffectInfo GunPower20
 		EffectAttackSpeed { range = Unit; player = Self; scale = 0.8 }
 	]
 }
+
+DbAreaEffectInfo AirLH14_0
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 6; maxCount = 6; unitTypes = [ "H14_0_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_0_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 3; maxCount = 3; unitTypes = [ "H14_0_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_0_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_F
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 4; maxCount = 4; unitTypes = [ "F14_F_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 4; maxCount = 4; unitTypes = [ "F14_F_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_F_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "F14_F_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_1
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 7; maxCount = 7; unitTypes = [ "H14_1_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_1_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_1_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_1_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_2
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 7; maxCount = 7; unitTypes = [ "H14_2_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_2_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_2_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_2_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_3
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "H14_3_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_3_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_3_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_3_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_4
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 6; maxCount = 6; unitTypes = [ "H14_4_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_4_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_4_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_4_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_5
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "H14_5_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_5_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 3; maxCount = 3; unitTypes = [ "H14_5_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_5_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirLH14_6
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "H14_6_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_6_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "H14_6_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "H14_6_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_0
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 6; maxCount = 6; unitTypes = [ "F14_0_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_0_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_0_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_1
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_1_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 4; maxCount = 4; unitTypes = [ "F14_1_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 4; maxCount = 4; unitTypes = [ "F14_1_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "F14_1_3" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_2
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 4; maxCount = 4; unitTypes = [ "F14_2_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 7; maxCount = 7; unitTypes = [ "F14_2_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_2_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_3
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 6; maxCount = 6; unitTypes = [ "F14_3_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_3_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_3_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_4
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 3; maxCount = 3; unitTypes = [ "F14_4_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 8; maxCount = 8; unitTypes = [ "F14_4_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_4_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_5
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_5_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 5; maxCount = 5; unitTypes = [ "F14_5_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_5_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}
+DbAreaEffectInfo AirCV14_6
+{
+ selectionType = None
+ duration = 3
+ effects = [
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 2; maxCount = 2; unitTypes = [ "F14_6_0" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 7; maxCount = 7; unitTypes = [ "F14_6_1" ]; showImmigrationMsg = false; restrictToPopCap = true }
+  EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_6_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
+ ]
+}

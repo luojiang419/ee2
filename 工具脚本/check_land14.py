@@ -26,7 +26,7 @@ assert len(diff) == 27
 for a, b in diff:
     assert a[:4] == b[:4] and b[3] == "14"
     assert b[1] in allowed or b[0] in {f"Guns14_{i}" for i in range(7, 21)}
-extra = after[len(before):]
+extra = [r for r in after[len(before):] if not r[0].startswith("DeckTag_")]
 assert len(extra) == 14 and all(r[0].startswith("Land"+r[3]+"_") and r[3] in ("14", "15") for r in extra)
 up = {r[0]: r for r in after if len(r) == 34}
 assert up["AMX56UpgradeEpoch14"][4:10] == "9800 17 950 17 1.8 62".split()

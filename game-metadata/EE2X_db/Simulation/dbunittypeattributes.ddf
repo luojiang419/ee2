@@ -305,6 +305,21 @@ UnitTypeAttribute CanDetectDisguisedSpies
 			"PAKDA"
 			"H20"
 			"Type003"
+			"LH14_0"
+			"CV14_F"
+			"LH14_1"
+			"LH14_2"
+			"LH14_3"
+			"LH14_4"
+			"LH14_5"
+			"LH14_6"
+			"CV14_0"
+			"CV14_1"
+			"CV14_2"
+			"CV14_3"
+			"CV14_4"
+			"CV14_5"
+			"CV14_6"
 			"KJ2000"
 			"A100"
 			"X47"
@@ -483,6 +498,21 @@ UnitTypeAttribute NavalHealingUnits {
 			"AsagiriDestroyer"			
 			"Type075"
 			"Type003"
+			"LH14_0"
+			"CV14_F"
+			"LH14_1"
+			"LH14_2"
+			"LH14_3"
+			"LH14_4"
+			"LH14_5"
+			"LH14_6"
+			"CV14_0"
+			"CV14_1"
+			"CV14_2"
+			"CV14_3"
+			"CV14_4"
+			"CV14_5"
+			"CV14_6"
 			"moskva_Heliport"
 			"Alldestroyer15"
 			"AuroraSpaceBattleship"
@@ -1003,6 +1033,21 @@ UnitTypeAttribute GarrisonAircraftHosts {
 		RomanCarrier
 		IncaCarrier
 		Type003
+		LH14_0
+		CV14_F
+		LH14_1
+		LH14_2
+		LH14_3
+		LH14_4
+		LH14_5
+		LH14_6
+		CV14_0
+		CV14_1
+		CV14_2
+		CV14_3
+		CV14_4
+		CV14_5
+		CV14_6
 		kiev
 
 	]
@@ -1047,6 +1092,21 @@ UnitTypeAttribute NestedAttackAndMove {
 	"RussianCarrier"
 	"IncaCarrier"
 	"Type003"
+	"LH14_0"
+	"CV14_F"
+	"LH14_1"
+	"LH14_2"
+	"LH14_3"
+	"LH14_4"
+	"LH14_5"
+	"LH14_6"
+	"CV14_0"
+	"CV14_1"
+	"CV14_2"
+	"CV14_3"
+	"CV14_4"
+	"CV14_5"
+	"CV14_6"
 	"kiev"
 	"LandingShip"
 	"Heliport_Carrier02"
@@ -1561,6 +1621,52 @@ UnitTypeAttribute FightersAndBombers {
 		"J10B"
 		"JH7A"
 		"J15"
+		"H14_0_0"
+		"H14_0_1"
+		"H14_0_2"
+		"H14_0_3"
+		"H14_1_0"
+		"H14_1_1"
+		"H14_1_2"
+		"H14_1_3"
+		"H14_2_0"
+		"H14_2_1"
+		"H14_2_2"
+		"H14_2_3"
+		"H14_3_0"
+		"H14_3_1"
+		"H14_3_2"
+		"H14_3_3"
+		"H14_4_0"
+		"H14_4_1"
+		"H14_4_2"
+		"H14_4_3"
+		"H14_5_0"
+		"H14_5_1"
+		"H14_5_2"
+		"H14_5_3"
+		"H14_6_0"
+		"H14_6_1"
+		"H14_6_2"
+		"H14_6_3"
+		"F14_F_0"
+		"F14_F_1"
+		"F14_F_2"
+		"F14_0_0"
+		"F14_0_1"
+		"F14_1_0"
+		"F14_1_1"
+		"F14_1_2"
+		"F14_2_0"
+		"F14_2_1"
+		"F14_3_0"
+		"F14_3_1"
+		"F14_4_0"
+		"F14_4_1"
+		"F14_5_0"
+		"F14_5_1"
+		"F14_6_0"
+		"F14_6_1"
 		"J16"
 		"A10"
 		"J20"
@@ -2314,6 +2420,21 @@ UnitTypeAttribute NavalCarrierUnits {
 		RomanCarrier
 		IncaCarrier
 		Type003
+		LH14_0
+		CV14_F
+		LH14_1
+		LH14_2
+		LH14_3
+		LH14_4
+		LH14_5
+		LH14_6
+		CV14_0
+		CV14_1
+		CV14_2
+		CV14_3
+		CV14_4
+		CV14_5
+		CV14_6
 		kiev
 	]
 }
@@ -3895,6 +4016,21 @@ UnitTypeAttribute HasCycleProductionButton {
 		RomanCarrier
 		IncaCarrier
 		Type003
+		LH14_0
+		CV14_F
+		LH14_1
+		LH14_2
+		LH14_3
+		LH14_4
+		LH14_5
+		LH14_6
+		CV14_0
+		CV14_1
+		CV14_2
+		CV14_3
+		CV14_4
+		CV14_5
+		CV14_6
 		kiev
 		DF41
 		Type075
@@ -4091,6 +4227,52 @@ UnitTypeAttribute AllPlanes {
 		JH7A
 		J11A
 		J15
+		H14_0_0
+		H14_0_1
+		H14_0_2
+		H14_0_3
+		H14_1_0
+		H14_1_1
+		H14_1_2
+		H14_1_3
+		H14_2_0
+		H14_2_1
+		H14_2_2
+		H14_2_3
+		H14_3_0
+		H14_3_1
+		H14_3_2
+		H14_3_3
+		H14_4_0
+		H14_4_1
+		H14_4_2
+		H14_4_3
+		H14_5_0
+		H14_5_1
+		H14_5_2
+		H14_5_3
+		H14_6_0
+		H14_6_1
+		H14_6_2
+		H14_6_3
+		F14_F_0
+		F14_F_1
+		F14_F_2
+		F14_0_0
+		F14_0_1
+		F14_1_0
+		F14_1_1
+		F14_1_2
+		F14_2_0
+		F14_2_1
+		F14_3_0
+		F14_3_1
+		F14_4_0
+		F14_4_1
+		F14_5_0
+		F14_5_1
+		F14_6_0
+		F14_6_1
 		J16
 		Tu16Kitai
 		F16
@@ -4237,6 +4419,52 @@ UnitTypeAttribute AwacariPlanes {
 		J10B
 		JH7A
 		J15
+		H14_0_0
+		H14_0_1
+		H14_0_2
+		H14_0_3
+		H14_1_0
+		H14_1_1
+		H14_1_2
+		H14_1_3
+		H14_2_0
+		H14_2_1
+		H14_2_2
+		H14_2_3
+		H14_3_0
+		H14_3_1
+		H14_3_2
+		H14_3_3
+		H14_4_0
+		H14_4_1
+		H14_4_2
+		H14_4_3
+		H14_5_0
+		H14_5_1
+		H14_5_2
+		H14_5_3
+		H14_6_0
+		H14_6_1
+		H14_6_2
+		H14_6_3
+		F14_F_0
+		F14_F_1
+		F14_F_2
+		F14_0_0
+		F14_0_1
+		F14_1_0
+		F14_1_1
+		F14_1_2
+		F14_2_0
+		F14_2_1
+		F14_3_0
+		F14_3_1
+		F14_4_0
+		F14_4_1
+		F14_5_0
+		F14_5_1
+		F14_6_0
+		F14_6_1
 		J16
 		A10
 		J20

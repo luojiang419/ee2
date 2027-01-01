@@ -317,3 +317,5 @@
 | 274 | Movies-274-文明版航母开场-runtime.zip | runtime | 游戏片头 | 272、273 对应五个文件 | 航母开场与短转场，自动进入主菜单 | 待测试 | 2027-01-01 17:39 |
 | 275 | Movies-275-航母开场加空战-pre.zip | pre | 开场 | movies/md_intro.bik | 加入空战前 | — | 2027-01-01 17:53 |
 | 276 | Movies-276-航母空战开场-runtime.zip | runtime | 开场 | movies/md_intro.bik | 航母空战，沿用274的短转场和开关 | 待测试 | 2027-01-01 17:53 |
+| 277 | EE2X_db-277-E14七国舰载编队-pre.zip | pre | 七国航母与两栖舰 | Units/Yuanhang_Tao_13naval_units.ddf, Simulation/dbunittypeattributes.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/epoch15_upgrades.ddf, TechTree/dbtechtreenode.csv, Text/dbtext_unittypenames.utf8, Text/dbtext_unittypetips.utf8, Simulation/dbcombat_unittypeadjust.csv, TechTree/upgrade_unittypes.csv, TechTree/epoch14_upgrades.ddf | 14纪元舰载编队调整前 | — | 2027-01-01 19:10 |
+| 278 | EE2X_db-278-E14七国舰载编队-runtime.zip | runtime | 七国航母与两栖舰 | EE2X_db.zip 完整 | 配套四个Deck14模型，见快照196 | 待测试 | 2027-01-01 19:10 |

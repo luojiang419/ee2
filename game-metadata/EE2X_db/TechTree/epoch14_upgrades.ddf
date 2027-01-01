@@ -621,6 +621,77 @@ UpgradeRefSet MainEpoch14 {
 		BattleshipTechUpgrade14
 		AtagoTechTreeUpgradeEpoch14
 		// AcademyAutoEnd
+		// DeckBegin
+		DeckTag_H14_0_0
+		DeckTag_H14_0_1
+		DeckTag_H14_1_0
+		DeckTag_H14_1_1
+		DeckTag_H14_2_0
+		DeckTag_H14_2_1
+		DeckTag_H14_3_0
+		DeckTag_H14_3_1
+		DeckTag_H14_4_0
+		DeckTag_H14_4_1
+		DeckTag_H14_5_0
+		DeckTag_H14_5_1
+		DeckTag_H14_6_0
+		DeckTag_H14_6_1
+		DeckTag_H14_0_2
+		DeckTag_H14_0_3
+		DeckTag_H14_1_2
+		DeckTag_H14_1_3
+		DeckTag_H14_2_2
+		DeckTag_H14_2_3
+		DeckTag_H14_3_2
+		DeckTag_H14_3_3
+		DeckTag_H14_4_2
+		DeckTag_H14_4_3
+		DeckTag_H14_5_2
+		DeckTag_H14_5_3
+		DeckTag_H14_6_2
+		DeckTag_H14_6_3
+		DeckTag_F14_F_0
+		DeckTag_F14_F_1
+		DeckTag_F14_F_2
+		DeckTag_F14_0_0
+		DeckTag_F14_0_1
+		DeckTag_F14_1_0
+		DeckTag_F14_1_1
+		DeckTag_F14_1_2
+		DeckTag_F14_2_0
+		DeckTag_F14_2_1
+		DeckTag_F14_3_0
+		DeckTag_F14_3_1
+		DeckTag_F14_4_0
+		DeckTag_F14_4_1
+		DeckTag_F14_5_0
+		DeckTag_F14_5_1
+		DeckTag_F14_6_0
+		DeckTag_F14_6_1
+		DeckTag_F14_F_3
+		DeckTag_F14_0_2
+		DeckTag_F14_1_3
+		DeckTag_F14_2_2
+		DeckTag_F14_3_2
+		DeckTag_F14_4_2
+		DeckTag_F14_5_2
+		DeckTag_F14_6_2
+		DeckTag_LH14_0
+		DeckTag_CV14_F
+		DeckTag_LH14_1
+		DeckTag_LH14_2
+		DeckTag_LH14_3
+		DeckTag_LH14_4
+		DeckTag_LH14_5
+		DeckTag_LH14_6
+		DeckTag_CV14_0
+		DeckTag_CV14_1
+		DeckTag_CV14_2
+		DeckTag_CV14_3
+		DeckTag_CV14_4
+		DeckTag_CV14_5
+		DeckTag_CV14_6
+		// DeckEnd
 	]
 }
 
