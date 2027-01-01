@@ -15,8 +15,34 @@ UnitTypeAttribute Enm_okpy {
 		Sniper
 		ChinaArmy
 		usaSoldiers
+		L14_1_6
+		L14_1_5
+		L14_1_4
+		L14_1_3
+		L14_1_2
+		L14_1_1
+		L14_1_0
+		L14_0_6
+		L14_0_5
+		L14_0_4
+		L14_0_3
+		L14_0_1
 		RusSoldiers
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 	]
 }
 
@@ -1350,6 +1376,7 @@ RPSMask = [
 	Stryker
 	Humvee2
 	BMP3
+	L14_5_0
 	BTR80
 	Dardo
 	Marder
@@ -1709,8 +1736,34 @@ UnitTypeAttribute MobileMilitaryUnits {
 		DiversionUnit_Epoch14
 		RusSoldiers
 		usaSoldiers
+		L14_1_6
+		L14_1_5
+		L14_1_4
+		L14_1_3
+		L14_1_2
+		L14_1_1
+		L14_1_0
+		L14_0_6
+		L14_0_5
+		L14_0_4
+		L14_0_3
+		L14_0_1
 		ChinaArmy
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 		// HERC family may need to be added here.
 	]
 }
@@ -1745,6 +1798,7 @@ UnitTypeAttribute PowerMobileMilitaryUnits {
 		Scud
 		Humvee2
 		Bradley
+		L14_5_5
 		Stryker
 		studebaker
 		MRLS_American
@@ -1769,6 +1823,7 @@ UnitTypeAttribute PowerMobileMilitaryUnits {
 		t80u
 		T90M
 		BMP3
+		L14_5_0
 		BTR80
 		BTR80ATGM
 		Ariete
@@ -1820,6 +1875,9 @@ UnitTypeAttribute PowerMobileMilitaryUnits {
 		Thaad
 		M1A2
 		StrykerATGM
+		L14_6_6
+		L14_6_5
+		L14_6_4
 		American_THAAD
 		China_T99A
 		T72Karrar
@@ -1923,8 +1981,34 @@ UnitTypeAttribute BadInfantryUnits {
 		HeavyMounted2
 		RusSoldiers
 		usaSoldiers
+		L14_1_6
+		L14_1_5
+		L14_1_4
+		L14_1_3
+		L14_1_2
+		L14_1_1
+		L14_1_0
+		L14_0_6
+		L14_0_5
+		L14_0_4
+		L14_0_3
+		L14_0_1
 		ChinaArmy
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 	]
 }
 UnitTypeAttribute BadMobileMilitaryUnits {
@@ -1952,6 +2036,7 @@ UnitTypeAttribute BadMobileMilitaryUnits {
 		Scud
 		Humvee2
 		Bradley
+		L14_5_5
 		Stryker
 		studebaker
 		MRLS_American
@@ -1976,6 +2061,7 @@ UnitTypeAttribute BadMobileMilitaryUnits {
 		t80u
 		T90M
 		BMP3
+		L14_5_0
 		BTR80
 		Ariete
 		Dardo
@@ -2029,6 +2115,9 @@ UnitTypeAttribute BadMobileMilitaryUnits {
 		MK4
 		M1A2
 		StrykerATGM
+		L14_6_6
+		L14_6_5
+		L14_6_4
 		BTR80ATGM
 		American_THAAD
 		China_T99A
@@ -3047,8 +3136,34 @@ UnitTypeAttribute TT_MilitaryUnits {
 		NuclearBomber
 		RusSoldiers
 		usaSoldiers
+		L14_1_6
+		L14_1_5
+		L14_1_4
+		L14_1_3
+		L14_1_2
+		L14_1_1
+		L14_1_0
+		L14_0_6
+		L14_0_5
+		L14_0_4
+		L14_0_3
+		L14_0_1
 		ChinaArmy
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 		// HERC family may need to be added here.
 	]
 }
@@ -3094,8 +3209,34 @@ UnitTypeAttribute TT_ConversionResistance {
 		Scout
 		RusSoldiers
 		usaSoldiers
+		L14_1_6
+		L14_1_5
+		L14_1_4
+		L14_1_3
+		L14_1_2
+		L14_1_1
+		L14_1_0
+		L14_0_6
+		L14_0_5
+		L14_0_4
+		L14_0_3
+		L14_0_1
 		ChinaArmy
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 		// HERC family may need to be added here.
 	]
 }
@@ -3201,6 +3342,20 @@ UnitTypeAttribute HeavyInfantryAll {
 		HeavyInfantry1
 		HeavyInfantry2
 		ATSoldiers
+		L14_3_6
+		L14_3_5
+		L14_3_4
+		L14_3_3
+		L14_3_2
+		L14_3_1
+		L14_3_0
+		L14_2_6
+		L14_2_5
+		L14_2_4
+		L14_2_3
+		L14_2_2
+		L14_2_1
+		L14_2_0
 	]
 }
 

@@ -1747,7 +1747,7 @@ UpgradePowers GP15_6 { unitType = Type75_155m; effectsToAdd = [  ]; effectsToRem
 UpgradeAbilities GunAb14_7
 {
 	upgradedAbilities = [
-		Attack {range = 42; reloadTime = 2.1083; damage = 350; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 30; reloadTime = 2.1; damage = 350; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.8; angSpeed = 80; followTerrainSlope = 1 }
 	]
 }
@@ -1842,7 +1842,7 @@ UpgradeObsoleteTech RetireG14_1_1 { tech = G14_1_1 }
 UpgradeAbilities GunAb14_8
 {
 	upgradedAbilities = [
-		Attack {range = 46; reloadTime = 2.67; damage = 450; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 32; reloadTime = 2.7; damage = 450; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -1858,7 +1858,7 @@ UpgradePowers GP15_8 { unitType = G14_1_1; effectsToAdd = [  ]; effectsToRemove 
 UpgradeAbilities GunAb14_9
 {
 	upgradedAbilities = [
-		Attack {range = 50; reloadTime = 2.9417; damage = 500; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 4; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 34; reloadTime = 3; damage = 500; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 4; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.7; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -1953,7 +1953,7 @@ UpgradeObsoleteTech RetireG14_1_3 { tech = G14_1_3 }
 UpgradeAbilities GunAb14_10
 {
 	upgradedAbilities = [
-		Attack {range = 44; reloadTime = 2.57; damage = 430; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 31; reloadTime = 2.6; damage = 430; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.7; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2048,7 +2048,7 @@ UpgradeObsoleteTech RetireG14_1_4 { tech = G14_1_4 }
 UpgradeAbilities GunAb14_11
 {
 	upgradedAbilities = [
-		Attack {range = 43; reloadTime = 2.37; damage = 400; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 30; reloadTime = 2.4; damage = 400; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2143,7 +2143,7 @@ UpgradeObsoleteTech RetireG14_1_5 { tech = G14_1_5 }
 UpgradeAbilities GunAb14_12
 {
 	upgradedAbilities = [
-		Attack {range = 40; reloadTime = 2.27; damage = 380; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 28; reloadTime = 2.3; damage = 380; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 4.25; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2159,7 +2159,7 @@ UpgradePowers GP15_12 { unitType = G14_1_5; effectsToAdd = [  ]; effectsToRemove
 UpgradeAbilities GunAb14_13
 {
 	upgradedAbilities = [
-		Attack {range = 38; reloadTime = 1.775; damage = 300; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1;  minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5;turretControllerName = MRocketLauncherTurret; throwUnits = true }
+		Attack {range = 26; reloadTime = 1.8; damage = 300; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1;  minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5;turretControllerName = MRocketLauncherTurret; throwUnits = true }
 		VehicleMove {speed = 4.1; angSpeed = 80; followTerrainSlope = 1 }
 	]
 }
@@ -2175,7 +2175,7 @@ UpgradePowers GP15_13 { unitType = Type75_Japan; effectsToAdd = [ Change_Range ]
 UpgradeAbilities GunAb14_14
 {
 	upgradedAbilities = [
-		Attack {range = 75; reloadTime = 6.8125; damage = 1400; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 52; reloadTime = 7; damage = 1400; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.9; angSpeed = 80; followTerrainSlope = 1 }
 	]
 }
@@ -2270,7 +2270,7 @@ UpgradeObsoleteTech RetireG14_2_1 { tech = G14_2_1 }
 UpgradeAbilities GunAb14_15
 {
 	upgradedAbilities = [
-		Attack {range = 72; reloadTime = 7.5625; damage = 1650; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 50; reloadTime = 7.5; damage = 1650; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2368,7 +2368,7 @@ UpgradeObsoleteTech RetireG14_2_2 { tech = G14_2_2 }
 UpgradeAbilities GunAb14_16
 {
 	upgradedAbilities = [
-		Attack {range = 65; reloadTime = 8.0625; damage = 1500; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 46; reloadTime = 8; damage = 1500; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2463,7 +2463,7 @@ UpgradeObsoleteTech RetireG14_2_3 { tech = G14_2_3 }
 UpgradeAbilities GunAb14_17
 {
 	upgradedAbilities = [
-		Attack {range = 68; reloadTime = 7.3125; damage = 1450; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 48; reloadTime = 7.5; damage = 1450; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2556,7 +2556,7 @@ UpgradeObsoleteTech RetireG14_2_4 { tech = G14_2_4 }
 UpgradeAbilities GunAb14_18
 {
 	upgradedAbilities = [
-		Attack {range = 65; reloadTime = 6.5625; damage = 1300; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 46; reloadTime = 6.5; damage = 1300; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2649,7 +2649,7 @@ UpgradeObsoleteTech RetireG14_2_5 { tech = G14_2_5 }
 UpgradeAbilities GunAb14_19
 {
 	upgradedAbilities = [
-		Attack {range = 60; reloadTime = 6.5625; damage = 1250; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 42; reloadTime = 6.5; damage = 1250; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 4.35; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -2744,7 +2744,7 @@ UpgradeObsoleteTech RetireG14_2_6 { tech = G14_2_6 }
 UpgradeAbilities GunAb14_20
 {
 	upgradedAbilities = [
-		Attack {range = 70; reloadTime = 6.3125; damage = 1350; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		Attack {range = 49; reloadTime = 6.3; damage = 1350; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 15; minRangeImmobile = 15; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
 		VehicleMove {speed = 4.2; angSpeed = 70; followTerrainSlope = 1 }
 	]
 }
@@ -5478,3 +5478,2237 @@ UpgradeAbilities GunAb15_41
 		VehicleMove {speed = 2.6; angSpeed = 180; followTerrainSlope = 1}
 	]
 }
+UpgradeAbilities LandAb14_0
+{
+    upgradedAbilities = [
+        Attack { damage = 20; range = 12; reloadTime = 0.50; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  }
+        Move {speed = 1.5; angSpeed = 180}
+    ]
+}
+UpgradeAbilities LandAb15_0
+{
+    upgradedAbilities = [
+        Attack { damage = 20; range = 12; reloadTime = 0.5; applyDamageTime = 0.5; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  }
+        Move {speed = 1.3; angSpeed = 180}
+    ]
+}
+UnitType L14_0_1
+{
+    parent = Human
+    properties {
+        rps = LightInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_1
+        VerboseTooltip = vtt_l14_1
+        HitPoints = 800
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 27; range = 14; reloadTime = 0.50; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.5; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_0_1
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_1 { UnitType = "L14_0_1"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_0_1 { tech = L14_0_1 }
+UpgradeAbilities LandAb14_2
+{
+    upgradedAbilities = [
+        Attack { damage = 28; range = 12; reloadTime = 0.60; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  }
+        Move {speed = 1.4; angSpeed = 180}
+    ]
+}
+UpgradeAbilities LandAb15_2
+{
+    upgradedAbilities = [
+        Attack { damage = 20; range = 12; reloadTime = 0.5; applyDamageTime = 0.5; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  }
+        Move {speed = 1.3; angSpeed = 180}
+    ]
+}
+UnitType L14_0_3
+{
+    parent = Human
+    properties {
+        rps = LightInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_3
+        VerboseTooltip = vtt_l14_3
+        HitPoints = 820
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 26; range = 14; reloadTime = 0.48; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.4; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_0_3
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_3 { UnitType = "L14_0_3"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_0_3 { tech = L14_0_3 }
+UnitType L14_0_4
+{
+    parent = Human
+    properties {
+        rps = LightInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_4
+        VerboseTooltip = vtt_l14_4
+        HitPoints = 720
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 25; range = 14; reloadTime = 0.50; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.5; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_0_4
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_4 { UnitType = "L14_0_4"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_0_4 { tech = L14_0_4 }
+UnitType L14_0_5
+{
+    parent = Human
+    properties {
+        rps = LightInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_5
+        VerboseTooltip = vtt_l14_5
+        HitPoints = 680
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 21; range = 12; reloadTime = 0.45; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.8; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_0_5
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_5 { UnitType = "L14_0_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_0_5 { tech = L14_0_5 }
+UnitType L14_0_6
+{
+    parent = Human
+    properties {
+        rps = LightInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_6
+        VerboseTooltip = vtt_l14_6
+        HitPoints = 620
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 19; range = 13; reloadTime = 0.40; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.7; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_0_6
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_6 { UnitType = "L14_0_6"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_0_6 { tech = L14_0_6 }
+UnitType L14_1_0
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_7
+        VerboseTooltip = vtt_l14_7
+        HitPoints = 1000
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 42; range = 13; reloadTime = 0.60; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.4; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_0
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_7 { UnitType = "L14_1_0"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_0 { tech = L14_1_0 }
+UnitType L14_1_1
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_8
+        VerboseTooltip = vtt_l14_8
+        HitPoints = 1100
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 55; range = 15; reloadTime = 0.60; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.4; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_1
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_8 { UnitType = "L14_1_1"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_1 { tech = L14_1_1 }
+UnitType L14_1_2
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_9
+        VerboseTooltip = vtt_l14_9
+        HitPoints = 1200
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 65; range = 13; reloadTime = 0.75; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.3; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_2
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_9 { UnitType = "L14_1_2"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_2 { tech = L14_1_2 }
+UnitType L14_1_3
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_10
+        VerboseTooltip = vtt_l14_10
+        HitPoints = 1150
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 55; range = 15; reloadTime = 0.55; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.3; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_3
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_10 { UnitType = "L14_1_3"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_3 { tech = L14_1_3 }
+UnitType L14_1_4
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_11
+        VerboseTooltip = vtt_l14_11
+        HitPoints = 1050
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 50; range = 15; reloadTime = 0.60; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.4; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_4
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_11 { UnitType = "L14_1_4"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_4 { tech = L14_1_4 }
+UnitType L14_1_5
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_12
+        VerboseTooltip = vtt_l14_12
+        HitPoints = 950
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 42; range = 13; reloadTime = 0.55; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.6; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_5
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_12 { UnitType = "L14_1_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_5 { tech = L14_1_5 }
+UnitType L14_1_6
+{
+    parent = Human
+    properties {
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+        popCount = 1
+        displayName = tx_l14_13
+        VerboseTooltip = vtt_l14_13
+        HitPoints = 900
+    }
+    sounds = {
+    }
+    abilities = [
+        Attack { damage = 40; range = 14; reloadTime = 0.48; applyDamageTime = 0.25; WeaponType = LightProjectile; packTime = 2.0; unpackTime = 0.1;  } //WeaponType = LightProjectile;missileName = "Grenade"
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 }
+        Move {speed = 1.5; angSpeed = 180}
+        LOS { range = 15 }
+        Garrisonable { garrisonTypes = [ SpyShip Fortress Tower NavalTransport SeigeTower AirTransport ] }
+    ]
+    attributes = [
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_usaSoldier
+}
+UnitModel L14_1_6
+{
+    Parent      = BaseHuman
+    DefaultModel    = lhi13_usaSoldier.nif
+    ChildNames  = [ UnitShadow Beam_Tracer01 Muzzle_Rifleman ]
+    States      = [
+        {   StateName = Idle    AnimName = Soldiers_Idle01.KF
+                              AnimVariants = [ sh_assaultrifleman_idle02.KF
+                                                sh_assaultrifleman_idle03.KF
+                                                sh_assaultrifleman_season01.KF ]
+                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+        }
+        {   StateName = Walk    AnimName = sh_assaultrifleman_walk01.KF
+        }
+        {   StateName = Run AnimName = Soldiers_walk01.KF
+                            AnimVariants = [ sh_assaultrifleman_jog01.KF
+                                                sh_assaultrifleman_walk01.KF
+                                                ]
+                              AnimVariantsWeights = [ 0.1 0.1 ]
+        }
+        {   StateName = Attack1 AnimName = Soldiers_attack01.KF
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_battle_machineguntank_fire KeyTime = 0.16 }
+                    ] }
+        {   StateName = CaptureAttack1  AnimName = sh_assaultrifleman_idle02.kf
+                              AnimVariants = [ sh_assaultrifleman_idle03.kf ]
+                              AnimVariantsWeights = [0.3]
+                 }
+        {   StateName = Death   AnimName = sh_assaultrifleman_death01.KF  }
+        {   StateName = Flinch  AnimName = sh_assaultrifleman_protect01.KF  }
+        {   StateName = BeingThrown AnimName = sh_assaultrifleman_flying01.KF
+            AnimVariants = [ sh_assaultrifleman_flying02.KF ] AnimVariantsWeights = [ 0.5 ] }
+        {   StateName = ThrownDeath AnimName = sh_assaultrifleman_ground_death01.KF }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = -0.36
+        zOffset = -6.98
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_13 { UnitType = "L14_1_6"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_1_6 { tech = L14_1_6 }
+UnitType L14_2_0
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_14
+        DisplayNameScenEdit = tx_l14_14
+        VerboseTooltip = vtt_l14_14
+        HitPoints = 550
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 420; range = 18; reloadTime = 7; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_0
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_14 { UnitType = "L14_2_0"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_0 { tech = L14_2_0 }
+UnitType L14_2_1
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_15
+        DisplayNameScenEdit = tx_l14_15
+        VerboseTooltip = vtt_l14_15
+        HitPoints = 600
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 550; range = 20; reloadTime = 8; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_1
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_15 { UnitType = "L14_2_1"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_1 { tech = L14_2_1 }
+UnitType L14_2_2
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_16
+        DisplayNameScenEdit = tx_l14_16
+        VerboseTooltip = vtt_l14_16
+        HitPoints = 650
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 650; range = 18; reloadTime = 9; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.6; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_2
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_16 { UnitType = "L14_2_2"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_2 { tech = L14_2_2 }
+UnitType L14_2_3
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_17
+        DisplayNameScenEdit = tx_l14_17
+        VerboseTooltip = vtt_l14_17
+        HitPoints = 620
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 530; range = 20; reloadTime = 7.5; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_3
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_17 { UnitType = "L14_2_3"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_3 { tech = L14_2_3 }
+UnitType L14_2_4
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_18
+        DisplayNameScenEdit = tx_l14_18
+        VerboseTooltip = vtt_l14_18
+        HitPoints = 560
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 480; range = 19; reloadTime = 7; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_4
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_18 { UnitType = "L14_2_4"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_4 { tech = L14_2_4 }
+UnitType L14_2_5
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_19
+        DisplayNameScenEdit = tx_l14_19
+        VerboseTooltip = vtt_l14_19
+        HitPoints = 500
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 410; range = 17; reloadTime = 6.5; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_5
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_19 { UnitType = "L14_2_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_5 { tech = L14_2_5 }
+UnitType L14_2_6
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_20
+        DisplayNameScenEdit = tx_l14_20
+        VerboseTooltip = vtt_l14_20
+        HitPoints = 480
+        rps = HeavyInfantry
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 430; range = 19; reloadTime = 6; applyDamageTime = 0.5; missileName = "AntankMissile1"; packTime = 1.5; unpackTime = 1.5; areaDamageRadius = 0.4; areaDamageFriendlyRatio = 0.5; minRangeMobile = 4; minRangeImmobile = 4; attackOnTheMove = 0;  }
+        ConvertAttack { convertTimeModifier = 3.0; range = 2.0; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+        LOS { range = 15 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_UUBabylonian3
+}
+UnitModel L14_2_6
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_20 { UnitType = "L14_2_6"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_2_6 { tech = L14_2_6 }
+UnitType L14_3_0
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_21
+        DisplayNameScenEdit = tx_l14_21
+        VerboseTooltip = vtt_l14_21
+        HitPoints = 520
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 300; range = 18; reloadTime = 6; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_0
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_21 { UnitType = "L14_3_0"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_0 { tech = L14_3_0 }
+UnitType L14_3_1
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_22
+        DisplayNameScenEdit = tx_l14_22
+        VerboseTooltip = vtt_l14_22
+        HitPoints = 580
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 400; range = 20; reloadTime = 7; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_1
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_22 { UnitType = "L14_3_1"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_1 { tech = L14_3_1 }
+UnitType L14_3_2
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_23
+        DisplayNameScenEdit = tx_l14_23
+        VerboseTooltip = vtt_l14_23
+        HitPoints = 620
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 450; range = 18; reloadTime = 8; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_2
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_23 { UnitType = "L14_3_2"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_2 { tech = L14_3_2 }
+UnitType L14_3_3
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_24
+        DisplayNameScenEdit = tx_l14_24
+        VerboseTooltip = vtt_l14_24
+        HitPoints = 600
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 380; range = 20; reloadTime = 6.5; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_3
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_24 { UnitType = "L14_3_3"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_3 { tech = L14_3_3 }
+UnitType L14_3_4
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_25
+        DisplayNameScenEdit = tx_l14_25
+        VerboseTooltip = vtt_l14_25
+        HitPoints = 550
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 350; range = 19; reloadTime = 6; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_4
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_25 { UnitType = "L14_3_4"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_4 { tech = L14_3_4 }
+UnitType L14_3_5
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_26
+        DisplayNameScenEdit = tx_l14_26
+        VerboseTooltip = vtt_l14_26
+        HitPoints = 480
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 300; range = 17; reloadTime = 5.5; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_5
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_26 { UnitType = "L14_3_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_5 { tech = L14_3_5 }
+UnitType L14_3_6
+{
+    parent = Human
+    properties {
+        popCount = 1
+        DisplayName = tx_l14_27
+        DisplayNameScenEdit = tx_l14_27
+        VerboseTooltip = vtt_l14_27
+        HitPoints = 450
+        rps = AntiAircraft
+        SizeX = 0.2
+        SizeY = 0.2
+        mass = 1
+    }
+    sounds = {
+        sndSelection = ["v_HeavyInfantry2_14_sel01"
+        ]
+        sndCmdMove = ["v_HeavyInfantry2_14_com01"
+        ]
+        sndCmdAttack = ["v_HeavyInfantry2_14_spe01"
+        ]
+        sndDeath =  [
+        ]
+    }
+    abilities = [
+        Attack { damage = 320; range = 19; reloadTime = 5.5; applyDamageTime = 0.5; missileName = "AntankMissile1"; ignoreBlocking = 1; }
+         // capture ability
+        LOS { range = 20 }
+        Move {speed = 1.3; angSpeed = 720}
+    ]
+    icon = icon_unit_stingerhumvee
+}
+UnitModel L14_3_6
+{
+    Parent      = BaseHuman
+    DefaultModel    = CIV12_Desertfighter_babylonian.nif
+    ChildNames  = [ UnitShadow Muzzle_Mortar ]
+    States      = [
+        {   StateName = Idle    AnimName = CIV12_Desertfighter_babylonian_idle.KF
+//                              AnimVariants = [ sh_rifleman_idle02.KF sh_rifleman_idle03.KF sh_rifleman_season01.KF ]
+//                              AnimVariantsWeights = [ 0.1 0.1 0.1 ]
+                 }
+        {   StateName = Walk    AnimName = CIV12_Desertfighter_babylonian_walk.kf
+        }
+        {   StateName = Run AnimName = CIV12_Desertfighter_babylonian_jog.kf
+        }
+        {   StateName = Attack1 AnimName = CIV12_Desertfighter_babylonian_attack.kf
+            TextKeys = [
+                    { Name = PLAY_SOUND Data = fx_mortar_fire KeyTime = 0.18 }
+                      ] }
+        {   StateName = Pack    AnimName = CIV12_Desertfighter_babylonian_pack1.kf  }
+        {   StateName = Unpack  AnimName = CIV12_Desertfighter_babylonian_unpack1.kf  }
+        {   StateName = Death   AnimName = CIV12_Desertfighter_babylonian_death1.kf  }
+        {   StateName = Flinch  AnimName = CIV12_Desertfighter_protect01.KF }
+        {   StateName = BeingThrown AnimName = CIV12_Desertfighter_flying01.KF
+            AnimVariants = [ CIV12_Desertfighter_flying02.KF ] AnimVariantsWeights = [ 0.5 ]    }
+        {   StateName = ThrownDeath AnimName = CIV12_Desertfighter_ground_death01.KF    }
+            ]
+    UIRenderingParams {
+        xOffset = 0.01
+        yOffset = 1.30
+        zOffset = -6.68
+        scale = 2.43
+    }
+}
+UpgradeUnitTypeUpgrade Land14_27 { UnitType = "L14_3_6"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_3_6 { tech = L14_3_6 }
+UpgradeAbilities LandAb14_28
+{
+    upgradedAbilities = [
+        Attack { damage = 65; range = 14; reloadTime = 0.30; applyDamageTime = 0.01; missileName = "fkjqAmmo"; turretControllerName = TankTurret;  }
+        VehicleMove {speed = 3.6; angSpeed = 70;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_29
+{
+    upgradedAbilities = [
+        Attack { damage = 80; range = 16; reloadTime = 0.35; angularRange = 360; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        VehicleMove {speed = 3.5; angSpeed = 180; followTerrainSlope = 1; mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_30
+{
+    upgradedAbilities = [
+        Attack { range = 14; reloadTime = 0.40; applyDamageTime = 0.1; damage = 85; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        VehicleMove {speed = 3.4; angSpeed = 80;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_31
+{
+    upgradedAbilities = [
+        Attack {  damage = 85; range = 16; reloadTime = 0.35; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret;  }
+        VehicleMove {speed = 3.2; angSpeed = 65;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_32
+{
+    upgradedAbilities = [
+        Attack { range = 15; reloadTime = 0.30; angularRange = 360; applyDamageTime = 0.1; damage = 75; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        VehicleMove {speed = 3.5; angSpeed = 180; followTerrainSlope = 1; mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_33
+{
+    upgradedAbilities = [
+        Attack { range = 16; reloadTime = 0.28; applyDamageTime = 1.0; damage = 70 }
+        VehicleMove {speed = 4.2; angSpeed = 70;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_34
+{
+    upgradedAbilities = [
+        Attack { damage = 60; range = 15; reloadTime = 0.25; angularRange = 360; applyDamageTime = 0.1; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        VehicleMove {speed = 4; angSpeed = 180; followTerrainSlope = 1; mustMoveToTurn = 0}
+    ]
+}
+UnitType L14_5_0
+{
+    parent = Mounted
+    properties {
+        rps = LightMounted
+        SizeX = 1.0
+        SizeY = 1.0
+        mass = 1
+        popCount = 2
+        displayName = tx_l14_35
+        verboseTooltip = vtt_l14_35
+        HitPoints = 2400
+    }
+    sounds = {
+        sndSelection = ["CWCruBMP2_MA_sel_01"
+                "CWCruBMP2_MA_sel_02"
+                "CWCruBMP2_MA_sel_03"
+                "CWCruBMP2_MA_sel_04"
+        ]
+        sndCmdMove = ["CWCruBMP2_MA_mov_01"
+                      "CWCruBMP2_MA_mov_02"
+                  "CWCruBMP2_MA_mov_03"
+                  "CWCruBMP2_MA_mov_04"
+        ]
+        sndCmdAttack = ["CWCruBMP2_MA_att_01"
+                "CWCruBMP2_MA_att_02"
+                "CWCruBMP2_MA_att_03"
+                "CWCruBMP2_MA_att_04"
+        ]
+        sndDeath =  ["CWCruBMP2_MA_cru_01"]
+    }
+    abilities = [
+        Attack { range = 15; reloadTime = 0.5; applyDamageTime = 0.1; damage = 130; missileName = "fkjqAmmo"; turretControllerName = TankTurret; areaDamageRadius = 0.8; areaDamageFriendlyRatio = 0.5; }
+        VehicleMove {speed = 2.9; angSpeed = 70;followTerrainSlope = 1;mustMoveToTurn = 0}
+        LOS { range = 17 }
+        Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport ] }
+    ]
+    icon = icon_unit_BMP3
+}
+UnitModel L14_5_0
+{
+    parent      = BaseHeavyMountedArmored
+    //DefaultModel  = Rus_BMP3.NIF
+    DefaultModel    = BMP_3.NIF
+    ForceScale      = 0.1
+    States = [
+            { StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+            { StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
+                TextKeys = [
+                         { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_tank_02 }
+                       ]
+                }
+            { StateName= Attack1    //@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF
+                TextKeys = [
+                         { Name = PLAY_SOUND Data = fx_grenade_pistoleer_fire KeyTime = 0 }
+                       ]
+                }
+            { StateName= Death AnimName = lhm13_MainBattleTank_death.KF }
+        ]
+    ChildNames  = [ Muzzle_Musketeer TheHealthBar  DustHeavyMonted  FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts Muzzle_FiringShell ]
+    UIRenderingParams {
+        xOffset = 0.00
+        yOffset = 1.85
+        zOffset = -0.05
+        scale = 1.92
+        angle = 37.89
+    }
+}
+UpgradeUnitTypeUpgrade Land14_35 { UnitType = "L14_5_0"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_5_0 { tech = L14_5_0 }
+UpgradeAbilities LandAb14_36
+{
+    upgradedAbilities = [
+        Attack { damage = 160; range = 17; reloadTime = 0.55; applyDamageTime = 0.1; turretControllerName = TankTurret; missileName = "fkjqAmmo"; areaDamageRadius = 0.8; areaDamageFriendlyRatio = 0.5; }
+        VehicleMove {speed = 3; angSpeed = 50; followTerrainSlope = 1; mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb15_36
+{
+    upgradedAbilities = [
+        Attack { damage = 30; range = 15; reloadTime = 0.2; applyDamageTime = 0.1; turretControllerName = TankTurret; missileName = "fkjqAmmo";}
+        VehicleMove {speed = 1.8; angSpeed = 50; followTerrainSlope = 1; mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_37
+{
+    upgradedAbilities = [
+        Attack { range = 16; reloadTime = 0.75; applyDamageTime = 0.1; damage = 220; missileName = "fkjqAmmo"; turretControllerName = TankTurret; areaDamageRadius = 1.2; areaDamageFriendlyRatio = 0.5; }
+        VehicleMove {speed = 2.8; angSpeed = 70;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb15_37
+{
+    upgradedAbilities = [
+        Attack { range = 15; reloadTime = 0.2; applyDamageTime = 0.1; damage = 40; missileName = "fkjqAmmo"; turretControllerName = TankTurret;  }
+        VehicleMove {speed = 1.8; angSpeed = 70;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_38
+{
+    upgradedAbilities = [
+        Attack { range = 17; reloadTime = 0.55; angularRange = 360; applyDamageTime = 0.1; damage = 170; missileName = "fkjqAmmo"; turretControllerName = TankTurret; areaDamageRadius = 0.8; areaDamageFriendlyRatio = 0.5; }
+        Move {speed = 2.6; angSpeed = 40}
+    ]
+}
+UpgradeAbilities LandAb15_38
+{
+    upgradedAbilities = [
+        Attack { range = 15; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.1; damage = 30; missileName = "fkjqAmmo"; turretControllerName = TankTurret;}
+        Move {speed = 1.8; angSpeed = 40}
+    ]
+}
+UpgradeAbilities LandAb14_39
+{
+    upgradedAbilities = [
+        Attack { range = 16; reloadTime = 0.5; angularRange = 360; applyDamageTime = 0.1; damage = 150; missileName = "fkjqAmmo"; turretControllerName = TankTurret; areaDamageRadius = 0.8; areaDamageFriendlyRatio = 0.5; }
+        Move {speed = 2.8; angSpeed = 40}
+    ]
+}
+UpgradeAbilities LandAb15_39
+{
+    upgradedAbilities = [
+        Attack { range = 15.0; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.1; damage = 30; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        Move {speed = 1.8; angSpeed = 40}
+    ]
+}
+UnitType L14_5_5
+{
+    parent = Tank
+    properties {
+        rps = LightMounted
+        SizeX = 0.9
+        SizeY = 0.7
+        mass = 1
+        popCount = 2
+        moveType = Mechanized
+        displayName = tx_l14_40
+verboseTooltip = vtt_l14_40
+        HitPoints = 2100
+    }
+    sounds = {
+        sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+//      sndCmdAttack = [""]
+//      sndDeath =  [""]
+    }
+    abilities = [
+            Attack { damage = 120; range = 15; reloadTime = 0.45; applyDamageTime = 0.1; turretControllerName = TankTurret; missileName = "fkjqAmmo"; areaDamageRadius = 0.7; areaDamageFriendlyRatio = 0.5; }
+            VehicleMove {speed = 3.3; angSpeed = 50; followTerrainSlope = 1; mustMoveToTurn = 0}
+        LOS { range = 17 }
+        Produce {
+        }
+        Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport] }
+    ]
+    attributes = [
+        HealedByHERC
+        CanJoinHeroArmy
+    ]
+    icon = icon_unit_Bradley
+}
+UnitModel L14_5_5
+{
+    parent      = HeavyMounted1_12
+      DefaultModel  = bradlyNew.nif
+    DefaultState    = Idle
+      ForceScale = 0.13
+      States = [
+            { StateName= Idle AnimName = civ12_EIFV_egypt_idle.kf  }
+            { StateName= Walk AnimName = civ12_EIFV_egypt_walk.kf
+                TextKeys = [
+                         { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving1 }
+                       ]
+                }
+            { StateName= Attack1    //@BUG DO NOT UNCOMMENTAnimName = civ12_EIFV_egypt_fire.kf
+                TextKeys = [
+                         { Name = PLAY_SOUND Data = fx_battle_tankfire_01 KeyTime = 0.2 }
+                       ]
+                }
+            { StateName= Death AnimName = civ12_EIFV_egypt_death.kf }
+        ]
+    ChildNames      = [ Muzzle_Minigunner  Muzzle_GrenadePistol FX_ExaustSmoke2 FX_ExaustSmoke3 TankTracks MainBattleTank_FlyingParts MainBattleTankShadow DustHeavyMonted ]
+}
+UpgradeUnitTypeUpgrade Land14_40 { UnitType = "L14_5_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_5_5 { tech = L14_5_5 }
+UpgradeAbilities LandAb14_41
+{
+    upgradedAbilities = [
+        Attack { range = 17; reloadTime = 0.42; applyDamageTime = 0.1; damage = 135; missileName = "fkjqAmmo"; turretControllerName = TankTurret; areaDamageRadius = 0.7; areaDamageFriendlyRatio = 0.5; }
+        VehicleMove {speed = 3.1; angSpeed = 40;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb15_41
+{
+    upgradedAbilities = [
+        Attack { range = 15; reloadTime = 0.2; applyDamageTime = 0.1; damage = 30; missileName = "fkjqAmmo"; turretControllerName = TankTurret; }
+        VehicleMove {speed = 1.8; angSpeed = 40;followTerrainSlope = 1;mustMoveToTurn = 0}
+    ]
+}
+UpgradeAbilities LandAb14_42
+{
+    upgradedAbilities = [
+        Attack { damage = 1300; range = 26; reloadTime = 5.5; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.6; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3.2; angSpeed = 50; followTerrainSlope = 1 }
+    ]
+}
+UpgradeAbilities LandAb14_43
+{
+    upgradedAbilities = [
+        Attack { damage = 1500; range = 25; reloadTime = 6; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.5; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3.4; angSpeed = 50; followTerrainSlope = 1 }
+    ]
+}
+UpgradeAbilities LandAb14_44
+{
+    upgradedAbilities = [
+        Attack { damage = 1750; range = 22; reloadTime = 7.5; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.9; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3; angSpeed = 50; followTerrainSlope = 1 }
+    ]
+}
+UpgradeAbilities LandAb14_45
+{
+    upgradedAbilities = [
+        Attack {  damage = 1450; range = 25; reloadTime = 5.5; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.6; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 2.8; angSpeed = 50; followTerrainSlope = 1 }
+    ]
+}
+UnitType L14_6_4
+{
+    parent = Artillery
+    properties {
+        rps = LightArtillery
+        SizeX = 0.8
+        SizeY = 0.6
+        mass = 1
+        popCount = 2
+        displayName = tx_l14_46
+        VerboseTooltip = vtt_l14_46
+        HitPoints = 1600
+    }
+    sounds = {
+        sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+        sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+        sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+        sndDeath = ["v_cmon_unit_death_usa"]
+    }
+    abilities = [
+        Attack { damage = 1250; range = 24; reloadTime = 5; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.5; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3.2; angSpeed = 50; followTerrainSlope = 1 }
+        LOS { range = 17 }
+        Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport ] }
+    ]
+    icon = icon_unit_Hongjian10
+}
+UnitModel L14_6_4
+{
+    Parent      = BaseArtillery
+    DefaultModel    = StrykerATGM.nif
+    ForceScale      = 0.14
+    States = [
+            { StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+            { StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
+                TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ]
+                }
+            { StateName= Attack1    //@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF
+                TextKeys = [
+                         { Name = PLAY_SOUND Data = fx_rpg_launch KeyTime = 0 }
+                       ]
+                }
+            { StateName= Death  }
+        ]
+    ChildNames  = [ Muzzle_Musketeer TheHealthBar SelectCircleMedium DustHeavyMonted  FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts ]
+}
+UpgradeUnitTypeUpgrade Land14_46 { UnitType = "L14_6_4"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_6_4 { tech = L14_6_4 }
+UnitType L14_6_5
+{
+    parent = Artillery
+    properties {
+        rps = LightArtillery
+        SizeX = 0.8
+        SizeY = 0.6
+        mass = 1
+        popCount = 2
+        displayName = tx_l14_47
+        VerboseTooltip = vtt_l14_47
+        HitPoints = 1200
+    }
+    sounds = {
+        sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+        sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+        sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+        sndDeath = ["v_cmon_unit_death_usa"]
+    }
+    abilities = [
+        Attack { damage = 1150; range = 22; reloadTime = 5; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.5; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3.6; angSpeed = 50; followTerrainSlope = 1 }
+        LOS { range = 17 }
+        Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport ] }
+    ]
+    icon = icon_unit_Hongjian10
+}
+UnitModel L14_6_5
+{
+    Parent      = BaseArtillery
+    DefaultModel    = StrykerATGM.nif
+    ForceScale      = 0.14
+    States = [
+            { StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+            { StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
+                TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ]
+                }
+            { StateName= Attack1    //@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF
+                TextKeys = [
+                         { Name = PLAY_SOUND Data = fx_rpg_launch KeyTime = 0 }
+                       ]
+                }
+            { StateName= Death  }
+        ]
+    ChildNames  = [ Muzzle_Musketeer TheHealthBar SelectCircleMedium DustHeavyMonted  FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts ]
+}
+UpgradeUnitTypeUpgrade Land14_47 { UnitType = "L14_6_5"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_6_5 { tech = L14_6_5 }
+UnitType L14_6_6
+{
+    parent = Artillery
+    properties {
+        rps = LightArtillery
+        SizeX = 0.8
+        SizeY = 0.6
+        mass = 1
+        popCount = 2
+        displayName = tx_l14_48
+        VerboseTooltip = vtt_l14_48
+        HitPoints = 1200
+    }
+    sounds = {
+        sndSelection = ["v_artillery_select_usa" "v_artillery_select_usa01"]
+        sndCmdMove = ["v_artillery_move_usa01" "v_artillery_move_usa02"]
+        sndCmdAttack = ["v_artillery_attack_usa01" "v_artillery_attack_usa02"]
+        sndDeath = ["v_cmon_unit_death_usa"]
+    }
+    abilities = [
+        Attack { damage = 1200; range = 25; reloadTime = 4.8; applyDamageTime = 0.5; missileName = "AntankMissile"; areaDamageRadius =0.5; turretControllerName = Coast13Turret; throwUnits = true; minRangeMobile = 7; minRangeImmobile = 7; attackOnTheMove = 0; packTime = 1.5; unpackTime = 2; }
+        VehicleMove {speed = 3.5; angSpeed = 50; followTerrainSlope = 1 }
+        LOS { range = 17 }
+        Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport ] }
+    ]
+    icon = icon_unit_Hongjian10
+}
+UnitModel L14_6_6
+{
+    Parent      = BaseArtillery
+    DefaultModel    = StrykerATGM.nif
+    ForceScale      = 0.14
+    States = [
+            { StateName= Idle AnimName = lhm13_MainBattleTank_idle.KF  }
+            { StateName= Walk AnimName = lhm13_MainBattleTank_walk.KF
+                TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = tank_moving2  KeyTime = 0} ]
+                }
+            { StateName= Attack1    //@BUG DO NOT UNCOMMENTAnimName = lhm13_MainBattleTank_attack.KF
+                TextKeys = [
+                         { Name = PLAY_SOUND Data = fx_rpg_launch KeyTime = 0 }
+                       ]
+                }
+            { StateName= Death  }
+        ]
+    ChildNames  = [ Muzzle_Musketeer TheHealthBar SelectCircleMedium DustHeavyMonted  FX_ExaustSmoke1 TankTracks ExplSelectorTank01 TheCollapseEffect PresHumvee_FlyingParts ]
+}
+UpgradeUnitTypeUpgrade Land14_48 { UnitType = "L14_6_6"; UpgradeRefs = [] }
+UpgradeObsoleteTech RetireL14_6_6 { tech = L14_6_6 }

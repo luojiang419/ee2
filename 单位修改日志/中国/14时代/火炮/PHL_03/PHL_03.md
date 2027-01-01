@@ -15,3 +15,9 @@
 中国 E14 多管火箭炮。原有单位，原属性见备份264的单位定义。按七国远程火力分工调整为生命 1050，成本 4000，攻击 350，射程 14～42，间隔 2.1083，爆炸半径 3，建造 48 秒，视野 17，移速 3.8。火力覆盖 攻击+20%，持续15秒，蓄能100秒。
 
 TechTree/upgrade_unittypes.csv 第 1738 行，Units/Yuanhang_Tao_740_units.ddf 中 GunAb14_7，Simulation/dbcombat_unittypeadjust.csv。E15 恢复原纪元属性。check_guns14.py 通过，实测范围见 进度快照/191-E14七国六类远程火力.md。备份 264 至 267，技能按钮最终版为 267。
+
+## 第3次修改 — 2027-01-01 17:14
+
+中国 E14 多管火箭炮。原生命 1050，成本 4000，攻击 350，射程 42，装填 2.1083，建造 48。收短火箭炮射程，火力覆盖 攻击+20%，持续15秒，蓄能100秒。现生命 1050，成本 3400，攻击 350，射程 30，间隔 2.1，生产 42 秒，移速 3.8，爆炸半径 3。
+
+升级ID Guns14_7。见 TechTree/epoch14_upgrades.ddf、TechTree/upgrade_unittypes.csv、Units/Yuanhang_Tao_740_units.ddf。备份268、269。check_land14.py 和 check_guns14.py 通过，实测范围见进度快照/192-E14七国步兵装甲平衡.md。

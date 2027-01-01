@@ -76,7 +76,7 @@ def audit(path):
         auto = "AcademyAutoBegin" in data[key].decode("latin1")
         baseline = re.sub(r"\t\t// AcademyAutoBegin[\s\S]*?// AcademyAutoEnd\n", "", "\n".join(lines))
         baseline = re.sub(r"\t\t// HeliTargetsBegin\n(?:\t\tH14Tag_\w+\n)+\t\t// HeliTargetsEnd\n", "", baseline)
-        baseline = re.sub(r"\t\t// GunsBegin\n(?:\t\t\w+\n)+\t\t// GunsEnd\n", "", baseline)
+        baseline = re.sub(r"\t\t// (?:Guns|Land)Begin\n(?:\t\t\w+\n)+\t\t// (?:Guns|Land)End\n", "", baseline)
         if "Heli14_WZ19" in data[CSVS[0]].decode("latin1"):
             moved = "".join(f"\t\t{x}UpgradeEpoch{epoch}\n" for x in HELI)
             marker = f"AdvanceEpoch{epoch}\n"
@@ -105,6 +105,8 @@ def audit(path):
         for i, line in enumerate(after):
             if i < len(before) and line != before[i]:
                 prev = next(csv.reader([before[i]]))
+                if prev[3] == "14" and prev[1] in "ZSL92 Stryker BTR80 Boxer Rosomak EBRC Type87 Hongjian10 StrykerATGM BTR80ATGM MarderATGM AMX56 Leclerc".split():
+                    continue
                 if prev[1] in GUNS and prev[3] in ("14", "15") and "GunAb" in line:
                     continue
                 if prev[1] in HELI and prev[3] in ("14", "15") and f"Heli{prev[3]}_{prev[1]}" in line:
@@ -112,7 +114,7 @@ def audit(path):
                 check(prev[3] == "14" and prev[1] in plan, f"{key} 第 {i+1} 行越界修改")
                 old[prev[1]] = prev
             elif i >= len(before):
-                check(line.startswith(("Air14_", "AirOff15_", "Guns14_", "Guns15_")), f"{key} 出现无关新增行")
+                check(line.startswith(("Air14_", "AirOff15_", "Guns14_", "Guns15_", "Land14_", "Land15_")), f"{key} 出现无关新增行")
         rows.extend(r for r in csv.reader(after) if len(r) == 34 and not r[0].startswith("//"))
 
     check(len(old) == 42, "应有 42 个既有 E14 升级")

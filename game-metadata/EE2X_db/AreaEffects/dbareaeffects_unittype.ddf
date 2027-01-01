@@ -3635,7 +3635,7 @@ DbAreaEffectInfo GunPower8
 	selectionType = None
 	duration = 20
 	effects = [
-		EffectRange { range = Unit; player = Self; scale = 1.15 }
+		EffectRange { range = Unit; player = Self; scale = 1.1 }
 	]
 }
 DbAreaEffectInfo GunPower9
@@ -3695,7 +3695,7 @@ DbAreaEffectInfo GunPower13
 	selectionType = None
 	duration = 15
 	effects = [
-		EffectRange { range = Unit; player = Self; scale = 1.2 }
+		EffectRange { range = Unit; player = Self; scale = 1.15 }
 	]
 }
 DbAreaEffectInfo GunPower14
@@ -3707,7 +3707,7 @@ DbAreaEffectInfo GunPower14
 	selectionType = None
 	duration = 18
 	effects = [
-		EffectRange { range = Unit; player = Self; scale = 1.2 }
+		EffectRange { range = Unit; player = Self; scale = 1.15 }
 	]
 }
 DbAreaEffectInfo GunPower15

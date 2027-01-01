@@ -409,6 +409,59 @@ UpgradeRefSet MainEpoch15 {
 		Guns15_35
 		Guns15_37
 		// GunsEnd
+		// LandBegin
+		AMX56UpgradeEpoch15
+		LeclercUpgradeEpoch15
+		Land15_0
+		Land15_2
+		ZSL92UpgradeEpoch15
+		StrykerUpgradeEpoch15
+		BTR80UpgradeEpoch15
+		BoxerUpgradeEpoch15
+		RosomakUpgradeEpoch15
+		EBRCUpgradeEpoch15
+		Type87UpgradeEpoch15
+		Land15_36
+		Land15_37
+		Land15_38
+		Land15_39
+		Land15_41
+		Hongjian10UpgradeEpoch15
+		StrykerATGMUpgradeEpoch15
+		BTR80ATGMUpgradeEpoch15
+		MarderATGMUpgradeEpoch15
+		RetireL14_0_1
+		RetireL14_0_3
+		RetireL14_0_4
+		RetireL14_0_5
+		RetireL14_0_6
+		RetireL14_1_0
+		RetireL14_1_1
+		RetireL14_1_2
+		RetireL14_1_3
+		RetireL14_1_4
+		RetireL14_1_5
+		RetireL14_1_6
+		RetireL14_2_0
+		RetireL14_2_1
+		RetireL14_2_2
+		RetireL14_2_3
+		RetireL14_2_4
+		RetireL14_2_5
+		RetireL14_2_6
+		RetireL14_3_0
+		RetireL14_3_1
+		RetireL14_3_2
+		RetireL14_3_3
+		RetireL14_3_4
+		RetireL14_3_5
+		RetireL14_3_6
+		RetireL14_5_0
+		RetireL14_5_5
+		RetireL14_6_4
+		RetireL14_6_5
+		RetireL14_6_6
+		// LandEnd
 		FighterUpgradeEpoch15
 		FighterBomberUpgradeEpoch15
 		BomberUpgradeEpoch15
@@ -763,13 +816,6 @@ UpgradeRefSet MainEpoch15 {
 		PHL_03RestoreVisual15
 		Type75_JapanRestoreVisual15
 		// AcademyAutoBegin
-		ZSL92UpgradeEpoch15
-		StrykerUpgradeEpoch15
-		BTR80UpgradeEpoch15
-		BoxerUpgradeEpoch15
-		Type87UpgradeEpoch15
-		RosomakUpgradeEpoch15
-		EBRCUpgradeEpoch15
 		AVH6636UpgradeEpoch15
 		LightMounted1UpgradeEpoch15
 		T99AUpgradeEpoch15
@@ -778,7 +824,6 @@ UpgradeRefSet MainEpoch15 {
 		GermanLeopard2A5UpgradeEpoch15
 		type90UpgradeEpoch15
 		Challenger1UpgradeEpoch15
-		LeclercUpgradeEpoch15
 		K1K1UpgradeEpoch15
 		ArieteUpgradeEpoch15
 		HeavyMounted1UpgradeEpoch15
@@ -793,7 +838,6 @@ UpgradeRefSet MainEpoch15 {
 		Leopard2A6UpgradeEpoch15
 		Type10MBTUpgradeEpoch15
 		Challenger2UpgradeEpoch15
-		AMX56UpgradeEpoch15
 		XK2UpgradeEpoch15
 		C1UpgradeEpoch15
 		GrekLeopard2A5UpgradeEpoch15
@@ -804,10 +848,6 @@ UpgradeRefSet MainEpoch15 {
 		PAC3UpgradeEpoch15
 		BUKM1_2UpgradeEpoch15
 		LightArtillery2UpgradeEpoch15
-		Hongjian10UpgradeEpoch15
-		StrykerATGMUpgradeEpoch15
-		BTR80ATGMUpgradeEpoch15
-		MarderATGMUpgradeEpoch15
 		LightArtillery1UpgradeEpoch15
 		K9UpgradeEpoch15
 		PaermaliyaUpgradeEpoch15

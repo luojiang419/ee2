@@ -46,3 +46,9 @@
 ### 备份
 - pre: `backup\EE2X_db-171-日本E14陆军坦克火炮对标中国-pre.zip`
 - runtime: `backup\EE2X_db-172-日本E14陆军修改后完整ZIP-runtime.zip`
+
+## 第2次修改 — 2027-01-01 17:14
+
+日本 E14 轮式装甲车。原生命 1900，成本 833，攻击 36，射程 14，装填 0.1，建造 32。区分反步兵与对中坦火力，控制装甲耐久。现生命 1250，成本 550，攻击 60，射程 15，间隔 0.25，生产 18 秒，移速 4，爆炸半径 0。
+
+升级ID Type87UpgradeEpoch14。见 TechTree/epoch14_upgrades.ddf、TechTree/upgrade_unittypes.csv、Units/Yuanhang_Tao_740_units.ddf。备份268、269。check_land14.py 和 check_guns14.py 通过，实测范围见进度快照/192-E14七国步兵装甲平衡.md。

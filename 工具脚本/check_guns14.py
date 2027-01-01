@@ -29,12 +29,14 @@ assert len(plan) == 42 and len({(r[2], r[3]) for r in plan}) == 42
 civs = dict(zip("中国 美国 俄罗斯 德国 英国 法国 日本".split(),
                 "Chinese American Russian German English French Japanese".split()))
 original = old[unit].decode("latin1").splitlines()
-assert len(lines(unit)) == len(original) + 70
-assert [l for l in lines(node) if not l.startswith("G14_")] == old[node].decode("latin1").splitlines()
+assert len(lines(unit)) == len(original) + 84
+assert [l for l in lines(node) if not l.startswith(("G14_", "L14_"))] == old[node].decode("latin1").splitlines()
 for prev, cur in zip(original, lines(unit)):
     if prev == cur:
         continue
     p, q = prev.split(","), cur.split(",")
+    if p[3] == "14" and p[1] in "ZSL92 Stryker BTR80 Boxer Rosomak EBRC Type87 Hongjian10 StrykerATGM BTR80ATGM MarderATGM AMX56 Leclerc".split():
+        continue
     assert p[:4] == q[:4] and p[1] in [r[1] for r in plan[:7]]
     if p[3] == "15":
         assert p[:32] == q[:32] and p[33:] == q[33:] and q[32].startswith(p[32][:-1])

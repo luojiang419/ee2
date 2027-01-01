@@ -198,6 +198,59 @@ UpgradeRefSet MainEpoch14 {
 		GP14_19
 		GP14_20
 		// GunsEnd
+		// LandBegin
+		AMX56UpgradeEpoch14
+		LeclercUpgradeEpoch14
+		Land14_0
+		Land14_2
+		ZSL92UpgradeEpoch14
+		StrykerUpgradeEpoch14
+		BTR80UpgradeEpoch14
+		BoxerUpgradeEpoch14
+		RosomakUpgradeEpoch14
+		EBRCUpgradeEpoch14
+		Type87UpgradeEpoch14
+		Land14_36
+		Land14_37
+		Land14_38
+		Land14_39
+		Land14_41
+		Hongjian10UpgradeEpoch14
+		StrykerATGMUpgradeEpoch14
+		BTR80ATGMUpgradeEpoch14
+		MarderATGMUpgradeEpoch14
+		Land14_1
+		Land14_3
+		Land14_4
+		Land14_5
+		Land14_6
+		Land14_7
+		Land14_8
+		Land14_9
+		Land14_10
+		Land14_11
+		Land14_12
+		Land14_13
+		Land14_14
+		Land14_15
+		Land14_16
+		Land14_17
+		Land14_18
+		Land14_19
+		Land14_20
+		Land14_21
+		Land14_22
+		Land14_23
+		Land14_24
+		Land14_25
+		Land14_26
+		Land14_27
+		Land14_35
+		Land14_40
+		Land14_46
+		Land14_47
+		Land14_48
+		// LandEnd
 		// HeliTargetsBegin
 		H14Tag_AITracked_Antiaircraft
 		H14Tag_AMX10wt
@@ -401,13 +454,6 @@ UpgradeRefSet MainEpoch14 {
 		LightArtillery1HeroUpgradeEp14
 		LightTankHeroUpgradeEp14
 		// AcademyAutoBegin
-		ZSL92UpgradeEpoch14
-		StrykerUpgradeEpoch14
-		BTR80UpgradeEpoch14
-		BoxerUpgradeEpoch14
-		Type87UpgradeEpoch14
-		RosomakUpgradeEpoch14
-		EBRCUpgradeEpoch14
 		AVH6636UpgradeEpoch14
 		LightMounted1UpgradeEpoch14
 		T99AUpgradeEpoch14
@@ -416,7 +462,6 @@ UpgradeRefSet MainEpoch14 {
 		GermanLeopard2A5UpgradeEpoch14
 		type90UpgradeEpoch14
 		Challenger1UpgradeEpoch14
-		LeclercUpgradeEpoch14
 		K1K1UpgradeEpoch14
 		ArieteUpgradeEpoch14
 		HeavyMounted1UpgradeEpoch14
@@ -431,7 +476,6 @@ UpgradeRefSet MainEpoch14 {
 		Type10MBTUpgradeEpoch14
 		Challenger2UpgradeEpoch14
 		HTGunUpgradeEpoch14
-		AMX56UpgradeEpoch14
 		XK2UpgradeEpoch14
 		C1UpgradeEpoch14
 		GrekLeopard2A5UpgradeEpoch14
@@ -442,10 +486,6 @@ UpgradeRefSet MainEpoch14 {
 		PAC3UpgradeEpoch14
 		BUKM1_2UpgradeEpoch14
 		LightArtillery2UpgradeEpoch14
-		Hongjian10UpgradeEpoch14
-		StrykerATGMUpgradeEpoch14
-		BTR80ATGMUpgradeEpoch14
-		MarderATGMUpgradeEpoch14
 		LightArtillery1UpgradeEpoch14
 		K9UpgradeEpoch14
 		PaermaliyaUpgradeEpoch14

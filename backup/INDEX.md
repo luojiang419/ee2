@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 16:29
+> 最后更新: 2027-01-01 17:14
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -308,3 +308,5 @@
 | 265 | EE2X_db-265-E14七国六类远程火力-runtime.zip | runtime | 七国火炮导弹 | EE2X_db.zip 完整 | 技能按钮沿用旧命令，由267替代 | 失败 | 2027-01-01 16:27 |
 | 266 | EE2X_db-266-火炮技能按钮-pre.zip | pre | 火炮技能 | AreaEffects/dbareaeffects_unittype.ddf, UI/dbuiunitactions.csv | 按钮独立绑定前 | — | 2027-01-01 16:29 |
 | 267 | EE2X_db-267-火炮技能按钮-runtime.zip | runtime | 七国火炮导弹 | EE2X_db.zip 完整 | 纵深打击实测射程75升至90 | 待测试 | 2027-01-01 16:29 |
+| 268 | EE2X_db-268-E14七国步兵装甲平衡-pre.zip | pre | 七国步兵装甲平衡 | TechTree/upgrade_unittypes.csv, TechTree/dbtechtreenode.csv, Units/Yuanhang_Tao_740_units.ddf, Simulation/dbcombat_unittypeadjust.csv, Text/dbtext_unittypetips.utf8, Text/dbtext_unittypenames.utf8, Simulation/dbunittypeattributes.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 七国步兵装甲及火箭炮调整前 | — | 2027-01-01 17:14 |
+| 269 | EE2X_db-269-E14七国步兵装甲平衡-runtime.zip | runtime | 七国步兵装甲平衡 | EE2X_db.zip 完整 | 七国65项配置和跨纪元抽测 | 待测试 | 2027-01-01 17:14 |
