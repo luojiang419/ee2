@@ -325,3 +325,5 @@
 | 282 | EE2X_db-282-E14七国电子战-runtime.zip | runtime | 七国电子战 | EE2X_db.zip 完整 | 第二阶段 | 软件渲染对局及八组回归通过 | 2027-01-01 20:04 |
 | 283 | EE2X_db-283-E14七国探潜-pre.zip | pre | 七国探潜 | Units/Yuanhang_Tao_13naval_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, Text/dbtext_unittypetips.utf8, Units/Yuanhang_720_units.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 修改前 | — | 2027-01-01 20:26 |
 | 284 | EE2X_db-284-E14七国探潜-runtime.zip | runtime | 七国探潜 | EE2X_db.zip 完整 | 14纪元分类探潜 | 见快照199 | 2027-01-01 20:26 |
+| 285 | EE2X_db-285-文明版首发-pre.zip | pre | 文明版3.0 | EE2X_db/Text/dbtext_fe_widgets.utf8、Text/dbtext_fe_widgets.utf8 | 两份首页均已为文明版3.0 | — | 2027-01-01 21:04 |
+| 286 | EE2X_db-286-文明版首发-runtime.zip | runtime | 文明版3.0 | EE2X_db.zip 完整 | 游戏3.0.0首发 | 魔塔匿名下载一致 | 2027-01-01 21:04 |
