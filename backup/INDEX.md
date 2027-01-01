@@ -330,3 +330,5 @@
 
 | 287 | EE2X_db-287-导弹成本与红旗22-pre.zip | pre | 导弹成本与红旗22 | AreaEffects/dbareaeffects_unittype.ddf, Units/Chinese_army_lujun.ddf, TechTree/upgrade_unittypes.csv, TechTree/dbtechtreenode.csv, Text/dbtext_unittypetips.utf8, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 修改前 | — | 2027-01-01 22:26 |
 | 288 | EE2X_db-288-导弹成本与红旗22-runtime.zip | runtime | 导弹成本与红旗22 | EE2X_db.zip 完整 | 14纪元 | 九组回归通过 | 2027-01-01 22:26 |
+| 289 | EE2X_db-289-文明版3.0.1-pre.zip | pre | 首页版本 | 两份dbtext_fe_widgets.utf8 | 发布前 | — | 2027-01-01 22:33 |
+| 290 | EE2X_db-290-文明版3.0.1-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 3.0.1 | 九组回归及魔塔匿名核验通过 | 2027-01-01 22:33 |
