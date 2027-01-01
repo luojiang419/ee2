@@ -24263,3 +24263,11 @@ UpgradeEffects EW15_S14_4_6 { unitType = S14_4_6; effectsToAdd = [  ]; effectsTo
 UpgradeEffects EW14_F14_6_2 { unitType = F14_6_2; effectsToAdd = [ EWF14_6_2 JamF14_6_2 ]; effectsToRemove = [  ] }
 
 UpgradeEffects EW15_F14_6_2 { unitType = F14_6_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_6_2 JamF14_6_2 ] }
+
+UpgradeEffects AddSonar14_PC3 { unitType = PC3; effectsToAdd = [ ASW14_PC3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects AddSonar15_PC3 { unitType = PC3; effectsToAdd = [  ]; effectsToRemove = [ ASW14_PC3 ] }
+
+UpgradeEffects AddSonar14_Ka28Kitai { unitType = Ka28Kitai; effectsToAdd = [ ASW14_Ka28Kitai ]; effectsToRemove = [  ] }
+
+UpgradeEffects AddSonar15_Ka28Kitai { unitType = Ka28Kitai; effectsToAdd = [  ]; effectsToRemove = [ ASW14_Ka28Kitai ] }

@@ -77,7 +77,7 @@ def audit(path):
         baseline = re.sub(r"\t\t// AcademyAutoBegin[\s\S]*?// AcademyAutoEnd\n", "", "\n".join(lines))
         baseline = re.sub(r"\t\t// HeliTargetsBegin\n(?:\t\tH14Tag_\w+\n)+\t\t// HeliTargetsEnd\n", "", baseline)
         baseline = re.sub(r"\t\t// (?:Guns|Land)Begin\n(?:\t\t\w+\n)+\t\t// (?:Guns|Land)End\n", "", baseline)
-        baseline = re.sub(r"\t\t// EyesBegin\n(?:\t\t(?:EyeTag_|Stop)S14_\w+\n)+(?:\t\tEW1[45]_[SF]14_\w+\n){43}\t\t// EyesEnd\n", "", baseline)
+        baseline = re.sub(r"\t\t// EyesBegin\n(?:\t\t(?:EyeTag_|Stop)S14_\w+\n)+(?:\t\tEW1[45]_[SF]14_\w+\n){43}(?:\t\tAddSonar1[45]_(?:PC3|Ka28Kitai)\n){2}\t\t// EyesEnd\n", "", baseline)
         baseline = re.sub(r"\t\t// DeckBegin\n(?:\t\t(?:DeckTag_|End)(?:CV|LH|H|F)14_\w+\n){69}\t\t// DeckEnd\n", "", baseline)
         if "Heli14_WZ19" in data[CSVS[0]].decode("latin1"):
             moved = "".join(f"\t\t{x}UpgradeEpoch{epoch}\n" for x in HELI)

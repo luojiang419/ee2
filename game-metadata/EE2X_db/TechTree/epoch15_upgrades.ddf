@@ -1076,6 +1076,8 @@ UpgradeRefSet MainEpoch15 {
 		EW15_S14_3_6
 		EW15_S14_4_6
 		EW15_F14_6_2
+		AddSonar15_PC3
+		AddSonar15_Ka28Kitai
 		// EyesEnd
 	]
 }

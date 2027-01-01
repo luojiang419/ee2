@@ -20,7 +20,12 @@ combat = "Simulation/dbcombat_unittypeadjust.csv"
 ddf = "Units/Yuanhang_Tao_740_units.ddf"
 tips = "Text/dbtext_unittypetips.utf8"
 for name in (combat, ddf, tips):
-    assert data[name].startswith(before[name])
+    baseline = before[name]
+    if name == tips:
+        # 仅允许反潜鱼雷机的旧提示追加第14纪元声呐距离。
+        baseline, count = re.subn(rb'(?m)^(vtt_air14_PC3,[^\r\n]+)"""', lambda m: m[1] + '  探潜56"""'.encode(), baseline)
+        assert count == 1
+    assert data[name].startswith(baseline)
 abilities = data[ddf].decode("latin1")
 doc = (root / "单位属性文档/E14七国武装直升机.md").read_text(encoding="utf8")
 rows = [v.strip("|").split("|") for v in doc.splitlines() if v.startswith("|")]

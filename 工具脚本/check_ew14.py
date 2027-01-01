@@ -26,8 +26,15 @@ assert len(rows) == len({r[0] for r in rows}) == 43
 assert len({r[1] for r in rows}) == 7
 for e in (14, 15):
     k = f"TechTree/epoch{e}_upgrades.ddf"
-    assert re.sub(r"\t\tEW1[45]_[SF]14_\w+\n", "", data[k]) == before[k]
+    assert re.sub(r"\t\t(?:EW1[45]_[SF]14_\w+|AddSonar1[45]_(?:PC3|Ka28Kitai))\n", "", data[k]) == before[k]
     group = data[k].split(f"UpgradeRefSet MainEpoch{e}")[1].split("]")[0].split()
+    for unit, distance in (("PC3", 56), ("Ka28Kitai", 42)):
+        ref = f"AddSonar{e}_{unit}"
+        assert group.count(ref) == 1
+        power = "ASW14_"+unit
+        assert f"UpgradeEffects {ref} {{ unitType = {unit}; effectsToAdd = [ {power if e==14 else ''} ]; effectsToRemove = [ {power if e==15 else ''} ] }}" in nav
+        sonar = effects.split("DbAreaEffectInfo "+power+"\n")[1].split("\n}")[0]
+        assert f"radius = {distance}; player = Enemies; mask = maskSubmarines" in sonar
     for x, country, name, radius, sea, jam, pct in rows:
         ref = f"EW{e}_"+x
         assert group.count(ref) == 1
@@ -36,6 +43,9 @@ for e in (14, 15):
         fx = effects.split("DbAreaEffectInfo EW"+x+"\n")[1].split("\n}")[0]
         assert f"radius = {radius}; player = Enemies; mask = Track14Air" in fx
         if int(sea):
+            assert (16 <= int(sea) <= 20 if x.startswith("S14_4_") else 18 <= int(sea) <= 22)
+            base = 38 if x.startswith("S14_4_") else 45 if x.startswith("F14_") else 50
+            assert f"EffectLOS {{ range = Unit; scale = {(int(sea)-1)/base:.6f} }}" in fx
             assert f"radius = {sea}; player = Enemies; mask = maskSubmarines" in fx
         if int(jam):
             j = effects.split("DbAreaEffectInfo Jam"+x+"\n")[1].split("\n}")[0]
