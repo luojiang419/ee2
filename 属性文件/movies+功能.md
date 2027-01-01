@@ -17,13 +17,13 @@
 | `Nvidia.bik` | - | Nvidia显卡推广 |
 | `Intel.bik` | - | Intel处理器推广 |
 | `fe_loop.bik` | 30 MB | 主菜单循环动画 |
-| `md_intro.bik` | 22 MB | 游戏开场动画 |
+| `md_intro.bik` | 84 MB | 文明版航母开场 |
 
 ### 制作人员
 | 文件名 | 大小 |
 |:-------|:-----|
 | `EE2_credits.bik` | 67 MB |
-| `EE2_E3_VUG.bik` | 54 MB |
+| `EE2_E3_VUG.bik` | 2 KB |
 
 ### 静态帧
 | 文件名 | 说明 |
@@ -53,3 +53,16 @@
 ## 关联文件
 - 资料片过场: `movies_ee2x\`
 - 游戏音乐: `music\`
+
+## 文明版 3.0 航母开场
+
+42 秒，前 37.5 秒为实拍剪辑，最后 4.5 秒显示版本片名。音乐采用原创《甲板警报》，不使用来源视频音轨。片源均为 DVIDS 标注 PUBLIC DOMAIN 的 1920×1080 版本，按[素材使用说明](https://www.dvidshub.net/about/copyright)保留出处。本作独立剪辑，未获美国国防部或相关人员背书。演习与实际行动画面混剪，不表示同一次行动。
+
+- [环太平洋 2024 舰队编队演习 · DOD_110460031](https://www.dvidshub.net/video/931426/multinational-ships-sail-formation-during-rimpac-2024-wide-4k)
+- [卡尔·文森号飞行甲板作业 · DOD_112220695](https://www.dvidshub.net/video/1033427/flight-operations-onboard-uss-carl-vinson)
+- [格雷夫利号、卡尼号与艾森豪威尔号发射行动 · DOD_110110477](https://www.dvidshub.net/video/912076/video-launches-uss-gravely-uss-carney-and-uss-dwight-d-eisenhower-supporting-strikes-iranian-backed-houthi-targets)
+- [中央司令部行动中的航母起飞 · DOD_110868112](https://www.dvidshub.net/video/955566/centcom-forces-launch-large-scale-operation-against-iran-backed-houthis-yemen)
+- [艾森豪威尔号红海夜间起飞 · DOD_110141909](https://www.dvidshub.net/video/913689/ike-conducts-flight-operations-red-sea)
+- [环太平洋 2022 退役靶舰实弹演习 · DOD_109138144](https://www.dvidshub.net/video/852549/rimpac-2022-sinkex-direct-hits)
+
+使用原版签名 RAD Video Tools 2026.12 编码为 1280×720、24 fps、Bink 1、立体声。游戏开场由 myconfig_EE2X.cfg 的 s_skipIntro 和 UnofficialVersionConfig.txt 的 SkipGameIntroVideos 控制，两者均设为 0。movies_ee2x/SierraLogo_EE2X.bik 与 movies/EE2_E3_VUG.bik 改为 0.5 秒黑场，避免旧片头和宣传片重复播放。主菜单循环、战役影片和主菜单音乐不变。还原时将备份 272、273 的对应视频解压至游戏目录，并按需恢复两个开关，避免覆盖后来调整的其他设置。

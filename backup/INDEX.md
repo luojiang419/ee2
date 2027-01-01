@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 17:19
+> 最后更新: 2027-01-01 17:39
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -312,3 +312,6 @@
 | 269 | EE2X_db-269-E14七国步兵装甲平衡-runtime.zip | runtime | 七国步兵装甲平衡 | EE2X_db.zip 完整 | 七国65项配置和跨纪元抽测 | 待测试 | 2027-01-01 17:14 |
 | 270 | EE2X_db-270-文明版3.0首页-pre.zip | pre | 首页版本 | EE2X_db/Text/dbtext_fe_widgets.utf8、Text/dbtext_fe_widgets.utf8 | 两份首页修改前 | — | 2027-01-01 17:19 |
 | 271 | EE2X_db-271-文明版3.0首页-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 文明版3.0，未发布 | 待测试 | 2027-01-01 17:19 |
+| 272 | Movies-272-文明版航母开场-pre.zip | pre | 游戏片头 | movies/md_intro.bik、myconfig_EE2X.cfg、UnofficialVersionConfig.txt | 原开场及跳过设置 | — | 2027-01-01 17:39 |
+| 273 | Movies-273-前后旧片头-pre.zip | pre | 游戏片头 | movies_ee2x/SierraLogo_EE2X.bik、movies/EE2_E3_VUG.bik | 原长片头和宣传片 | — | 2027-01-01 17:39 |
+| 274 | Movies-274-文明版航母开场-runtime.zip | runtime | 游戏片头 | 272、273 对应五个文件 | 航母开场与短转场，自动进入主菜单 | 待测试 | 2027-01-01 17:39 |

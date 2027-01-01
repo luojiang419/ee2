@@ -13,7 +13,7 @@
 | 文件名 | 大小 | 说明 |
 |:-------|:-----|:-----|
 | `fe_loop_EE2X.bik` | 29 MB | 资料片主菜单循环动画 |
-| `SierraLogo_EE2X.bik` | 14 MB | 资料片版雪乐山Logo |
+| `SierraLogo_EE2X.bik` | 2 KB | 文明版开场前的半秒转场 |
 
 ### 埃及战役 (5关，含开场和胜利)
 `egypt_1_opening.bik` ~ `egypt_5_victory.bik` (每关2个，共10个)
