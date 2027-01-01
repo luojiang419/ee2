@@ -1,0 +1,142 @@
+"""只读验收七国 E14 机场固定翼第一阶段。默认检查本机运行包，也可指定 255 备份。"""
+import argparse
+import csv
+import re
+from collections import Counter
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+TABLE = ROOT / "单位属性文档/E14七国空军十二类.md"
+PRE = ROOT / "backup/EE2X_db-254-E14七国空军十二类-pre.zip"
+GAME = ROOT / "Empire Earth II/zips_ee2x/EE2X_db.zip"
+CSVS = ["TechTree/upgrade_unittypes.csv", "TechTree/upgrade_unittypes_EE2X.csv"]
+CIVS = dict(zip("中国 美国 俄罗斯 英国 法国 德国 日本 西方 远东 通用".split(),
+                "Chinese American Russian English French German Japanese Western FarEast All".split()))
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def parameters():
+    rows = {}
+    for line in TABLE.read_text(encoding="utf-8").splitlines():
+        cells = [v.strip() for v in line.strip("|").split("|")]
+        if len(cells) != 17 or not cells[3].isdigit():
+            continue
+        unit = cells[2]
+        check(unit not in rows, f"{unit} 在总表中重复")
+        rows[unit] = cells
+    check(len(rows) == 65 and len({r[0] for r in rows.values()}) == 12, "机型或类别总数异常")
+    check(set("中国 美国 俄罗斯 英国 法国 德国 日本".split()) <= {r[1] for r in rows.values()}, "文明不全")
+    return rows
+
+
+def weapon(text, name, row, ammo=None):
+    blocks = re.findall(r"(?m)^(?:UpgradeAbilities|UnitType)\s+" + name + r"\s*\{([\s\S]*?)^\}", text)
+    check(len(blocks) == 1, f"{name} 武器定义缺失或重复")
+    attacks = re.findall(r"\bAttack\s*\{([^{}]+)\}", re.sub(r"//[^\n]*", "", blocks[0]))
+    check(len(attacks) == 1, f"{name} 攻击块数量异常")
+    attrs = dict(re.findall(r"(\w+)\s*=\s*([^;\s]+)", attacks[0]))
+    for key, value in zip(("damage", "range", "reloadTime"), row[6:9]):
+        check(float(attrs[key]) == float(value), f"{name} 的 {key} 与升级表不一致")
+    if ammo is not None:
+        check(int(attrs["ordnance"]) == int(ammo), f"{name} 载弹错误")
+        check(float(attrs.get("applyDamageTime", 0)) <= float(row[8]), f"{name} 伤害延迟超过装填时间")
+        check("atombomb" not in attacks[0].lower(), f"{name} 误用核弹")
+    if name == "Su24":
+        check("EW24Pulse" in attacks[0], "Su24 缺少电磁脉冲")
+
+
+def audit(path):
+    plan = parameters()
+    with ZipFile(path) as z, ZipFile(PRE) as pre:
+        names = [n for n in z.namelist() if not n.endswith("/")]
+        check(len(set(names)) == len(names) and all(n.startswith("EE2X_db/") for n in names), "ZIP 路径异常")
+        check(z.testzip() is None, "ZIP 损坏")
+        data = {k: z.read("EE2X_db/" + k) for k in pre.namelist()}
+        original = {k: pre.read(k) for k in data}
+        nodes = list(csv.reader(z.read("EE2X_db/TechTree/dbtechtreenode.csv").decode("latin1").splitlines()))
+        ew = z.read("EE2X_db/Units/Yuanhang_720_units.ddf").decode("latin1")
+
+    for key in ("Units/fighter.ddf", "Text/dbtext_unittypetips.utf8"):
+        check(data[key].startswith(original[key]), f"{key} 旧定义发生变化")
+    weapons = data["Units/fighter.ddf"].decode("latin1")
+    tips = data["Text/dbtext_unittypetips.utf8"].decode("utf-8")
+    refs = {}
+    for epoch, prefix in [(14, "Air14_"), (15, "AirOff15_")]:
+        key = f"TechTree/epoch{epoch}_upgrades.ddf"
+        lines = data[key].decode("latin1").splitlines()
+        unchanged = [line for line in lines if not line.strip().startswith(prefix)]
+        check(unchanged == original[key].decode("latin1").splitlines(), f"E{epoch} 旧升级链被改写")
+        groups = dict(re.findall(r"(?m)^UpgradeRefSet\s+(\w+)\s*\{([\s\S]*?)^\}", "\n".join(lines)))
+        refs[epoch] = Counter(groups[f"MainEpoch{epoch}"].split())
+        if epoch == 14:
+            ai = Counter(groups["upAIfighterSlot1_14"].split())
+            for branch in ("fighter", "fighterbomber", "J16", "bomber"):
+                refs[14].update(groups[f"up{branch}Slot1_14"].split())
+
+    rows, old = [], {}
+    for key in CSVS:
+        before = original[key].decode("latin1").splitlines()
+        after = data[key].decode("latin1").splitlines()
+        check(len(after) >= len(before), f"{key} 升级行减少")
+        for i, line in enumerate(after):
+            if i < len(before) and line != before[i]:
+                prev = next(csv.reader([before[i]]))
+                check(prev[3] == "14" and prev[1] in plan, f"{key} 第 {i+1} 行越界修改")
+                old[prev[1]] = prev
+            elif i >= len(before):
+                check(line.startswith(("Air14_", "AirOff15_")), f"{key} 出现无关新增行")
+        rows.extend(r for r in csv.reader(after) if len(r) == 34 and not r[0].startswith("//"))
+
+    check(len(old) == 42, "应有 42 个既有 E14 升级")
+    for unit, values in plan.items():
+        role, civ, _, hp, los, damage, distance, reload, ammo, time, food, wood, stone, gold, oil, uranium, total = values
+        costs = [food, wood, stone, gold, "0", "0", "0", oil, uranium]
+        check(sum(map(int, costs)) == int(total), f"{unit} 总成本错误")
+        active = [r for r in rows if r[1] == unit and r[3] == "14"]
+        check(len(active) == 1, f"{unit} E14 升级缺失或重复")
+        row = active[0]
+        check(row[4:19] == [hp, los, damage, distance, reload, time] + costs, f"{unit} 数值与总表不一致")
+        host = [n for n in nodes if len(n) > 25 and not n[0].startswith("//")
+                and n[10] in ("Airport", "Airport2") and n[11] == unit]
+        check(host and (refs[14][row[0]] == 1 or host[0][12] == row[0]), f"{unit} 升级未挂接")
+        check(row[33] == CIVS[civ], f"{unit} 文明列不符")
+        if unit == "UniqueUnitFrench3":
+            check(host[0][26] == "(UniqueUnit)", "法国特色节点异常")
+        else:
+            check((host[0][24] or "All") == CIVS[civ], f"{unit} 生产文明不符")
+        if unit in old and unit not in {"E3", "KJ2000", "il76", "NonCombatAir2", "UniqueUnitFrench3"}:
+            check(ai[row[0]] == 1, f"{unit} AI 科研未挂接")
+        check(tips.count(f'{row[27]},"""【{role}】') == 1, f"{unit} 类别提示异常")
+        if int(damage):
+            key = "A14Atk_" + unit
+            check(key in row[32].strip("[]").split(), f"{unit} 未引用独立武器")
+            weapon(weapons, key, row, ammo)
+        elif unit == "Su24":
+            weapon(ew, unit, row, ammo)
+        else:
+            check(int(ammo) == 0 and "A14Atk_" not in row[32], f"{unit} 支援机出现火力")
+        exit_rows = [r for r in rows if r[1] == unit and r[3] == "15" and refs[15][r[0]]]
+        check(len(exit_rows) == 1, f"{unit} E15 自动接管缺失或冲突")
+        restore = exit_rows[0]
+        if unit in ("il76", "E3", "NonCombatAir2"):
+            check(restore[0] == unit + "UpgradeEpoch15", f"{unit} 旧接管失效")
+            continue
+        check(restore[0] == "AirOff15_" + unit and refs[15][restore[0]] == 1, f"{unit} E15 恢复异常")
+        if unit in old:
+            check(restore[4:32] == old[unit][4:32], f"{unit} 未恢复原参数")
+        if int(damage):
+            key = "A15Back_" + unit
+            check(key in restore[32].strip("[]").split(), f"{unit} 恢复武器未引用")
+            weapon(weapons, key, restore)
+    print(f"通过 {path.name}，{len(names)} 个文件，65 个机型，12 类，E15 接管校验完成")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("zip", nargs="?", type=Path, default=GAME)
+    audit(parser.parse_args().zip)
