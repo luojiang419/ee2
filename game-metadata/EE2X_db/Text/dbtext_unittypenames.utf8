@@ -3757,3 +3757,7 @@ tx_MarRepair4,"""英国补给维修舰"""
 tx_MarRepair5,"""法国补给维修舰"""
 
 tx_MarRepair6,"""日本补给维修舰"""
+tx_BB14Iowa,"""衣阿华战列舰"""
+tx_BB14Bismark,"""俾斯麦战列舰"""
+tx_BB14vanguard,"""前卫号战列舰"""
+tx_BB14Yamato,"""大和号战列舰"""

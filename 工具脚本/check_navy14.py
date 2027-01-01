@@ -19,6 +19,11 @@ ADJ = 'Simulation/dbcombat_unittypeadjust.csv'
 @lru_cache(None)
 def previous(k, raw):
     """仅对与海军发布基线完全一致的文件还原旧断言的输入。"""
+    with ZipFile(next((ROOT/'backup').glob('*-299-*.zip'))) as pre:
+        if k in pre.namelist():
+            with ZipFile(next((ROOT/'backup').glob('*-300-*.zip'))) as current:
+                assert current.read('EE2X_db/'+k) == raw
+            raw = pre.read(k)
     if k == TIP:
         with ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) as current:
             assert current.read('EE2X_db/'+k) == raw

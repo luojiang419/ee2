@@ -25516,3 +25516,11 @@ MarMatch1921,HarushioSubmarineUpgradeEpoch14,[OutpostUpgradeEpoch14],0
 MarMatch1922,HarushioSubmarineUpgradeEpoch14,[RadarUpgradeEpoch14],0
 MarMatch1923,HarushioSubmarineUpgradeEpoch14,[StableUpgradeEpoch14],0
 MarMatch1924,HarushioSubmarineUpgradeEpoch14,[dapaoUpgradeEpoch14],0
+BB14Iowa_CoastalDefense,TagBB14Iowa,[CoastalDefenseUpgradeEpoch14],145
+BB14Iowa_Fortress,TagBB14Iowa,[FortressUpgradeEpoch14],145
+BB14Bismark_CoastalDefense,TagBB14Bismark,[CoastalDefenseUpgradeEpoch14],145
+BB14Bismark_Fortress,TagBB14Bismark,[FortressUpgradeEpoch14],145
+BB14vanguard_CoastalDefense,TagBB14vanguard,[CoastalDefenseUpgradeEpoch14],150
+BB14vanguard_Fortress,TagBB14vanguard,[FortressUpgradeEpoch14],150
+BB14Yamato_CoastalDefense,TagBB14Yamato,[CoastalDefenseUpgradeEpoch14],155
+BB14Yamato_Fortress,TagBB14Yamato,[FortressUpgradeEpoch14],155

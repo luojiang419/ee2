@@ -1,0 +1,29 @@
+"""核对船坞第二页独立按钮、模型、伤害和停产。"""
+from check_navy14 import ROOT, GAME, NAV, NODE, TAB, ADJ, TIP
+from zipfile import ZipFile
+
+with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) as base:
+    def read(k):
+        return game.read('EE2X_db/'+k).decode('utf8' if k==TIP else 'latin1')
+    nodes = [s.split(',') for s in read(NODE).splitlines() if not s.startswith('//')]
+    buttons = [n for n in nodes if n[7:11]==['1','2','2','Dock']]
+    assert len(buttons)==4
+    for n in buttons:
+        x = n[0]
+        assert n[3]=='14' and x==n[11]
+        assert n[24]==dict(BB14Iowa='American',BB14Bismark='German',BB14vanguard='English',BB14Yamato='Japanese')[x]
+        u, = [s.split(',') for s in read(TAB).splitlines() if s.startswith('Tag'+x+',')]
+        assert u[1]==x and u[3]=='14' and u[9:19]==n[13:23] and u[33]==n[24]
+        assert u[23]=='icon_unit_'+x[4:] and u[27]=='vtt_'+x
+        assert 'UnitModel '+u[21]+'\n' in read('Units/Yuanhang_720_units.ddf').replace('\r','')
+        assert 'UpgradeObsoleteTech Stop'+x+' { tech = '+x+' }' in read(NAV)
+        for e,ref in [(14,u[0]),(15,'Stop'+x)]:
+            assert ref in read(f'TechTree/epoch{e}_upgrades.ddf').split(f'UpgradeRefSet MainEpoch{e}')[1].split(']')[0].split()
+        assert '生命'+u[4]+'  成本'+str(sum(map(int,n[14:23])))+'  建造'+u[9]+'秒' in read(TIP)
+        for target in ('CoastalDefense','Fortress'):
+            assert u[0]+',['+target+'UpgradeEpoch14],'+dict(BB14Iowa='145',BB14Bismark='145',BB14vanguard='150',BB14Yamato='155')[x] in read(ADJ)
+    for k in base.namelist():
+        if game.read(k)!=base.read(k):
+            assert k[8:] in (NAV,NODE,TAB,ADJ,TIP,'Text/dbtext_unittypenames.utf8','TechTree/epoch14_upgrades.ddf','TechTree/epoch15_upgrades.ddf')
+            assert [l for l in game.read(k).splitlines() if b'BB14' not in l][:len(base.read(k).splitlines())]==base.read(k).splitlines()
+print('战列舰四国按钮、属性、岸防倍率、模型和纪元开关通过')

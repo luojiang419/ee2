@@ -1087,6 +1087,10 @@ UpgradeRefSet MainEpoch15 {
 		Mar15_France_Fremm
 		Mar15_DestroyerTakanami
 		StopMarJP
+		StopBB14Yamato
+		StopBB14vanguard
+		StopBB14Bismark
+		StopBB14Iowa
 		Mar15_BadenWurttemberg
 		Mar15_Fregatten_Formidable
 		Mar15_AsagiriDestroyer

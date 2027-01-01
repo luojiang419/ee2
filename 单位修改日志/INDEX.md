@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-01 23:56
+> 最后更新: 2027-01-02 00:03
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -887,3 +887,7 @@ _暂无记录_
 | MarRepair4 | [英国/14时代/海军/MarRepair4/MarRepair4.md](英国/14时代/海军/MarRepair4/MarRepair4.md) | 2 | 2027-01-01 |
 | MarRepair5 | [法国/14时代/海军/MarRepair5/MarRepair5.md](法国/14时代/海军/MarRepair5/MarRepair5.md) | 2 | 2027-01-01 |
 | MarRepair6 | [日本/14时代/海军/MarRepair6/MarRepair6.md](日本/14时代/海军/MarRepair6/MarRepair6.md) | 2 | 2027-01-01 |
+| BB14Iowa | [美国/14时代/海军/BB14Iowa/BB14Iowa.md](美国/14时代/海军/BB14Iowa/BB14Iowa.md) | 1 | 2027-01-02 |
+| BB14Bismark | [德国/14时代/海军/BB14Bismark/BB14Bismark.md](德国/14时代/海军/BB14Bismark/BB14Bismark.md) | 1 | 2027-01-02 |
+| BB14vanguard | [英国/14时代/海军/BB14vanguard/BB14vanguard.md](英国/14时代/海军/BB14vanguard/BB14vanguard.md) | 1 | 2027-01-02 |
+| BB14Yamato | [日本/14时代/海军/BB14Yamato/BB14Yamato.md](日本/14时代/海军/BB14Yamato/BB14Yamato.md) | 1 | 2027-01-02 |

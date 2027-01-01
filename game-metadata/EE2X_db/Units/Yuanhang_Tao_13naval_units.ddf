@@ -25339,3 +25339,252 @@ UnitType MarRepair6
 }
 
 UpgradeObsoleteTech StopMarRepair6 { tech = MarRepair6 }
+UnitType BB14Iowa
+{
+ visualName = Iowa_12
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Battleship
+
+		SizeX = 4.0
+
+		SizeY = 0.75
+
+		mass = 5
+
+		displayName = tx_BB14Iowa
+
+		verboseTooltip = vtt_BB14Iowa
+
+		popCount = 4
+
+	hitpoints = 38500
+
+	}
+
+	sounds = {
+		sndSelection = ["v_aircraftcarrier_select_usa01" "v_aircraftcarrier_select_usa04"]
+		sndCmdMove = ["v_aircraftcarrier_move_usa01" "v_aircraftcarrier_move_usa02"]
+		sndCmdAttack = ["v_aircraftcarrier_attack_usa02" "v_aircraftcarrier_attack_usa03"]
+		sndDeath = ["v_cmon_unit_death_usa"]
+	}
+
+	abilities = [
+
+		Attack { range = 35; reloadTime = 3.4; applyDamageTime = 0.5; damage = 2600; missileName = "TankShell"; turretControllerName = TankTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5 }
+
+		LOS { range = 35 }
+
+		NavalMove {speed = 1.6; angSpeed = 20}
+
+		ConvertAttack { convertTimeModifier = 3.0; range = 0.2; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+
+		Convertable { 
+
+			convertTimeModifier = 10.0;  //
+
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+
+			capture = 1;
+
+		} // may be captured
+
+	]
+
+icon = icon_unit_Iowa
+
+}
+UpgradeObsoleteTech StopBB14Iowa { tech = BB14Iowa }
+UnitType BB14Bismark
+{
+ visualName = Bismark_12
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Battleship
+
+		SizeX = 4.0
+
+		SizeY = 0.75
+
+		mass = 5
+
+		displayName = tx_BB14Bismark
+
+		verboseTooltip = vtt_BB14Bismark
+
+		popCount = 4
+
+		hitpoints = 45000
+
+	}
+
+	sounds = {
+		sndSelection = ["v_aircraftcarrier_select_ger01" "v_aircraftcarrier_select_ger04"]
+		sndCmdMove = ["v_aircraftcarrier_move_ger01" "v_aircraftcarrier_move_ger02"]
+		sndCmdAttack = ["v_aircraftcarrier_attack_ger02" "v_aircraftcarrier_attack_ger03"]
+		sndDeath = ["v_cmon_unit_death_ger"]
+	}
+
+	abilities = [
+
+		Attack { range = 33; reloadTime = 3.7; applyDamageTime = 0.5; damage = 2750; missileName = "TankShell"; turretControllerName = TankTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 1.0 }
+
+		LOS { range = 33 }
+
+		NavalMove {speed = 1.6; angSpeed = 35}
+
+ConvertAttack { convertTimeModifier = 3.0; range = 0.2; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+
+		Convertable { 
+
+			convertTimeModifier = 10.0;  //
+
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+
+			capture = 1;
+
+		} // may be captured
+
+	]
+
+icon = icon_unit_Bismark
+
+}
+UpgradeObsoleteTech StopBB14Bismark { tech = BB14Bismark }
+UnitType BB14vanguard
+{
+ visualName = vanguard_12
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Battleship
+
+		SizeX = 4.0
+
+		SizeY = 1.75
+
+		mass = 5
+
+		displayName = tx_BB14vanguard
+
+		verboseTooltip = vtt_BB14vanguard
+
+		popCount = 4
+
+		hitpoints = 36500
+
+	}
+
+	sounds = {
+		sndSelection = ["v_aircraftcarrier_select_eng01" "v_aircraftcarrier_select_eng04"]
+		sndCmdMove = ["v_aircraftcarrier_move_eng01" "v_aircraftcarrier_move_eng02"]
+		sndCmdAttack = ["v_aircraftcarrier_attack_eng02" "v_aircraftcarrier_attack_eng03"]
+		sndDeath = ["v_cmon_unit_death_eng"]
+	}
+
+	abilities = [
+
+		Attack { range = 36; reloadTime = 3.3; applyDamageTime = 0.5; damage = 2450; missileName = "TankShell"; turretControllerName = TankTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 1.0 }
+
+		LOS { range = 36 }
+
+		NavalMove {speed = 1.6; angSpeed = 35}
+
+		ConvertAttack { convertTimeModifier = 3.0; range = 0.2; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+
+		Convertable { 
+
+			convertTimeModifier = 10.0;  //
+
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+
+			capture = 1;
+
+		} // may be captured
+
+	]
+
+	icon = icon_unit_vanguard
+
+}
+UpgradeObsoleteTech StopBB14vanguard { tech = BB14vanguard }
+UnitType BB14Yamato
+{
+ visualName = Yamato
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Battleship
+
+		SizeX = 4.0
+
+		SizeY = 0.75
+
+		mass = 5
+
+		displayName = tx_BB14Yamato
+
+		verboseTooltip = vtt_BB14Yamato
+
+		hitpoints = 42500
+
+		popCount = 4
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		Attack { range = 34; reloadTime = 4; applyDamageTime = 0.5; damage = 3200; missileName = "TankShell"; turretControllerName = TankTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5 }
+
+		LOS { range = 34 }
+
+		NavalMove {speed = 1.6; angSpeed = 50}
+
+		ConvertAttack { convertTimeModifier = 3.0; range = 0.2; reloadTime = 4.0; applyDamageTime = 1.0; capture = 1 } // capture ability
+
+		Convertable { 
+
+			convertTimeModifier = 10.0;  //
+
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+
+			capture = 1;
+
+		} // may be captured
+
+	]
+
+icon = icon_unit_Yamato
+
+}
+UpgradeObsoleteTech StopBB14Yamato { tech = BB14Yamato }

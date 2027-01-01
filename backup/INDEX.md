@@ -340,3 +340,5 @@
 | 296 | EE2X_db-296-七国海军-runtime.zip | runtime | 七国海军 | EE2X_db.zip 完整 | 61项 | 隔离海战与回归 | 2027-01-01 23:46 |
 | 297 | EE2X_db-297-海军简介-pre.zip | pre | 海军简介 | Text/dbtext_unittypetips.utf8 | 修改前 | — | 2027-01-01 23:56 |
 | 298 | EE2X_db-298-海军简介-runtime.zip | runtime | 海军简介 | EE2X_db.zip 完整 | 61项 | 文本核验 | 2027-01-01 23:56 |
+| 299 | EE2X_db-299-战列舰-pre.zip | pre | 独立战列舰 | Units/Yuanhang_Tao_13naval_units.ddf, TechTree/dbtechtreenode.csv, TechTree/upgrade_unittypes.csv, Simulation/dbcombat_unittypeadjust.csv, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, Text/dbtext_unittypetips.utf8, Text/dbtext_unittypenames.utf8 | 修改前 | — | 2027-01-02 00:03 |
+| 300 | EE2X_db-300-战列舰-runtime.zip | runtime | 独立战列舰 | EE2X_db.zip 完整 | 4项 | 船坞测试 | 2027-01-02 00:03 |

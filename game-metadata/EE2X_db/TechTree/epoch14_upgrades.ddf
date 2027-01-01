@@ -754,6 +754,10 @@ UpgradeRefSet MainEpoch14 {
 		Mar14_France_Fremm
 		Mar14_DestroyerTakanami
 		MarTag_JP
+		TagBB14Yamato
+		TagBB14vanguard
+		TagBB14Bismark
+		TagBB14Iowa
 		Mar14_BadenWurttemberg
 		Mar14_Fregatten_Formidable
 		Mar14_AsagiriDestroyer
