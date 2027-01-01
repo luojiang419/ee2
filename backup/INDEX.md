@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 17:39
+> 最后更新: 2027-01-01 17:53
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -315,3 +315,5 @@
 | 272 | Movies-272-文明版航母开场-pre.zip | pre | 游戏片头 | movies/md_intro.bik、myconfig_EE2X.cfg、UnofficialVersionConfig.txt | 原开场及跳过设置 | — | 2027-01-01 17:39 |
 | 273 | Movies-273-前后旧片头-pre.zip | pre | 游戏片头 | movies_ee2x/SierraLogo_EE2X.bik、movies/EE2_E3_VUG.bik | 原长片头和宣传片 | — | 2027-01-01 17:39 |
 | 274 | Movies-274-文明版航母开场-runtime.zip | runtime | 游戏片头 | 272、273 对应五个文件 | 航母开场与短转场，自动进入主菜单 | 待测试 | 2027-01-01 17:39 |
+| 275 | Movies-275-航母开场加空战-pre.zip | pre | 开场 | movies/md_intro.bik | 加入空战前 | — | 2027-01-01 17:53 |
+| 276 | Movies-276-航母空战开场-runtime.zip | runtime | 开场 | movies/md_intro.bik | 航母空战，沿用274的短转场和开关 | 待测试 | 2027-01-01 17:53 |
