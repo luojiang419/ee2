@@ -47,3 +47,7 @@ E11装甲车差异化：ZSL92作为中国E11装甲车(Garrison步兵运输+MG型
 中国 E14 轮式装甲车。原生命 2000，成本 925，攻击 38，射程 15，装填 0.095，建造 35。区分反步兵与对中坦火力，控制装甲耐久。现生命 1500，成本 600，攻击 65，射程 14，间隔 0.30，生产 20 秒，移速 3.6，爆炸半径 0。
 
 升级ID ZSL92UpgradeEpoch14。见 TechTree/epoch14_upgrades.ddf、TechTree/upgrade_unittypes.csv、Units/Yuanhang_Tao_740_units.ddf。备份268、269。check_land14.py 和 check_guns14.py 通过，实测范围见进度快照/192-E14七国步兵装甲平衡.md。
+
+## 第4次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_l14_28 追加用法「快速绕到侧翼清理步兵，遇到坦克就撤。」保留原数值。备份291、292，check_intro14.py 通过。

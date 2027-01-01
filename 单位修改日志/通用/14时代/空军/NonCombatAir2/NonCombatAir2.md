@@ -46,3 +46,7 @@ E15 由 NonCombatAir2UpgradeEpoch15 接管。科技树基础时间 80，食/木/
 无
 无
 ```
+
+## 第2次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_NonCombatAir2 追加用法「绕开防空阵地，在友军掩护下投送部队。」保留原数值。备份291、292，check_intro14.py 通过。

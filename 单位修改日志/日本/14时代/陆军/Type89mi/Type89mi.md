@@ -46,3 +46,7 @@
 日本 E14 履带步兵战车。原生命 4700，成本 1440，攻击 30，射程 15，装填 0.2，建造 32。区分反步兵与对中坦火力，控制装甲耐久。现生命 2200，成本 1000，攻击 135，射程 17，间隔 0.42，生产 28 秒，移速 3.1，爆炸半径 0.7。
 
 升级ID Land14_41。见 TechTree/epoch14_upgrades.ddf、TechTree/upgrade_unittypes.csv、Units/Yuanhang_Tao_740_units.ddf。备份268、269。check_land14.py 和 check_guns14.py 通过，实测范围见进度快照/192-E14七国步兵装甲平衡.md。
+
+## 第3次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_l14_41 追加用法「紧随坦克清理反坦克兵，避免孤车突进。」保留原数值。备份291、292，check_intro14.py 通过。

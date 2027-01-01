@@ -134,3 +134,7 @@ UpgradeAbilities A15Back_mig29k
 	]
 }
 ```
+
+## 第5次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_mig29k 追加用法「近距离巡逻拦截，掩护前线部队。」保留原数值。备份291、292，check_intro14.py 通过。

@@ -101,3 +101,7 @@ UpgradeAbilities A15Back_canberraJapan
 	]
 }
 ```
+
+## 第3次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_canberraJapan 追加用法「集中轰炸后方设施，出动前先夺取制空权。」保留原数值。备份291、292，check_intro14.py 通过。

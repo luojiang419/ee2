@@ -67,3 +67,7 @@ UpgradeAbilities A15Back_PC3
 ## 第2次修改 — 2027-01-01 20:26
 
 通用 反潜鱼雷机，14纪元新增专用探潜半径56。升15移除。见 AreaEffects/dbareaeffects_unittype.ddf、TechTree/epoch14_upgrades.ddf、TechTree/epoch15_upgrades.ddf。备份283、284，快照199，验收 check_ew14.py。
+
+## 第3次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_PC3 追加用法「沿舰队外圈搜索潜艇，优先保护运输船。」保留原数值。备份291、292，check_intro14.py 通过。

@@ -332,3 +332,5 @@
 | 288 | EE2X_db-288-导弹成本与红旗22-runtime.zip | runtime | 导弹成本与红旗22 | EE2X_db.zip 完整 | 14纪元 | 九组回归通过 | 2027-01-01 22:26 |
 | 289 | EE2X_db-289-文明版3.0.1-pre.zip | pre | 首页版本 | 两份dbtext_fe_widgets.utf8 | 发布前 | — | 2027-01-01 22:33 |
 | 290 | EE2X_db-290-文明版3.0.1-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 3.0.1 | 九组回归及魔塔匿名核验通过 | 2027-01-01 22:33 |
+| 291 | EE2X_db-291-单位介绍-pre.zip | pre | 单位介绍 | Text/dbtext_unittypetips.utf8 | 修改前 | — | 2027-01-01 22:38 |
+| 292 | EE2X_db-292-单位介绍-runtime.zip | runtime | 单位介绍 | EE2X_db.zip 完整 | 271条 | 十组回归通过 | 2027-01-01 22:38 |

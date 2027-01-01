@@ -9,3 +9,7 @@ TechTree/upgrade_unittypes.csv 第 1798 行，Units/Yuanhang_Tao_740_units.ddf �
 ## 第2次修改 — 2027-01-01 22:26
 
 14纪元发射车生产总成本 48000 → 72000，按原资源比例上调，限制密集生产。同步 upgrade_unittypes.csv、独立生产节点（如有）和提示。备份287、288，check_missile14.py 与 check_guns14.py 通过。
+
+## 第3次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_g14_37 追加用法「用于摧毁远方核心基地，远离己方前线落弹。」保留原数值。备份291、292，check_intro14.py 通过。

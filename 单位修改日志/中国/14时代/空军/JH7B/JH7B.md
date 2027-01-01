@@ -61,3 +61,7 @@ UpgradeAbilities A15Back_JH7B
 	]
 }
 ```
+
+## 第2次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_JH7B 追加用法「先清理外围守军，再突击地面要点。」保留原数值。备份291、292，check_intro14.py 通过。

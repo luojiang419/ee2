@@ -66,7 +66,9 @@ def audit(path):
         ew = z.read("EE2X_db/Units/Yuanhang_720_units.ddf").decode("latin1")
 
     for key in ("Units/fighter.ddf", "Text/dbtext_unittypetips.utf8"):
-        check(data[key].startswith(original[key]), f"{key} 旧定义发生变化")
+        from check_intro14 import without_intro
+        raw = without_intro(data[key]) if key.startswith("Text/") else data[key]
+        check(raw.startswith(original[key]), f"{key} 旧定义发生变化")
     weapons = data["Units/fighter.ddf"].decode("latin1")
     tips = data["Text/dbtext_unittypetips.utf8"].decode("utf-8")
     refs = {}

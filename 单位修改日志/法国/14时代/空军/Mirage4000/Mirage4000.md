@@ -61,3 +61,7 @@ UpgradeAbilities A15Back_Mirage4000
 	]
 }
 ```
+
+## 第2次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_air14_Mirage4000 追加用法「争夺制空权，护送轰炸机穿过拦截区。」保留原数值。备份291、292，check_intro14.py 通过。

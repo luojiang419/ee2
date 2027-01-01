@@ -80,3 +80,7 @@
 - 修改后 2600 / 18 / 780 / 17 / 1.10 / 46 / 4.6 / 0+350+0+450+0+0+0+450+300
 
 来源 TechTree/upgrade_unittypes.csv, Text/dbtext_unittypetips.utf8, Simulation/dbcombat_unittypeadjust.csv, Units/Yuanhang_Tao_740_units.ddf, TechTree/epoch14_upgrades.ddf、TechTree/epoch15_upgrades.ddf。E14 独立对地倍率及提示，E15 恢复原移动。备份 260 至 263。check_heli14.py 通过，隔离实测范围见快照。
+
+## 第5次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_heli14_ChinaWZ10 追加用法「集中截击装甲纵队，避免悬停在防空区。」保留原数值。备份291、292，check_intro14.py 通过。

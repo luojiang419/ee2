@@ -66,3 +66,7 @@ TechTree/upgrade_unittypes.csv 第 1750 行，Units/Yuanhang_Tao_740_units.ddf �
 日本 E14 多管火箭炮。原生命 900，成本 3600，攻击 300，射程 38，装填 1.775，建造 40。收短火箭炮射程，紧急火力支援 射程+15%，持续15秒，蓄能60秒。现生命 900，成本 3000，攻击 300，射程 26，间隔 1.8，生产 35 秒，移速 4.1，爆炸半径 2.5。
 
 升级ID Guns14_13。见 TechTree/epoch14_upgrades.ddf、TechTree/upgrade_unittypes.csv、Units/Yuanhang_Tao_740_units.ddf。备份268、269。check_land14.py 和 check_guns14.py 通过，实测范围见进度快照/192-E14七国步兵装甲平衡.md。
+
+## 第5次修改 — 2027-01-01 22:38
+
+Text/dbtext_unittypetips.utf8 的 vtt_g14_13 追加用法「向密集队形齐射，敌军分散后转移阵地。」保留原数值。备份291、292，check_intro14.py 通过。
