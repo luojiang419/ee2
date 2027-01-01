@@ -147,9 +147,9 @@ DbTerritoryInfo TheTerritoryInfo
 			{ type = NuclearMissile_Eng	count = 1 	showInUI = 1 }
 			{ type = NuclearMissile_fre	count = 1 	showInUI = 1 }
 			{ type = MachineGunNest12	count = 5 	showInUI = 1 }
-			{ type = ArmyAcademy	count = 1	showInUI = 1 }
-			{ type = AirAcademy	count = 1 	showInUI = 1 }
-			{ type = NavalAcademy	count = 1 	showInUI = 1 }
+			{ type = ArmyAcademy	count = 1	showInUI = 0 }
+			{ type = AirAcademy	count = 1 	showInUI = 0 }
+			{ type = NavalAcademy	count = 1 	showInUI = 0 }
 		]
 	}
 }

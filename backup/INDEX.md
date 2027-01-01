@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 12:34
+> 最后更新: 2027-01-01 15:11
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -296,3 +296,7 @@
 | 253 | EE2X_db-253-E14重坦防空科技-runtime.zip | runtime | E14 HTGun14 | EE2X_db.zip 完整 | 五款重坦随科技启用独立防空，基础射程 15 | 待测试 | 2027-01-01 11:52 |
 | 254 | EE2X_db-254-E14七国空军十二类-pre.zip | pre | E14 七国空军 | TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, TechTree/upgrade_unittypes.csv, TechTree/upgrade_unittypes_EE2X.csv, Text/dbtext_unittypetips.utf8, Units/fighter.ddf | 65 个机场固定翼 ID 调整前 | — | 2027-01-01 12:33 |
 | 255 | EE2X_db-255-E14七国空军十二类-runtime.zip | runtime | E14 七国空军 | EE2X_db.zip 完整 | E14 十二类属性、独立载弹及提示，E15 恢复 | 待测试 | 2027-01-01 12:34 |
+| 256 | EE2X_db-256-三军研究院自动升级-pre.zip | pre | 三军研究院 | Simulation/Misc/territory.ddf, TechTree/dbtechtreenode.csv, TechTree/epoch12_upgrades.ddf, TechTree/epoch13_upgrades.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 取消三院前 | — | 2027-01-01 15:06 |
+| 257 | EE2X_db-257-三军研究院自动升级-runtime.zip | runtime | 三军研究院 | EE2X_db.zip 完整 | E15 歼10B 未升级，已由 259 替代 | 失败 | 2027-01-01 15:06 |
+| 258 | EE2X_db-258-三军纪元接管修正-pre.zip | pre | 三军研究院 | TechTree/epoch15_upgrades.ddf, TechTree/upgrade_unittypes.csv | 移除重复过渡定义前 | — | 2027-01-01 15:11 |
+| 259 | EE2X_db-259-三军纪元接管修正-runtime.zip | runtime | 三军研究院 | EE2X_db.zip 完整 | 隔离实测 E14 → E15 歼36 自动接管 | 待测试 | 2027-01-01 15:11 |

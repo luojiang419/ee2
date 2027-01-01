@@ -62,7 +62,8 @@ def audit(path):
     ]:
         if not all(item in block(source, key) for item in tokens):
             errors.append(key + " 参数错误")
-    if not re.search(r"^upVLSTech_14,.*NavalAcademy,,upVLSTechSlot1_14,.*\[upBattleship_14\]", tech, re.M):
+    if (not re.search(r"^upVLSTech_14,.*NavalAcademy,,upVLSTechSlot1_14,.*\[upBattleship_14\]", tech, re.M)
+            and block(epochs[14], "UpgradeRefSet MainEpoch14").split().count("AtagoTechTreeUpgradeEpoch14") != 1):
         errors.append("垂直发射研究链异常")
     for key, effect in [("ChangeMiss", "Change_Miss"), ("Salvo14", "SuperSalvo14")]:
         rows = [r for r in buttons if r and r[0] == "unit_power_" + key]

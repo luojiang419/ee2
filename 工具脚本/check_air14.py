@@ -69,14 +69,22 @@ def audit(path):
     for epoch, prefix in [(14, "Air14_"), (15, "AirOff15_")]:
         key = f"TechTree/epoch{epoch}_upgrades.ddf"
         lines = data[key].decode("latin1").splitlines()
-        unchanged = [line for line in lines if not line.strip().startswith(prefix)]
+        auto = "AcademyAutoBegin" in data[key].decode("latin1")
+        baseline = re.sub(r"\t\t// AcademyAutoBegin[\s\S]*?// AcademyAutoEnd\n", "", "\n".join(lines))
+        if auto and epoch == 15:
+            start = baseline.index("\t\tAdvanceEpoch15\n") + len("\t\tAdvanceEpoch15\n")
+            direct = baseline[start:].splitlines(keepends=True)[:37]
+            check(len({line.strip() for line in direct}) == 37, "E15 直接接管数量异常")
+            baseline = baseline[:start] + baseline[start + len("".join(direct)):]
+        unchanged = [line for line in baseline.splitlines() if not line.strip().startswith(prefix)]
         check(unchanged == original[key].decode("latin1").splitlines(), f"E{epoch} 旧升级链被改写")
         groups = dict(re.findall(r"(?m)^UpgradeRefSet\s+(\w+)\s*\{([\s\S]*?)^\}", "\n".join(lines)))
         refs[epoch] = Counter(groups[f"MainEpoch{epoch}"].split())
         if epoch == 14:
             ai = Counter(groups["upAIfighterSlot1_14"].split())
             for branch in ("fighter", "fighterbomber", "J16", "bomber"):
-                refs[14].update(groups[f"up{branch}Slot1_14"].split())
+                if not auto:
+                    refs[14].update(groups[f"up{branch}Slot1_14"].split())
 
     rows, old = [], {}
     for key in CSVS:
@@ -125,6 +133,9 @@ def audit(path):
         restore = exit_rows[0]
         if unit in ("il76", "E3", "NonCombatAir2"):
             check(restore[0] == unit + "UpgradeEpoch15", f"{unit} 旧接管失效")
+            continue
+        if auto and not restore[0].startswith("AirOff15_"):
+            check(restore[0] in groups["upAIfighterSlot1_15"].split() and refs[15][restore[0]] == 1, f"{unit} E15 自动升级异常")
             continue
         check(restore[0] == "AirOff15_" + unit and refs[15][restore[0]] == 1, f"{unit} E15 恢复异常")
         if unit in old:
