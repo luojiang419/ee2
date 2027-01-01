@@ -24,14 +24,14 @@ unit = "TechTree/upgrade_unittypes.csv"
 nav = read("Units/Yuanhang_Tao_13naval_units.ddf")
 effects = read("AreaEffects/dbareaeffects_unittype.ddf")
 prefix = ("LH14_", "CV14_", "H14_", "F14_")
-assert [s for s in read(node).splitlines() if not s.startswith(prefix)] == before[node]
-assert [s for s in read(unit).splitlines() if not s.startswith("DeckTag_")] == before[unit]
+assert [s for s in read(node).splitlines() if not s.startswith(prefix + ("S14_",))] == before[node]
+assert [s for s in read(unit).splitlines() if not s.startswith(("DeckTag_", "EyeTag_"))] == before[unit]
 nodes = {r[0]: r for r in csv.reader(read(node).splitlines()) if r and r[0].startswith(prefix)}
 up = {r[1]: r for r in csv.reader(read(unit).splitlines()) if r and r[0].startswith("DeckTag_")}
 assert nodes.keys() == up.keys() and len(up) == 69
 for epoch in (14, 15):
     key = f"TechTree/epoch{epoch}_upgrades.ddf"
-    assert re.sub(r"\t\t// DeckBegin\n.*?\t\t// DeckEnd\n", "", read(key), flags=re.S).splitlines() == before[key]
+    assert re.sub(r"\t\t// (?:Deck|Eyes)Begin\n.*?\t\t// (?:Deck|Eyes)End\n", "", read(key), flags=re.S).splitlines() == before[key]
     group = read(key).split(f"UpgradeRefSet MainEpoch{epoch}")[1].split("]")[0].split()
     for x in nodes:
         assert group.count(("End" if epoch == 15 else "DeckTag_") + x) == 1

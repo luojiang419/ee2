@@ -997,6 +997,43 @@ UpgradeRefSet MainEpoch15 {
 		EndF14_6_1
 		EndF14_6_2
 		// DeckEnd
+		// EyesBegin
+		StopS14_0_0
+		StopS14_1_0
+		StopS14_2_0
+		StopS14_3_0
+		StopS14_4_0
+		StopS14_0_1
+		StopS14_1_1
+		StopS14_2_1
+		StopS14_3_1
+		StopS14_4_1
+		StopS14_0_2
+		StopS14_1_2
+		StopS14_2_2
+		StopS14_3_2
+		StopS14_4_2
+		StopS14_0_3
+		StopS14_1_3
+		StopS14_2_3
+		StopS14_3_3
+		StopS14_4_3
+		StopS14_0_4
+		StopS14_1_4
+		StopS14_2_4
+		StopS14_3_4
+		StopS14_4_4
+		StopS14_0_5
+		StopS14_1_5
+		StopS14_2_5
+		StopS14_3_5
+		StopS14_4_5
+		StopS14_0_6
+		StopS14_1_6
+		StopS14_2_6
+		StopS14_3_6
+		StopS14_4_6
+		// EyesEnd
 	]
 }
 

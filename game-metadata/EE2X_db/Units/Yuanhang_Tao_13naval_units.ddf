@@ -21679,7 +21679,7 @@ UnitType F14_F_3
 		popCount = 2
        displayName = tx_deck_F14_F_3
 		VerboseTooltip = vtt_deck_F14_F_3
-		HitPoints = 2000
+		HitPoints = 2600
 	}
 	sounds = {
 	}
@@ -21687,10 +21687,10 @@ UnitType F14_F_3
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_F_3,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -21770,7 +21770,7 @@ UnitType F14_0_2
 		popCount = 2
        displayName = tx_deck_F14_0_2
 		VerboseTooltip = vtt_deck_F14_0_2
-		HitPoints = 2000
+		HitPoints = 2600
 	}
 	sounds = {
 	}
@@ -21778,10 +21778,10 @@ UnitType F14_0_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_0_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -21891,7 +21891,7 @@ UnitType F14_1_3
 		popCount = 2
        displayName = tx_deck_F14_1_3
 		VerboseTooltip = vtt_deck_F14_1_3
-		HitPoints = 2000
+		HitPoints = 2800
 	}
 	sounds = {
 	}
@@ -21899,10 +21899,10 @@ UnitType F14_1_3
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_1_3,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -21982,7 +21982,7 @@ UnitType F14_2_2
 		popCount = 2
        displayName = tx_deck_F14_2_2
 		VerboseTooltip = vtt_deck_F14_2_2
-		HitPoints = 2000
+		HitPoints = 3100
 	}
 	sounds = {
 	}
@@ -21990,10 +21990,10 @@ UnitType F14_2_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_2_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -22073,7 +22073,7 @@ UnitType F14_3_2
 		popCount = 2
        displayName = tx_deck_F14_3_2
 		VerboseTooltip = vtt_deck_F14_3_2
-		HitPoints = 2000
+		HitPoints = 2700
 	}
 	sounds = {
 	}
@@ -22081,10 +22081,10 @@ UnitType F14_3_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_3_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -22164,7 +22164,7 @@ UnitType F14_4_2
 		popCount = 2
        displayName = tx_deck_F14_4_2
 		VerboseTooltip = vtt_deck_F14_4_2
-		HitPoints = 2000
+		HitPoints = 2400
 	}
 	sounds = {
 	}
@@ -22172,10 +22172,10 @@ UnitType F14_4_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_4_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -22255,7 +22255,7 @@ UnitType F14_5_2
 		popCount = 2
        displayName = tx_deck_F14_5_2
 		VerboseTooltip = vtt_deck_F14_5_2
-		HitPoints = 2000
+		HitPoints = 2200
 	}
 	sounds = {
 	}
@@ -22263,10 +22263,10 @@ UnitType F14_5_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_5_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -22346,7 +22346,7 @@ UnitType F14_6_2
 		popCount = 2
        displayName = tx_deck_F14_6_2
 		VerboseTooltip = vtt_deck_F14_6_2
-		HitPoints = 2000
+		HitPoints = 2300
 	}
 	sounds = {
 	}
@@ -22354,10 +22354,10 @@ UnitType F14_6_2
 		AircraftMove {speed = 4.5; angSpeed = 18; CruisingHeight = 10.2; }
             AreaEffect {
 			effects = [ 
-				Awacs,SuperVision
+				ScanF14_6_2,SuperVision
 			]
 		}
-        LOS { range = 50 }
+        LOS { range = 45 }
 	]
 	attributes [
 		GoesOnAirMissions
@@ -22434,3 +22434,1660 @@ UpgradeObsoleteTech EndF14_5_2 { tech = F14_5_2 }
 UpgradeObsoleteTech EndF14_6_0 { tech = F14_6_0 }
 UpgradeObsoleteTech EndF14_6_1 { tech = F14_6_1 }
 UpgradeObsoleteTech EndF14_6_2 { tech = F14_6_2 }
+UnitType S14_0_0
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_0
+ verboseTooltip = vtt_S14_0_0
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 2200
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 6.5; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_0 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_0
+{
+ visualName = KJ2000_14
+	parent = Aircraft 	
+      icon = icon_unit_KJ3000
+ properties {
+ displayName = tx_S14_1_0
+ verboseTooltip = vtt_S14_1_0
+        SizeX = 2
+		SizeY = 2
+		mass = 0
+		popCount = 3            
+		
+		HitPoints = 4800
+	}
+	sounds = {
+		sndSelection = ["v_plane_select_chn" 
+				"v_plane_select_chn01" 
+				"v_plane_select_chn02"
+				"v_plane_select_chn03"
+				"v_plane_select_chn04"
+		]
+		sndCmdMove = ["v_plane_move_chn01" 
+	      		      "v_plane_move_chn02"
+			      "v_plane_move_chn03"
+			      "v_plane_move_chn04"
+			      "v_plane_move_chn05"
+			      "v_plane_move_chn06"
+		]
+		sndCmdAttack = ["v_plane_attack_chn01"
+				"v_plane_attack_chn02"
+				"v_plane_attack_chn03"
+		]
+		sndDeath =  ["v_plane_death_chn01"
+			     "v_plane_death_chn02"
+			     "v_plane_death_chn03"
+		]
+	}
+	abilities = [
+		AircraftMove {speed = 5.5; angSpeed = 58; CruisingHeight = 12.2 }
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+            AreaEffect { effects = [ ScanS14_1_0, SuperVision ] }
+        LOS { range = 50 }
+
+
+
+
+	]
+	attributes [
+		GoesOnAirMissions
+	]
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+}
+UnitType S14_2_0
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_0
+ verboseTooltip = vtt_S14_2_0
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 25000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_0, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_0
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_0
+ verboseTooltip = vtt_S14_3_0
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 2400
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_0, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 3.5; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_0
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_0
+ verboseTooltip = vtt_S14_4_0
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 12500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_0, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_1
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_1
+ verboseTooltip = vtt_S14_0_1
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 2000
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 7; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_1 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_1
+{
+ visualName = E3_14
+
+	parent = Aircraft 	
+
+      icon = icon_unit_awacs14
+ properties {
+ displayName = tx_S14_1_1
+ verboseTooltip = vtt_S14_1_1
+
+        SizeX = 2
+
+		SizeY = 2
+
+		mass = 0
+
+		popCount = 3            
+
+		
+
+		HitPoints = 4500
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 5.0; angSpeed = 18; CruisingHeight = 12.2; }
+
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+
+            AreaEffect { effects = [ ScanS14_1_1, SuperVision ] }
+
+        LOS { range = 50 }
+
+
+
+
+
+	]
+
+	attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+
+}
+UnitType S14_2_1
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_1
+ verboseTooltip = vtt_S14_2_1
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 23000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_1, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_1
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_1
+ verboseTooltip = vtt_S14_3_1
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 2200
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_1, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 3.6; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_1
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_1
+ verboseTooltip = vtt_S14_4_1
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 12000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_1, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_2
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_2
+ verboseTooltip = vtt_S14_0_2
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 2800
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 5.5; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_2 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_2
+{
+ visualName = A100
+	parent = Aircraft 	
+      icon = icon_unit_A100
+ properties {
+ displayName = tx_S14_1_2
+ verboseTooltip = vtt_S14_1_2
+        SizeX = 2
+		SizeY = 2
+		mass = 0
+		popCount = 3            
+		 
+		
+		HitPoints = 5500
+	}
+	sounds = {
+		sndSelection = ["CWCruSu27_MA_sel_01" 
+				"CWCruSu27_MA_sel_02"
+				"CWCruSu27_MA_sel_03"
+				"CWCruSu27_MA_sel_04"
+		]
+		sndCmdMove = ["CWCruSu27_MA_mov_01" 
+	      		      "CWCruSu27_MA_mov_02"
+			      "CWCruSu27_MA_mov_03"
+			      "CWCruSu27_MA_mov_04"
+		]
+		sndCmdAttack = ["CWCruSu27_MA_att_01"
+				"CWCruSu27_MA_att_02"
+				"CWCruSu27_MA_att_03"
+				"CWCruSu27_MA_att_04"
+		]
+		sndDeath =  ["CWCruSu27_MA_fue_01"]
+	}
+	abilities = [
+		AircraftMove {speed = 5.5; angSpeed = 58; CruisingHeight = 9.0 }
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+            AreaEffect { effects = [ ScanS14_1_2, SuperVision ] }
+        LOS { range = 50 } 		
+	]
+	attributes [
+		GoesOnAirMissions
+	]
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+	
+}
+UnitType S14_2_2
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_2
+ verboseTooltip = vtt_S14_2_2
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 28000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_2, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_2
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_2
+ verboseTooltip = vtt_S14_3_2
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 2800
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_2, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 3; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_2
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_2
+ verboseTooltip = vtt_S14_4_2
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 14500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_2, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_3
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_3
+ verboseTooltip = vtt_S14_0_3
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 2100
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 6; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_3 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_3
+{
+ visualName = E3_14
+
+	parent = Aircraft 	
+
+      icon = icon_unit_awacs14
+ properties {
+ displayName = tx_S14_1_3
+ verboseTooltip = vtt_S14_1_3
+
+        SizeX = 2
+
+		SizeY = 2
+
+		mass = 0
+
+		popCount = 3            
+
+		
+
+		HitPoints = 5000
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 5.0; angSpeed = 18; CruisingHeight = 12.2; }
+
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+
+            AreaEffect { effects = [ ScanS14_1_3, SuperVision ] }
+
+        LOS { range = 50 }
+
+
+
+
+
+	]
+
+	attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+
+}
+UnitType S14_2_3
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_3
+ verboseTooltip = vtt_S14_2_3
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 30000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_3, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_3
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_3
+ verboseTooltip = vtt_S14_3_3
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 3000
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_3, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 3.2; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_3
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_3
+ verboseTooltip = vtt_S14_4_3
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 15000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_3, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_4
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_4
+ verboseTooltip = vtt_S14_0_4
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 1900
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 6.5; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_4 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_4
+{
+ visualName = E3_14
+
+	parent = Aircraft 	
+
+      icon = icon_unit_awacs14
+ properties {
+ displayName = tx_S14_1_4
+ verboseTooltip = vtt_S14_1_4
+
+        SizeX = 2
+
+		SizeY = 2
+
+		mass = 0
+
+		popCount = 3            
+
+		
+
+		HitPoints = 4300
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 5.0; angSpeed = 18; CruisingHeight = 12.2; }
+
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+
+            AreaEffect { effects = [ ScanS14_1_4, SuperVision ] }
+
+        LOS { range = 50 }
+
+
+
+
+
+	]
+
+	attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+
+}
+UnitType S14_2_4
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_4
+ verboseTooltip = vtt_S14_2_4
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 22000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_4, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_4
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_4
+ verboseTooltip = vtt_S14_3_4
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 2100
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_4, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 3.8; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_4
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_4
+ verboseTooltip = vtt_S14_4_4
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 11500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_4, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_5
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_5
+ verboseTooltip = vtt_S14_0_5
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 1800
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 7; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_5 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_5
+{
+ visualName = E3_14
+
+	parent = Aircraft 	
+
+      icon = icon_unit_awacs14
+ properties {
+ displayName = tx_S14_1_5
+ verboseTooltip = vtt_S14_1_5
+
+        SizeX = 2
+
+		SizeY = 2
+
+		mass = 0
+
+		popCount = 3            
+
+		
+
+		HitPoints = 4000
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 5.0; angSpeed = 18; CruisingHeight = 12.2; }
+
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+
+            AreaEffect { effects = [ ScanS14_1_5, SuperVision ] }
+
+        LOS { range = 50 }
+
+
+
+
+
+	]
+
+	attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+
+}
+UnitType S14_2_5
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_5
+ verboseTooltip = vtt_S14_2_5
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 20000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_5, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_5
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_5
+ verboseTooltip = vtt_S14_3_5
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 1800
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_5, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 4.2; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_5
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_5
+ verboseTooltip = vtt_S14_4_5
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 10500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_5, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UnitType S14_0_6
+{
+ visualName = Satellite
+	icon = icon_unit_satellite_13
+ properties {
+ displayName = tx_S14_0_6
+ verboseTooltip = vtt_S14_0_6
+		moveType = Air
+		rps = AirNonCombat
+		FootprintType = Ellipse
+		
+		
+		Hitpoints = 1800
+		popCount = 4
+		SizeX = 1
+		SizeY = 1
+		mass = 1
+		
+	}
+	sounds = {
+	}
+	fullMapOverlay { sprite = spr_fullmap_smallunit ignoreOrientation = 1 }
+	abilities = [
+		AircraftMove {speed = 7.5; angSpeed = 90; CruisingHeight = 10.0; ElevChangeRate = 0.5; canHover = 1}
+		AreaEffect { effects = [ ScanS14_0_6 ] }
+ LOS { range = 45 }
+		Garrisonable { garrisonTypes = [ Heliport ] }
+
+
+
+
+
+
+
+	]
+}
+UnitType S14_1_6
+{
+ visualName = E3_14
+
+	parent = Aircraft 	
+
+      icon = icon_unit_awacs14
+ properties {
+ displayName = tx_S14_1_6
+ verboseTooltip = vtt_S14_1_6
+
+        SizeX = 2
+
+		SizeY = 2
+
+		mass = 0
+
+		popCount = 3            
+
+		
+
+		HitPoints = 4200
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 5.0; angSpeed = 18; CruisingHeight = 12.2; }
+
+            Attack { range = 0; reloadTime = 0; applyDamageTime = 0; damage = 0; missileName = "Arrow" }
+
+            AreaEffect { effects = [ ScanS14_1_6, SuperVision ] }
+
+        LOS { range = 50 }
+
+
+
+
+
+	]
+
+	attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
+
+}
+UnitType S14_2_6
+{
+ visualName = Radar_14
+    
+	ownerType = PlayerOnly
+	parent = NoProduceBuilding
+	icon = icon_unit_radar
+ properties {
+ displayName = tx_S14_2_6
+ verboseTooltip = vtt_S14_2_6
+		rps = AntiAircraft
+		SizeX = 2.0
+		SizeY = 2.0
+		mass = 1
+        
+		
+		
+        HitPoints = 21000
+        stance = Aggressive
+	}
+	sounds {
+		sndSelection = [""]
+    	}
+	fullMapOverlay { sprite = spr_fullmap_house }
+	abilities = [
+		LOS { range = 35 }
+		AreaEffect { effects = [ ScanS14_2_6, Radar, AntiMissileMember, SuperVision ] }
+		    Attack { damage = 0; range = 150; reloadTime = 17; angularRange = 360; applyDamageTime = 0.5; missileName = "FastRocket5"; ignoreBlocking = 1; throwUnits = true}
+	      Convertable { 
+			convertTimeModifier = 100.0;  //
+			garrisonedUnitModifier = 0.0; // 10% increase in capture time
+			garrisonedUnitDamage = 0.0;	  // hitpoints subtracted from capturer per round per garrisoned unit
+			damageRate = 0.0;			  // hitpoints subtracted from capture target hitpoints per round
+			capture = 1;
+		} // may be captured
+	]
+	
+}
+UnitType S14_3_6
+{
+ visualName = radacache
+	parent = Artillery	
+	icon = icon_unit_radahq9
+ properties {
+ displayName = tx_S14_3_6
+ verboseTooltip = vtt_S14_3_6
+		rps = LandNonCombat
+		SizeX = 1.0
+		SizeY = 0.5
+		mass = 2
+		popCount = 2	
+        		
+		
+		HitPoints = 2000
+		stance = Aggressive
+	}
+	sounds = {
+		sndSelection = [ 
+				"v_lightarmor_select_chn01"
+		]
+		sndCmdMove = ["v_lightarmor_move_chn01" 
+	      		      "v_lightarmor_move_chn02"
+			      "v_lightarmor_move_chn03"
+			      "v_lightarmor_move_chn04"
+			      "v_lightarmor_move_chn05"
+			      "v_lightarmor_move_chn06"
+		]
+		sndCmdAttack = ["v_lightarmor_attack_chn01"
+		]
+		sndDeath =  ["v_cmon_unit_death_chn"]
+	}
+	abilities = [
+		 AreaEffect { effects = [ ScanS14_3_6, SuperVision ] }
+		Attack { damage = 0; range = 150; reloadTime = 3; angularRange = 360; applyDamageTime = 0.25; missileName = "FastRocket5"; ignoreBlocking = 1;packTime = 4.0; unpackTime = 4.0; throwUnits = true }
+            Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+		LOS { range = 30 }
+		VehicleMove {speed = 4; angSpeed = 50; followTerrainSlope = 1}
+			]
+attributes = [
+		HealedByHERC 		
+	]
+	
+}
+UnitType S14_4_6
+{
+ visualName = electronicBoat
+
+	parent = NavalDeep
+
+	icon = icon_unit_electronicBoat
+ properties {
+ displayName = tx_S14_4_6
+ verboseTooltip = vtt_S14_4_6
+
+		rps = Carrier
+
+		SizeX = 4.5
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		
+
+		
+
+		HitPoints = 11000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+		LOS { range = 38 }
+
+		AreaEffect { effects = [ ScanS14_4_6, SuperVision ] }
+
+
+
+
+
+
+
+			]
+
+	
+
+}
+UpgradeObsoleteTech StopS14_0_0 { tech = S14_0_0 }
+UpgradeObsoleteTech StopS14_1_0 { tech = S14_1_0 }
+UpgradeObsoleteTech StopS14_2_0 { tech = S14_2_0 }
+UpgradeObsoleteTech StopS14_3_0 { tech = S14_3_0 }
+UpgradeObsoleteTech StopS14_4_0 { tech = S14_4_0 }
+UpgradeObsoleteTech StopS14_0_1 { tech = S14_0_1 }
+UpgradeObsoleteTech StopS14_1_1 { tech = S14_1_1 }
+UpgradeObsoleteTech StopS14_2_1 { tech = S14_2_1 }
+UpgradeObsoleteTech StopS14_3_1 { tech = S14_3_1 }
+UpgradeObsoleteTech StopS14_4_1 { tech = S14_4_1 }
+UpgradeObsoleteTech StopS14_0_2 { tech = S14_0_2 }
+UpgradeObsoleteTech StopS14_1_2 { tech = S14_1_2 }
+UpgradeObsoleteTech StopS14_2_2 { tech = S14_2_2 }
+UpgradeObsoleteTech StopS14_3_2 { tech = S14_3_2 }
+UpgradeObsoleteTech StopS14_4_2 { tech = S14_4_2 }
+UpgradeObsoleteTech StopS14_0_3 { tech = S14_0_3 }
+UpgradeObsoleteTech StopS14_1_3 { tech = S14_1_3 }
+UpgradeObsoleteTech StopS14_2_3 { tech = S14_2_3 }
+UpgradeObsoleteTech StopS14_3_3 { tech = S14_3_3 }
+UpgradeObsoleteTech StopS14_4_3 { tech = S14_4_3 }
+UpgradeObsoleteTech StopS14_0_4 { tech = S14_0_4 }
+UpgradeObsoleteTech StopS14_1_4 { tech = S14_1_4 }
+UpgradeObsoleteTech StopS14_2_4 { tech = S14_2_4 }
+UpgradeObsoleteTech StopS14_3_4 { tech = S14_3_4 }
+UpgradeObsoleteTech StopS14_4_4 { tech = S14_4_4 }
+UpgradeObsoleteTech StopS14_0_5 { tech = S14_0_5 }
+UpgradeObsoleteTech StopS14_1_5 { tech = S14_1_5 }
+UpgradeObsoleteTech StopS14_2_5 { tech = S14_2_5 }
+UpgradeObsoleteTech StopS14_3_5 { tech = S14_3_5 }
+UpgradeObsoleteTech StopS14_4_5 { tech = S14_4_5 }
+UpgradeObsoleteTech StopS14_0_6 { tech = S14_0_6 }
+UpgradeObsoleteTech StopS14_1_6 { tech = S14_1_6 }
+UpgradeObsoleteTech StopS14_2_6 { tech = S14_2_6 }
+UpgradeObsoleteTech StopS14_3_6 { tech = S14_3_6 }
+UpgradeObsoleteTech StopS14_4_6 { tech = S14_4_6 }

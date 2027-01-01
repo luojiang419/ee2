@@ -692,6 +692,15 @@ UpgradeRefSet MainEpoch14 {
 		DeckTag_CV14_5
 		DeckTag_CV14_6
 		// DeckEnd
+		// EyesBegin
+		EyeTag_S14_0_0
+		EyeTag_S14_0_1
+		EyeTag_S14_0_2
+		EyeTag_S14_0_3
+		EyeTag_S14_0_4
+		EyeTag_S14_0_5
+		EyeTag_S14_0_6
+		// EyesEnd
 	]
 }
 

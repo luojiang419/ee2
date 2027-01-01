@@ -29,8 +29,8 @@ assert len(plan) == 42 and len({(r[2], r[3]) for r in plan}) == 42
 civs = dict(zip("中国 美国 俄罗斯 德国 英国 法国 日本".split(),
                 "Chinese American Russian German English French Japanese".split()))
 original = old[unit].decode("latin1").splitlines()
-assert len(lines(unit)) == len(original) + 84 + 69
-assert [l for l in lines(node) if not l.startswith(("G14_", "L14_", "CV14_", "LH14_", "H14_", "F14_"))] == old[node].decode("latin1").splitlines()
+assert len(lines(unit)) == len(original) + 84 + 69 + 7
+assert [l for l in lines(node) if not l.startswith(("G14_", "L14_", "CV14_", "LH14_", "H14_", "F14_", "S14_"))] == old[node].decode("latin1").splitlines()
 for prev, cur in zip(original, lines(unit)):
     if prev == cur:
         continue

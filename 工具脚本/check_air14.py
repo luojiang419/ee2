@@ -77,6 +77,7 @@ def audit(path):
         baseline = re.sub(r"\t\t// AcademyAutoBegin[\s\S]*?// AcademyAutoEnd\n", "", "\n".join(lines))
         baseline = re.sub(r"\t\t// HeliTargetsBegin\n(?:\t\tH14Tag_\w+\n)+\t\t// HeliTargetsEnd\n", "", baseline)
         baseline = re.sub(r"\t\t// (?:Guns|Land)Begin\n(?:\t\t\w+\n)+\t\t// (?:Guns|Land)End\n", "", baseline)
+        baseline = re.sub(r"\t\t// EyesBegin\n(?:\t\t(?:EyeTag_|Stop)S14_\w+\n)+\t\t// EyesEnd\n", "", baseline)
         baseline = re.sub(r"\t\t// DeckBegin\n(?:\t\t(?:DeckTag_|End)(?:CV|LH|H|F)14_\w+\n){69}\t\t// DeckEnd\n", "", baseline)
         if "Heli14_WZ19" in data[CSVS[0]].decode("latin1"):
             moved = "".join(f"\t\t{x}UpgradeEpoch{epoch}\n" for x in HELI)
@@ -115,7 +116,7 @@ def audit(path):
                 check(prev[3] == "14" and prev[1] in plan, f"{key} 第 {i+1} 行越界修改")
                 old[prev[1]] = prev
             elif i >= len(before):
-                check(line.startswith(("Air14_", "AirOff15_", "Guns14_", "Guns15_", "Land14_", "Land15_", "DeckTag_")), f"{key} 出现无关新增行")
+                check(line.startswith(("Air14_", "AirOff15_", "Guns14_", "Guns15_", "Land14_", "Land15_", "DeckTag_", "EyeTag_")), f"{key} 出现无关新增行")
         rows.extend(r for r in csv.reader(after) if len(r) == 34 and not r[0].startswith("//"))
 
     check(len(old) == 42, "应有 42 个既有 E14 升级")

@@ -31,7 +31,7 @@ assert len(plan) == 9 and len(targets) == 128 and len({r[1] for r in plan.values
 old = before[unit].decode("latin1").splitlines()
 new = data[unit].decode("latin1").splitlines()
 guns = "Plz45 M109A6 Rus_2s19 Pzh2000 As90 AUF1 Type75_155m".split()
-assert all(l.startswith(("Guns14_", "Guns15_", "Land14_", "Land15_", "DeckTag_")) for l in new[len(old):])
+assert all(l.startswith(("Guns14_", "Guns15_", "Land14_", "Land15_", "DeckTag_", "EyeTag_")) for l in new[len(old):])
 new = new[:len(old)]
 changed = [(a.split(","), b.split(",")) for a, b in zip(old, new) if a != b and not (b.split(",")[3] == "14" and b.split(",")[1] in "ZSL92 Stryker BTR80 Boxer Rosomak EBRC Type87 Hongjian10 StrykerATGM BTR80ATGM MarderATGM AMX56 Leclerc".split()) and not (a.split(",")[1] in guns and "GunAb" in b)]
 assert len(old) == len(new) and len(changed) == 18
@@ -55,7 +55,7 @@ for a, b in changed:
         assert re.search(r"AircraftMove.*?speed\s*=\s*([.\d]+)", body)[1] == speed
 
 actual = list(csv.reader(data[combat][len(before[combat]):].decode().strip().splitlines()))
-actual = [r for r in actual if r and not r[0].startswith(("GunMatch", "LandMatch", "DeckMatch"))]
+actual = [r for r in actual if r and not r[0].startswith(("GunMatch", "LandMatch", "DeckMatch", "EyeMatch"))]
 expected = set()
 for target, tag, kind, base, common in targets:
     if tag.startswith("H14Tag_"):

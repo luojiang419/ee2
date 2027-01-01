@@ -213,7 +213,7 @@ UnitTypeAttribute AntiMissilers5 {
 	]
 }
 UnitTypeAttribute TT_AirDefense {
-	UnitTypeFamilies = [
+	UnitTypeFamilies = [ S14_2_0 S14_2_1 S14_2_2 S14_2_3 S14_2_4 S14_2_5 S14_2_6 S14_3_0 S14_3_1 S14_3_2 S14_3_3 S14_3_4 S14_3_5 S14_3_6 
 		AMissileDefense
 		AIAirDefense
 		Radar
@@ -242,7 +242,7 @@ UnitTypeAttribute TT_AirDefense {
 	]
 }
 UnitTypeAttribute TT_AMissileDefense {
-	UnitTypeFamilies = [
+	UnitTypeFamilies = [ S14_2_0 S14_2_1 S14_2_2 S14_2_3 S14_2_4 S14_2_5 S14_2_6 
 		AMissileDefense
 		AIAirDefense
 		Radar
@@ -275,7 +275,7 @@ UnitTypeAttribute TT_AMissileDefense {
 // to determine what unit types can detect disguised spies
 UnitTypeAttribute CanDetectDisguisedSpies 
 { 
-     UnitTypeFamilies = [
+     UnitTypeFamilies = [ S14_1_0 S14_1_1 S14_1_2 S14_1_3 S14_1_4 S14_1_5 S14_1_6 S14_2_0 S14_2_1 S14_2_2 S14_2_3 S14_2_4 S14_2_5 S14_2_6 S14_3_0 S14_3_1 S14_3_2 S14_3_3 S14_3_4 S14_3_5 S14_3_6 S14_4_0 S14_4_1 S14_4_2 S14_4_3 S14_4_4 S14_4_5 S14_4_6 
             "Spy"
 			"Outpost"
 			"Outpost2"
@@ -819,7 +819,7 @@ UnitTypeAttribute AllHercs
 
 UnitTypeAttribute AwacEplans
 {
-	UnitTypeInstances = [ "E3" ]
+	UnitTypeInstances = [ S14_1_0 S14_1_1 S14_1_2 S14_1_3 S14_1_4 S14_1_5 S14_1_6  "E3" ]
 }
 
 UnitTypeAttribute ElecWarfareHercs
@@ -4214,7 +4214,7 @@ UnitTypeAttribute AttackHelicopters {
 
 
 UnitTypeAttribute AllPlanes {
-	UnitTypeFamilies = [
+	UnitTypeFamilies = [ S14_1_0 S14_1_1 S14_1_2 S14_1_3 S14_1_4 S14_1_5 S14_1_6 F14_F_3 F14_0_2 F14_1_3 F14_2_2 F14_3_2 F14_4_2 F14_5_2 F14_6_2 
 		Fighter
 		FighterBomber
 		Bomber
@@ -4715,5 +4715,530 @@ UnitTypeAttribute Su24_GroundAA
 }
 UnitTypeAttribute Su24_DefenseSites
 {
-    UnitTypeInstances = [ "Radar" "AMissileDefense" "AirDefense" "AIAirDefense" ]
+    UnitTypeInstances = [ S14_2_0 S14_2_1 S14_2_2 S14_2_3 S14_2_4 S14_2_5 S14_2_6 S14_3_0 S14_3_1 S14_3_2 S14_3_3 S14_3_4 S14_3_5 S14_3_6  "Radar" "AMissileDefense" "AirDefense" "AIAirDefense" ]
+}
+UnitTypeAttribute Eye14Air {
+ UnitTypeFamilies = [
+  Fighter
+  FighterBomber
+  Bomber
+  NuclearBomber
+  NonCombatAir2
+  UniqueUnitJapanese3
+  AmericanCampaignBomber
+  UniqueUnitMaasai3
+  J10B
+  JH7A
+  J11A
+  J15
+  F14_F_0
+  F14_F_1
+  F14_0_0
+  F14_0_1
+  F14_1_0
+  F14_1_1
+  F14_2_0
+  F14_2_1
+  F14_3_0
+  F14_3_1
+  F14_4_0
+  F14_5_0
+  F14_5_1
+  F14_6_0
+  J16
+  Tu16Kitai
+  f16
+  A10
+  f14
+  f15
+  B1b
+  mig29k
+  su27
+  su25
+  su37
+  Tu22M
+  tu160
+  TornadoGerman
+  G91
+  EurofighterGermany
+  ho229Ger
+  F2
+  JapanF1
+  Japanf15
+  canberraJapan
+  TornadoBritain
+  Scimitar
+  EurofighterBritain
+  vulcan
+  Mirage2000C
+  JaguarAFre
+  Mirage4000
+  Mirage4
+  FA50
+  MiG23_Korean
+  F15K_Korean
+  TornadoItaly
+  ItalyG91
+  EurofighterItaly
+  canberraItaly
+  F16_Greek
+  A7CII_Greek
+  Mirage2000Greece
+  F16XL
+  FC1
+  JetFighterTurkey
+  Mirage2000Egypt
+  MiG35
+  Mig29Iraq
+  Mig29Iran
+  IndiaSu30
+  IndiaMirage2000
+  NavalF18
+  FrenchPlane
+  EnglishPlane
+  RomanPlane
+  ChinaPlane
+  GermanPlane
+  RussianPlane
+  IncaPlane
+  F5Mexico
+  F14Iran
+  mig25irak
+  F4Iran
+  F4Turcey
+  F5Turkey
+  LN401
+  b24kitai
+  j2f
+  Lancaster
+  b24UKRN
+  FaireySwordfish
+  Beaufighter
+  gladiator
+  mosquito
+  Wellington
+  whirlwind
+  Tempest
+  do335
+  Ho229
+  ju52
+  Ar196
+  me110
+  me262
+  fi167
+  he177
+  He219Uhu
+  HE111
+  FW189
+  Ju88
+  He162
+  sm84
+  MC202
+  Ro37bis
+  sovoia79
+  Saab18
+  FokkerTV
+  J22
+  PZL37
+  saabb17
+  P23Karas
+  PZL11
+  hurricaneGrece
+  pe8
+  TB3
+  Li2
+  i15
+  tupolevsb
+  Yak15
+  ilyushinil4
+  MiG3
+  yak1
+  lagg3
+  poliki16
+  b24
+  b29
+  Catalina3
+  B10
+  b25mitchell
+  P38
+  p40usa
+  p36hawk
+  P59Airacomet
+  p26
+  corsair
+  sb2c
+  G4M3
+  KateB5N
+  Crzero_o1
+  NakajimaKikka
+  Ohka
+  e16a1
+  AichiD3A
+  amiot350
+  b24france
+  ms406
+  pzlp24
+  JH7B
+  China_yun8
+  C130
+  PC3
+  Su24
+  yun20
+  il76
+  IL78
+  KJ2000
+  E3
+  A100
+  UniqueUnitFrench3
+  F14_F_3
+  F14_0_2
+  F14_1_3
+  F14_2_2
+  F14_3_2
+  F14_4_2
+  F14_5_2
+  F14_6_2
+  S14_1_0
+  S14_1_1
+  S14_1_2
+  S14_1_3
+  S14_1_4
+  S14_1_5
+  S14_1_6
+  E2D
+ ]
+}
+UnitTypeAttribute Eye14Low {
+ UnitTypeFamilies = [
+  LightMounted2
+  HeavyMounted2
+  AH64
+  Mi28
+  ka52
+  mi26
+  CSH2
+  A129
+  gertiger1
+  UKAH64
+  tiger1
+  GrekAH64
+  AH64Japan
+  WZ19
+  ChinaWZ10
+  Z8
+  Rooivalk
+  H14_0_0
+  H14_0_1
+  H14_1_0
+  H14_1_1
+  H14_2_0
+  H14_2_1
+  H14_3_0
+  H14_3_1
+  H14_4_0
+  H14_4_1
+  H14_5_0
+  H14_5_1
+  H14_6_0
+  H14_6_1
+  H14_0_2
+  H14_0_3
+  H14_1_2
+  H14_1_3
+  H14_2_2
+  H14_2_3
+  H14_3_2
+  H14_3_3
+  H14_4_2
+  H14_4_3
+  H14_5_2
+  H14_5_3
+  H14_6_2
+  H14_6_3
+  Paratrooper_Solider4
+  Paratrooper_RussArmy
+  Paratrooper_USAArmy
+  Paratrooper_FarEastArmy
+ ]
+}
+UnitTypeAttribute Eye14Drone {
+ UnitTypeFamilies = [
+  lijian
+  predator2
+  X47
+ ]
+}
+UnitTypeAttribute Eye14Land {
+ UnitTypeFamilies = [
+  UniqueUnitAmerican3
+  UniqueUnitGerman3
+  UniqueUnitChinese3
+  UniqueUnitRussian3
+  LightArtillery1
+  LightArtillery2
+  HeavyArtillery
+  LightMounted1
+  LightMounted3
+  HeavyMounted1
+  HeavyMounted3
+  Herc
+  Tank
+  LightTank
+  HeavyTank
+  DiversionUnit_Epoch14
+  Challenger2
+  Leopard2A6
+  GermanLeopard2A5
+  Boxer
+  MarderATGM
+  Russ_katuysa2
+  Dragon
+  Scud
+  Humvee2
+  Bradley
+  L14_5_5
+  Stryker
+  studebaker
+  MRLS_American
+  G14_2_6
+  G14_2_5
+  G14_2_4
+  G14_2_3
+  G14_2_1
+  G14_1_5
+  G14_1_4
+  G14_1_3
+  G14_1_1
+  PAC3
+  Ru_S400
+  BUKM1_2
+  ZiYuan
+  BM30
+  G14_2_2
+  T300
+  Type75_Japan
+  M142
+  t80u
+  T90M
+  BMP3
+  L14_5_0
+  BTR80
+  BTR80ATGM
+  Ariete
+  Dardo
+  LINCE
+  AVH6636
+  FIAT38
+  Marder
+  Dingo
+  Warrior
+  Challenger1
+  Rosomak
+  Leclerc
+  AMX56
+  AMX10wt
+  EBRC
+  Chinese_AMX13
+  GrekLeopard2A5
+  Pizzaro
+  Type87
+  type90
+  Type10MBT
+  Type89mi
+  T99A
+  PHL_03
+  AntiAir_Fkl03
+  Plz45
+  As90
+  AUF1
+  Pzh2000
+  Paermaliya155mm
+  Rus_2s19
+  M109A6
+  Hongjian10
+  Type85Rocket
+  Antiship_missile
+  ZSL92
+  JaguarTank
+  K1K1
+  XK2
+  CV9040
+  Osorio
+  VBLBrasil4
+  Tammclc
+  IncaArjun
+  T90S
+  CiliLeopard2A5
+  Rooikat
+  Thaad
+  M1A2
+  StrykerATGM
+  L14_6_6
+  L14_6_5
+  L14_6_4
+  American_THAAD
+  China_T99A
+  T72Karrar
+  MI_RTS13
+  t26
+  BT2
+  T70
+  BT7
+  T28
+  T35
+  KV1
+  KV2
+  IS2
+  ISU152
+  SU76
+  IS3
+  SU100
+  SU122
+  SU152
+  ISU122
+  SU26
+  ZiS30
+  Pz1
+  Pz2
+  Pz3
+  Pz5
+  Pz7
+  ltvz38
+  Maus
+  Panzer35
+  PzKpfwIVg
+  elefant
+  wespe
+  StugG
+  Nashorn
+  Sturmtiger
+  Jagdtiger
+  Hetzer
+  crusader
+  Valentine
+  Vickers
+  Matilda
+  churchill2
+  Comet
+  A30Challenger
+  A10MKII
+  A9Cruiser
+  Bishop
+  Archer
+  M1139
+  Semovente
+  Autocannone
+  Semovente7518
+  M3
+  M4
+  M24
+  M10
+  Willys
+  M40
+  M18Hellcat
+  m7b1
+  M3HT
+  R35
+  somua
+  bb01
+  HotchkissH39
+  FCM36
+  AMC35
+  SomuaSAU40
+  Laffly
+  Csaba
+  HaGo
+  NoNi
+  TeKe
+  HoI
+  KeNu
+  M3Turcia
+  M4Egypt
+  T3485Irak
+  M3Aztec
+  DL43
+  Rams
+  T3485Ethiopia
+  vickerse
+  PHL191
+  S14_3_0
+  S14_3_1
+  S14_3_2
+  S14_3_3
+  S14_3_4
+  S14_3_5
+  S14_3_6
+  G14_3_1
+  G14_3_2
+  G14_3_3
+  G14_3_4
+  G14_3_5
+  G14_3_6
+  G14_4_1
+  G14_4_2
+  G14_4_3
+  G14_4_4
+  G14_4_5
+  G14_4_6
+  G14_5_1
+  G14_5_3
+  G14_5_4
+  G14_5_5
+  G14_5_6
+  ChinaArmy
+  L14_0_1
+  RusSoldiers
+  L14_0_3
+  L14_0_4
+  L14_0_5
+  L14_0_6
+  L14_1_0
+  L14_1_1
+  L14_1_2
+  L14_1_3
+  L14_1_4
+  L14_1_5
+  L14_1_6
+  L14_2_0
+  L14_2_1
+  L14_2_2
+  L14_2_3
+  L14_2_4
+  L14_2_5
+  L14_2_6
+  L14_3_0
+  L14_3_1
+  L14_3_2
+  L14_3_3
+  L14_3_4
+  L14_3_5
+  L14_3_6
+  Type75_155m
+  DF17
+  Scud_culd
+  DF41
+  Scud_Russ
+ ]
+}
+UnitTypeAttribute Eye14Base {
+ UnitTypeFamilies = [
+  Barracks
+  Airport
+  Airport2
+  Mill
+  Dock
+  Stable
+  Outpost
+  Fortress
+  AMissileDefense
+  Radar
+  AirDefense
+  S14_2_0
+  S14_2_1
+  S14_2_2
+  S14_2_3
+  S14_2_4
+  S14_2_5
+  S14_2_6
+ ]
 }

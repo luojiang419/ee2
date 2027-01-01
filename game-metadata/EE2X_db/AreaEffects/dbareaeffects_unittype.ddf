@@ -3930,3 +3930,454 @@ DbAreaEffectInfo AirCV14_6
   EffectSpawn { range = Unit; player = Self; delay = 3; minCount = 1; maxCount = 1; unitTypes = [ "F14_6_2" ]; showImmigrationMsg = false; restrictToPopCap = true }
  ]
 }
+DbAreaEffectInfo ScanS14_0_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 145; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 135; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 135; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_F_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_0_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 135; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 130; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 125; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 155; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 145; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 140; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_1_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 150; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 140; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 125; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_2_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 135; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 125; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_3_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 130; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 140; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_4_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_5_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_0_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 125; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Land }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Base }
+ ]
+}
+DbAreaEffectInfo ScanS14_1_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 120; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 115; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = AwacsNavalUnits }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_2_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 140; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 130; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 75; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanS14_3_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 110; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = NonSelf; mask = Eye14Land }
+ ]
+}
+DbAreaEffectInfo ScanS14_4_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 100; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 150; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
+DbAreaEffectInfo ScanF14_6_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 95; player = NonSelf; mask = Eye14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 80; player = NonSelf; mask = Eye14Low }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = NonSelf; mask = Eye14Drone }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = AwacsNavalUnits }
+ ]
+}
