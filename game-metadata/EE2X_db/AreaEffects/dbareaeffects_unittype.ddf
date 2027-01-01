@@ -3511,7 +3511,7 @@ DbAreaEffectInfo HTExpire14
 {
     selectionType = None
     effects = [
-        EffectCauseDamageOverTime { range = Unit; player = Self; DamageAmount = 100; NoDamageSource = true }
+        EffectCauseDamageOverTime { range = Unit; player = Self; DamageAmount = 1000; NoDamageSource = true }
     ]
 }
 DbAreaEffectInfo HTEmit14

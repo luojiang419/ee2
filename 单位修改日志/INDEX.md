@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-01 11:19
+> 最后更新: 2027-01-01 11:58
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -25,7 +25,7 @@
 |:-----|:-----|:--------|:--------|
 | ZSL92 | [中国/14时代/陆军/ZSL92/](中国/14时代/陆军/ZSL92/) | 2 | 2026-05-19 |
 | T99A | [中国/14时代/陆军/T99A/T99A.md](中国/14时代/陆军/T99A/T99A.md) | 4 | 2026-12-29 |
-| China_T99A | [中国/14时代/陆军/China_T99A/China_T99A.md](中国/14时代/陆军/China_T99A/China_T99A.md) | 6 | 2027-01-01 |
+| China_T99A | [中国/14时代/陆军/China_T99A/China_T99A.md](中国/14时代/陆军/China_T99A/China_T99A.md) | 7 | 2027-01-01 |
 
 ### 13时代
 
@@ -101,7 +101,7 @@
 |:-----|:-----|:--------|:--------|
 | BTR80 | [俄罗斯/14时代/陆军/BTR80/](俄罗斯/14时代/陆军/BTR80/) | 1 | 2026-05-19 |
 | t80u | [俄罗斯/14时代/陆军/t80u/](俄罗斯/14时代/陆军/t80u/) | 2 | 2026-05-19 |
-| T90M | [俄罗斯/14时代/陆军/T90M/T90M.md](俄罗斯/14时代/陆军/T90M/T90M.md) | 6 | 2027-01-01 |
+| T90M | [俄罗斯/14时代/陆军/T90M/T90M.md](俄罗斯/14时代/陆军/T90M/T90M.md) | 7 | 2027-01-01 |
 
 ### 12时代
 
@@ -150,7 +150,7 @@
 |:-----|:-----|:--------|:--------|
 | Type87 | [日本/14时代/陆军/Type87/](日本/14时代/陆军/Type87/) | 1 | 2026-07-15 |
 | type90 | [日本/14时代/陆军/type90/type90.md](日本/14时代/陆军/type90/type90.md) | 2 | 2026-12-29 |
-| Type10MBT | [日本/14时代/陆军/Type10MBT/Type10MBT.md](日本/14时代/陆军/Type10MBT/Type10MBT.md) | 4 | 2027-01-01 |
+| Type10MBT | [日本/14时代/陆军/Type10MBT/Type10MBT.md](日本/14时代/陆军/Type10MBT/Type10MBT.md) | 5 | 2027-01-01 |
 | Type89mi | [日本/14时代/陆军/Type89mi/](日本/14时代/陆军/Type89mi/) | 1 | 2026-07-15 |
 
 #### 火炮
@@ -513,8 +513,8 @@ _暂无记录_
 | DestroyerAkitsuki | [日本/14时代/海军/DestroyerAkitsuki/DestroyerAkitsuki.md](日本/14时代/海军/DestroyerAkitsuki/DestroyerAkitsuki.md) | 1 | 2026-12-29 |
 | DestroyerF217 | [德国/14时代/海军/DestroyerF217/DestroyerF217.md](德国/14时代/海军/DestroyerF217/DestroyerF217.md) | 1 | 2026-12-29 |
 | FregattenF124 | [德国/14时代/海军/FregattenF124/FregattenF124.md](德国/14时代/海军/FregattenF124/FregattenF124.md) | 1 | 2026-12-29 |
-| Leopard2A6 | [德国/14时代/陆军/Leopard2A6/Leopard2A6.md](德国/14时代/陆军/Leopard2A6/Leopard2A6.md) | 3 | 2027-01-01 |
-| Challenger2 | [英国/14时代/陆军/Challenger2/Challenger2.md](英国/14时代/陆军/Challenger2/Challenger2.md) | 3 | 2027-01-01 |
+| Leopard2A6 | [德国/14时代/陆军/Leopard2A6/Leopard2A6.md](德国/14时代/陆军/Leopard2A6/Leopard2A6.md) | 4 | 2027-01-01 |
+| Challenger2 | [英国/14时代/陆军/Challenger2/Challenger2.md](英国/14时代/陆军/Challenger2/Challenger2.md) | 4 | 2027-01-01 |
 | AMX56 | [法国/14时代/陆军/AMX56/AMX56.md](法国/14时代/陆军/AMX56/AMX56.md) | 1 | 2026-12-29 |
 | GermanLeopard2A5 | [德国/14时代/陆军/GermanLeopard2A5/GermanLeopard2A5.md](德国/14时代/陆军/GermanLeopard2A5/GermanLeopard2A5.md) | 1 | 2026-12-29 |
 | Challenger1 | [英国/14时代/陆军/Challenger1/Challenger1.md](英国/14时代/陆军/Challenger1/Challenger1.md) | 1 | 2026-12-29 |
@@ -612,4 +612,4 @@ _暂无记录_
 | Dock | [详情](通用/14时代/建筑/Dock/Dock.md) | 1 | 2026-12-31 |
 | MarderATGM | [详情](德国/14时代/陆军/MarderATGM/MarderATGM.md) | 1 | 2026-12-31 |
 | 苏-24电子战机 (Su24) | [详情](通用/13时代/空军/苏-24电子战机/苏-24电子战机.md) | 1 | 2026-12-31 |
-| HTGun14 | [详情](通用/14时代/陆军/HTGun14/HTGun14.md) | 2 | 2027-01-01 |
+| HTGun14 | [详情](通用/14时代/陆军/HTGun14/HTGun14.md) | 3 | 2027-01-01 |

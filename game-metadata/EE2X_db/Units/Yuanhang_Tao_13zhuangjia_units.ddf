@@ -332,7 +332,7 @@ UnitType Type10MBT
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.7; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
-	AreaEffect {			effects = [ Taran_Tanks ]		}	
+	AreaEffect {			effects = [ Taran_Tanks HTEmit14 ]		}
 	Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }	
 	]
 icon = icon_unit_Type10MBT
@@ -1159,7 +1159,7 @@ UnitType Challenger2
       Attack { range = 16; reloadTime = 1.5; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.7; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
-	AreaEffect {			effects = [  Taran_Tanks ]		}	
+	AreaEffect {			effects = [  Taran_Tanks HTEmit14 ]		}
 	Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }	
 	]
 icon = icon_unit_Challenger2
@@ -2691,7 +2691,7 @@ UnitType Leopard2A6
       Attack {  range = 19; reloadTime = 2.0; applyDamageTime = 0.5; damage = 1200; missileName = TankShell; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.53; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
-	AreaEffect {			effects = [ Taran_Tanks ]		}	
+	AreaEffect {			effects = [ Taran_Tanks HTEmit14 ]		}
 	Garrisonable { garrisonTypes = [ Fortress  NavalTransport  AirTransport ] }	
 	]
 icon = icon_unit_Leopard2A6

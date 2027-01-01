@@ -547,7 +547,7 @@ UnitType China_T99A
 	}
 	abilities = [
 		Produce { NoRallyFlag = 1 }
-		AreaEffect { effects = [ ] }
+		AreaEffect { effects = [ HTEmit14 ] }
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2;throwUnits = true }
 	  VehicleMove {speed = 1.75; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
@@ -2121,28 +2121,40 @@ UnitType HTGun14
 {
     visualName = HTGun14
     properties {
+        moveType = Wheeled
         FootprintType = Ellipse
         rps = AntiAircraft
         SizeX = 0.15
         SizeY = 0.15
         mass = 1
         popCount = 0
-        HitPoints = 600
-        stance = HoldPosition
+        HitPoints = 1
+        stance = Aggressive
         DisplayName = tx_utn_Fkl03_name
         VerboseTooltip = vtt_unit_Fkl03
     }
     attributes = [ NotSelectable ]
     abilities = [
-        Attack { damage = 35; range = 15; reloadTime = 0.5; angularRange = 360; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; areaDamageFriendlyRatio = 0; turretControllerName = FklsaTurret }
-        LOS { range = 15 }
+        Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; areaDamageFriendlyRatio = 0; packTime = 0.1; unpackTime = 0.1; minRangeMobile = 0.5; minRangeImmobile = 0.5; turretControllerName = FklsaTurret }
+        LOS { range = 0 }
         AreaEffect { effects = [ HTExpire14 ] }
+        VehicleMove { speed = 1.8; angSpeed = 80; followTerrainSlope = 1 }
     ]
     icon = icon_unit_Fkl03
 }
 UnitModel HTGun14
 {
-    parent = AntiAir_Fkl03
+    DefaultModel = PGZ04A.nif
+    DefaultState = Idle
+    ScaleType = kScaleVehicle
+    States = [
+        { StateName = Idle AnimName = Fkl03_Idle.kf }
+        { StateName = UnpackedIdle AnimName = Fkl03_Attack.kf }
+        { StateName = Attack1 AnimName = Hq61_upackIdle.kf }
+        { StateName = Pack AnimName = Hq61_pack.kf }
+        { StateName = unPack AnimName = Hq61_upack.kf }
+        { StateName = Death AnimName = LLM13_rpgstriker_death.kf }
+    ]
     ChildNames = [ Muzzle_Fkl03 ]
     ForceScale = 0.01
 }

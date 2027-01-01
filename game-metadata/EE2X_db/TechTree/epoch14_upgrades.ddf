@@ -126,11 +126,6 @@ UpgradeRefSet MainEpoch14 {
 	upgrades = [
 		AdvanceEpoch14
 		Salvo14_Ch055A
-		HT14_China_T99A
-		HT14_T90M
-		HT14_Leopard2A6
-		HT14_Type10MBT
-		HT14_Challenger2
 		Salvo14_DDG1001
 		Salvo14_DestroyerLeader
 		Salvo14_DestroyerAtago
@@ -391,6 +386,7 @@ UpgradeRefSet upHeavyTankSlot1_14 {
 		Leopard2A6UpgradeEpoch14
 		Type10MBTUpgradeEpoch14
 		Challenger2UpgradeEpoch14
+		HTGunUpgradeEpoch14
 		AMX56UpgradeEpoch14
 		XK2UpgradeEpoch14
 		C1UpgradeEpoch14
@@ -625,6 +621,7 @@ UpgradeRefSet upAIunitSlot1_14 {
 		Leopard2A6UpgradeEpoch14
 		Type10MBTUpgradeEpoch14
 		Challenger2UpgradeEpoch14
+		HTGunUpgradeEpoch14
 		AMX56UpgradeEpoch14
 		XK2UpgradeEpoch14
 		C1UpgradeEpoch14
@@ -882,44 +879,4 @@ UpgradeVisual LightTankHeroUpgradeEp14
 {
 	unitType = LightTankHero
 	newVisual = LightTankHero_14
-}
-
-UpgradeAbilities HT14_China_T99A
-{
-    unitType = China_T99A
-    upgradedAbilities = [
-        AreaEffect { effects = [ HTEmit14 ] }
-    ]
-}
-
-UpgradeAbilities HT14_T90M
-{
-    unitType = T90M
-    upgradedAbilities = [
-        AreaEffect { effects = [ Taran_Tanks HTEmit14 ] }
-    ]
-}
-
-UpgradeAbilities HT14_Leopard2A6
-{
-    unitType = Leopard2A6
-    upgradedAbilities = [
-        AreaEffect { effects = [ Taran_Tanks HTEmit14 ] }
-    ]
-}
-
-UpgradeAbilities HT14_Type10MBT
-{
-    unitType = Type10MBT
-    upgradedAbilities = [
-        AreaEffect { effects = [ Taran_Tanks HTEmit14 ] }
-    ]
-}
-
-UpgradeAbilities HT14_Challenger2
-{
-    unitType = Challenger2
-    upgradedAbilities = [
-        AreaEffect { effects = [ Taran_Tanks HTEmit14 ] }
-    ]
 }
