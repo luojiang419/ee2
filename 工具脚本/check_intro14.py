@@ -14,7 +14,7 @@ def without_intro(data):
 if __name__ == "__main__":
     with ZipFile(next((root/"backup").glob("*-291-*.zip"))) as old, \
          ZipFile(next((root/"backup").glob("*-290-*.zip"))) as prev, \
-         ZipFile(root/"Empire Earth II/zips_ee2x/EE2X_db.zip") as game:
+         ZipFile(next((root/"backup").glob("*-292-*.zip"))) as game:
         raw = game.read("EE2X_db/"+key)
         assert raw == (root/"game-metadata/EE2X_db"/key).read_bytes()
         assert without_intro(raw) == old.read(key) == prev.read("EE2X_db/"+key)
@@ -22,4 +22,6 @@ if __name__ == "__main__":
         assert [n for n in game.namelist() if prev.read(n) != game.read(n)] == ["EE2X_db/"+key]
         rows = [x.split(",")[0] for x in raw.decode("utf8").splitlines() if r"\n用法　" in x]
         assert len(set(rows)) == len(rows) == 271
+        with ZipFile(root/"Empire Earth II/zips_ee2x/EE2X_db.zip") as live:
+            assert live.read("EE2X_db/"+key) == raw
         print("271条介绍通过，原提示和其他文件保持不变")
