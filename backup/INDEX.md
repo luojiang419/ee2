@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 17:14
+> 最后更新: 2027-01-01 17:19
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -310,3 +310,5 @@
 | 267 | EE2X_db-267-火炮技能按钮-runtime.zip | runtime | 七国火炮导弹 | EE2X_db.zip 完整 | 纵深打击实测射程75升至90 | 待测试 | 2027-01-01 16:29 |
 | 268 | EE2X_db-268-E14七国步兵装甲平衡-pre.zip | pre | 七国步兵装甲平衡 | TechTree/upgrade_unittypes.csv, TechTree/dbtechtreenode.csv, Units/Yuanhang_Tao_740_units.ddf, Simulation/dbcombat_unittypeadjust.csv, Text/dbtext_unittypetips.utf8, Text/dbtext_unittypenames.utf8, Simulation/dbunittypeattributes.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 七国步兵装甲及火箭炮调整前 | — | 2027-01-01 17:14 |
 | 269 | EE2X_db-269-E14七国步兵装甲平衡-runtime.zip | runtime | 七国步兵装甲平衡 | EE2X_db.zip 完整 | 七国65项配置和跨纪元抽测 | 待测试 | 2027-01-01 17:14 |
+| 270 | EE2X_db-270-文明版3.0首页-pre.zip | pre | 首页版本 | EE2X_db/Text/dbtext_fe_widgets.utf8、Text/dbtext_fe_widgets.utf8 | 两份首页修改前 | — | 2027-01-01 17:19 |
+| 271 | EE2X_db-271-文明版3.0首页-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 文明版3.0，未发布 | 待测试 | 2027-01-01 17:19 |

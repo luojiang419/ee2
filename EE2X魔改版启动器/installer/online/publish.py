@@ -29,11 +29,11 @@ def signed_index(info, archive):
     with zipfile.ZipFile(archive) as outer:
         with zipfile.ZipFile(io.BytesIO(outer.read("game/zips_ee2x/EE2X_db.zip"))) as db:
             widgets = db.read("EE2X_db/Text/dbtext_fe_widgets.utf8").replace(b"\0", b"")
-            game = re.search(rb"(?im)^tx_fe_main_version,[^\r\n]*?(\d+\.\d+\.\d+)", widgets)
+            game = re.search(rb"(?im)^tx_fe_main_version,[^\r\n]*?(\d+\.\d+\.\d+|3\.0)(?=\")", widgets)
             if not game:
                 raise ValueError("无法读取游戏首页版本")
     doc = {key: info[key] for key in ("launcher", "file", "size", "expanded", "sha256")}
-    doc.update(schema=1, game=game[1].decode())
+    doc.update(schema=1, game="3.0.0" if game[1] == b"3.0" else game[1].decode())
     if not all(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", doc[k]) for k in ("game", "launcher")):
         raise ValueError("无效版本号")
     message = "EE2X-Mod-online-v1\n{game}\n{launcher}\n{file}\n{size}\n{expanded}\n{sha256}\n".format(**doc).encode()
