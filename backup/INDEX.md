@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 15:41
+> 最后更新: 2027-01-01 16:29
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -304,3 +304,7 @@
 | 261 | EE2X_db-261-E14七国武装直升机-runtime.zip | runtime | 七国武装直升机 | EE2X_db.zip 完整 | 升至 E15 后仍为武直10，已由 263 替代 | 失败 | 2027-01-01 15:41 |
 | 262 | EE2X_db-262-直升机纪元顺序-pre.zip | pre | 七国武装直升机 | TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 直升机升级提前前 | — | 2027-01-01 15:41 |
 | 263 | EE2X_db-263-直升机纪元顺序-runtime.zip | runtime | 七国武装直升机 | EE2X_db.zip 完整 | 隔离实测升至 E15 自动变为直31 | 待测试 | 2027-01-01 15:41 |
+| 264 | EE2X_db-264-E14七国六类远程火力-pre.zip | pre | 七国火炮导弹 | TechTree/upgrade_unittypes.csv, Simulation/dbcombat_unittypeadjust.csv, Units/Yuanhang_Tao_740_units.ddf, Text/dbtext_unittypetips.utf8, TechTree/dbtechtreenode.csv, Text/dbtext_unittypenames.utf8, AreaEffects/dbareaeffects_unittype.ddf, Simulation/dbunittypeattributes.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, Units/Chinese_army_lujun.ddf, Units/American_army_lujun.ddf, Units/Russian_army_lujun.ddf, Units/Yuanhang_Tao_13zhuangjia_units.ddf, Units/Yuanhang_730_units.ddf, Visuals/ammo.ddf | 七国六类修改前 | — | 2027-01-01 16:27 |
+| 265 | EE2X_db-265-E14七国六类远程火力-runtime.zip | runtime | 七国火炮导弹 | EE2X_db.zip 完整 | 技能按钮沿用旧命令，由267替代 | 失败 | 2027-01-01 16:27 |
+| 266 | EE2X_db-266-火炮技能按钮-pre.zip | pre | 火炮技能 | AreaEffects/dbareaeffects_unittype.ddf, UI/dbuiunitactions.csv | 按钮独立绑定前 | — | 2027-01-01 16:29 |
+| 267 | EE2X_db-267-火炮技能按钮-runtime.zip | runtime | 七国火炮导弹 | EE2X_db.zip 完整 | 纵深打击实测射程75升至90 | 待测试 | 2027-01-01 16:29 |

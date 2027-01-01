@@ -39,3 +39,9 @@
 | AUF1_14 | ForceScale | 0.13 | 0.208 | Units/Yuanhang_Tao_13zhuangjia_units.ddf:3932 |
 
 仅调整视觉大小，战斗属性和碰撞尺寸不变。备份 222、223，快照 170。运行包已核对，待玩家实测。
+
+## 第4次修改 — 2027-01-01 16:27
+
+法国 E14 自行榴弹炮。原生命 750，成本 3600，攻击 650，射程 28，装填 4.0，建造 80。按七国远程火力分工调整为生命 1050，成本 3200，攻击 1200，射程 7～32，间隔 4.3，爆炸半径 2，建造 40 秒，视野 17，移速 3.95。快速转移 机动+45%，持续18秒，蓄能65秒。
+
+TechTree/upgrade_unittypes.csv 第 1601 行，Units/Yuanhang_Tao_740_units.ddf 中 GunAb14_5，Simulation/dbcombat_unittypeadjust.csv。E15 恢复原纪元属性。check_guns14.py 通过，实测范围见 进度快照/191-E14七国六类远程火力.md。备份 264 至 267，技能按钮最终版为 267。

@@ -3529,3 +3529,244 @@ DbAreaEffectInfo HTEmit14
         }
     ]
 }
+DbAreaEffectInfo GunPower0
+{
+	disableDuringCeasefire = true
+	name = tx_gun0
+	desc = tx_gdesc0
+	button = "unit_power_GunPower0"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.25 }
+	]
+}
+DbAreaEffectInfo GunPower1
+{
+	disableDuringCeasefire = true
+	name = tx_gun1
+	desc = tx_gdesc1
+	button = "unit_power_GunPower1"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectRange { range = Unit; player = Self; scale = 1.15 }
+		EffectAttack { range = Unit; player = Self; scale = 1.15 }
+	]
+}
+DbAreaEffectInfo GunPower2
+{
+	disableDuringCeasefire = true
+	name = tx_gun2
+	desc = tx_gdesc2
+	button = "unit_power_GunPower2"
+	selectionType = None
+	duration = 12
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.35 }
+	]
+}
+DbAreaEffectInfo GunPower3
+{
+	disableDuringCeasefire = true
+	name = tx_gun3
+	desc = tx_gdesc3
+	button = "unit_power_GunPower3"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectAttackSpeed { range = Unit; player = Self; scale = 0.75 }
+	]
+}
+DbAreaEffectInfo GunPower4
+{
+	disableDuringCeasefire = true
+	name = tx_gun4
+	desc = tx_gdesc4
+	button = "unit_power_GunPower4"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectAttackSpeed { range = Unit; player = Self; scale = 0.8 }
+	]
+}
+DbAreaEffectInfo GunPower5
+{
+	disableDuringCeasefire = true
+	name = tx_gun5
+	desc = tx_gdesc5
+	button = "unit_power_GunPower5"
+	selectionType = None
+	duration = 18
+	effects = [
+		EffectWeatherSpeed { range = Unit; player = Self; scale = 1.45 }
+	]
+}
+DbAreaEffectInfo GunPower6
+{
+	disableDuringCeasefire = true
+	name = tx_gun6
+	desc = tx_gdesc6
+	button = "unit_power_GunPower6"
+	selectionType = None
+	duration = 18
+	effects = [
+		EffectRange { range = Unit; player = Self; scale = 1.2 }
+	]
+}
+DbAreaEffectInfo GunPower7
+{
+	disableDuringCeasefire = true
+	name = tx_gun7
+	desc = tx_gdesc7
+	button = "unit_power_GunPower7"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.2 }
+	]
+}
+DbAreaEffectInfo GunPower8
+{
+	disableDuringCeasefire = true
+	name = tx_gun8
+	desc = tx_gdesc8
+	button = "unit_power_GunPower8"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectRange { range = Unit; player = Self; scale = 1.15 }
+	]
+}
+DbAreaEffectInfo GunPower9
+{
+	disableDuringCeasefire = true
+	name = tx_gun9
+	desc = tx_gdesc9
+	button = "unit_power_GunPower9"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.25 }
+	]
+}
+DbAreaEffectInfo GunPower10
+{
+	disableDuringCeasefire = true
+	name = tx_gun10
+	desc = tx_gdesc10
+	button = "unit_power_GunPower10"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectDamage { range = Unit; player = Self; scale = 0.8 }
+	]
+}
+DbAreaEffectInfo GunPower11
+{
+	disableDuringCeasefire = true
+	name = tx_gun11
+	desc = tx_gdesc11
+	button = "unit_power_GunPower11"
+	selectionType = None
+	duration = 30
+	effects = [
+		EffectAttackSpeed { range = Unit; player = Self; scale = 0.8 }
+	]
+}
+DbAreaEffectInfo GunPower12
+{
+	disableDuringCeasefire = true
+	name = tx_gun12
+	desc = tx_gdesc12
+	button = "unit_power_GunPower12"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectWeatherSpeed { range = Unit; player = Self; scale = 1.5 }
+	]
+}
+DbAreaEffectInfo GunPower13
+{
+	disableDuringCeasefire = true
+	name = tx_gun13
+	desc = tx_gdesc13
+	button = "unit_power_GunPower13"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectRange { range = Unit; player = Self; scale = 1.2 }
+	]
+}
+DbAreaEffectInfo GunPower14
+{
+	disableDuringCeasefire = true
+	name = tx_gun14
+	desc = tx_gdesc14
+	button = "unit_power_GunPower14"
+	selectionType = None
+	duration = 18
+	effects = [
+		EffectRange { range = Unit; player = Self; scale = 1.2 }
+	]
+}
+DbAreaEffectInfo GunPower15
+{
+	disableDuringCeasefire = true
+	name = tx_gun15
+	desc = tx_gdesc15
+	button = "unit_power_GunPower15"
+	selectionType = None
+	duration = 18
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.25 }
+	]
+}
+DbAreaEffectInfo GunPower16
+{
+	disableDuringCeasefire = true
+	name = tx_gun16
+	desc = tx_gdesc16
+	button = "unit_power_GunPower16"
+	selectionType = None
+	duration = 15
+	effects = [
+		EffectAttack { range = Unit; player = Self; scale = 1.3 }
+	]
+}
+DbAreaEffectInfo GunPower17
+{
+	disableDuringCeasefire = true
+	name = tx_gun17
+	desc = tx_gdesc17
+	button = "unit_power_GunPower17"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectAttackSpeed { range = Unit; player = Self; scale = 0.8 }
+	]
+}
+DbAreaEffectInfo GunPower19
+{
+	disableDuringCeasefire = true
+	name = tx_gun19
+	desc = tx_gdesc19
+	button = "unit_power_GunPower19"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectWeatherSpeed { range = Unit; player = Self; scale = 1.4 }
+	]
+}
+DbAreaEffectInfo GunPower20
+{
+	disableDuringCeasefire = true
+	name = tx_gun20
+	desc = tx_gdesc20
+	button = "unit_power_GunPower20"
+	selectionType = None
+	duration = 20
+	effects = [
+		EffectAttackSpeed { range = Unit; player = Self; scale = 0.8 }
+	]
+}

@@ -30,7 +30,10 @@ targets = [r for r in rows if len(r) == 5 and r[3].isdigit()]
 assert len(plan) == 9 and len(targets) == 128 and len({r[1] for r in plan.values()}) == 7
 old = before[unit].decode("latin1").splitlines()
 new = data[unit].decode("latin1").splitlines()
-changed = [(a.split(","), b.split(",")) for a, b in zip(old, new) if a != b]
+guns = "Plz45 M109A6 Rus_2s19 Pzh2000 As90 AUF1 Type75_155m".split()
+assert all(l.startswith(("Guns14_", "Guns15_")) for l in new[len(old):])
+new = new[:len(old)]
+changed = [(a.split(","), b.split(",")) for a, b in zip(old, new) if a != b and not (a.split(",")[1] in guns and "GunAb" in b)]
 assert len(old) == len(new) and len(changed) == 18
 for a, b in changed:
     x, epoch = b[1], b[3]
@@ -52,6 +55,7 @@ for a, b in changed:
         assert re.search(r"AircraftMove.*?speed\s*=\s*([.\d]+)", body)[1] == speed
 
 actual = list(csv.reader(data[combat][len(before[combat]):].decode().strip().splitlines()))
+actual = [r for r in actual if not r[0].startswith("GunMatch")]
 expected = set()
 for target, tag, kind, base, common in targets:
     if tag.startswith("H14Tag_"):

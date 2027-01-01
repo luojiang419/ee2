@@ -1560,6 +1560,8 @@ UnitType Plz45
 	    Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 1; areaDamageFriendlyRatio = 0.5; throwUnits = true }
         Garrisonable { garrisonTypes = [ Fortress NavalTransport AirTransport] }
 		LOS { range = 20 }
+		PowerReserve { timeToRecharge = 80 }
+		SpecialPower { effects = [ ] }
 		VehicleMove {speed = 0.7; angSpeed = 50; followTerrainSlope = 1 ; mustMoveToTurn = 0}
 	]
 	Attributes = [ 

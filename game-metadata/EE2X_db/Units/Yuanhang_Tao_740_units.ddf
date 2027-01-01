@@ -1639,3 +1639,3842 @@ UpgradeUnitTypeUpgrade H14Tag_ZiYuan
 	UnitType = "ZiYuan"
 	UpgradeRefs = []
 }
+UpgradeAbilities GunAb14_0
+{
+	upgradedAbilities = [
+		Attack { damage = 1450; range = 35; angularRange = 360; reloadTime = 4.5; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.5; angSpeed = 50; followTerrainSlope = 1 ; mustMoveToTurn = 0}
+	]
+}
+UpgradePowers GP14_0 { unitType = Plz45; effectsToAdd = [ GunPower0 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_0
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.7; angSpeed = 50; followTerrainSlope = 1 ; mustMoveToTurn = 0}
+	]
+}
+UpgradePowers GP15_0 { unitType = Plz45; effectsToAdd = [  ]; effectsToRemove = [ GunPower0 ] }
+UpgradeAbilities GunAb14_1
+{
+	upgradedAbilities = [
+		Attack { damage = 1650; range = 38; angularRange = 360; reloadTime = 5; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.6; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_1 { unitType = M109A6; effectsToAdd = [ GunPower1 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_1
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.7; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_1 { unitType = M109A6; effectsToAdd = [  ]; effectsToRemove = [ GunPower1 ] }
+UpgradeAbilities GunAb14_2
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 36; angularRange = 360; reloadTime = 6.5; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.4; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_2 { unitType = Rus_2s19; effectsToAdd = [ GunPower2 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_2
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.3; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_2 { unitType = Rus_2s19; effectsToAdd = [  ]; effectsToRemove = [ GunPower2 ] }
+UpgradeAbilities GunAb14_3
+{
+	upgradedAbilities = [
+		Attack { damage = 1800; range = 42; angularRange = 360; reloadTime = 4.2; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.4; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_3 { unitType = Pzh2000; effectsToAdd = [ GunPower3 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_3
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.72; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_3 { unitType = Pzh2000; effectsToAdd = [  ]; effectsToRemove = [ GunPower3 ] }
+UpgradeAbilities GunAb14_4
+{
+	upgradedAbilities = [
+		Attack { damage = 1150; range = 35; angularRange = 360; reloadTime = 3.2; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.6; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_4 { unitType = As90; effectsToAdd = [ GunPower4 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_4
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_4 { unitType = As90; effectsToAdd = [  ]; effectsToRemove = [ GunPower4 ] }
+UpgradeAbilities GunAb14_5
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 32; angularRange = 360; reloadTime = 4.3; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.95; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_5 { unitType = AUF1; effectsToAdd = [ GunPower5 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_5
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_5 { unitType = AUF1; effectsToAdd = [  ]; effectsToRemove = [ GunPower5 ] }
+UpgradeAbilities GunAb14_6
+{
+	upgradedAbilities = [
+		Attack { damage = 1500; range = 39; angularRange = 360; reloadTime = 4.8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 1.5;unpackTime = 1.5; ignoreBlocking = 1;minRangeMobile = 7; minRangeImmobile = 7; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 1.6; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_6 { unitType = Type75_155m; effectsToAdd = [ GunPower6 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_6
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_6 { unitType = Type75_155m; effectsToAdd = [  ]; effectsToRemove = [ GunPower6 ] }
+UpgradeAbilities GunAb14_7
+{
+	upgradedAbilities = [
+		Attack {range = 42; reloadTime = 2.1083; damage = 350; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 80; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_7 { unitType = PHL_03; effectsToAdd = [ GunPower7 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_7
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 80; followTerrainSlope = 1 }
+		Attack {range = 25; reloadTime = 0.5; damage = 100; angularRange = 360; packTime = 2.0;unpackTime = 2.0; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 10; minRangeImmobile = 10; areaDamageRadius = 2.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+UpgradePowers GP15_7 { unitType = PHL_03; effectsToAdd = [  ]; effectsToRemove = [ GunPower7 ] }
+UnitType G14_1_1
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_8
+        verboseTooltip = vtt_g14_8
+		HitPoints = 1150
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 46; reloadTime = 2.67; damage = 450; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 100 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 17 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_1_1
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_1_1 { tech = G14_1_1 }
+UpgradeAbilities GunAb14_8
+{
+	upgradedAbilities = [
+		Attack {range = 46; reloadTime = 2.67; damage = 450; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_8 { unitType = G14_1_1; effectsToAdd = [ GunPower8 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_8
+{
+	upgradedAbilities = [
+		Attack {range = 46; reloadTime = 2.67; damage = 450; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_8 { unitType = G14_1_1; effectsToAdd = [  ]; effectsToRemove = [ GunPower8 ] }
+UpgradeAbilities GunAb14_9
+{
+	upgradedAbilities = [
+		Attack {range = 50; reloadTime = 2.9417; damage = 500; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 4; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.7; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_9 { unitType = BM30; effectsToAdd = [ GunPower9 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_9
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.2; angSpeed = 70; followTerrainSlope = 1 }
+		Attack {range = 28; reloadTime = 0.2; damage = 128; angularRange = 360; packTime = 1.5;unpackTime = 1.5; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 16; minRangeImmobile = 16; areaDamageRadius = 3.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+UpgradePowers GP15_9 { unitType = BM30; effectsToAdd = [  ]; effectsToRemove = [ GunPower9 ] }
+UnitType G14_1_3
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_10
+        verboseTooltip = vtt_g14_10
+		HitPoints = 1250
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 44; reloadTime = 2.57; damage = 430; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 110 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 17 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_1_3
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_1_3 { tech = G14_1_3 }
+UpgradeAbilities GunAb14_10
+{
+	upgradedAbilities = [
+		Attack {range = 44; reloadTime = 2.57; damage = 430; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.7; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_10 { unitType = G14_1_3; effectsToAdd = [ GunPower10 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_10
+{
+	upgradedAbilities = [
+		Attack {range = 44; reloadTime = 2.57; damage = 430; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.7; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_10 { unitType = G14_1_3; effectsToAdd = [  ]; effectsToRemove = [ GunPower10 ] }
+UnitType G14_1_4
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_11
+        verboseTooltip = vtt_g14_11
+		HitPoints = 1050
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 43; reloadTime = 2.37; damage = 400; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 110 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 17 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_1_4
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_1_4 { tech = G14_1_4 }
+UpgradeAbilities GunAb14_11
+{
+	upgradedAbilities = [
+		Attack {range = 43; reloadTime = 2.37; damage = 400; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_11 { unitType = G14_1_4; effectsToAdd = [ GunPower11 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_11
+{
+	upgradedAbilities = [
+		Attack {range = 43; reloadTime = 2.37; damage = 400; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.9; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_11 { unitType = G14_1_4; effectsToAdd = [  ]; effectsToRemove = [ GunPower11 ] }
+UnitType G14_1_5
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_12
+        verboseTooltip = vtt_g14_12
+		HitPoints = 950
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 40; reloadTime = 2.27; damage = 380; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 90 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 17 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_1_5
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_1_5 { tech = G14_1_5 }
+UpgradeAbilities GunAb14_12
+{
+	upgradedAbilities = [
+		Attack {range = 40; reloadTime = 2.27; damage = 380; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.25; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_12 { unitType = G14_1_5; effectsToAdd = [ GunPower12 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_12
+{
+	upgradedAbilities = [
+		Attack {range = 40; reloadTime = 2.27; damage = 380; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.25; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_12 { unitType = G14_1_5; effectsToAdd = [  ]; effectsToRemove = [ GunPower12 ] }
+UpgradeAbilities GunAb14_13
+{
+	upgradedAbilities = [
+		Attack {range = 38; reloadTime = 1.775; damage = 300; angularRange = 360; packTime = 2;unpackTime = 2; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1;  minRangeMobile = 14; minRangeImmobile = 14; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5;turretControllerName = MRocketLauncherTurret; throwUnits = true }
+		VehicleMove {speed = 4.1; angSpeed = 80; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_13 { unitType = Type75_Japan; effectsToAdd = [ GunPower13 ]; effectsToRemove = [ Change_Range ] }
+UpgradeAbilities GunAb15_13
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 80; followTerrainSlope = 1 }
+		Attack {range = 25; reloadTime = 0.5; damage = 95; angularRange = 360; packTime = 2.0;unpackTime = 2.0; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1;  minRangeMobile = 16; minRangeImmobile = 16; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5;turretControllerName = MRocketLauncherTurret; throwUnits = true }
+	]
+}
+UpgradePowers GP15_13 { unitType = Type75_Japan; effectsToAdd = [ Change_Range ]; effectsToRemove = [ GunPower13 ] }
+UpgradeAbilities GunAb14_14
+{
+	upgradedAbilities = [
+		Attack {range = 75; reloadTime = 6.8125; damage = 1400; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.9; angSpeed = 80; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_14 { unitType = PHL191; effectsToAdd = [ GunPower14 ]; effectsToRemove = [ Change_Range ] }
+UpgradeAbilities GunAb15_14
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 0.8; angSpeed = 80; followTerrainSlope = 1 }
+		Attack {range = 2.3; reloadTime = 0.5; damage = 182; angularRange = 360; packTime = 2.0;unpackTime = 2.0; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 16; minRangeImmobile = 16; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+UpgradePowers GP15_14 { unitType = PHL191; effectsToAdd = [ Change_Range ]; effectsToRemove = [ GunPower14 ] }
+UnitType G14_2_1
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_15
+        verboseTooltip = vtt_g14_15
+		HitPoints = 1450
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 72; reloadTime = 7.5625; damage = 1650; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 110 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_2_1
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_2_1 { tech = G14_2_1 }
+UpgradeAbilities GunAb14_15
+{
+	upgradedAbilities = [
+		Attack {range = 72; reloadTime = 7.5625; damage = 1650; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_15 { unitType = G14_2_1; effectsToAdd = [ GunPower15 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_15
+{
+	upgradedAbilities = [
+		Attack {range = 72; reloadTime = 7.5625; damage = 1650; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_15 { unitType = G14_2_1; effectsToAdd = [  ]; effectsToRemove = [ GunPower15 ] }
+UnitType G14_2_2
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.5
+		mass = 3
+		displayName = tx_g14_16
+		verboseTooltip = vtt_g14_16
+		HitPoints = 1550
+		popCount = 3
+	}
+	sounds = {
+		sndSelection = ["CWCruSA11_MA_sel_01"
+				"CWCruSA11_MA_sel_02"
+				"CWCruSA11_MA_sel_03"
+				"CWCruSA11_MA_sel_04"
+		]
+		sndCmdMove = ["CWCruSA11_MA_mov_01"
+                      "CWCruSA11_MA_mov_02"
+			      "CWCruSA11_MA_mov_03"
+			      "CWCruSA11_MA_mov_04"
+		]
+		sndCmdAttack = ["CWCruSA11_MA_att_01"
+				"CWCruSA11_MA_att_02"
+				"CWCruSA11_MA_att_03"
+				"CWCruSA11_MA_att_04"
+		]
+		sndDeath =  ["CWCruSA11_MA_cru_01"]
+	}
+	abilities = [
+		Attack {range = 65; reloadTime = 8.0625; damage = 1500; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 120 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 1.2; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_BM30
+}
+UnitModel G14_2_2
+{
+	Parent		= BaseArtillery
+    DefaultModel 	= BM30.nif
+	ForceScale      = 0.32
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = PHL03_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = PHL03_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = PHL03_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = PHL03_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = PHL03_unpack.kf //LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = PHL03_upidle0.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = PHL03_upwalk.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032 Muzzle_Phl03
+						 SelectCircleMedium TankTracks DustHeavyMonted  NetFireLauncherShadow
+						expl_tank_Tandrill ExplSelectorTank01 TradeCart11_FlyingParts]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+}
+UpgradeObsoleteTech RetireG14_2_2 { tech = G14_2_2 }
+UpgradeAbilities GunAb14_16
+{
+	upgradedAbilities = [
+		Attack {range = 65; reloadTime = 8.0625; damage = 1500; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_16 { unitType = G14_2_2; effectsToAdd = [ GunPower16 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_16
+{
+	upgradedAbilities = [
+		Attack {range = 65; reloadTime = 8.0625; damage = 1500; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_16 { unitType = G14_2_2; effectsToAdd = [  ]; effectsToRemove = [ GunPower16 ] }
+UnitType G14_2_3
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_17
+        verboseTooltip = vtt_g14_17
+		HitPoints = 1450
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 68; reloadTime = 7.3125; damage = 1450; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 110 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_2_3
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_2_3 { tech = G14_2_3 }
+UpgradeAbilities GunAb14_17
+{
+	upgradedAbilities = [
+		Attack {range = 68; reloadTime = 7.3125; damage = 1450; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_17 { unitType = G14_2_3; effectsToAdd = [ GunPower17 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_17
+{
+	upgradedAbilities = [
+		Attack {range = 68; reloadTime = 7.3125; damage = 1450; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.8; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 3.8; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_17 { unitType = G14_2_3; effectsToAdd = [  ]; effectsToRemove = [ GunPower17 ] }
+UnitType G14_2_4
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_18
+        verboseTooltip = vtt_g14_18
+		HitPoints = 1300
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 65; reloadTime = 6.5625; damage = 1300; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_2_4
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_2_4 { tech = G14_2_4 }
+UpgradeAbilities GunAb14_18
+{
+	upgradedAbilities = [
+		Attack {range = 65; reloadTime = 6.5625; damage = 1300; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradeAbilities GunAb15_18
+{
+	upgradedAbilities = [
+		Attack {range = 65; reloadTime = 6.5625; damage = 1300; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UnitType G14_2_5
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_19
+        verboseTooltip = vtt_g14_19
+		HitPoints = 1150
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 60; reloadTime = 6.5625; damage = 1250; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 100 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_2_5
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_2_5 { tech = G14_2_5 }
+UpgradeAbilities GunAb14_19
+{
+	upgradedAbilities = [
+		Attack {range = 60; reloadTime = 6.5625; damage = 1250; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.35; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_19 { unitType = G14_2_5; effectsToAdd = [ GunPower19 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_19
+{
+	upgradedAbilities = [
+		Attack {range = 60; reloadTime = 6.5625; damage = 1250; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.35; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_19 { unitType = G14_2_5; effectsToAdd = [  ]; effectsToRemove = [ GunPower19 ] }
+UnitType G14_2_6
+{
+	parent = Artillery
+	properties {
+		rps = HeavyArtillery
+		SizeX = 1.2
+		SizeY = 0.8
+		mass = 1
+		popCount = 3
+		displayName = tx_g14_20
+        verboseTooltip = vtt_g14_20
+		HitPoints = 1100
+	}
+	sounds = {
+		sndSelection = ["v_heavyartillery_12_spe01"
+"v_HeavyMounted1_11_spe01"
+"v_HeavyMounted1_13_spe01"
+"v_lightartillery1_13_sel01"
+"v_LightMounted1_11_spe01"]
+sndCmdMove = ["v_heavyartillery_12_com01"
+"v_HeavyMounted1_11_com01"
+"v_HeavyMounted1_11_com02"
+"v_HeavyMounted1_12_spe01"
+"v_HeavyMounted1_12_com01"
+"v_LightMounted1_11_com01"]
+
+	}
+	abilities = [
+		Attack {range = 70; reloadTime = 6.3125; damage = 1350; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		PowerReserve { timeToRecharge = 110 }
+		SpecialPower { effects = [ ] }
+		VehicleMove {speed = 0.8; angSpeed = 70; followTerrainSlope = 1 }
+		LOS { range = 18 }
+		Garrisonable { garrisonTypes = [  Fortress  NavalTransport  AirTransport ] }
+	]
+	icon = icon_unit_MRLS
+}
+UnitModel G14_2_6
+{
+	Parent		= BaseArtillery
+	ScaleType 	= kScaleVehicle
+	DefaultModel 	= MRLS_American.nif
+	ForceScale      = 0.2
+	DefaultState 	= Idle
+	States 		= [
+		{	StateName = Idle	AnimName = LLA13_mrls_idle.KF
+			}
+		{ 	StateName = Walk	AnimName = LLA13_mrls_walk.KF
+				TextKeys = [ { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_self_propelled}
+			]
+			}
+		{ 	StateName = Attack1	  AnimName = LLA13_mrls_attack.KF
+				TextKeys = [
+				{ Name = PLAY_SOUND Data = fx_battle_rocket_launch KeyTime = 0.3 }         //{ Name = PLAY_SOUND Data = Tank_firing1 KeyTime = 0.3 }
+			]
+			}
+        { 	StateName = Pack	AnimName = LLA13_mrls_pack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Unpack	AnimName = LLA13_mrls_unpack.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]}
+		{ 	StateName = Death	AnimName = LLA13_mrls_death.KF
+				TextKeys = [{ Name = PLAY_SOUND Data = fx_mrls_unpack}]
+			}
+		{   	StateName = UnpackedIdle  AnimName = lla13_mrls_unpackidle01.kf  }
+            {   	StateName = PackedDeath   AnimName = lla13_mrls_packdeath01.kf  }
+		{	StateName = UnpackedWalk  AnimName = lla13_mrls_unpackwalk01.kf  }
+			]
+	ChildNames 		= [ TheHealthBar FX_ExaustSmoke1  Muzzle_Phl032
+						MRLSShadow SelectCircleMedium MediumGlow TankTracks
+						expl_tank_Tandrill ExplSelectorTank01 MRLS_FlyingParts DustHeavyMonted ]
+	UIRenderingParams {
+		xOffset = 1.84
+		yOffset = 0.91
+		zOffset = -0.65
+		scale = 1.53
+		angle = 47.37
+	}
+}
+UpgradeObsoleteTech RetireG14_2_6 { tech = G14_2_6 }
+UpgradeAbilities GunAb14_20
+{
+	upgradedAbilities = [
+		Attack {range = 70; reloadTime = 6.3125; damage = 1350; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.2; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP14_20 { unitType = G14_2_6; effectsToAdd = [ GunPower20 ]; effectsToRemove = [  ] }
+UpgradeAbilities GunAb15_20
+{
+	upgradedAbilities = [
+		Attack {range = 70; reloadTime = 6.3125; damage = 1350; angularRange = 360; packTime = 2.5;unpackTime = 3; missileName = "MlrsRocket_PHL03"; ignoreBlocking = 1; turretControllerName = MobileRocketLauncherTurret; minRangeMobile = 20; minRangeImmobile = 20; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+		VehicleMove {speed = 4.2; angSpeed = 70; followTerrainSlope = 1 }
+	]
+}
+UpgradePowers GP15_20 { unitType = G14_2_6; effectsToAdd = [  ]; effectsToRemove = [ GunPower20 ] }
+UpgradeAbilities GunAb14_21
+{
+	upgradedAbilities = [
+		Attack { damage = 6500; range = 120; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "FastDF17"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.2; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_21
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+		Attack { damage = 6000; range = 110; reloadTime = 7.5; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 5; minRangeMobile = 30; minRangeImmobile = 30; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+	]
+}
+UnitType G14_3_1
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_22
+		VerboseTooltip = vtt_g14_22
+		HitPoints = 1900
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 7000; range = 115; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_1
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_1 { tech = G14_3_1 }
+UpgradeAbilities GunAb14_22
+{
+	upgradedAbilities = [
+		Attack { damage = 7000; range = 115; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.3; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_22
+{
+	upgradedAbilities = [
+		Attack { damage = 7000; range = 115; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.3; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UnitType G14_3_2
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_23
+		VerboseTooltip = vtt_g14_23
+		HitPoints = 2100
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 8000; range = 105; reloadTime = 40; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_2
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_2 { tech = G14_3_2 }
+UpgradeAbilities GunAb14_23
+{
+	upgradedAbilities = [
+		Attack { damage = 8000; range = 105; reloadTime = 40; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.1; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_23
+{
+	upgradedAbilities = [
+		Attack { damage = 8000; range = 105; reloadTime = 40; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.1; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UnitType G14_3_3
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_24
+		VerboseTooltip = vtt_g14_24
+		HitPoints = 1900
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 6000; range = 105; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_3
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_3 { tech = G14_3_3 }
+UpgradeAbilities GunAb14_24
+{
+	upgradedAbilities = [
+		Attack { damage = 6000; range = 105; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.1; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_24
+{
+	upgradedAbilities = [
+		Attack { damage = 6000; range = 105; reloadTime = 32; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.1; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UnitType G14_3_4
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_25
+		VerboseTooltip = vtt_g14_25
+		HitPoints = 1750
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 5600; range = 110; reloadTime = 29; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 2; unpackTime = 2; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_4
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_4 { tech = G14_3_4 }
+UpgradeAbilities GunAb14_25
+{
+	upgradedAbilities = [
+		Attack { damage = 5600; range = 110; reloadTime = 29; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 2; unpackTime = 2; throwUnits = true}
+		VehicleMove {speed = 3.3; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_25
+{
+	upgradedAbilities = [
+		Attack { damage = 5600; range = 110; reloadTime = 29; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3.5; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 2; unpackTime = 2; throwUnits = true}
+		VehicleMove {speed = 3.3; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UnitType G14_3_5
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_26
+		VerboseTooltip = vtt_g14_26
+		HitPoints = 1700
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 5400; range = 95; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_5
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_5 { tech = G14_3_5 }
+UpgradeAbilities GunAb14_26
+{
+	upgradedAbilities = [
+		Attack { damage = 5400; range = 95; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.65; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_26
+{
+	upgradedAbilities = [
+		Attack { damage = 5400; range = 95; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 4; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 4; throwUnits = true}
+		VehicleMove {speed = 3.65; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UnitType G14_3_6
+{
+	parent = Artillery
+	properties {
+		rps = LightArtillery
+		SizeX = 1.5
+		SizeY = 0.8
+		mass = 1
+		popCount = 4
+		stance = HoldFire
+		DisplayName = tx_g14_27
+		VerboseTooltip = vtt_g14_27
+		HitPoints = 1500
+	}
+	sounds = {
+	}
+	abilities = [
+	 AreaEffect {
+			effects = [
+				RocketLaunchingTBMFix1
+			]
+		}
+		Attack { damage = 5800; range = 110; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 2; throwUnits = true}
+        Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+		LOS { range = 20 }
+		VehicleMove {speed = 1.7; angSpeed = 60; followTerrainSlope = 1}
+	]
+		attributes = [
+			HealedByHERC
+		]
+		icon = icon_unit_DF17
+}
+UnitModel G14_3_6
+{
+	parent		= BaseArtillery
+     DefaultModel 	= DF17.nif
+	DefaultState 	= Idle
+      ScaleType 	= kScaleVehicle
+      ForceScale = 0.23
+     States = [
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }] }
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+					   ]
+				}
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 }
+				]}
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+				TextKeys = [ { Name = HIDE_NODE Data = ball	KeyTime = 0.3 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 1.2} { Name = SHOW_NODE Data = ball 	KeyTime = 1.2}
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+					   ]
+				}
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+				TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+                TextKeys = [
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 }
+				]}
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+				}
+		]
+	UIRenderingParams {
+		xOffset = 0.00
+		yOffset = 1.62
+		zOffset = 0.74
+		scale = 1.92
+		angle = 45.00
+	}
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01 TradeCart11_FlyingParts Muzzle_Silo LargeGlow  NetFireLauncherShadow  ]
+}
+UpgradeObsoleteTech RetireG14_3_6 { tech = G14_3_6 }
+UpgradeAbilities GunAb14_27
+{
+	upgradedAbilities = [
+		Attack { damage = 5800; range = 110; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 2; throwUnits = true}
+		VehicleMove {speed = 3.5; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_27
+{
+	upgradedAbilities = [
+		Attack { damage = 5800; range = 110; reloadTime = 30; angularRange = 360; applyDamageTime = 0.1; missileName = "DF17Missiles"; ignoreBlocking = 1; areaDamageRadius = 3; minRangeMobile = 28; minRangeImmobile = 28; areaDamageFriendlyRatio = 0.5; packTime = 4; unpackTime = 2; throwUnits = true}
+		VehicleMove {speed = 3.5; angSpeed = 60; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb14_28
+{
+	upgradedAbilities = [
+		Attack { damage = 16000; range = 200; reloadTime = 70; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7.5; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 2.9; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_28
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+		Attack { damage = 30000; range = 150; reloadTime = 25; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 11.0; areaDamageFriendlyRatio = 1.0; packTime = 4.0; unpackTime = 4.0;minRangeMobile = 20; minRangeImmobile = 20; throwUnits = true }
+	]
+}
+UnitType G14_4_1
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_29
+
+		VerboseTooltip = vtt_g14_29
+
+		HitPoints = 2300
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 17500; range = 190; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_1
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_1 { tech = G14_4_1 }
+UpgradeAbilities GunAb14_29
+{
+	upgradedAbilities = [
+		Attack { damage = 17500; range = 190; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_29
+{
+	upgradedAbilities = [
+		Attack { damage = 17500; range = 190; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_4_2
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_30
+
+		VerboseTooltip = vtt_g14_30
+
+		HitPoints = 2600
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 20000; range = 180; reloadTime = 95; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 9; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_2
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_2 { tech = G14_4_2 }
+UpgradeAbilities GunAb14_30
+{
+	upgradedAbilities = [
+		Attack { damage = 20000; range = 180; reloadTime = 95; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 9; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 2.8; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_30
+{
+	upgradedAbilities = [
+		Attack { damage = 20000; range = 180; reloadTime = 95; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 9; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 2.8; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_4_3
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_31
+
+		VerboseTooltip = vtt_g14_31
+
+		HitPoints = 2200
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 15500; range = 165; reloadTime = 80; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 2; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_3
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_3 { tech = G14_4_3 }
+UpgradeAbilities GunAb14_31
+{
+	upgradedAbilities = [
+		Attack { damage = 15500; range = 165; reloadTime = 80; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 2; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 2.8; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_31
+{
+	upgradedAbilities = [
+		Attack { damage = 15500; range = 165; reloadTime = 80; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 2; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 2.8; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_4_4
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_32
+
+		VerboseTooltip = vtt_g14_32
+
+		HitPoints = 2100
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 15000; range = 185; reloadTime = 65; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6.5; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_4
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_4 { tech = G14_4_4 }
+UpgradeAbilities GunAb14_32
+{
+	upgradedAbilities = [
+		Attack { damage = 15000; range = 185; reloadTime = 65; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6.5; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_32
+{
+	upgradedAbilities = [
+		Attack { damage = 15000; range = 185; reloadTime = 65; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6.5; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_4_5
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_33
+
+		VerboseTooltip = vtt_g14_33
+
+		HitPoints = 2100
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 14500; range = 170; reloadTime = 70; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_5
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_5 { tech = G14_4_5 }
+UpgradeAbilities GunAb14_33
+{
+	upgradedAbilities = [
+		Attack { damage = 14500; range = 170; reloadTime = 70; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3.35; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_33
+{
+	upgradedAbilities = [
+		Attack { damage = 14500; range = 170; reloadTime = 70; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 7; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3.35; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_4_6
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.5
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_34
+
+		VerboseTooltip = vtt_g14_34
+
+		HitPoints = 1800
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+		sndSelection = ["v_artillery_select_chn"
+
+				"v_artillery_select_chn01"
+
+				"v_artillery_select_chn02"
+
+				"v_artillery_select_chn03"
+
+		]
+
+		sndCmdMove = ["v_artillery_move_chn01"
+
+                      "v_artillery_move_chn02"
+
+			      "v_artillery_move_chn03"
+
+			      "v_artillery_move_chn04"
+
+		]
+
+		sndCmdAttack = ["v_artillery_attack_chn01"
+
+				"v_artillery_attack_chn02"
+
+				"v_artillery_attack_chn03"
+
+				"v_artillery_attack_chn04"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 15000; range = 175; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 22 }
+
+		VehicleMove {speed = 1.7; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_DF21D
+
+}
+UnitModel G14_4_6
+
+{
+
+	parent		= BaseArtillery
+
+    DefaultModel 	= topolm3.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = scudculd_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_4_6 { tech = G14_4_6 }
+UpgradeAbilities GunAb14_34
+{
+	upgradedAbilities = [
+		Attack { damage = 15000; range = 175; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3.2; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_34
+{
+	upgradedAbilities = [
+		Attack { damage = 15000; range = 175; reloadTime = 75; angularRange = 360; applyDamageTime = 1.25; missileName = "Scud2Nuke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 1.0; packTime = 5; unpackTime = 6;minRangeMobile = 40; minRangeImmobile = 40; throwUnits = true }
+		VehicleMove {speed = 3.2; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb14_35
+{
+	upgradedAbilities = [
+		Attack {damage = 45000; range = 400; reloadTime = 200; angularRange = 360; applyDamageTime = 0.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 13; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true; weaponType = Nuke ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.3; angSpeed = 40; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_35
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.7; angSpeed = 40; followTerrainSlope = 1}
+		Attack {damage = 50000; range = 400; reloadTime = 25; angularRange = 360; applyDamageTime = 0.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 15; areaDamageFriendlyRatio = 1.0; packTime = 5.0; unpackTime = 5.0;minRangeMobile = 30; minRangeImmobile = 30; throwUnits = true; weaponType = Nuke }
+	]
+}
+UnitType G14_5_1
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.2
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_36
+
+		VerboseTooltip = vtt_g14_36
+
+		HitPoints = 3000
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 48000; range = 380; reloadTime = 210; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 13; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 24 }
+
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_Scud_Russ
+
+}
+UnitModel G14_5_1
+
+{
+
+	parent		= BaseArtillery
+
+	DefaultModel 	= baiyang_M14.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = by_m_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_5_1 { tech = G14_5_1 }
+UpgradeAbilities GunAb14_36
+{
+	upgradedAbilities = [
+		Attack { damage = 48000; range = 380; reloadTime = 210; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 13; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.4; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_36
+{
+	upgradedAbilities = [
+		Attack { damage = 48000; range = 380; reloadTime = 210; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 13; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.4; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb14_37
+{
+	upgradedAbilities = [
+		Attack { damage = 55000; range = 360; reloadTime = 250; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 15; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.2; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_37
+{
+	upgradedAbilities = [
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+		Attack { damage = 50000; range = 350; reloadTime = 30; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 15.0; areaDamageFriendlyRatio = 1.0; packTime = 8.0; unpackTime = 8.0;minRangeMobile = 20; minRangeImmobile = 20; throwUnits = true }
+	]
+}
+UnitType G14_5_3
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.2
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_38
+
+		VerboseTooltip = vtt_g14_38
+
+		HitPoints = 2600
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 40000; range = 320; reloadTime = 220; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 24 }
+
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_Scud_Russ
+
+}
+UnitModel G14_5_3
+
+{
+
+	parent		= BaseArtillery
+
+	DefaultModel 	= baiyang_M14.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = by_m_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_5_3 { tech = G14_5_3 }
+UpgradeAbilities GunAb14_38
+{
+	upgradedAbilities = [
+		Attack { damage = 40000; range = 320; reloadTime = 220; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.2; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_38
+{
+	upgradedAbilities = [
+		Attack { damage = 40000; range = 320; reloadTime = 220; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.2; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_5_4
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.2
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_39
+
+		VerboseTooltip = vtt_g14_39
+
+		HitPoints = 2600
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 41000; range = 340; reloadTime = 200; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 24 }
+
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_Scud_Russ
+
+}
+UnitModel G14_5_4
+
+{
+
+	parent		= BaseArtillery
+
+	DefaultModel 	= baiyang_M14.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = by_m_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_5_4 { tech = G14_5_4 }
+UpgradeAbilities GunAb14_39
+{
+	upgradedAbilities = [
+		Attack { damage = 41000; range = 340; reloadTime = 200; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.4; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_39
+{
+	upgradedAbilities = [
+		Attack { damage = 41000; range = 340; reloadTime = 200; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.4; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_5_5
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.2
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_40
+
+		VerboseTooltip = vtt_g14_40
+
+		HitPoints = 2800
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 44000; range = 350; reloadTime = 190; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 24 }
+
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_Scud_Russ
+
+}
+UnitModel G14_5_5
+
+{
+
+	parent		= BaseArtillery
+
+	DefaultModel 	= baiyang_M14.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = by_m_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_5_5 { tech = G14_5_5 }
+UpgradeAbilities GunAb14_40
+{
+	upgradedAbilities = [
+		Attack { damage = 44000; range = 350; reloadTime = 190; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.75; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_40
+{
+	upgradedAbilities = [
+		Attack { damage = 44000; range = 350; reloadTime = 190; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.75; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UnitType G14_5_6
+
+{
+
+	parent = Artillery
+
+	properties {
+
+		rps = LightArtillery
+
+		SizeX = 1.2
+
+		SizeY = 1
+
+		mass = 1
+
+		popCount = 4
+
+        DisplayName = tx_g14_41
+
+		VerboseTooltip = vtt_g14_41
+
+		HitPoints = 2300
+
+		stance = HoldFire
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+	 AreaEffect {
+
+			effects = [
+
+				RocketLaunchingTBMFix1
+
+			]
+
+		}
+
+		Attack { damage = 40000; range = 300; reloadTime = 230; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 11; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+
+            Garrisonable { garrisonTypes = [ Fortress NavalTransport ] }
+
+		LOS { range = 24 }
+
+		VehicleMove {speed = 1.275; angSpeed = 180; followTerrainSlope = 1}
+
+			]
+
+attributes = [
+
+		HealedByHERC
+
+	]
+
+	icon = icon_unit_Scud_Russ
+
+}
+UnitModel G14_5_6
+
+{
+
+	parent		= BaseArtillery
+
+	DefaultModel 	= baiyang_M14.nif
+
+	DefaultState 	= Idle
+
+      ScaleType 	= kScaleVehicle
+
+      ForceScale = 0.23
+
+      States = [
+
+			{ StateName = Idle	AnimName = by_m_Idle.kf
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0 }] }
+
+			    {   StateName = UnpackedIdle  AnimName = scudculd_upackIdle.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+            { StateName = Walk	AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [ { Name = SHOW_NODE Data = ball 	KeyTime = 0 } { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }{ Name = START_SOUND_UNTIL_ANIM_CHANGE Data = fx_move_rpg_striker KeyTime = 0}
+
+					   ]
+
+				}
+
+			   {	StateName = UnpackedWalk  AnimName = lhm13_MainBattleTank_walk.KF
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball 	KeyTime = 0 }  { Name = SHOW_NODE Data = ball2 	KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+			{ StateName= Attack1	AnimName = scudculd_attack.kf
+
+				TextKeys = [ { Name = HIDE_NODE Data = ball3	KeyTime = 0.5 } { Name = HIDE_NODE Data = ball3 	KeyTime = 1.0 } { Name = HIDE_NODE Data = ball2 	KeyTime = 1.2}
+
+					     { Name = PLAY_SOUND Data = fx_battle_scud_01 KeyTime = 0.7 }
+
+					   ]
+
+				}
+
+            {	StateName = Pack	AnimName = scudculd_pack.kf
+
+				TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 }{ Name = HIDE_NODE Data = ball4 	KeyTime = 0.6 }
+
+				]}
+
+
+
+			{	StateName = unPack	AnimName = scudculd_upack.kf
+
+                TextKeys = [
+
+								{ Name = SHOW_NODE Data = ball KeyTime = 0 } { Name = SHOW_NODE Data = ball2 KeyTime = 0 } { Name = HIDE_NODE Data = ball3 	KeyTime = 0 } { Name = SHOW_NODE Data = ball4 KeyTime = 1.4 }
+
+				]}
+
+			{ StateName= Death	AnimName = LLM13_rpgstriker_death.kf
+
+				}
+
+		]
+
+UIRenderingParams {
+
+		xOffset = 0.00
+
+		yOffset = 1.62
+
+		zOffset = 0.74
+
+		scale = 1.92
+
+		angle = 45.00
+
+	}
+
+	ChildNames 		= [  TheHealthBar SelectCircleMedium  TankTracks DustHeavyMonted  ExplSelectorTank01	TradeCart11_FlyingParts Muzzle_ScudClud Muzzle_FireMissles1 Muzzle_Silo LargeGlow  NetFireLauncherShadow  ] //Muzzle_Silo
+
+}
+UpgradeObsoleteTech RetireG14_5_6 { tech = G14_5_6 }
+UpgradeAbilities GunAb14_41
+{
+	upgradedAbilities = [
+		Attack { damage = 40000; range = 300; reloadTime = 230; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 11; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.6; angSpeed = 180; followTerrainSlope = 1}
+	]
+}
+UpgradeAbilities GunAb15_41
+{
+	upgradedAbilities = [
+		Attack { damage = 40000; range = 300; reloadTime = 230; angularRange = 360; applyDamageTime = 1.25; missileName = "DF41Nuke"; ignoreBlocking = 1; areaDamageRadius = 11; areaDamageFriendlyRatio = 1.0; packTime = 8; unpackTime = 10;minRangeMobile = 60; minRangeImmobile = 60; throwUnits = true ; disableAutoTarget = 1; }
+		VehicleMove {speed = 2.6; angSpeed = 180; followTerrainSlope = 1}
+	]
+}

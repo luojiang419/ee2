@@ -1748,11 +1748,21 @@ UnitTypeAttribute PowerMobileMilitaryUnits {
 		Stryker
 		studebaker
 		MRLS_American
+		G14_2_6
+		G14_2_5
+		G14_2_4
+		G14_2_3
+		G14_2_1
+		G14_1_5
+		G14_1_4
+		G14_1_3
+		G14_1_1
 		PAC3
 		Ru_S400
 		BUKM1_2
 		ZiYuan
 		BM30
+		G14_2_2
 		T300
 		Type75_Japan
 		M142
@@ -1945,11 +1955,21 @@ UnitTypeAttribute BadMobileMilitaryUnits {
 		Stryker
 		studebaker
 		MRLS_American
+		G14_2_6
+		G14_2_5
+		G14_2_4
+		G14_2_3
+		G14_2_1
+		G14_1_5
+		G14_1_4
+		G14_1_3
+		G14_1_1
 		PAC3
 		Ru_S400
 		BUKM1_2
 		ZiYuan
 		BM30
+		G14_2_2
 		T300
 		Type75_Japan
 		M142
@@ -2375,9 +2395,26 @@ UnitTypeAttribute MilitaryScudUnit {
 	MaskMode = Any
 	RPSMask = [
 		Scud_Russ
+		G14_5_6
+		G14_5_5
+		G14_5_4
+		G14_5_3
+		G14_5_1
 		DF41
-		Scud_culd	
+		Scud_culd
+		G14_4_6
+		G14_4_5
+		G14_4_4
+		G14_4_3
+		G14_4_2
+		G14_4_1
 		DF17
+		G14_3_6
+		G14_3_5
+		G14_3_4
+		G14_3_3
+		G14_3_2
+		G14_3_1
 	]
 }
 
@@ -3722,7 +3759,18 @@ UnitTypeAttribute HasForcePackUnpackButton {
 		UniqueUnitKorean2
 		MobileSAM
 		Scud_culd
+		G14_4_6
+		G14_4_5
+		G14_4_4
+		G14_4_3
+		G14_4_2
+		G14_4_1
 		Scud_Russ
+		G14_5_6
+		G14_5_5
+		G14_5_4
+		G14_5_3
+		G14_5_1
 		AIScud_Russ
 		PHL_03
 		Cscommgril
@@ -3744,6 +3792,12 @@ UnitTypeAttribute HasForcePackUnpackButton {
 		Astros
 		DF41
 		DF17
+		G14_3_6
+		G14_3_5
+		G14_3_4
+		G14_3_3
+		G14_3_2
+		G14_3_1
 		Antiship_missile
 		BUKM1_2
 		S300_greek
@@ -3761,7 +3815,17 @@ UnitTypeAttribute HasForcePackUnpackButton {
 		SomuaSAU40
 		Katysha
 		BM30
+		G14_2_2
 		MRLS_American
+		G14_2_6
+		G14_2_5
+		G14_2_4
+		G14_2_3
+		G14_2_1
+		G14_1_5
+		G14_1_4
+		G14_1_3
+		G14_1_1
 		PAC3
 		M3AT37mm
 		Tammclc

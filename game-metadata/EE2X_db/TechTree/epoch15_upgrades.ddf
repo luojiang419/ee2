@@ -392,6 +392,23 @@ UpgradeRefSet MainEpoch15 {
 		tiger1UpgradeEpoch15
 		gertiger1UpgradeEpoch15
 		AH64JapanUpgradeEpoch15
+		// GunsBegin
+		Plz45UpgradeEpoch15
+		M109A6UpgradeEpoch15
+		Rus_2s19UpgradeEpoch15
+		Pzh2000UpgradeEpoch15
+		As90UpgradeEpoch15
+		AUF1UpgradeEpoch15
+		Type75_155mUpgradeEpoch15
+		Guns15_7
+		Guns15_9
+		Guns15_13
+		Guns15_14
+		Guns15_21
+		Guns15_28
+		Guns15_35
+		Guns15_37
+		// GunsEnd
 		FighterUpgradeEpoch15
 		FighterBomberUpgradeEpoch15
 		BomberUpgradeEpoch15
@@ -429,6 +446,82 @@ UpgradeRefSet MainEpoch15 {
 		JaguarAFreUpgradeEpoch15
 		Mirage4000UpgradeEpoch15
 		Mirage4UpgradeEpoch15
+		// GunsBegin
+		GP15_0
+		GP15_1
+		GP15_2
+		GP15_3
+		GP15_4
+		GP15_5
+		GP15_6
+		GP15_7
+		RetireG14_1_1
+		Guns15_8
+		GP15_8
+		GP15_9
+		RetireG14_1_3
+		Guns15_10
+		GP15_10
+		RetireG14_1_4
+		Guns15_11
+		GP15_11
+		RetireG14_1_5
+		Guns15_12
+		GP15_12
+		GP15_13
+		GP15_14
+		RetireG14_2_1
+		Guns15_15
+		GP15_15
+		RetireG14_2_2
+		Guns15_16
+		GP15_16
+		RetireG14_2_3
+		Guns15_17
+		GP15_17
+		RetireG14_2_4
+		Guns15_18
+		RetireG14_2_5
+		Guns15_19
+		GP15_19
+		RetireG14_2_6
+		Guns15_20
+		GP15_20
+		RetireG14_3_1
+		Guns15_22
+		RetireG14_3_2
+		Guns15_23
+		RetireG14_3_3
+		Guns15_24
+		RetireG14_3_4
+		Guns15_25
+		RetireG14_3_5
+		Guns15_26
+		RetireG14_3_6
+		Guns15_27
+		RetireG14_4_1
+		Guns15_29
+		RetireG14_4_2
+		Guns15_30
+		RetireG14_4_3
+		Guns15_31
+		RetireG14_4_4
+		Guns15_32
+		RetireG14_4_5
+		Guns15_33
+		RetireG14_4_6
+		Guns15_34
+		RetireG14_5_1
+		Guns15_36
+		RetireG14_5_3
+		Guns15_38
+		RetireG14_5_4
+		Guns15_39
+		RetireG14_5_5
+		Guns15_40
+		RetireG14_5_6
+		Guns15_41
+		// GunsEnd
 		AirOff15_UniqueUnitFrench3
 		AirOff15_China_yun8
 		AirOff15_PC3
@@ -716,13 +809,6 @@ UpgradeRefSet MainEpoch15 {
 		BTR80ATGMUpgradeEpoch15
 		MarderATGMUpgradeEpoch15
 		LightArtillery1UpgradeEpoch15
-		Plz45UpgradeEpoch15
-		M109A6UpgradeEpoch15
-		Rus_2s19UpgradeEpoch15
-		Pzh2000UpgradeEpoch15
-		Type75_155mUpgradeEpoch15
-		As90UpgradeEpoch15
-		AUF1UpgradeEpoch15
 		K9UpgradeEpoch15
 		PaermaliyaUpgradeEpoch15
 		HeavyArtilleryUpgradeEpoch15

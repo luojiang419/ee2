@@ -4810,3 +4810,31 @@ UnitType Suicideattack1
 	]
 	fullMapOverlay { sprite = spr_fullmap_plane; scale = 1.5; }
 }
+CompositeModel FastDF17
+{
+	ScaleType 			= kScaleBuilding
+	ForceScale = 0.1
+    StateDatabaseName 	= DF17MissilesStates
+	ChildNames 		=	[ SmokeTrailICBM_1 ExplSelectorBomb02 ExplSelectorBigWeapon TheWaterSplash ExplSelectorNaval]
+}
+UnitType FastDF17
+{
+	Parent = Ammo
+	properties {
+		SizeX = 0.05
+		SizeY = 0.05
+		mass = 0
+		hitpoints = 10
+	}
+	fullMapOverlay { sprite = spr_fullmap_icbm }
+      abilities [
+	  AreaEffect {
+			effects = [
+				RocketLaunchingFix1
+			]
+		}
+		ProjectileMissileMove { type = ICBM; speed = 18; accel = 30;angSpeed = 720  }
+		LOS { range = 2 }
+        PayloadAttack { weaponType = Nuke; damageEffects = [  ] }
+	]
+}

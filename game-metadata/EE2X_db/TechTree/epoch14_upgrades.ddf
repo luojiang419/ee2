@@ -134,6 +134,70 @@ UpgradeRefSet MainEpoch14 {
 		tiger1UpgradeEpoch14
 		gertiger1UpgradeEpoch14
 		AH64JapanUpgradeEpoch14
+		// GunsBegin
+		Plz45UpgradeEpoch14
+		M109A6UpgradeEpoch14
+		Rus_2s19UpgradeEpoch14
+		Pzh2000UpgradeEpoch14
+		As90UpgradeEpoch14
+		AUF1UpgradeEpoch14
+		Type75_155mUpgradeEpoch14
+		Guns14_7
+		Guns14_9
+		Guns14_13
+		Guns14_14
+		Guns14_21
+		Guns14_28
+		Guns14_35
+		Guns14_37
+		Guns14_8
+		Guns14_10
+		Guns14_11
+		Guns14_12
+		Guns14_15
+		Guns14_16
+		Guns14_17
+		Guns14_18
+		Guns14_19
+		Guns14_20
+		Guns14_22
+		Guns14_23
+		Guns14_24
+		Guns14_25
+		Guns14_26
+		Guns14_27
+		Guns14_29
+		Guns14_30
+		Guns14_31
+		Guns14_32
+		Guns14_33
+		Guns14_34
+		Guns14_36
+		Guns14_38
+		Guns14_39
+		Guns14_40
+		Guns14_41
+		GP14_0
+		GP14_1
+		GP14_2
+		GP14_3
+		GP14_4
+		GP14_5
+		GP14_6
+		GP14_7
+		GP14_8
+		GP14_9
+		GP14_10
+		GP14_11
+		GP14_12
+		GP14_13
+		GP14_14
+		GP14_15
+		GP14_16
+		GP14_17
+		GP14_19
+		GP14_20
+		// GunsEnd
 		// HeliTargetsBegin
 		H14Tag_AITracked_Antiaircraft
 		H14Tag_AMX10wt
@@ -383,13 +447,6 @@ UpgradeRefSet MainEpoch14 {
 		BTR80ATGMUpgradeEpoch14
 		MarderATGMUpgradeEpoch14
 		LightArtillery1UpgradeEpoch14
-		Plz45UpgradeEpoch14
-		M109A6UpgradeEpoch14
-		Rus_2s19UpgradeEpoch14
-		Pzh2000UpgradeEpoch14
-		Type75_155mUpgradeEpoch14
-		As90UpgradeEpoch14
-		AUF1UpgradeEpoch14
 		K9UpgradeEpoch14
 		PaermaliyaUpgradeEpoch14
 		HeavyArtilleryUpgradeEpoch14
