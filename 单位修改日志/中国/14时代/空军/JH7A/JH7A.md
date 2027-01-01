@@ -75,3 +75,63 @@
 ### 已知影响
 - 溅射面积从28.3降至5.3，对密集地面单位压制力大幅下降
 - 与A10/su25溅射一致，三国对地攻击机溅射统一
+
+---
+
+## 第4次修改 — 2027-01-01 12:33
+
+关联快照 187-E14七国空军十二类.md。第一阶段按攻击机平衡。旧值来自原升级行。
+
+| 属性 | 修改前 | 修改后 |
+|---|---|---|
+| HP | 2500 | 3800 |
+| 视野 | 16 | 18 |
+| 攻击 | 600 | 520 |
+| 射程 | 14 | 18 |
+| 装填 | 0.2 | 0.3 |
+| 建造时间 | 80 | 55 |
+| 食物 | 0 | 0 |
+| 木材 | 450 | 460 |
+| 石头 | 0 | 0 |
+| 黄金 | 450 | 365 |
+| 锡 | 0 | 0 |
+| 铁 | 0 | 0 |
+| 硝石 | 0 | 0 |
+| 石油 | 450 | 640 |
+| 铀 | 0 | 185 |
+| 提示 | vtt_unit_FBC1 | vtt_air14_JH7A |
+| 升级引用 | [ JH7A14Attack] | [A14Atk_JH7A] |
+| 载弹 ordnance | 20 | 18 |
+| 弹体 missileName | "J7Rocket" | "J7Rocket" |
+
+| 关联项 | 文件 | 行号 |
+|---|---|---|
+| 基础定义 | Units/Chinese_army.ddf | 956 |
+| 升级行 | TechTree/upgrade_unittypes.csv | 1296 |
+| 生产节点 | TechTree/dbtechtreenode.csv | 562 |
+| 说明 | Text/dbtext_unittypetips.utf8 | 1420 |
+| 升级集 | TechTree/epoch14_upgrades.ddf | 508, 723 |
+| E14 武器 | Units/fighter.ddf | 597 |
+| E15 恢复 | TechTree/epoch15_upgrades.ddf | 408 |
+| 恢复行 | TechTree/upgrade_unittypes.csv | 1735 |
+
+E15 由 AirOff15_JH7A 接管。科技树基础时间 70，食/木/石/金/锡/铁/硝/油/铀为 0 / 450 / 0 / 450 / 0 / 0 / 0 / 200 / 450。E14 升级后为 0 / 460 / 0 / 365 / 0 / 0 / 0 / 640 / 185，建造时间 55，资源合计 1650。
+
+原攻击块与本次攻击块（CSV 另覆盖标量）
+
+```text
+Attack { damage = 1800; range = 16; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+Attack { damage = 520; range = 18; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 18;areaDamageRadius = 0.3;}
+```
+
+E15 恢复配置
+
+```text
+AirOff15_JH7A,JH7A,"""Unit""",15,2500,16,600,14,0.2,80,0,450,0,450,0,0,0,450,0,tx_utn_JH7A_name,tx_utn_JH7A_pname,JH7A_14,,icon_unit_JH7A,[0 0 0 0],0,0,vtt_unit_FBC1,[v_plane_select_chn v_plane_select_chn01],[v_plane_move_chn01 v_plane_move_chn02],[v_plane_attack_chn01 v_plane_attack_chn02 v_plane_attack_chn03],[v_plane_death_chn01],[A15Back_JH7A],Chinese
+UpgradeAbilities A15Back_JH7A
+{
+	upgradedAbilities = [
+		Attack { damage = 600; range = 14; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+```

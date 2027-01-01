@@ -383,6 +383,68 @@ UpgradeUndo UndoImperial10_4 {
 UpgradeRefSet MainEpoch15 {
 	upgrades = [
 		AdvanceEpoch15
+		AirOff15_J10B
+		AirOff15_FC1
+		AirOff15_f16
+		AirOff15_mig29k
+		AirOff15_F16XL
+		AirOff15_Mirage2000C
+		AirOff15_F2
+		AirOff15_J11A
+		AirOff15_f15
+		AirOff15_f14
+		AirOff15_su27
+		AirOff15_su37
+		AirOff15_EurofighterBritain
+		AirOff15_Mirage4000
+		AirOff15_EurofighterGermany
+		AirOff15_Japanf15
+		AirOff15_J16
+		AirOff15_JH7B
+		AirOff15_TornadoBritain
+		AirOff15_UniqueUnitFrench3
+		AirOff15_TornadoGerman
+		AirOff15_ho229Ger
+		AirOff15_JH7A
+		AirOff15_China_yun8
+		AirOff15_A10
+		AirOff15_su25
+		AirOff15_Scimitar
+		AirOff15_JaguarAFre
+		AirOff15_G91
+		AirOff15_JapanF1
+		AirOff15_PC3
+		AirOff15_Tu16Kitai
+		AirOff15_B1b
+		AirOff15_Tu22M
+		AirOff15_tu160
+		AirOff15_vulcan
+		AirOff15_Mirage4
+		AirOff15_canberraJapan
+		AirOff15_Su24
+		AirOff15_yun20
+		AirOff15_C130
+		AirOff15_IL78
+		AirOff15_J20
+		AirOff15_J20S
+		AirOff15_F22
+		AirOff15_F35
+		AirOff15_YF23
+		AirOff15_T50
+		AirOff15_Su75
+		AirOff15_F35AUK
+		AirOff15_F35AGerman
+		AirOff15_F35AJapan
+		AirOff15_H20
+		AirOff15_B2
+		AirOff15_lijian
+		AirOff15_predator2
+		AirOff15_X47
+		AirOff15_KJ2000
+		AirOff15_A100
+		AirOff15_Fighter
+		AirOff15_Bomber
+		AirOff15_FighterBomber
 		Salvo15_Ch055A
 		HTGunUpgradeEpoch15
 		Salvo15_DDG1001

@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 11:14
+> 最后更新: 2027-01-01 12:34
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -294,3 +294,5 @@
 | 251 | EE2X_db-251-E14重坦机枪射程15-runtime.zip | runtime | E14 HTGun14 | EE2X_db.zip 完整 | 机枪射程与视野 12 → 15，保持伤害和装填 | 异常（实战未触发） | 2027-01-01 11:14 |
 | 252 | EE2X_db-252-E14重坦防空科技-pre.zip | pre | E14 HTGun14 | Units/Chinese_army_lujun.ddf, Units/Russian_army_lujun.ddf, Units/Yuanhang_Tao_13zhuangjia_units.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, TechTree/upgrade_unittypes.csv, AreaEffects/dbareaeffects_unittype.ddf | 修正实战未触发前 | — | 2027-01-01 11:48 |
 | 253 | EE2X_db-253-E14重坦防空科技-runtime.zip | runtime | E14 HTGun14 | EE2X_db.zip 完整 | 五款重坦随科技启用独立防空，基础射程 15 | 待测试 | 2027-01-01 11:52 |
+| 254 | EE2X_db-254-E14七国空军十二类-pre.zip | pre | E14 七国空军 | TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, TechTree/upgrade_unittypes.csv, TechTree/upgrade_unittypes_EE2X.csv, Text/dbtext_unittypetips.utf8, Units/fighter.ddf | 65 个机场固定翼 ID 调整前 | — | 2027-01-01 12:33 |
+| 255 | EE2X_db-255-E14七国空军十二类-runtime.zip | runtime | E14 七国空军 | EE2X_db.zip 完整 | E14 十二类属性、独立载弹及提示，E15 恢复 | 待测试 | 2027-01-01 12:34 |

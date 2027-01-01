@@ -125,6 +125,29 @@ UpgradeObsoleteTech W14Off_apolloprogram { tech = apolloprogram }
 UpgradeRefSet MainEpoch14 {
 	upgrades = [
 		AdvanceEpoch14
+		Air14_China_yun8
+		Air14_PC3
+		Air14_tu160
+		Air14_Su24
+		Air14_yun20
+		Air14_C130
+		Air14_IL78
+		Air14_J20
+		Air14_J20S
+		Air14_F22
+		Air14_F35
+		Air14_YF23
+		Air14_T50
+		Air14_Su75
+		Air14_F35AUK
+		Air14_F35AGerman
+		Air14_F35AJapan
+		Air14_H20
+		Air14_B2
+		Air14_lijian
+		Air14_predator2
+		Air14_X47
+		Air14_A100
 		Salvo14_Ch055A
 		Salvo14_DDG1001
 		Salvo14_DestroyerLeader

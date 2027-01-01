@@ -40,3 +40,63 @@
 ### 备份
 - pre: `backup\EE2X_db-173-日本E14空军对标中国-pre.zip`
 - runtime: `backup\EE2X_db-174-日本E14空军修改后完整ZIP-runtime.zip`
+
+---
+
+## 第2次修改 — 2027-01-01 12:33
+
+关联快照 187-E14七国空军十二类.md。第一阶段按重型战斗机平衡。旧值来自原升级行。
+
+| 属性 | 修改前 | 修改后 |
+|---|---|---|
+| HP | 2000 | 3700 |
+| 视野 | 16 | 26 |
+| 攻击 | 850 | 1350 |
+| 射程 | 16 | 26 |
+| 装填 | 1 | 1.2 |
+| 建造时间 | 99 | 64 |
+| 食物 | 0 | 0 |
+| 木材 | 715 | 560 |
+| 石头 | 0 | 0 |
+| 黄金 | 715 | 675 |
+| 锡 | 0 | 0 |
+| 铁 | 0 | 0 |
+| 硝石 | 0 | 0 |
+| 石油 | 495 | 900 |
+| 铀 | 495 | 565 |
+| 提示 | vtt_unit_f15 | vtt_air14_Japanf15 |
+| 升级引用 | [Japanf15Epoch14Attack] | [A14Atk_Japanf15] |
+| 载弹 ordnance | 10 | 12 |
+| 弹体 missileName | "pl12" | "pl12" |
+
+| 关联项 | 文件 | 行号 |
+|---|---|---|
+| 基础定义 | Units/Yuanhang_720_units.ddf | 10192 |
+| 升级行 | TechTree/upgrade_unittypes.csv | 1416 |
+| 生产节点 | TechTree/dbtechtreenode.csv | 543 |
+| 说明 | Text/dbtext_unittypetips.utf8 | 1413 |
+| 升级集 | TechTree/epoch14_upgrades.ddf | 527, 739 |
+| E14 武器 | Units/fighter.ddf | 542 |
+| E15 恢复 | TechTree/epoch15_upgrades.ddf | 401 |
+| 恢复行 | TechTree/upgrade_unittypes.csv | 1728 |
+
+E15 由 AirOff15_Japanf15 接管。科技树基础时间 88，食/木/石/金/锡/铁/硝/油/铀为 0 / 660 / 0 / 660 / 0 / 0 / 0 / 440 / 440。E14 升级后为 0 / 560 / 0 / 675 / 0 / 0 / 0 / 900 / 565，建造时间 64，资源合计 2700。
+
+原攻击块与本次攻击块（CSV 另覆盖标量）
+
+```text
+Attack { damage = 810; range = 16; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+Attack { damage = 1350; range = 26; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+```
+
+E15 恢复配置
+
+```text
+AirOff15_Japanf15,Japanf15,"""Unit""",15,2000,16,850,16,1,99,0,715,0,715,0,0,0,495,495,tx_utn_Japanf15_name,tx_utn_Japanf15_pname,Japanf15_14,,icon_unit_f15,[0 0 0 0],0,0,vtt_unit_f15,[v_plane_select_jpn v_plane_select_jpn1],[v_plane_move_jpn01 v_plane_move_jpn02],[v_plane_attack_jpn01 v_plane_attack_jpn02 v_plane_attack_jpn03],[v_plane_death_jpn01],[A15Back_Japanf15],Japanese
+UpgradeAbilities A15Back_Japanf15
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+```

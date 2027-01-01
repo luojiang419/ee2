@@ -419,3 +419,834 @@ UnitModel Fighter_15
 	}
 
 }
+
+// E14 air armament
+UpgradeAbilities A14Atk_J10B
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 760; range = 18; reloadTime = 0.85; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_FC1
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 620; range = 16; reloadTime = 0.95; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_f16
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 19; reloadTime = 0.8; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_mig29k
+{
+	upgradedAbilities = [
+		Attack { damage = 800; range = 17; reloadTime = 0.85; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_F16XL
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 750; range = 19; reloadTime = 0.85; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_Mirage2000C
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 800; range = 18; reloadTime = 0.8; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_F2
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 800; range = 19; reloadTime = 0.8; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_J11A
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1150; range = 23; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_f15
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1350; range = 25; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_f14
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1450; range = 27; reloadTime = 1.4; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_su27
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1300; range = 26; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_su37
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1450; range = 25; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 14;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_EurofighterBritain
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1250; range = 25; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 11;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_Mirage4000
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1250; range = 23; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_EurofighterGermany
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1300; range = 24; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_Japanf15
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1350; range = 26; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_J16
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1600; range = 21; reloadTime = 1.2; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_JH7B
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.0; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1350; range = 19; reloadTime = 1.1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_TornadoBritain
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1400; range = 21; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_UniqueUnitFrench3
+{
+	upgradedAbilities = [
+		Attack { range = 21; reloadTime = 1.05; applyDamageTime = 0; damage = 1610; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10 }
+	]
+}
+
+UpgradeAbilities A14Atk_TornadoGerman
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8.5; angSpeed = 80; CruisingHeight = 9.0; ElevChangeRate = 1.0}
+		Attack { damage = 1650; range = 20; reloadTime = 1.1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 9;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_ho229Ger
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 5.5; angSpeed = 70; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}
+		Attack { damage = 1500; range = 17; reloadTime = 0.55; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_JH7A
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.5; angSpeed = 80; CruisingHeight = 8.5; ElevChangeRate = 1.0}
+		Attack { damage = 520; range = 18; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 18;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A14Atk_China_yun8
+{
+	upgradedAbilities = [
+		Attack { damage = 350; range = 19; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.01; missileName = "GroundRocketHerc"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 36; areaDamageRadius = 2.0; }
+	]
+}
+
+UpgradeAbilities A14Atk_A10
+{
+	upgradedAbilities = [
+		Attack { damage = 600; range = 18; reloadTime = 0.25; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 24;areaDamageRadius = 3.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_su25
+{
+	upgradedAbilities = [
+		Attack { damage = 650; range = 17; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 22;areaDamageRadius = 3.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_Scimitar
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.5; angSpeed = 80; CruisingHeight = 8.5; ElevChangeRate = 1.0}
+		Attack { damage = 480; range = 18; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A14Atk_JaguarAFre
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.5; angSpeed = 80; CruisingHeight = 8.5; ElevChangeRate = 1.0}
+		Attack { damage = 550; range = 18; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 18;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A14Atk_G91
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.5; angSpeed = 80; CruisingHeight = 8.5; ElevChangeRate = 1.0}
+		Attack { damage = 600; range = 19; reloadTime = 0.28; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 22;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A14Atk_JapanF1
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.5; angSpeed = 80; CruisingHeight = 8.5; ElevChangeRate = 1.0}
+		Attack { damage = 480; range = 18; reloadTime = 0.32; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A14Atk_PC3
+{
+	upgradedAbilities = [
+		Attack { damage = 2400; range = 21; reloadTime = 3; applyDamageTime = 0.01; missileName = "Torpedo"; attackOnTheMove = 1; ordnance = 4 }
+	]
+}
+
+UpgradeAbilities A14Atk_Tu16Kitai
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 5.5; angSpeed = 70; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}
+		Attack { damage = 2400; range = 7; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 5; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_B1b
+{
+	upgradedAbilities = [
+		Attack { damage = 2800; range = 8; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 5; areaDamageRadius = 5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_Tu22M
+{
+	upgradedAbilities = [
+		Attack { damage = 2600; range = 8; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6; areaDamageRadius = 5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_tu160
+{
+	upgradedAbilities = [
+		Attack { damage = 3200; range = 10; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius =6; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_vulcan
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 5.5; angSpeed = 70; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}
+		Attack { damage = 2500; range = 8; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 5; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_Mirage4
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 7.0; angSpeed = 70; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}
+		Attack { damage = 2400; range = 7; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 4; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_canberraJapan
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 5.5; angSpeed = 70; CruisingHeight = 9.0; ElevChangeRate = 0.5; OnGroundScale = 0.8}
+		Attack { damage = 2100; range = 7; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 4; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_C130
+{
+	upgradedAbilities = [
+		Attack { damage = 340; range = 18; reloadTime = 0.22; angularRange = 360; applyDamageTime = 0.01; missileName = "GroundRocketHerc"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 32; areaDamageRadius = 2.0; }
+	]
+}
+
+UpgradeAbilities A14Atk_J20
+{
+	upgradedAbilities = [
+		Attack { damage = 1500; range = 28; reloadTime = 1.05; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_J20S
+{
+	upgradedAbilities = [
+		Attack { damage = 1350; range = 26; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10 }
+	]
+}
+
+UpgradeAbilities A14Atk_F22
+{
+	upgradedAbilities = [
+		Attack { damage = 1700; range = 27; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_F35
+{
+	upgradedAbilities = [
+		Attack { damage = 1350; range = 24; reloadTime = 0.95; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_YF23
+{
+	upgradedAbilities = [
+		Attack { damage = 1600; range = 29; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8 }
+	]
+}
+
+UpgradeAbilities A14Atk_T50
+{
+	upgradedAbilities = [
+		Attack { damage = 1550; range = 25; reloadTime = 1.05; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_Su75
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 23; reloadTime = 1.1; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6;areaDamageRadius = 1.0; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_F35AUK
+{
+	upgradedAbilities = [
+		Attack { damage = 1350; range = 25; reloadTime = 1; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 9;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_F35AGerman
+{
+	upgradedAbilities = [
+		Attack { damage = 1400; range = 24; reloadTime = 1; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_F35AJapan
+{
+	upgradedAbilities = [
+		Attack { damage = 1350; range = 26; reloadTime = 0.95; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 9;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_H20
+{
+	upgradedAbilities = [
+		Attack { damage = 3800; range = 12; reloadTime = 0.35; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 4; areaDamageRadius =7; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_B2
+{
+	upgradedAbilities = [
+		Attack { damage = 4200; range = 12; reloadTime = 0.35; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 5;areaDamageRadius =7; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A14Atk_lijian
+{
+	upgradedAbilities = [
+		Attack { damage = 1000; range = 21; reloadTime = 1.3; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 4;areaDamageRadius = 1.5; }
+	]
+}
+
+UpgradeAbilities A14Atk_predator2
+{
+	upgradedAbilities = [
+		Attack { damage = 650; range = 18; reloadTime = 1.4; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 3;areaDamageRadius = 3.51; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_X47
+{
+	upgradedAbilities = [
+		Attack { damage = 1050; range = 21; reloadTime = 1.25; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 4;areaDamageRadius = 1.0; }
+	]
+}
+
+UpgradeAbilities A14Atk_Fighter
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 8; angSpeed = 80; CruisingHeight = 10; ElevChangeRate = 1.0}
+		Attack { damage = 720; range = 17; reloadTime = 0.9; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 9 }
+	]
+}
+
+UpgradeAbilities A14Atk_Bomber
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 6.0; angSpeed = 46; CruisingHeight = 10.0; ElevChangeRate = 1.0; OnGroundScale = 0.8}
+		Attack { damage = 2300; range = 7; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0; missileName = "Bomb02"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 5; areaDamageRadius = 2.75; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A14Atk_FighterBomber
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 7; angSpeed = 80; CruisingHeight = 10.0; ElevChangeRate = 0.5}
+		Attack { damage = 1300; range = 18; reloadTime = 1.2; angularRange = 60; applyDamageTime = 0; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5;throwUnits = true }
+	]
+}
+
+// End of E14 air armament
+UpgradeAbilities A15Back_J10B
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 15; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_FC1
+{
+	upgradedAbilities = [
+		Attack { damage = 900; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_f16
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 18; reloadTime = 0.7; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_mig29k
+{
+	upgradedAbilities = [
+		Attack { damage = 900; range = 17; reloadTime = 0.6; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_F16XL
+{
+	upgradedAbilities = [
+		Attack { damage = 900; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_Mirage2000C
+{
+	upgradedAbilities = [
+		Attack { damage = 1100; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_F2
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_J11A
+{
+	upgradedAbilities = [
+		Attack { damage = 1100; range = 23; reloadTime = 1.15; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_f15
+{
+	upgradedAbilities = [
+		Attack { damage = 2500; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_f14
+{
+	upgradedAbilities = [
+		Attack { damage = 1000; range = 22; reloadTime = 0.81; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_su27
+{
+	upgradedAbilities = [
+		Attack { damage = 1000; range = 21; reloadTime = 0.69; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_su37
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 16; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_EurofighterBritain
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 16; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_Mirage4000
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 16; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_EurofighterGermany
+{
+	upgradedAbilities = [
+		Attack { damage = 950; range = 22; reloadTime = 0.25; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_Japanf15
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_J16
+{
+	upgradedAbilities = [
+		Attack { damage = 1600; range = 16; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_JH7B
+{
+	upgradedAbilities = [
+		Attack { damage = 850; range = 15; reloadTime = 1; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 10;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_TornadoBritain
+{
+	upgradedAbilities = [
+		Attack { damage = 1700; range = 16; reloadTime = 0.33; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_UniqueUnitFrench3
+{
+	upgradedAbilities = [
+		Attack { range = 20; reloadTime = 1; applyDamageTime = 0; damage = 780; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8 }
+	]
+}
+
+UpgradeAbilities A15Back_TornadoGerman
+{
+	upgradedAbilities = [
+		Attack { damage = 1500; range = 20; reloadTime = 0.3; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 12;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_ho229Ger
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 7; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_JH7A
+{
+	upgradedAbilities = [
+		Attack { damage = 600; range = 14; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A15Back_China_yun8
+{
+	upgradedAbilities = [
+		Attack { damage = 300; range = 15; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.01; missileName = "GroundRocketHerc"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 30; areaDamageRadius = 2.0; }
+	]
+}
+
+UpgradeAbilities A15Back_A10
+{
+	upgradedAbilities = [
+		Attack { damage = 720; range = 17; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16;areaDamageRadius = 3.0;}
+	]
+}
+
+UpgradeAbilities A15Back_su25
+{
+	upgradedAbilities = [
+		Attack { damage = 510; range = 16; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16;areaDamageRadius = 3.0;}
+	]
+}
+
+UpgradeAbilities A15Back_Scimitar
+{
+	upgradedAbilities = [
+		Attack { damage = 350; range = 15; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A15Back_JaguarAFre
+{
+	upgradedAbilities = [
+		Attack { damage = 350; range = 16; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A15Back_G91
+{
+	upgradedAbilities = [
+		Attack { damage = 350; range = 20; reloadTime = 0.1; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A15Back_JapanF1
+{
+	upgradedAbilities = [
+		Attack { damage = 350; range = 16; reloadTime = 0.2; angularRange = 120; applyDamageTime = 0.1; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20;areaDamageRadius = 0.3;}
+	]
+}
+
+UpgradeAbilities A15Back_PC3
+{
+	upgradedAbilities = [
+		Attack { damage = 8000; range = 15; reloadTime = 1; applyDamageTime = 0.01; missileName = "Torpedo"; attackOnTheMove = 1; ordnance = 6 }
+	]
+}
+
+UpgradeAbilities A15Back_Tu16Kitai
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_B1b
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_Tu22M
+{
+	upgradedAbilities = [
+		Attack { damage = 6000; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_tu160
+{
+	upgradedAbilities = [
+		Attack { damage = 35000; range = 66; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 2;areaDamageRadius =10; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_vulcan
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_Mirage4
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "AtomBomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8; areaDamageRadius = 3.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_canberraJapan
+{
+	upgradedAbilities = [
+		Attack { damage = 2200; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "bomb"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 50; areaDamageRadius = 6.0; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_C130
+{
+	upgradedAbilities = [
+		Attack { damage = 300; range = 15; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.01; missileName = "GroundRocketHerc"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 40; areaDamageRadius = 2.0; }
+	]
+}
+
+UpgradeAbilities A15Back_J20
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 22; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_J20S
+{
+	upgradedAbilities = [
+		Attack { damage = 2300; range = 22; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6 }
+	]
+}
+
+UpgradeAbilities A15Back_F22
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 25; reloadTime = 0.25; angularRange = 120; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_F35
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 22; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_YF23
+{
+	upgradedAbilities = [
+		Attack { damage = 2000; range = 22; reloadTime = 0.1; angularRange = 120; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6 }
+	]
+}
+
+UpgradeAbilities A15Back_T50
+{
+	upgradedAbilities = [
+		Attack { damage = 1400; range = 23; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_Su75
+{
+	upgradedAbilities = [
+		Attack { damage = 1000; range = 20; reloadTime = 0.5; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_F35AUK
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 22; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_F35AGerman
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 22; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_F35AJapan
+{
+	upgradedAbilities = [
+		Attack { damage = 1200; range = 22; reloadTime = 0.2; angularRange = 360; applyDamageTime = 0.3; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 8;areaDamageRadius = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_H20
+{
+	upgradedAbilities = [
+		Attack { damage = 35000; range = 60; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 2; areaDamageRadius =10; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_B2
+{
+	upgradedAbilities = [
+		Attack { damage = 35000; range = 55; reloadTime = 0.3; angularRange = 60; applyDamageTime = 0.3; missileName = "Tu95Missile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 2;areaDamageRadius =10; areaDamageFriendlyRatio = 1.0;}
+	]
+}
+
+UpgradeAbilities A15Back_lijian
+{
+	upgradedAbilities = [
+		Attack { damage = 8000; range = 10; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 1;areaDamageRadius = 1.5; }
+	]
+}
+
+UpgradeAbilities A15Back_predator2
+{
+	upgradedAbilities = [
+		Attack { damage = 10000; range = 9; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 1;areaDamageRadius = 3.51; areaDamageFriendlyRatio = 0.1;throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_X47
+{
+	upgradedAbilities = [
+		Attack { damage = 12000; range = 13; reloadTime = 1.0; angularRange = 120; applyDamageTime = 0.3; missileName = "pl12"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 1;areaDamageRadius = 1.0; }
+	]
+}
+
+UpgradeAbilities A15Back_Fighter
+{
+	upgradedAbilities = [
+		Attack { damage = 900; range = 16; reloadTime = 0.8; angularRange = 120; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 6 }
+	]
+}
+
+UpgradeAbilities A15Back_Bomber
+{
+	upgradedAbilities = [
+		Attack { damage = 1000; range = 5; reloadTime = 0.1; angularRange = 60; applyDamageTime = 0; missileName = "Bomb02"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 20; areaDamageRadius = 2.75; areaDamageFriendlyRatio = 0.5; throwUnits = true }
+	]
+}
+
+UpgradeAbilities A15Back_FighterBomber
+{
+	upgradedAbilities = [
+		Attack { damage = 290; range = 15; reloadTime = 0.2; angularRange = 60; applyDamageTime = 0; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5;throwUnits = true }
+	]
+}
