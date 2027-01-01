@@ -746,6 +746,29 @@ UpgradeRefSet MainEpoch14 {
 		EW14_F14_6_2
 		AddSonar14_PC3
 		AddSonar14_Ka28Kitai
+		Mar14_Ch054A
+		Mar14_FregattenFFG
+		Mar14_Type22350
+		Mar14_FregattenF124
+		Mar14_FregattenType26
+		Mar14_France_Fremm
+		Mar14_DestroyerTakanami
+		MarTag_JP
+		Mar14_BadenWurttemberg
+		Mar14_Fregatten_Formidable
+		Mar14_AsagiriDestroyer
+		MarTag14_Type092
+		MarTag14_SSBN
+		MarTag14_Oscar2
+		MarTag14_GermanSSGN
+		MarTag14_astute
+		MarTag14_Rubis
+		MarTag14_Yushio
+		MarTag14_Type096
+		MarTag14_Columbia
+		MarTag14_Ballistic
+		MarTag14_VanguardSubmarine
+		MarTag14_Triomphant
 		// EyesEnd
 	]
 }

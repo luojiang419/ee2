@@ -65,6 +65,8 @@ def audit(path):
         nodes = list(csv.reader(z.read("EE2X_db/TechTree/dbtechtreenode.csv").decode("latin1").splitlines()))
         ew = z.read("EE2X_db/Units/Yuanhang_720_units.ddf").decode("latin1")
 
+    from check_navy14 import legacy
+    data = legacy(data)
     for key in ("Units/fighter.ddf", "Text/dbtext_unittypetips.utf8"):
         from check_intro14 import without_intro
         raw = without_intro(data[key]) if key.startswith("Text/") else data[key]

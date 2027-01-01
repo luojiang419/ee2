@@ -74,3 +74,7 @@
 
 ### 关联文件
 - `EE2X_db/TechTree/upgrade_unittypes.csv` — AsagiriDestroyerUpgradeEpoch14行
+
+## 第3次修改 — 2027-01-01 23:46
+
+14纪元海军分工调整。日本 轻型警戒舰，生命7200，成本2050，攻击275，射程18，装填0.75秒，建造34秒。近距反隐半径 24。备份295、296。详见 E14七国海军.md 和 check_navy14.py。

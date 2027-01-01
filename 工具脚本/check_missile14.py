@@ -40,8 +40,9 @@ def prior_ms(k, text):
 
 if __name__ == "__main__":
     db = root / "game-metadata/EE2X_db"
+    from check_navy14 import previous
     for k in old_ms:
-        text = (db/k).read_bytes().decode("latin1").replace("\r", "")
+        text = previous(k,(db/k).read_bytes()).decode("latin1").replace("\r", "")
         prior_ms(k, text)
         if k.startswith("AreaEffects/"):
             assert text.startswith(old_ms[k])

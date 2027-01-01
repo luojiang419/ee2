@@ -10,11 +10,13 @@ with ZipFile("Empire Earth II/zips_ee2x/EE2X_db.zip") as z:
     assert not z.testzip()
     assert all(z.read(k) == (root.parent/k).read_bytes() for k in z.namelist() if not k.endswith("/"))
 data = {k: (root/k).read_bytes().decode("latin1").replace("\r","") for k in before}
+from check_navy14 import previous
 from check_missile14 import prior_ms
 for k in data:
-    data[k] = prior_ms(k, data[k])
+    if k.startswith("TechTree/"):
+        data[k] = prior_ms(k, previous(k,(root/k).read_bytes()).decode("latin1").replace("\r",""))
     if k.startswith(("Units/", "Simulation/", "AreaEffects/")):
-        assert data[k].startswith(before[k])
+        assert previous(k,(root/k).read_bytes()).decode("latin1").replace("\r","").startswith(before[k])
 nav = data["Units/Yuanhang_Tao_13naval_units.ddf"]
 effects = data["AreaEffects/dbareaeffects_unittype.ddf"]
 attr = data["Simulation/dbunittypeattributes.ddf"]
@@ -36,7 +38,7 @@ for e in (14, 15):
         power = "ASW14_"+unit
         assert f"UpgradeEffects {ref} {{ unitType = {unit}; effectsToAdd = [ {power if e==14 else ''} ]; effectsToRemove = [ {power if e==15 else ''} ] }}" in nav
         sonar = effects.split("DbAreaEffectInfo "+power+"\n")[1].split("\n}")[0]
-        assert f"radius = {distance}; player = Enemies; mask = maskSubmarines" in sonar
+        assert f"radius = {distance}; player = Enemies; mask = MarSubs14" in sonar
     for x, country, name, radius, sea, jam, pct in rows:
         ref = f"EW{e}_"+x
         assert group.count(ref) == 1
@@ -45,10 +47,10 @@ for e in (14, 15):
         fx = effects.split("DbAreaEffectInfo EW"+x+"\n")[1].split("\n}")[0]
         assert f"radius = {radius}; player = Enemies; mask = Track14Air" in fx
         if int(sea):
-            assert (16 <= int(sea) <= 20 if x.startswith("S14_4_") else 18 <= int(sea) <= 22)
+            assert (28 <= int(sea) <= 33 if x.startswith("S14_4_") else 18 <= int(sea) <= 22)
             base = 38 if x.startswith("S14_4_") else 45 if x.startswith("F14_") else 50
             assert f"EffectLOS {{ range = Unit; scale = {(int(sea)-1)/base:.6f} }}" in fx
-            assert f"radius = {sea}; player = Enemies; mask = maskSubmarines" in fx
+            assert f"radius = {sea}; player = Enemies; mask = MarSubs14" in fx
         if int(jam):
             j = effects.split("DbAreaEffectInfo Jam"+x+"\n")[1].split("\n}")[0]
             assert "disableDuringCeasefire = true" in j and 3 <= int(pct) <= 9

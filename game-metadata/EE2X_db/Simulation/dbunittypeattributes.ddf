@@ -5244,3 +5244,33 @@ UnitTypeAttribute Eye14Base {
 }
 
 UnitTypeAttribute Track14Air { UnitTypeFamilies = [ T50 F22 J20 J35A F35 YF23 H20 J20S Su75 PAKDA F35AItaly F35AGerman F35AUK F35AGreek F35AJapan F35AKorea B2 F14_F_2 F14_1_2 F14_4_1 F14_6_1 ] }
+
+UnitTypeAttribute MarSubs14 {
+ UnitTypeFamilies = [
+  Submarine
+  SubmarineNuclear
+  VirginiaSubmarine
+  SSBN
+  Ohio
+  akula
+  Oscar2
+  typhoon
+  Ballistic
+  L212Afr
+  VanguardSubmarine
+  astute
+  Trafalgar
+  Barracuda
+  HarushioSubmarine
+  Yushio
+  Type039B
+  Type092
+  Type094
+  Type096
+  L212A
+  Columbia
+  GermanSSGN
+  Rubis
+  Triomphant
+ ]
+}

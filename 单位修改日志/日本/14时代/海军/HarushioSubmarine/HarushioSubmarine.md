@@ -68,3 +68,7 @@
 
 ### 关联文件
 - `EE2X_db/TechTree/upgrade_unittypes.csv` — HarushioSubmarineUpgradeEpoch14行
+
+## 第3次修改 — 2027-01-01 23:46
+
+14纪元海军分工调整。日本 攻击潜艇，生命3300，成本4050，攻击4000，射程22，装填7.2秒，建造64秒。对大型水面舰系数 135%。备份295、296。详见 E14七国海军.md 和 check_navy14.py。

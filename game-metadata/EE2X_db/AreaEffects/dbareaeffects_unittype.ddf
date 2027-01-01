@@ -4396,7 +4396,7 @@ DbAreaEffectInfo EWS14_1_0
  effects = [
   EffectLOS { range = Unit; scale = 0.380000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 72; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_0
@@ -4438,9 +4438,9 @@ DbAreaEffectInfo EWS14_4_0
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.447368 }
+  EffectLOS { range = Unit; scale = 0.763158 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 46; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 30; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_0
@@ -4459,7 +4459,7 @@ DbAreaEffectInfo EWF14_F_3
  effects = [
   EffectLOS { range = Unit; scale = 0.400000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_F_3
@@ -4478,7 +4478,7 @@ DbAreaEffectInfo EWF14_0_2
  effects = [
   EffectLOS { range = Unit; scale = 0.400000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_0_2
@@ -4505,7 +4505,7 @@ DbAreaEffectInfo EWS14_1_1
  effects = [
   EffectLOS { range = Unit; scale = 0.400000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 78; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_1
@@ -4547,9 +4547,9 @@ DbAreaEffectInfo EWS14_4_1
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.473684 }
+  EffectLOS { range = Unit; scale = 0.815789 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 32; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_1
@@ -4568,7 +4568,7 @@ DbAreaEffectInfo EWF14_1_3
  effects = [
   EffectLOS { range = Unit; scale = 0.422222 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 60; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_1_3
@@ -4595,7 +4595,7 @@ DbAreaEffectInfo EWS14_1_2
  effects = [
   EffectLOS { range = Unit; scale = 0.360000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 69; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_2
@@ -4637,9 +4637,9 @@ DbAreaEffectInfo EWS14_4_2
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.421053 }
+  EffectLOS { range = Unit; scale = 0.710526 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 44; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 17; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 28; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_2
@@ -4658,7 +4658,7 @@ DbAreaEffectInfo EWF14_2_2
  effects = [
   EffectLOS { range = Unit; scale = 0.377778 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 52; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_2_2
@@ -4685,7 +4685,7 @@ DbAreaEffectInfo EWS14_1_3
  effects = [
   EffectLOS { range = Unit; scale = 0.380000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 74; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_3
@@ -4727,9 +4727,9 @@ DbAreaEffectInfo EWS14_4_3
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.447368 }
+  EffectLOS { range = Unit; scale = 0.763158 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 48; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 30; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_3
@@ -4748,7 +4748,7 @@ DbAreaEffectInfo EWF14_3_2
  effects = [
   EffectLOS { range = Unit; scale = 0.400000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 19; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_3_2
@@ -4775,7 +4775,7 @@ DbAreaEffectInfo EWS14_1_4
  effects = [
   EffectLOS { range = Unit; scale = 0.400000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 68; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_4
@@ -4817,9 +4817,9 @@ DbAreaEffectInfo EWS14_4_4
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.500000 }
+  EffectLOS { range = Unit; scale = 0.815789 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 32; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_4
@@ -4838,7 +4838,7 @@ DbAreaEffectInfo EWF14_4_2
  effects = [
   EffectLOS { range = Unit; scale = 0.444444 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 54; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_4_2
@@ -4865,7 +4865,7 @@ DbAreaEffectInfo EWS14_1_5
  effects = [
   EffectLOS { range = Unit; scale = 0.340000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_5
@@ -4907,9 +4907,9 @@ DbAreaEffectInfo EWS14_4_5
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.394737 }
+  EffectLOS { range = Unit; scale = 0.736842 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 16; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 29; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_5
@@ -4928,7 +4928,7 @@ DbAreaEffectInfo EWF14_5_2
  effects = [
   EffectLOS { range = Unit; scale = 0.377778 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 18; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_5_2
@@ -4955,7 +4955,7 @@ DbAreaEffectInfo EWS14_1_6
  effects = [
   EffectLOS { range = Unit; scale = 0.420000 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 22; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 22; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_1_6
@@ -4997,9 +4997,9 @@ DbAreaEffectInfo EWS14_4_6
 {
  selectionType = None
  effects = [
-  EffectLOS { range = Unit; scale = 0.500000 }
+  EffectLOS { range = Unit; scale = 0.842105 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 52; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 20; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 33; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamS14_4_6
@@ -5018,7 +5018,7 @@ DbAreaEffectInfo EWF14_6_2
  effects = [
   EffectLOS { range = Unit; scale = 0.466667 }
   EffectGiveLOS { range = RadiusFromUnit; radius = 58; player = Enemies; mask = Track14Air }
-  EffectGiveLOS { range = RadiusFromUnit; radius = 22; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 22; player = Enemies; mask = MarSubs14 }
  ]
 }
 DbAreaEffectInfo JamF14_6_2
@@ -5035,7 +5035,7 @@ DbAreaEffectInfo ASW14_PC3
 {
  selectionType = None
  effects = [
-  EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = MarSubs14 }
  ]
 }
 
@@ -5043,7 +5043,7 @@ DbAreaEffectInfo ASW14_Ka28Kitai
 {
  selectionType = None
  effects = [
-  EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = maskSubmarines }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = MarSubs14 }
  ]
 }
 
@@ -5053,5 +5053,85 @@ DbAreaEffectInfo HQ22Reach
  effects = [
   EffectRange { range = Unit; player = Self; scale = 1.6 }
   EffectAddLOS { range = Unit; player = Self; additionalLOS = 15 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_Ch054A
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 32; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_FregattenFFG
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 34; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_Type22350
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 30; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_FregattenF124
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 31; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_FregattenType26
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 36; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_France_Fremm
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 31; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_DestroyerTakanami
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 35; player = Enemies; mask = MarSubs14 }
+ ]
+}
+
+DbAreaEffectInfo MarFx_BadenWurttemberg
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 22; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo MarFx_Fregatten_Formidable
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 21; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo MarFx_AsagiriDestroyer
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 24; player = Enemies; mask = Track14Air }
  ]
 }

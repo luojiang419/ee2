@@ -35,3 +35,7 @@
 ## 第5次修改 — 2026-12-31 16:43
 
 快照 182，备份 242 / 243。Units/Yuanhang_Tao_13naval_units.ddf 第 1934、4007、6680、10376 行四舰 Produce 启用 NoRallyFlag。19059 行起 SalvoBattery14 移除 NavalDeep、NavalMove 和移动攻击，改为固定 HoldPosition 炮位，简化模型与死亡表现。AreaEffects/dbareaeffects_unittype.ddf 第 3395 行起施放时定身 7 秒，生成间隔 10 秒防止重复生成。Text/dbtext_areaeffects.utf8 与 dbtext_powertips.utf8 同步说明。
+
+## 第6次修改 — 2027-01-01 23:46
+
+14纪元海军分工调整。俄罗斯 齐射旗舰，生命82500，成本22000，攻击3200，射程40，装填2.5秒，建造230秒。火力齐射 180秒，停航7秒。备份295、296。详见 E14七国海军.md 和 check_navy14.py。

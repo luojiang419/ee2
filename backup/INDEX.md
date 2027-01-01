@@ -336,3 +336,5 @@
 | 292 | EE2X_db-292-单位介绍-runtime.zip | runtime | 单位介绍 | EE2X_db.zip 完整 | 271条 | 十组回归通过 | 2027-01-01 22:38 |
 | 293 | EE2X_db-293-文明版3.0.2-pre.zip | pre | 首页版本 | 两份dbtext_fe_widgets.utf8 | 发布前 | — | 2027-01-01 22:41 |
 | 294 | EE2X_db-294-文明版3.0.2-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 3.0.2 | 十组回归及魔塔匿名核验通过 | 2027-01-01 22:41 |
+| 295 | EE2X_db-295-七国海军-pre.zip | pre | 七国海军 | TechTree/dbtechtreenode.csv, TechTree/upgrade_unittypes.csv, Text/dbtext_unittypetips.utf8, Text/dbtext_unittypenames.utf8, Units/Yuanhang_Tao_13naval_units.ddf, Simulation/dbcombat_unittypeadjust.csv, AreaEffects/dbareaeffects_unittype.ddf, Simulation/dbunittypeattributes.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 修改前 | — | 2027-01-01 23:46 |
+| 296 | EE2X_db-296-七国海军-runtime.zip | runtime | 七国海军 | EE2X_db.zip 完整 | 61项 | 隔离海战与回归 | 2027-01-01 23:46 |

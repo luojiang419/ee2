@@ -12,6 +12,9 @@ with ZipFile(root / "Empire Earth II/zips_ee2x/EE2X_db.zip") as archive:
     assert len(data) == 512
     for name, content in data.items():
         assert content == (source / name).read_bytes(), name
+from check_navy14 import legacy
+data = legacy(data)
+
 with ZipFile(next((root / "backup").glob("EE2X_db-260-*.zip"))) as archive:
     before = {n: archive.read(n) for n in archive.namelist()}
 

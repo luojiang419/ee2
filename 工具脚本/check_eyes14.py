@@ -13,17 +13,18 @@ with ZipFile("Empire Earth II/zips_ee2x/EE2X_db.zip") as z:
         assert z.read("EE2X_db/"+k) == (db/k).read_bytes()
 
 
+from check_navy14 import previous
 from check_missile14 import prior_ms
 
 def read(key):
-    return prior_ms(key, (db/key).read_bytes().decode("latin1").replace("\r", ""))
+    return prior_ms(key, previous(key, (db/key).read_bytes()).decode("latin1").replace("\r", ""))
 
 
 node = "TechTree/dbtechtreenode.csv"
-nav = read("Units/Yuanhang_Tao_13naval_units.ddf")
+nav = (db/"Units/Yuanhang_Tao_13naval_units.ddf").read_bytes().decode("latin1").replace("\r","")
 fx = read("AreaEffects/dbareaeffects_unittype.ddf")
 combat = read("Simulation/dbcombat_unittypeadjust.csv")
-nodes = {r[0]: r for r in csv.reader(read(node).splitlines()) if len(r) == 27}
+nodes = {r[0]: r for r in csv.reader((db/node).read_bytes().decode("latin1").splitlines()) if len(r) == 27}
 rows = [line.strip("|").split("|") for line in Path("单位属性文档/E14七国侦察预警.md").read_text(encoding="utf8").splitlines() if line.startswith(("|S14_", "|F14_"))]
 keys = {r[0] for r in rows}
 assert len(keys) == len(rows) == 43

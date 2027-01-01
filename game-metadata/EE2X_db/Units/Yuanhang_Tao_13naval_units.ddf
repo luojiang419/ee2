@@ -22631,7 +22631,7 @@ UnitType S14_4_0
 
 		
 
-		HitPoints = 12500
+		HitPoints = 12000
 
 	}
 
@@ -22647,7 +22647,7 @@ UnitType S14_4_0
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 60; range = 15; reloadTime = 0.6; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -22864,7 +22864,7 @@ UnitType S14_4_1
 
 		
 
-		HitPoints = 12000
+		HitPoints = 11500
 
 	}
 
@@ -22880,7 +22880,7 @@ UnitType S14_4_1
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 65; range = 17; reloadTime = 0.65; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -23089,7 +23089,7 @@ UnitType S14_4_2
 
 		
 
-		HitPoints = 14500
+		HitPoints = 13000
 
 	}
 
@@ -23105,7 +23105,7 @@ UnitType S14_4_2
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 80; range = 14; reloadTime = 0.8; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -23338,7 +23338,7 @@ UnitType S14_4_3
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 75; range = 15; reloadTime = 0.75; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -23555,7 +23555,7 @@ UnitType S14_4_4
 
 		
 
-		HitPoints = 11500
+		HitPoints = 10500
 
 	}
 
@@ -23571,7 +23571,7 @@ UnitType S14_4_4
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 55; range = 16; reloadTime = 0.55; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -23788,7 +23788,7 @@ UnitType S14_4_5
 
 		
 
-		HitPoints = 10500
+		HitPoints = 10000
 
 	}
 
@@ -23804,7 +23804,7 @@ UnitType S14_4_5
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 50; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -24021,7 +24021,7 @@ UnitType S14_4_6
 
 		
 
-		HitPoints = 11000
+		HitPoints = 9800
 
 	}
 
@@ -24037,7 +24037,7 @@ UnitType S14_4_6
 
 	abilities = [
 
-           Attack { damage = 55; range = 15; reloadTime = 0.5; angularRange = 360;  missileName = "fkjqAmmo" }
+           Attack { damage = 55; range = 16; reloadTime = 0.6; angularRange = 360;  missileName = "fkjqAmmo" }
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
 
@@ -24271,3 +24271,1071 @@ UpgradeEffects AddSonar15_PC3 { unitType = PC3; effectsToAdd = [  ]; effectsToRe
 UpgradeEffects AddSonar14_Ka28Kitai { unitType = Ka28Kitai; effectsToAdd = [ ASW14_Ka28Kitai ]; effectsToRemove = [  ] }
 
 UpgradeEffects AddSonar15_Ka28Kitai { unitType = Ka28Kitai; effectsToAdd = [  ]; effectsToRemove = [ ASW14_Ka28Kitai ] }
+
+UpgradeEffects Mar14_Ch054A { unitType = Ch054A; effectsToAdd = [ MarFx_Ch054A ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_Ch054A { unitType = Ch054A; effectsToAdd = [  ]; effectsToRemove = [ MarFx_Ch054A ] }
+
+UpgradeAbilities MarFire_Ch054A
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 420; range = 20; angularRange = 360; reloadTime = 0.8; applyDamageTime = 0.01; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 1; throwUnits = true; attackOnTheMove = 1 }
+
+	            NavalMove {speed = 2.0; accel = 1; angSpeed = 240}
+
+	]
+
+}
+
+UpgradeEffects Mar14_FregattenFFG { unitType = FregattenFFG; effectsToAdd = [ MarFx_FregattenFFG ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_FregattenFFG { unitType = FregattenFFG; effectsToAdd = [  ]; effectsToRemove = [ MarFx_FregattenFFG ] }
+
+UpgradeAbilities MarFire_FregattenFFG
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 460; range = 22; angularRange = 360; reloadTime = 0.9; applyDamageTime = 0.01; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 1; throwUnits = true; attackOnTheMove = 1 }
+
+	            NavalMove {speed = 2.0; accel = 1; angSpeed = 255}
+
+	]
+
+}
+
+UpgradeEffects Mar14_Type22350 { unitType = Type22350; effectsToAdd = [ MarFx_Type22350 ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_Type22350 { unitType = Type22350; effectsToAdd = [  ]; effectsToRemove = [ MarFx_Type22350 ] }
+
+UpgradeAbilities MarFire_Type22350
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 520; range = 19; angularRange = 360; reloadTime = 1; applyDamageTime = 0.01; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 1; throwUnits = true; attackOnTheMove = 1 }
+
+	            NavalMove {speed = 2.0; accel = 1; angSpeed = 169}
+
+	]
+
+}
+
+UpgradeEffects Mar14_FregattenF124 { unitType = FregattenF124; effectsToAdd = [ MarFx_FregattenF124 ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_FregattenF124 { unitType = FregattenF124; effectsToAdd = [  ]; effectsToRemove = [ MarFx_FregattenF124 ] }
+
+UpgradeAbilities MarFire_FregattenF124
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 520; range = 21; angularRange = 360; reloadTime = 1; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeEffects Mar14_FregattenType26 { unitType = FregattenType26; effectsToAdd = [ MarFx_FregattenType26 ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_FregattenType26 { unitType = FregattenType26; effectsToAdd = [  ]; effectsToRemove = [ MarFx_FregattenType26 ] }
+
+UpgradeAbilities MarFire_FregattenType26
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 480; range = 24; angularRange = 360; reloadTime = 1; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeEffects Mar14_France_Fremm { unitType = France_Fremm; effectsToAdd = [ MarFx_France_Fremm ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_France_Fremm { unitType = France_Fremm; effectsToAdd = [  ]; effectsToRemove = [ MarFx_France_Fremm ] }
+
+UpgradeAbilities MarFire_France_Fremm
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 450; range = 22; angularRange = 360; reloadTime = 0.9; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeEffects Mar14_DestroyerTakanami { unitType = DestroyerTakanami; effectsToAdd = [ MarFx_DestroyerTakanami ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_DestroyerTakanami { unitType = DestroyerTakanami; effectsToAdd = [  ]; effectsToRemove = [ MarFx_DestroyerTakanami ] }
+
+UpgradeAbilities MarFire_DestroyerTakanami
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 390; range = 21; angularRange = 360; reloadTime = 0.75; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_Ch052d
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 900; range = 27; angularRange = 360; reloadTime = 1.5; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DDG123
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1000; range = 29; angularRange = 360; reloadTime = 1.6; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_Cruiser1164
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1250; range = 26; angularRange = 360; reloadTime = 2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; }
+
+	        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerF217
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 950; range = 26; angularRange = 360; reloadTime = 1.6; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerType45
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 920; range = 30; angularRange = 360; reloadTime = 1.6; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerHorizon
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1050; range = 28; angularRange = 360; reloadTime = 1.8; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerAkitsuki
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 820; range = 27; angularRange = 360; reloadTime = 1.4; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_Ch055
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1650; range = 33; angularRange = 360; reloadTime = 1.8; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_Ticonderoga
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1700; range = 35; angularRange = 360; reloadTime = 2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_kirov
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 2250; range = 34; angularRange = 360; reloadTime = 2.4; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; }
+
+	        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_Cruiser_Ger
+{
+	upgradedAbilities = [
+		Attack { damage = 1900; range = 32; reloadTime = 2.2; applyDamageTime = 0.5; missileName = "GuidedMissile"; ignoreBlocking = 1; turretControllerName = MissileCruiserTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5 }
+	]
+}
+
+UpgradeAbilities MarFire_Cruiser_Eng
+{
+	upgradedAbilities = [
+		Attack { damage = 1550; range = 34; reloadTime = 1.8; applyDamageTime = 0.5; missileName = "GuidedMissile"; ignoreBlocking = 1; turretControllerName = MissileCruiserTurret; areaDamageRadius = 2; areaDamageFriendlyRatio = 0.5 }
+	]
+}
+
+UpgradeAbilities MarFire_DestroyerFTI
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 1500; range = 32; angularRange = 360; reloadTime = 1.7; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UnitType MarJP
+{
+ visualName = Ch055_14
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Battleship
+
+		SizeX = 4.8
+
+		SizeY = 0.2
+
+		mass = 1
+
+		popCount = 4
+
+		displayName = tx_MarJP
+
+		VerboseTooltip = vtt_MarJP
+
+		HitPoints = 24000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+     sounds = {
+
+		sndSelection = ["v_aircraftcarrier_select_chn01"
+
+				"v_aircraftcarrier_select_chn04" 
+
+		]
+
+		sndCmdMove = ["v_aircraftcarrier_move_chn01" 
+
+	      		      "v_aircraftcarrier_move_chn02"
+
+		]
+
+		sndCmdAttack = [
+
+				"v_aircraftcarrier_attack_chn02"
+
+				"v_aircraftcarrier_attack_chn03"
+
+		]
+
+		sndDeath =  ["v_cmon_unit_death_chn"]
+
+	}
+
+	abilities = [
+
+            Attack { damage = 1550; range = 33; angularRange = 360; reloadTime = 1.75; applyDamageTime = 0.5; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 3;} //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.25; accel = 1; angSpeed = 40}
+
+		LOS { range = 24 }
+
+		SpecialPower { 		
+
+			effects = [  ]
+
+		}	
+
+	]
+
+	icon = icon_unit_055
+
+}
+
+UpgradeObsoleteTech StopMarJP { tech = MarJP }
+
+UpgradeAbilities MarFire_Ch055A
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 2950; range = 41; angularRange = 360; reloadTime = 2.1; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true }
+
+	        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DDG1001
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 2850; range = 45; angularRange = 360; reloadTime = 2.2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerLeader
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 3200; range = 40; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeAbilities MarFire_DestroyerAtago
+
+{
+	upgradedAbilities = [
+		Attack { damage = 2550; range = 38; angularRange = 360; reloadTime = 2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true }
+			NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+	]
+}
+
+UpgradeEffects Mar14_BadenWurttemberg { unitType = BadenWurttemberg; effectsToAdd = [ MarFx_BadenWurttemberg ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_BadenWurttemberg { unitType = BadenWurttemberg; effectsToAdd = [  ]; effectsToRemove = [ MarFx_BadenWurttemberg ] }
+
+UpgradeAbilities MarFire_BadenWurttemberg
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 340; range = 18; angularRange = 360; reloadTime = 0.9; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true} //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeEffects Mar14_Fregatten_Formidable { unitType = Fregatten_Formidable; effectsToAdd = [ MarFx_Fregatten_Formidable ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_Fregatten_Formidable { unitType = Fregatten_Formidable; effectsToAdd = [  ]; effectsToRemove = [ MarFx_Fregatten_Formidable ] }
+
+UpgradeAbilities MarFire_Fregatten_Formidable
+
+{
+
+	upgradedAbilities = [
+
+		Attack { damage = 300; range = 19; angularRange = 360; reloadTime = 0.8; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true} //turretControllerName = sensordestroyerTurret;
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
+
+	]
+
+}
+
+UpgradeEffects Mar14_AsagiriDestroyer { unitType = AsagiriDestroyer; effectsToAdd = [ MarFx_AsagiriDestroyer ]; effectsToRemove = [  ] }
+
+UpgradeEffects Mar15_AsagiriDestroyer { unitType = AsagiriDestroyer; effectsToAdd = [  ]; effectsToRemove = [ MarFx_AsagiriDestroyer ] }
+
+UpgradeAbilities MarFire_AsagiriDestroyer
+{
+	upgradedAbilities = [
+		Attack { damage = 275; range = 18; angularRange = 360; reloadTime = 0.75; applyDamageTime = 0.01; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 1; throwUnits = true; attackOnTheMove = 1 }
+			NavalMove {speed = 1.8; accel = 1; angSpeed = 216}
+	]
+}
+
+UpgradeAbilities MarFire_Type039B
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 3900; range = 23; reloadTime = 7; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_VirginiaSubmarine
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 4250; range = 25; reloadTime = 7.5; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_akula
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 5100; range = 23; reloadTime = 8.5; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_L212Afr
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 4850; range = 21; reloadTime = 8; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_Trafalgar
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 3600; range = 26; reloadTime = 6.8; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_Barracuda
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 3500; range = 24; reloadTime = 6.5; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarFire_HarushioSubmarine
+{
+	upgradedAbilities = [
+		//Attack { damage = 0; range = 0; reloadTime = 666; angularRange = 360; applyDamageTime = 1.73; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 6; areaDamageFriendlyRatio = 0.5; packTime = 1.0; unpackTime = 1.0 }
+		Attack { damage = 4000; range = 22; reloadTime = 7.2; applyDamageTime = 0.5; missileName = "Torpedo" }
+		NavalMove {speed = 1.6; angSpeed = 180; cruisingDepth = -1 }
+	]
+}
+
+UpgradeAbilities MarAtk14_Type092
+{
+ upgradedAbilities = [
+  Attack { damage = 9000; range = 58; reloadTime = 26; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1; areaDamageRadius = 4;  minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Type092
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1; areaDamageRadius = 5; }
+ ]
+}
+
+UpgradeAbilities MarAtk14_SSBN
+{
+ upgradedAbilities = [
+  Attack { damage = 9800; range = 65; reloadTime = 30; angularRange = 1; applyDamageTime = 0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2"; areaDamageRadius = 4; minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_SSBN
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime = 0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2"; areaDamageRadius = 5;}
+ ]
+}
+
+UpgradeAbilities MarAtk14_Oscar2
+{
+ upgradedAbilities = [
+  Attack { damage = 11500; range = 60; reloadTime = 32; angularRange = 1; applyDamageTime =0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2";  areaDamageRadius = 4.5;  minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Oscar2
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime =0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2";  areaDamageRadius = 5; }
+ ]
+}
+
+UpgradeAbilities MarAtk14_GermanSSGN
+{
+ upgradedAbilities = [
+  Attack { damage = 9800; range = 55; reloadTime = 29; angularRange = 1; applyDamageTime =0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2";  areaDamageRadius = 3.5; minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_GermanSSGN
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime =0.5; ignoreBlocking = 1; missileName = "TomahawkMissile2";  areaDamageRadius = 5;}
+ ]
+}
+
+UpgradeAbilities MarAtk14_astute
+{
+ upgradedAbilities = [
+  Attack { damage = 9100; range = 64; reloadTime = 28; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 4; areaDamageFriendlyRatio = 1.0;throwUnits = true minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_astute
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 5; areaDamageFriendlyRatio = 1.0;throwUnits = true}
+ ]
+}
+
+UpgradeAbilities MarAtk14_Rubis
+{
+ upgradedAbilities = [
+  Attack { damage = 8500; range = 56; reloadTime = 25; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 3.5;  minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Rubis
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 5; }
+ ]
+}
+
+UpgradeAbilities MarAtk14_Yushio
+{
+ upgradedAbilities = [
+  Attack { damage = 8800; range = 59; reloadTime = 27; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 4; minRangeMobile = 16; minRangeImmobile = 16; }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Yushio
+{
+ upgradedAbilities = [
+  Attack { damage = 10000; range = 50; reloadTime = 15; angularRange = 1; applyDamageTime = 0.5; missileName = "TomahawkMissile2"; ignoreBlocking = 1;  areaDamageRadius = 5;}
+ ]
+}
+
+UpgradeAbilities MarAtk14_Type096
+{
+ upgradedAbilities = [
+  Attack { damage = 36000; range = 105; reloadTime = 150; angularRange = 360; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 10; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 30; minRangeImmobile = 30; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Type096
+{
+ upgradedAbilities = [
+  Attack { damage = 40000; range = 100; reloadTime = 25; angularRange = 360; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 20; minRangeImmobile = 20; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk14_Columbia
+{
+ upgradedAbilities = [
+  Attack { damage = 38000; range = 115; reloadTime = 165; angularRange = 1; applyDamageTime =0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 10; areaDamageFriendlyRatio = 1.0; minRangeMobile = 30; minRangeImmobile = 30; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Columbia
+{
+ upgradedAbilities = [
+  Attack { damage = 40000; range = 100; reloadTime = 25; angularRange = 1; applyDamageTime =0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0; minRangeMobile = 20; minRangeImmobile = 20; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk14_Ballistic
+{
+ upgradedAbilities = [
+  Attack { damage = 42000; range = 100; reloadTime = 175; angularRange = 360; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 11; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 30; minRangeImmobile = 30; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Ballistic
+{
+ upgradedAbilities = [
+  Attack { damage = 40000; range = 100; reloadTime = 25; angularRange = 360; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 20; minRangeImmobile = 20; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk14_VanguardSubmarine
+{
+ upgradedAbilities = [
+  Attack { damage = 35000; range = 112; reloadTime = 155; angularRange = 1; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 10; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 30; minRangeImmobile = 30; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk15_VanguardSubmarine
+{
+ upgradedAbilities = [
+  Attack { damage = 35000; range = 100; reloadTime = 25; angularRange = 1; applyDamageTime = 0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0;  minRangeMobile = 20; minRangeImmobile = 20; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk14_Triomphant
+{
+ upgradedAbilities = [
+  Attack { damage = 33000; range = 102; reloadTime = 145; angularRange = 1; applyDamageTime =0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 9; areaDamageFriendlyRatio = 1.0 ; minRangeMobile = 30; minRangeImmobile = 30; weaponType = Nuke }
+ ]
+}
+
+UpgradeAbilities MarAtk15_Triomphant
+{
+ upgradedAbilities = [
+  Attack { damage = 40000; range = 100; reloadTime = 25; angularRange = 1; applyDamageTime =0.5; missileName = "SubNUke"; ignoreBlocking = 1; areaDamageRadius = 12; areaDamageFriendlyRatio = 1.0 ; minRangeMobile = 20; minRangeImmobile = 20; weaponType = Nuke }
+ ]
+}
+
+UnitType MarRepair0
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair0
+
+		VerboseTooltip = vtt_MarRepair0
+
+		HitPoints = 10500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 11; healRate = 135; HealRadius = 5; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair0 { tech = MarRepair0 }
+
+UnitType MarRepair1
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair1
+
+		VerboseTooltip = vtt_MarRepair1
+
+		HitPoints = 11500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 12; healRate = 155; HealRadius = 5; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair1 { tech = MarRepair1 }
+
+UnitType MarRepair2
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair2
+
+		VerboseTooltip = vtt_MarRepair2
+
+		HitPoints = 12500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 10; healRate = 145; HealRadius = 5; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair2 { tech = MarRepair2 }
+
+UnitType MarRepair3
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair3
+
+		VerboseTooltip = vtt_MarRepair3
+
+		HitPoints = 14500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 10; healRate = 170; HealRadius = 4; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair3 { tech = MarRepair3 }
+
+UnitType MarRepair4
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair4
+
+		VerboseTooltip = vtt_MarRepair4
+
+		HitPoints = 10000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 13; healRate = 125; HealRadius = 5; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair4 { tech = MarRepair4 }
+
+UnitType MarRepair5
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair5
+
+		VerboseTooltip = vtt_MarRepair5
+
+		HitPoints = 9500
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 11; healRate = 120; HealRadius = 6; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair5 { tech = MarRepair5 }
+
+UnitType MarRepair6
+{
+ visualName = SupportShip
+
+	parent = NavalDeep
+
+	properties {
+
+		rps = Carrier
+
+		SizeX = 4.0
+
+		SizeY = 1.0
+
+		mass = 1
+
+		popCount = 3
+
+		displayName = tx_MarRepair6
+
+		VerboseTooltip = vtt_MarRepair6
+
+		HitPoints = 9000
+
+	}
+
+	attributes = [
+
+		HealedByHERC 
+
+			]
+
+      sounds = {
+
+	}
+
+	abilities = [
+
+            NavalMove {speed = 1.7; accel = 1; angSpeed = 40}
+
+			Heal {range = 12; healRate = 115; HealRadius = 5; healType = HealedByHERC }
+
+			LOS { range = 18 }
+
+		]
+
+	icon = icon_unit_SupportShip
+
+}
+
+UpgradeObsoleteTech StopMarRepair6 { tech = MarRepair6 }

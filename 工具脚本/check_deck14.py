@@ -16,10 +16,11 @@ for k, content in models.items():
     assert (game / k).read_bytes() == content
     assert all(content.count(b"tag_runway_%d" % j) == 1 for j in (1, 2, 3))
 
+from check_navy14 import previous
 from check_missile14 import prior_ms
 
 def read(k):
-    return prior_ms(k, (db / k).read_bytes().decode("latin1").replace("\r", ""))
+    return prior_ms(k, previous(k, (db / k).read_bytes()).decode("latin1").replace("\r", ""))
 
 node = "TechTree/dbtechtreenode.csv"
 unit = "TechTree/upgrade_unittypes.csv"

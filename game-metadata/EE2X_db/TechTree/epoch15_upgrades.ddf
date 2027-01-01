@@ -1079,6 +1079,36 @@ UpgradeRefSet MainEpoch15 {
 		EW15_F14_6_2
 		AddSonar15_PC3
 		AddSonar15_Ka28Kitai
+		Mar15_Ch054A
+		Mar15_FregattenFFG
+		Mar15_Type22350
+		Mar15_FregattenF124
+		Mar15_FregattenType26
+		Mar15_France_Fremm
+		Mar15_DestroyerTakanami
+		StopMarJP
+		Mar15_BadenWurttemberg
+		Mar15_Fregatten_Formidable
+		Mar15_AsagiriDestroyer
+		MarTag15_Type092
+		MarTag15_SSBN
+		MarTag15_Oscar2
+		MarTag15_GermanSSGN
+		MarTag15_astute
+		MarTag15_Rubis
+		MarTag15_Yushio
+		MarTag15_Type096
+		MarTag15_Columbia
+		MarTag15_Ballistic
+		MarTag15_VanguardSubmarine
+		MarTag15_Triomphant
+		StopMarRepair0
+		StopMarRepair1
+		StopMarRepair2
+		StopMarRepair3
+		StopMarRepair4
+		StopMarRepair5
+		StopMarRepair6
 		// EyesEnd
 	]
 }

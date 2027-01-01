@@ -10,6 +10,9 @@ with ZipFile(root / "Empire Earth II/zips_ee2x/EE2X_db.zip") as z:
     assert z.testzip() is None
     data = {n[8:]: z.read(n) for n in z.namelist() if not n.endswith("/")}
     assert len(data) == 512 and all((base / k).read_bytes() == v for k, v in data.items())
+from check_navy14 import legacy
+data = legacy(data)
+
 with ZipFile(next((root / "backup").glob("*-268-*.zip"))) as z:
     old = {n: z.read(n) for n in z.namelist()}
 

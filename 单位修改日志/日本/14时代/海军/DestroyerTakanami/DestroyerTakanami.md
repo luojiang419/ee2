@@ -68,3 +68,7 @@
 
 ### 关联文件
 - `EE2X_db/TechTree/upgrade_unittypes.csv` — DestroyerTakanamiUpgradeEpoch14行
+
+## 第3次修改 — 2027-01-01 23:46
+
+14纪元海军分工调整。日本 反潜护航舰，生命9500，成本3450，攻击390，射程21，装填0.75秒，建造46秒。声呐半径 35。备份295、296。详见 E14七国海军.md 和 check_navy14.py。
