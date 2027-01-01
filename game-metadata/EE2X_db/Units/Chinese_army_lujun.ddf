@@ -2134,8 +2134,8 @@ UnitType HTGun14
     }
     attributes = [ NotSelectable ]
     abilities = [
-        Attack { damage = 35; range = 12; reloadTime = 0.5; angularRange = 360; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; areaDamageFriendlyRatio = 0; turretControllerName = FklsaTurret }
-        LOS { range = 12 }
+        Attack { damage = 35; range = 15; reloadTime = 0.5; angularRange = 360; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; areaDamageFriendlyRatio = 0; turretControllerName = FklsaTurret }
+        LOS { range = 15 }
         AreaEffect { effects = [ HTExpire14 ] }
     ]
     icon = icon_unit_Fkl03

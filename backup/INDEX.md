@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 11:10
+> 最后更新: 2027-01-01 11:14
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -290,3 +290,5 @@
 | 247 | EE2X_db-247-E14重坦自动防空-runtime.zip | runtime | E14 重坦自动防空 | EE2X_db.zip 完整 | 初选 15 型试验，按用户 HP 门槛撤销，禁止用作基线 | 已撤销 | 2027-01-01 11:10 |
 | 248 | EE2X_db-248-E14重坦自动防空-pre.zip | pre | E14 重坦自动防空 | Units/Chinese_army_lujun.ddf, Units/Russian_army_lujun.ddf, Units/Yuanhang_Tao_13zhuangjia_units.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, AreaEffects/dbareaeffects_unittype.ddf | HP 大于 10000 的五款接入前 | — | 2027-01-01 11:10 |
 | 249 | EE2X_db-249-E14重坦自动防空-runtime.zip | runtime | E14 重坦自动防空 | EE2X_db.zip 完整 | 仅 HP > 10000 五款独立机枪试验 | 待测试 | 2027-01-01 11:10 |
+| 250 | EE2X_db-250-E14重坦机枪射程15-pre.zip | pre | E14 HTGun14 | Units/Chinese_army_lujun.ddf | 机枪射程与视野原值 12 | — | 2027-01-01 11:14 |
+| 251 | EE2X_db-251-E14重坦机枪射程15-runtime.zip | runtime | E14 HTGun14 | EE2X_db.zip 完整 | 机枪射程与视野 12 → 15，保持伤害和装填 | 待测试 | 2027-01-01 11:14 |
