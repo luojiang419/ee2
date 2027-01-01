@@ -69,3 +69,14 @@
 
 ### 已知影响
 - ChinaWZ10 FOOD从450归零，其他资源保持不变
+
+## 第4次修改 — 2027-01-01 15:41
+
+关联快照 进度快照/190-E14七国武装直升机.md。按七国直升机平衡方案，中国·集群反装甲。适合集火主战坦克，依靠侦察机提供视野。
+
+生命 / 视野 / 攻击 / 射程 / 间隔 / 生产秒 / 移速 / 成本（CSV 顺序）
+
+- 修改前 2500 / 14 / 620 / 25 / 1.0 / 55 / 4.4 / 380+470+0+0+0+0+0+250+510
+- 修改后 2600 / 18 / 780 / 17 / 1.10 / 46 / 4.6 / 0+350+0+450+0+0+0+450+300
+
+来源 TechTree/upgrade_unittypes.csv, Text/dbtext_unittypetips.utf8, Simulation/dbcombat_unittypeadjust.csv, Units/Yuanhang_Tao_740_units.ddf, TechTree/epoch14_upgrades.ddf、TechTree/epoch15_upgrades.ddf。E14 独立对地倍率及提示，E15 恢复原移动。备份 260 至 263。check_heli14.py 通过，隔离实测范围见快照。

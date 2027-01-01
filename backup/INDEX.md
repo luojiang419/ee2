@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-01 15:11
+> 最后更新: 2027-01-01 15:41
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -300,3 +300,7 @@
 | 257 | EE2X_db-257-三军研究院自动升级-runtime.zip | runtime | 三军研究院 | EE2X_db.zip 完整 | E15 歼10B 未升级，已由 259 替代 | 失败 | 2027-01-01 15:06 |
 | 258 | EE2X_db-258-三军纪元接管修正-pre.zip | pre | 三军研究院 | TechTree/epoch15_upgrades.ddf, TechTree/upgrade_unittypes.csv | 移除重复过渡定义前 | — | 2027-01-01 15:11 |
 | 259 | EE2X_db-259-三军纪元接管修正-runtime.zip | runtime | 三军研究院 | EE2X_db.zip 完整 | 隔离实测 E14 → E15 歼36 自动接管 | 待测试 | 2027-01-01 15:11 |
+| 260 | EE2X_db-260-E14七国武装直升机-pre.zip | pre | 七国武装直升机 | TechTree/upgrade_unittypes.csv, Text/dbtext_unittypetips.utf8, Simulation/dbcombat_unittypeadjust.csv, Units/Yuanhang_Tao_740_units.ddf, TechTree/epoch14_upgrades.ddf | 七国九机型调整前 | — | 2027-01-01 15:41 |
+| 261 | EE2X_db-261-E14七国武装直升机-runtime.zip | runtime | 七国武装直升机 | EE2X_db.zip 完整 | 升至 E15 后仍为武直10，已由 263 替代 | 失败 | 2027-01-01 15:41 |
+| 262 | EE2X_db-262-直升机纪元顺序-pre.zip | pre | 七国武装直升机 | TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 直升机升级提前前 | — | 2027-01-01 15:41 |
+| 263 | EE2X_db-263-直升机纪元顺序-runtime.zip | runtime | 七国武装直升机 | EE2X_db.zip 完整 | 隔离实测升至 E15 自动变为直31 | 待测试 | 2027-01-01 15:41 |

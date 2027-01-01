@@ -383,6 +383,15 @@ UpgradeUndo UndoImperial10_4 {
 UpgradeRefSet MainEpoch15 {
 	upgrades = [
 		AdvanceEpoch15
+		WZ19UpgradeEpoch15
+		ChinaWZ10UpgradeEpoch15
+		AH64UpgradeEpoch15
+		Mi28UpgradeEpoch15
+		ka52UpgradeEpoch15
+		UKAH64UpgradeEpoch15
+		tiger1UpgradeEpoch15
+		gertiger1UpgradeEpoch15
+		AH64JapanUpgradeEpoch15
 		FighterUpgradeEpoch15
 		FighterBomberUpgradeEpoch15
 		BomberUpgradeEpoch15
@@ -739,17 +748,8 @@ UpgradeRefSet MainEpoch15 {
 		UU_Japanese3UpgradeEpoch15
 		RooivalkUpgradeEpoch15
 		CSH2UpgradeEpoch15
-		AH64JapanUpgradeEpoch15
 		GrekAH64UpgradeEpoch15
-		tiger1UpgradeEpoch15
-		UKAH64UpgradeEpoch15
-		gertiger1UpgradeEpoch15
 		A129UpgradeEpoch15
-		ka52UpgradeEpoch15
-		Mi28UpgradeEpoch15
-		AH64UpgradeEpoch15
-		WZ19UpgradeEpoch15
-		ChinaWZ10UpgradeEpoch15
 		LightMounted2UpgradeEpoch15
 		HeavyMounted2UpgradeEpoch15
 		canberraItalyUpgradeEpoch15

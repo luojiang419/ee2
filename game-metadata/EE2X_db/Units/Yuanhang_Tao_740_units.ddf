@@ -1334,3 +1334,308 @@ UnitModel Type85Rocket
 		angle = 37.89
 	}
 }
+UpgradeAbilities Heli14_WZ19
+{
+	upgradedAbilities = [
+		Attack { damage = 145; range = 14; reloadTime = 0.30; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; }
+		AircraftMove {speed = 5.4; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_WZ19
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_ChinaWZ10
+{
+	upgradedAbilities = [
+		Attack { damage = 780; range = 17; reloadTime = 1.10; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.6; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_ChinaWZ10
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.4; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_AH64
+{
+	upgradedAbilities = [
+		Attack { damage = 880; range = 18; reloadTime = 1.05; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.5; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_AH64
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 3.8; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_Mi28
+{
+	upgradedAbilities = [
+		Attack { damage = 280; range = 15; reloadTime = 0.40; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.3; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_Mi28
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.6; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_ka52
+{
+	upgradedAbilities = [
+		Attack { damage = 1050; range = 17; reloadTime = 1.30; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.8; accel = 2.0;  angSpeed = 360; CruisingHeight =5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_ka52
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.8; accel = 2.0;  angSpeed = 360; CruisingHeight =5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_UKAH64
+{
+	upgradedAbilities = [
+		Attack { damage = 1100; range = 20; reloadTime = 1.55; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.5; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_UKAH64
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.2; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_tiger1
+{
+	upgradedAbilities = [
+		Attack { damage = 210; range = 16; reloadTime = 0.32; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; }
+		AircraftMove {speed = 5.5; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_tiger1
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.0; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_gertiger1
+{
+	upgradedAbilities = [
+		Attack { damage = 1250; range = 19; reloadTime = 1.55; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 4.1; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_gertiger1
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.0; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli14_AH64Japan
+{
+	upgradedAbilities = [
+		Attack { damage = 650; range = 18; reloadTime = 0.85; applyDamageTime = 0; missileName = "GuidedMissile"; ignoreBlocking = 1; }
+		AircraftMove {speed = 5.2; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeAbilities Heli15_AH64Japan
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 4.2; accel = 2.0;  angSpeed = 180; CruisingHeight = 5.0; ElevChangeRate = 1.0; CanHover = 1 }
+	]
+}
+
+UpgradeUnitTypeUpgrade H14Tag_AITracked_Antiaircraft
+{
+	UnitType = "AITracked_Antiaircraft"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_AMX10wt
+{
+	UnitType = "AMX10wt"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_ATSoldiers
+{
+	UnitType = "ATSoldiers"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_American_THAAD
+{
+	UnitType = "American_THAAD"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_AntiAir_Fkl03
+{
+	UnitType = "AntiAir_Fkl03"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_AntiAir_HQ9
+{
+	UnitType = "AntiAir_HQ9"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_BM30
+{
+	UnitType = "BM30"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_BMP3
+{
+	UnitType = "BMP3"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Bank
+{
+	UnitType = "Bank"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Bradley
+{
+	UnitType = "Bradley"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_ChinaArmy
+{
+	UnitType = "ChinaArmy"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_CitizenF
+{
+	UnitType = "CitizenF"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_DF17
+{
+	UnitType = "DF17"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_DF41
+{
+	UnitType = "DF41"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Dingo
+{
+	UnitType = "Dingo"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Farm
+{
+	UnitType = "Farm"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_HQ22
+{
+	UnitType = "HQ22"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Humvee2
+{
+	UnitType = "Humvee2"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_MRLS_American
+{
+	UnitType = "MRLS_American"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Marder
+{
+	UnitType = "Marder"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_OilRig
+{
+	UnitType = "OilRig"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_PHL191
+{
+	UnitType = "PHL191"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_PHL_03
+{
+	UnitType = "PHL_03"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Ru_S400
+{
+	UnitType = "Ru_S400"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_RusSoldiers
+{
+	UnitType = "RusSoldiers"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Russ_katuysa2
+{
+	UnitType = "Russ_katuysa2"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_S500
+{
+	UnitType = "S500"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Scud_Russ
+{
+	UnitType = "Scud_Russ"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Scud_culd
+{
+	UnitType = "Scud_culd"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Tracked_Antiaircraft
+{
+	UnitType = "Tracked_Antiaircraft"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Type75_Japan
+{
+	UnitType = "Type75_Japan"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Type89mi
+{
+	UnitType = "Type89mi"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_Warrior
+{
+	UnitType = "Warrior"
+	UpgradeRefs = []
+}
+UpgradeUnitTypeUpgrade H14Tag_ZiYuan
+{
+	UnitType = "ZiYuan"
+	UpgradeRefs = []
+}

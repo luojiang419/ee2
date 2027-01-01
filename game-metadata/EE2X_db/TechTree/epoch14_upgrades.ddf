@@ -125,6 +125,51 @@ UpgradeObsoleteTech W14Off_apolloprogram { tech = apolloprogram }
 UpgradeRefSet MainEpoch14 {
 	upgrades = [
 		AdvanceEpoch14
+		WZ19UpgradeEpoch14
+		ChinaWZ10UpgradeEpoch14
+		AH64UpgradeEpoch14
+		Mi28UpgradeEpoch14
+		ka52UpgradeEpoch14
+		UKAH64UpgradeEpoch14
+		tiger1UpgradeEpoch14
+		gertiger1UpgradeEpoch14
+		AH64JapanUpgradeEpoch14
+		// HeliTargetsBegin
+		H14Tag_AITracked_Antiaircraft
+		H14Tag_AMX10wt
+		H14Tag_ATSoldiers
+		H14Tag_American_THAAD
+		H14Tag_AntiAir_Fkl03
+		H14Tag_AntiAir_HQ9
+		H14Tag_BM30
+		H14Tag_BMP3
+		H14Tag_Bank
+		H14Tag_Bradley
+		H14Tag_ChinaArmy
+		H14Tag_CitizenF
+		H14Tag_DF17
+		H14Tag_DF41
+		H14Tag_Dingo
+		H14Tag_Farm
+		H14Tag_HQ22
+		H14Tag_Humvee2
+		H14Tag_MRLS_American
+		H14Tag_Marder
+		H14Tag_OilRig
+		H14Tag_PHL191
+		H14Tag_PHL_03
+		H14Tag_Ru_S400
+		H14Tag_RusSoldiers
+		H14Tag_Russ_katuysa2
+		H14Tag_S500
+		H14Tag_Scud_Russ
+		H14Tag_Scud_culd
+		H14Tag_Tracked_Antiaircraft
+		H14Tag_Type75_Japan
+		H14Tag_Type89mi
+		H14Tag_Warrior
+		H14Tag_ZiYuan
+		// HeliTargetsEnd
 		Air14_China_yun8
 		Air14_PC3
 		Air14_tu160
@@ -407,17 +452,8 @@ UpgradeRefSet MainEpoch14 {
 		UU_Japanese3UpgradeEpoch14
 		RooivalkUpgradeEpoch14
 		CSH2UpgradeEpoch14
-		AH64JapanUpgradeEpoch14
 		GrekAH64UpgradeEpoch14
-		tiger1UpgradeEpoch14
-		UKAH64UpgradeEpoch14
-		gertiger1UpgradeEpoch14
 		A129UpgradeEpoch14
-		ka52UpgradeEpoch14
-		Mi28UpgradeEpoch14
-		AH64UpgradeEpoch14
-		WZ19UpgradeEpoch14
-		ChinaWZ10UpgradeEpoch14
 		LightMounted2UpgradeEpoch14
 		HeavyMounted2UpgradeEpoch14
 		Tu16KitaiUpgradeEpoch14

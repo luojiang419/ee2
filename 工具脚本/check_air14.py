@@ -15,6 +15,9 @@ CIVS = dict(zip("中国 美国 俄罗斯 英国 法国 德国 日本 西方 远�
                 "Chinese American Russian English French German Japanese Western FarEast All".split()))
 
 
+HELI = "WZ19 ChinaWZ10 AH64 Mi28 ka52 UKAH64 tiger1 gertiger1 AH64Japan".split()
+
+
 def check(ok, message):
     if not ok:
         raise ValueError(message)
@@ -71,6 +74,12 @@ def audit(path):
         lines = data[key].decode("latin1").splitlines()
         auto = "AcademyAutoBegin" in data[key].decode("latin1")
         baseline = re.sub(r"\t\t// AcademyAutoBegin[\s\S]*?// AcademyAutoEnd\n", "", "\n".join(lines))
+        baseline = re.sub(r"\t\t// HeliTargetsBegin\n(?:\t\tH14Tag_\w+\n)+\t\t// HeliTargetsEnd\n", "", baseline)
+        if "Heli14_WZ19" in data[CSVS[0]].decode("latin1"):
+            moved = "".join(f"\t\t{x}UpgradeEpoch{epoch}\n" for x in HELI)
+            marker = f"AdvanceEpoch{epoch}\n"
+            check(marker + moved in baseline, "直升机升级顺序异常")
+            baseline = baseline.replace(marker + moved, marker, 1)
         if auto and epoch == 15:
             start = baseline.index("\t\tAdvanceEpoch15\n") + len("\t\tAdvanceEpoch15\n")
             direct = baseline[start:].splitlines(keepends=True)[:37]
@@ -94,6 +103,8 @@ def audit(path):
         for i, line in enumerate(after):
             if i < len(before) and line != before[i]:
                 prev = next(csv.reader([before[i]]))
+                if prev[1] in HELI and prev[3] in ("14", "15") and f"Heli{prev[3]}_{prev[1]}" in line:
+                    continue
                 check(prev[3] == "14" and prev[1] in plan, f"{key} 第 {i+1} 行越界修改")
                 old[prev[1]] = prev
             elif i >= len(before):
