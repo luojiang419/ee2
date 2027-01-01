@@ -384,6 +384,11 @@ UpgradeRefSet MainEpoch15 {
 	upgrades = [
 		AdvanceEpoch15
 		Salvo15_Ch055A
+		HT15_China_T99A
+		HT15_T90M
+		HT15_Leopard2A6
+		HT15_Type10MBT
+		HT15_Challenger2
 		Salvo15_DDG1001
 		Salvo15_DestroyerLeader
 		Salvo15_DestroyerAtago
@@ -1202,4 +1207,44 @@ UpgradeEffects W14Automation15
 	unitType = W14_WonderFarEast_11
 	effectsToAdd = [ AutomationEpoch15 ]
 	effectsToRemove = [ AutomationEpoch11 ]
+}
+
+UpgradeAbilities HT15_China_T99A
+{
+    unitType = China_T99A
+    upgradedAbilities = [
+        AreaEffect { effects = [  ] }
+    ]
+}
+
+UpgradeAbilities HT15_T90M
+{
+    unitType = T90M
+    upgradedAbilities = [
+        AreaEffect { effects = [ Taran_Tanks ] }
+    ]
+}
+
+UpgradeAbilities HT15_Leopard2A6
+{
+    unitType = Leopard2A6
+    upgradedAbilities = [
+        AreaEffect { effects = [ Taran_Tanks ] }
+    ]
+}
+
+UpgradeAbilities HT15_Type10MBT
+{
+    unitType = Type10MBT
+    upgradedAbilities = [
+        AreaEffect { effects = [ Taran_Tanks ] }
+    ]
+}
+
+UpgradeAbilities HT15_Challenger2
+{
+    unitType = Challenger2
+    upgradedAbilities = [
+        AreaEffect { effects = [ Taran_Tanks ] }
+    ]
 }

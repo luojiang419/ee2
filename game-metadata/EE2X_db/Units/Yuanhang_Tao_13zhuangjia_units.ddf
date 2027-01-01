@@ -328,6 +328,7 @@ UnitType Type10MBT
 		sndDeath = ["v_tank_death_jpn01"]
 	}
 	abilities = [
+		Produce { NoRallyFlag = 1 }
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.7; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
@@ -1154,6 +1155,7 @@ UnitType Challenger2
 		sndDeath = ["v_tank_death_eng01"]
 	}
 	abilities = [
+		Produce { NoRallyFlag = 1 }
       Attack { range = 16; reloadTime = 1.5; applyDamageTime = 0.5; damage = 420; missileName = TankShell; areaDamageRadius = 2; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.7; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
@@ -2685,6 +2687,7 @@ UnitType Leopard2A6
 		sndDeath = ["v_tank_death_ger01"]
 	}
 	abilities = [
+		Produce { NoRallyFlag = 1 }
       Attack {  range = 19; reloadTime = 2.0; applyDamageTime = 0.5; damage = 1200; missileName = TankShell; turretControllerName = TankTurret; }
 	  VehicleMove {speed = 1.53; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }

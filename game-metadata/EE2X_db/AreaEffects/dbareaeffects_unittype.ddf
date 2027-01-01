@@ -3506,3 +3506,26 @@ DbAreaEffectInfo SalvoBatteryTimeout14
         }
     ]
 }
+
+DbAreaEffectInfo HTExpire14
+{
+    selectionType = None
+    effects = [
+        EffectCauseDamageOverTime { range = Unit; player = Self; DamageAmount = 100; NoDamageSource = true }
+    ]
+}
+DbAreaEffectInfo HTEmit14
+{
+    effects = [
+        EffectSpawn {
+            range = Unit
+            player = Self
+            delay = 6
+            minCount = 1
+            maxCount = 1
+            unitTypes = [ "HTGun14" ]
+            showImmigrationMsg = false
+            restrictToPopCap = false
+        }
+    ]
+}

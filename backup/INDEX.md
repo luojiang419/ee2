@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2026-12-31 16:43（E14齐射甲板定位）
+> 最后更新: 2027-01-01 11:10
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -286,3 +286,7 @@
 | 243 | EE2X_db-243-E14齐射甲板定位-runtime.zip | runtime | E14齐射甲板定位 | EE2X_db.zip 完整 | E14齐射甲板定位应用后 | 待测试 | 2026-12-31 16:43 |
 | 244 | EE2X_db-244-Su24电子战-pre.zip | pre | 苏-24电子战 | Units/Yuanhang_720_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, Visuals/ammo.ddf, Simulation/dbunittypeattributes.ddf, Text/dbtext_unittypetips.utf8 | 光环及独立EMP修改前 | — | 2026-12-31 20:45 |
 | 245 | EE2X_db-245-Su24电子战-runtime.zip | runtime | 苏-24电子战 | EE2X_db.zip 完整 | 苏-24光环和独立EMP应用后 | 待测试 | 2026-12-31 21:08 |
+| 246 | EE2X_db-246-E14重坦自动防空-pre.zip | pre | E14 重坦自动防空 | Units/Chinese_army_lujun.ddf, Units/American_army_lujun.ddf, Units/Russian_army_lujun.ddf, Units/Yuanhang_Tao_13zhuangjia_units.ddf, Units/Tao_8.1_units.ddf, Units/Yuanhang_720_units.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, AreaEffects/dbareaeffects_unittype.ddf | 初选 15 个型号接入前 | — | 2027-01-01 11:10 |
+| 247 | EE2X_db-247-E14重坦自动防空-runtime.zip | runtime | E14 重坦自动防空 | EE2X_db.zip 完整 | 初选 15 型试验，按用户 HP 门槛撤销，禁止用作基线 | 已撤销 | 2027-01-01 11:10 |
+| 248 | EE2X_db-248-E14重坦自动防空-pre.zip | pre | E14 重坦自动防空 | Units/Chinese_army_lujun.ddf, Units/Russian_army_lujun.ddf, Units/Yuanhang_Tao_13zhuangjia_units.ddf, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, AreaEffects/dbareaeffects_unittype.ddf | HP 大于 10000 的五款接入前 | — | 2027-01-01 11:10 |
+| 249 | EE2X_db-249-E14重坦自动防空-runtime.zip | runtime | E14 重坦自动防空 | EE2X_db.zip 完整 | 仅 HP > 10000 五款独立机枪试验 | 待测试 | 2027-01-01 11:10 |

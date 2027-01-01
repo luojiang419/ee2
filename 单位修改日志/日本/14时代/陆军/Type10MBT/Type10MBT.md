@@ -59,3 +59,13 @@
 | Type10MBT_14 | ForceScale | 0.125 | 0.25 | Units/Yuanhang_Tao_13zhuangjia_units.ddf:432 |
 
 仅调整视觉大小，战斗属性和碰撞尺寸不变。备份 222、223，快照 170。运行包已核对，待玩家实测。
+
+---
+
+## 第3次修改 — 2027-01-01 11:11
+
+关联快照 184-E14重坦自动防空.md，类型为独立防空试验。日本 Type10MBT（HP 10070） 符合 E14 HP > 10000 条件。
+
+修改前 Units/Yuanhang_Tao_13zhuangjia_units.ddf 的被动效果为 Taran_Tanks，无 Produce。修改后加入 Produce（NoRallyFlag = 1）。TechTree/epoch14_upgrades.ddf 的 HT14_Type10MBT 启用 Taran_Tanks HTEmit14，epoch15_upgrades.ddf 的 HT15_Type10MBT 恢复 Taran_Tanks。原 Attack 和 CSV 不变。
+
+Units/Chinese_army_lujun.ddf 和 AreaEffects/dbareaeffects_unittype.ddf 共用以下配置。HTGun14 为独立固定炮位，AntiAircraft、HoldPosition、NotSelectable、人口 0、HP 600、占地 0.15 × 0.15、质量 1、椭圆、视野 12。沿用 AntiAir_Fkl03 模型、Muzzle_Fkl03、缩放 0.01、Fkl03 图标与名称提示。FklsaTurret 使用 fkjqAmmo，伤害 35、射程 12、装填 0.5、360°、伤害延时 0、忽略阻挡、友伤比例 0。HTEmit14 每 6 秒在自身位置生成 1 个，跳过人口上限及移民提示。HTExpire14 无选择、无伤害来源，每次对自身扣 100 HP。 移动可能与炮位分离，待实测。

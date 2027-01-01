@@ -546,6 +546,8 @@ UnitType China_T99A
 		sndDeath =  ["v_tank_death_chn01"]
 	}
 	abilities = [
+		Produce { NoRallyFlag = 1 }
+		AreaEffect { effects = [ ] }
       Attack { range = 16; reloadTime = 3.0; applyDamageTime = 0.5; damage = 420; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2;throwUnits = true }
 	  VehicleMove {speed = 1.75; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 16 }
@@ -2113,4 +2115,34 @@ UnitModel PHL191_E15Base
 {
 	Parent = PHL191
 	ForceScale = 0.22
+}
+
+UnitType HTGun14
+{
+    visualName = HTGun14
+    properties {
+        FootprintType = Ellipse
+        rps = AntiAircraft
+        SizeX = 0.15
+        SizeY = 0.15
+        mass = 1
+        popCount = 0
+        HitPoints = 600
+        stance = HoldPosition
+        DisplayName = tx_utn_Fkl03_name
+        VerboseTooltip = vtt_unit_Fkl03
+    }
+    attributes = [ NotSelectable ]
+    abilities = [
+        Attack { damage = 35; range = 12; reloadTime = 0.5; angularRange = 360; applyDamageTime = 0; missileName = "fkjqAmmo"; ignoreBlocking = 1; areaDamageFriendlyRatio = 0; turretControllerName = FklsaTurret }
+        LOS { range = 12 }
+        AreaEffect { effects = [ HTExpire14 ] }
+    ]
+    icon = icon_unit_Fkl03
+}
+UnitModel HTGun14
+{
+    parent = AntiAir_Fkl03
+    ChildNames = [ Muzzle_Fkl03 ]
+    ForceScale = 0.01
 }

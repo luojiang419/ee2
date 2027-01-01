@@ -398,6 +398,7 @@ verboseTooltip = vtt_unit_T84
 		sndDeath =  ["CWCruT72_MA_cru_01" ]
 	}
 	abilities = [
+		Produce { NoRallyFlag = 1 }
 		Attack { range = 14; reloadTime = 3; applyDamageTime = 0.5; damage = 312; missileName = TankShell; turretControllerName = TankTurret;areaDamageRadius = 2;}
 		VehicleMove {speed = 1.95; angSpeed = 50;followTerrainSlope = 1;mustMoveToTurn = 0}
 		LOS { range = 15 }
