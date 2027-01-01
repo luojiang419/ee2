@@ -4381,3 +4381,630 @@ DbAreaEffectInfo ScanF14_6_2
   EffectGiveLOS { range = RadiusFromUnit; radius = 105; player = NonSelf; mask = AwacsNavalUnits }
  ]
 }
+
+DbAreaEffectInfo EWS14_0_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 34; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 72; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 28; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_0
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 33; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 33; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 85; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 46; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_0
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 26; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 26; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_0
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 46; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 72; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_0
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 39; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 39; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_F_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 36; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_F_3
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_0_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 56; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 36; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_0_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 37; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 78; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 30; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_1
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 36; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 36; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 90; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 48; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_1
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 29; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 29; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_1
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 78; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_1
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 42; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 42; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_1_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 60; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 38; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_1_3
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 31; mask = Su24_GroundAA; player = Enemies; scale = 0.96 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 31; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 32; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 69; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 25; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 32; mask = Su24_GroundAA; player = Enemies; scale = 0.91 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 32; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 88; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 51; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 25; mask = Su24_GroundAA; player = Enemies; scale = 0.91 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 25; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 44; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 69; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 38; mask = Su24_GroundAA; player = Enemies; scale = 0.91 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 38; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_2_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 52; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 33; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_2_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 27; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 27; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 36; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 74; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 26; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_3
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 33; mask = Su24_GroundAA; player = Enemies; scale = 0.92 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 33; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 86; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_3
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 26; mask = Su24_GroundAA; player = Enemies; scale = 0.92 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 26; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_3
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 48; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 74; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_3
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 39; mask = Su24_GroundAA; player = Enemies; scale = 0.92 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 39; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_3_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 55; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 35; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_3_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 31; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 68; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 32; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_4
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 35; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 35; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 79; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 44; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_4
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_4
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 45; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 82; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_4
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 41; mask = Su24_GroundAA; player = Enemies; scale = 0.94 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 41; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_4_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 54; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 41; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_4_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 30; mask = Su24_GroundAA; player = Enemies; scale = 0.96 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 30; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 30; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 65; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 24; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_5
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 34; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 34; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 76; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_5
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 27; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 27; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_5
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 42; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 66; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_5
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 40; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 40; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_5_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 50; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 31; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_5_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 29; mask = Su24_GroundAA; player = Enemies; scale = 0.97 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 29; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_0_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 33; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_1_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 70; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 34; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_1_6
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 35; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 35; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_2_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 82; player = Enemies; mask = Track14Air }
+ ]
+}
+
+DbAreaEffectInfo EWS14_3_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 49; player = Enemies; mask = Track14Air }
+ ]
+}
+DbAreaEffectInfo JamS14_3_6
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 28; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWS14_4_6
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 52; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 88; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamS14_4_6
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 41; mask = Su24_GroundAA; player = Enemies; scale = 0.93 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 41; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}
+
+DbAreaEffectInfo EWF14_6_2
+{
+ selectionType = None
+ effects = [
+  EffectGiveLOS { range = RadiusFromUnit; radius = 58; player = Enemies; mask = Track14Air }
+  EffectGiveLOS { range = RadiusFromUnit; radius = 44; player = Enemies; mask = maskSubmarines }
+ ]
+}
+DbAreaEffectInfo JamF14_6_2
+{
+ disableDuringCeasefire = true
+ selectionType = None
+ effects = [
+  EffectRange { range = RadiusFromUnit; radius = 30; mask = Su24_GroundAA; player = Enemies; scale = 0.95 }
+  EffectVisualGlow { range = RadiusFromUnit; radius = 30; mask = Su24_GroundAA; player = Enemies; GlowType = Bad; OwnerOnly = false; Icon = spr_game_unitinfo_icon_awacs; Tooltip = vtt_Jam14; VTooltip = vtt_Jam14 }
+ ]
+}

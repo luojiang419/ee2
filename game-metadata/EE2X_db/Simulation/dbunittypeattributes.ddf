@@ -5242,3 +5242,5 @@ UnitTypeAttribute Eye14Base {
   S14_2_6
  ]
 }
+
+UnitTypeAttribute Track14Air { UnitTypeFamilies = [ T50 F22 J20 J35A F35 YF23 H20 J20S Su75 PAKDA F35AItaly F35AGerman F35AUK F35AGreek F35AJapan F35AKorea B2 F14_F_2 F14_1_2 F14_4_1 F14_6_1 ] }

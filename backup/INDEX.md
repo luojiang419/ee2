@@ -321,3 +321,5 @@
 | 278 | EE2X_db-278-E14七国舰载编队-runtime.zip | runtime | 七国航母与两栖舰 | EE2X_db.zip 完整 | 配套四个Deck14模型，见快照196 | 待测试 | 2027-01-01 19:10 |
 | 279 | EE2X_db-279-E14七国侦察预警-pre.zip | pre | 七国侦察预警 | Units/Yuanhang_Tao_13naval_units.ddf, Simulation/dbunittypeattributes.ddf, AreaEffects/dbareaeffects_unittype.ddf, TechTree/dbtechtreenode.csv, TechTree/upgrade_unittypes.csv, Text/dbtext_unittypenames.utf8, Text/dbtext_unittypetips.utf8, Simulation/dbcombat_unittypeadjust.csv, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 修改前 | — | 2027-01-01 19:47 |
 | 280 | EE2X_db-280-E14七国侦察预警-runtime.zip | runtime | 七国侦察预警 | EE2X_db.zip 完整 | 第一阶段 | 软件渲染进入对局 | 2027-01-01 19:47 |
+| 281 | EE2X_db-281-E14七国电子战-pre.zip | pre | 七国电子战 | Units/Yuanhang_Tao_13naval_units.ddf, AreaEffects/dbareaeffects_unittype.ddf, Simulation/dbunittypeattributes.ddf, Text/dbtext_unittypetips.utf8, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf | 修改前 | — | 2027-01-01 20:04 |
+| 282 | EE2X_db-282-E14七国电子战-runtime.zip | runtime | 七国电子战 | EE2X_db.zip 完整 | 第二阶段 | 软件渲染对局及八组回归通过 | 2027-01-01 20:04 |

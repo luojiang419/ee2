@@ -24091,3 +24091,175 @@ UpgradeObsoleteTech StopS14_1_6 { tech = S14_1_6 }
 UpgradeObsoleteTech StopS14_2_6 { tech = S14_2_6 }
 UpgradeObsoleteTech StopS14_3_6 { tech = S14_3_6 }
 UpgradeObsoleteTech StopS14_4_6 { tech = S14_4_6 }
+
+UpgradeEffects EW14_S14_0_0 { unitType = S14_0_0; effectsToAdd = [ EWS14_0_0 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_0 { unitType = S14_0_0; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_0 ] }
+
+UpgradeEffects EW14_S14_1_0 { unitType = S14_1_0; effectsToAdd = [ EWS14_1_0 JamS14_1_0 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_0 { unitType = S14_1_0; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_0 JamS14_1_0 ] }
+
+UpgradeEffects EW14_S14_2_0 { unitType = S14_2_0; effectsToAdd = [ EWS14_2_0 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_0 { unitType = S14_2_0; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_0 ] }
+
+UpgradeEffects EW14_S14_3_0 { unitType = S14_3_0; effectsToAdd = [ EWS14_3_0 JamS14_3_0 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_0 { unitType = S14_3_0; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_0 JamS14_3_0 ] }
+
+UpgradeEffects EW14_S14_4_0 { unitType = S14_4_0; effectsToAdd = [ EWS14_4_0 JamS14_4_0 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_0 { unitType = S14_4_0; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_0 JamS14_4_0 ] }
+
+UpgradeEffects EW14_F14_F_3 { unitType = F14_F_3; effectsToAdd = [ EWF14_F_3 JamF14_F_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_F_3 { unitType = F14_F_3; effectsToAdd = [  ]; effectsToRemove = [ EWF14_F_3 JamF14_F_3 ] }
+
+UpgradeEffects EW14_F14_0_2 { unitType = F14_0_2; effectsToAdd = [ EWF14_0_2 JamF14_0_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_0_2 { unitType = F14_0_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_0_2 JamF14_0_2 ] }
+
+UpgradeEffects EW14_S14_0_1 { unitType = S14_0_1; effectsToAdd = [ EWS14_0_1 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_1 { unitType = S14_0_1; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_1 ] }
+
+UpgradeEffects EW14_S14_1_1 { unitType = S14_1_1; effectsToAdd = [ EWS14_1_1 JamS14_1_1 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_1 { unitType = S14_1_1; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_1 JamS14_1_1 ] }
+
+UpgradeEffects EW14_S14_2_1 { unitType = S14_2_1; effectsToAdd = [ EWS14_2_1 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_1 { unitType = S14_2_1; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_1 ] }
+
+UpgradeEffects EW14_S14_3_1 { unitType = S14_3_1; effectsToAdd = [ EWS14_3_1 JamS14_3_1 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_1 { unitType = S14_3_1; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_1 JamS14_3_1 ] }
+
+UpgradeEffects EW14_S14_4_1 { unitType = S14_4_1; effectsToAdd = [ EWS14_4_1 JamS14_4_1 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_1 { unitType = S14_4_1; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_1 JamS14_4_1 ] }
+
+UpgradeEffects EW14_F14_1_3 { unitType = F14_1_3; effectsToAdd = [ EWF14_1_3 JamF14_1_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_1_3 { unitType = F14_1_3; effectsToAdd = [  ]; effectsToRemove = [ EWF14_1_3 JamF14_1_3 ] }
+
+UpgradeEffects EW14_S14_0_2 { unitType = S14_0_2; effectsToAdd = [ EWS14_0_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_2 { unitType = S14_0_2; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_2 ] }
+
+UpgradeEffects EW14_S14_1_2 { unitType = S14_1_2; effectsToAdd = [ EWS14_1_2 JamS14_1_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_2 { unitType = S14_1_2; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_2 JamS14_1_2 ] }
+
+UpgradeEffects EW14_S14_2_2 { unitType = S14_2_2; effectsToAdd = [ EWS14_2_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_2 { unitType = S14_2_2; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_2 ] }
+
+UpgradeEffects EW14_S14_3_2 { unitType = S14_3_2; effectsToAdd = [ EWS14_3_2 JamS14_3_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_2 { unitType = S14_3_2; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_2 JamS14_3_2 ] }
+
+UpgradeEffects EW14_S14_4_2 { unitType = S14_4_2; effectsToAdd = [ EWS14_4_2 JamS14_4_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_2 { unitType = S14_4_2; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_2 JamS14_4_2 ] }
+
+UpgradeEffects EW14_F14_2_2 { unitType = F14_2_2; effectsToAdd = [ EWF14_2_2 JamF14_2_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_2_2 { unitType = F14_2_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_2_2 JamF14_2_2 ] }
+
+UpgradeEffects EW14_S14_0_3 { unitType = S14_0_3; effectsToAdd = [ EWS14_0_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_3 { unitType = S14_0_3; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_3 ] }
+
+UpgradeEffects EW14_S14_1_3 { unitType = S14_1_3; effectsToAdd = [ EWS14_1_3 JamS14_1_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_3 { unitType = S14_1_3; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_3 JamS14_1_3 ] }
+
+UpgradeEffects EW14_S14_2_3 { unitType = S14_2_3; effectsToAdd = [ EWS14_2_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_3 { unitType = S14_2_3; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_3 ] }
+
+UpgradeEffects EW14_S14_3_3 { unitType = S14_3_3; effectsToAdd = [ EWS14_3_3 JamS14_3_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_3 { unitType = S14_3_3; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_3 JamS14_3_3 ] }
+
+UpgradeEffects EW14_S14_4_3 { unitType = S14_4_3; effectsToAdd = [ EWS14_4_3 JamS14_4_3 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_3 { unitType = S14_4_3; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_3 JamS14_4_3 ] }
+
+UpgradeEffects EW14_F14_3_2 { unitType = F14_3_2; effectsToAdd = [ EWF14_3_2 JamF14_3_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_3_2 { unitType = F14_3_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_3_2 JamF14_3_2 ] }
+
+UpgradeEffects EW14_S14_0_4 { unitType = S14_0_4; effectsToAdd = [ EWS14_0_4 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_4 { unitType = S14_0_4; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_4 ] }
+
+UpgradeEffects EW14_S14_1_4 { unitType = S14_1_4; effectsToAdd = [ EWS14_1_4 JamS14_1_4 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_4 { unitType = S14_1_4; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_4 JamS14_1_4 ] }
+
+UpgradeEffects EW14_S14_2_4 { unitType = S14_2_4; effectsToAdd = [ EWS14_2_4 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_4 { unitType = S14_2_4; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_4 ] }
+
+UpgradeEffects EW14_S14_3_4 { unitType = S14_3_4; effectsToAdd = [ EWS14_3_4 JamS14_3_4 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_4 { unitType = S14_3_4; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_4 JamS14_3_4 ] }
+
+UpgradeEffects EW14_S14_4_4 { unitType = S14_4_4; effectsToAdd = [ EWS14_4_4 JamS14_4_4 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_4 { unitType = S14_4_4; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_4 JamS14_4_4 ] }
+
+UpgradeEffects EW14_F14_4_2 { unitType = F14_4_2; effectsToAdd = [ EWF14_4_2 JamF14_4_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_4_2 { unitType = F14_4_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_4_2 JamF14_4_2 ] }
+
+UpgradeEffects EW14_S14_0_5 { unitType = S14_0_5; effectsToAdd = [ EWS14_0_5 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_5 { unitType = S14_0_5; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_5 ] }
+
+UpgradeEffects EW14_S14_1_5 { unitType = S14_1_5; effectsToAdd = [ EWS14_1_5 JamS14_1_5 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_5 { unitType = S14_1_5; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_5 JamS14_1_5 ] }
+
+UpgradeEffects EW14_S14_2_5 { unitType = S14_2_5; effectsToAdd = [ EWS14_2_5 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_5 { unitType = S14_2_5; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_5 ] }
+
+UpgradeEffects EW14_S14_3_5 { unitType = S14_3_5; effectsToAdd = [ EWS14_3_5 JamS14_3_5 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_5 { unitType = S14_3_5; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_5 JamS14_3_5 ] }
+
+UpgradeEffects EW14_S14_4_5 { unitType = S14_4_5; effectsToAdd = [ EWS14_4_5 JamS14_4_5 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_5 { unitType = S14_4_5; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_5 JamS14_4_5 ] }
+
+UpgradeEffects EW14_F14_5_2 { unitType = F14_5_2; effectsToAdd = [ EWF14_5_2 JamF14_5_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_5_2 { unitType = F14_5_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_5_2 JamF14_5_2 ] }
+
+UpgradeEffects EW14_S14_0_6 { unitType = S14_0_6; effectsToAdd = [ EWS14_0_6 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_0_6 { unitType = S14_0_6; effectsToAdd = [  ]; effectsToRemove = [ EWS14_0_6 ] }
+
+UpgradeEffects EW14_S14_1_6 { unitType = S14_1_6; effectsToAdd = [ EWS14_1_6 JamS14_1_6 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_1_6 { unitType = S14_1_6; effectsToAdd = [  ]; effectsToRemove = [ EWS14_1_6 JamS14_1_6 ] }
+
+UpgradeEffects EW14_S14_2_6 { unitType = S14_2_6; effectsToAdd = [ EWS14_2_6 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_2_6 { unitType = S14_2_6; effectsToAdd = [  ]; effectsToRemove = [ EWS14_2_6 ] }
+
+UpgradeEffects EW14_S14_3_6 { unitType = S14_3_6; effectsToAdd = [ EWS14_3_6 JamS14_3_6 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_3_6 { unitType = S14_3_6; effectsToAdd = [  ]; effectsToRemove = [ EWS14_3_6 JamS14_3_6 ] }
+
+UpgradeEffects EW14_S14_4_6 { unitType = S14_4_6; effectsToAdd = [ EWS14_4_6 JamS14_4_6 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_S14_4_6 { unitType = S14_4_6; effectsToAdd = [  ]; effectsToRemove = [ EWS14_4_6 JamS14_4_6 ] }
+
+UpgradeEffects EW14_F14_6_2 { unitType = F14_6_2; effectsToAdd = [ EWF14_6_2 JamF14_6_2 ]; effectsToRemove = [  ] }
+
+UpgradeEffects EW15_F14_6_2 { unitType = F14_6_2; effectsToAdd = [  ]; effectsToRemove = [ EWF14_6_2 JamF14_6_2 ] }
