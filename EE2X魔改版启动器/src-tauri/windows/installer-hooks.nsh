@@ -53,7 +53,10 @@
 
 !macro NSIS_HOOK_PREINSTALL
   !insertmacro EE2X_ENSURE_UPDATE_WEBVIEW2
+  ; 在线安装器将启动器和 edition-paths.json 放在原目录，覆盖升级时保留该位置。
   ${If} $INSTDIR == "$LOCALAPPDATA\${PRODUCTNAME}"
+  ${AndIfNot} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+  ${AndIfNot} ${FileExists} "$INSTDIR\edition-paths.json"
     StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${PRODUCTNAME}"
     SetOutPath $INSTDIR
     RMDir "$LOCALAPPDATA\${PRODUCTNAME}"
@@ -86,6 +89,7 @@
   Delete "${InstallRoot}\isolated-profile\graphics-setup-v1.json"
 !macroend
 
+!define EE2X_UPDATER_CLEANUP_SCRIPT "${__FILEDIR__}\cleanup-updater.ps1"
 !macro NSIS_HOOK_POSTINSTALL
   !insertmacro EE2X_REPAIR_GRAPHICS_SETUP "$APPDATA" "$INSTDIR"
   !insertmacro EE2X_CLEANUP_GRAPHICS_SETUP "$APPDATA" "$INSTDIR"
@@ -95,9 +99,13 @@
   CreateShortCut "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
   CreateShortCut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
   StrCpy $NoShortcutMode 1
+  ; 当前安装器退出前文件被占用，清理进程只处理本产品的 Tauri 临时目录。
+  File "/oname=$INSTDIR\cleanup-updater.ps1" "${EE2X_UPDATER_CLEANUP_SCRIPT}"
+  Exec '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "$INSTDIR\cleanup-updater.ps1" -InstalledVersion "${VERSION}"'
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
+  Delete "$INSTDIR\cleanup-updater.ps1"
   Delete "$DESKTOP\EE2X魔改版启动器.lnk"
   Delete "$SMPROGRAMS\EE2X魔改版启动器.lnk"
   RMDir "$LOCALAPPDATA\${PRODUCTNAME}"
