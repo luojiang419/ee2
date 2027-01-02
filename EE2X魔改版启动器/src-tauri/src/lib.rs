@@ -433,6 +433,7 @@ struct GamePathStatus {
 #[serde(rename_all = "camelCase")]
 struct BootstrapState {
     bundled: bool,
+    library_install: bool,
     config: AppConfig,
     user: Option<UserSession>,
     game_path: GamePathStatus,
@@ -2600,6 +2601,7 @@ fn bootstrap_state_internal<R: Runtime>(app: &AppHandle<R>) -> Result<BootstrapS
     };
     Ok(BootstrapState {
         bundled: editions::bundled(),
+        library_install: install_dir()?.join("library").is_dir(),
         game_path: validate_game_dir(&config.game_dir),
         launcher_version: launcher_version_from_state(&state),
         game_version,
@@ -3781,6 +3783,7 @@ fn set_game_directory(app: AppHandle, path: String) -> Result<BootstrapState, St
     };
     Ok(BootstrapState {
         bundled: editions::bundled(),
+        library_install: install_dir().map_err(|e| e.to_string())?.join("library").is_dir(),
         game_path: validate_game_dir(&config.game_dir),
         launcher_version: launcher_version_from_state(&state),
         game_version,

@@ -683,10 +683,11 @@ export function resolveLocalFileSource(path: string) {
   return "";
 }
 
-let bundledInstall = false;
+// edition-paths.json 只登记游戏目录，只有内置 library 的多版本安装包使用独立安装器。
+let libraryInstall = false;
 export async function bootstrapState(): Promise<BootstrapState> {
   const state = isTauriRuntime ? await invoke<BootstrapState>("bootstrap_state") : buildMockBootstrap();
-  bundledInstall = Boolean(state.bundled);
+  libraryInstall = Boolean(state.libraryInstall);
   return state;
 }
 
@@ -1152,10 +1153,10 @@ export async function isIsolatedEnvironment(): Promise<boolean> {
 }
 
 async function isolatedInstallerState(): Promise<LauncherInstallerUpdateState | null> {
-  if (!bundledInstall && !await isIsolatedEnvironment()) return null;
+  if (!libraryInstall && !await isIsolatedEnvironment()) return null;
   launcherInstallerUpdateState = {
     ...createLauncherInstallerUpdateState(),
-    message: bundledInstall ? "请使用多版本安装包更新。" : "隔离验收已禁用启动器安装包自更新。"
+    message: libraryInstall ? "请使用多版本安装包更新。" : "隔离验收已禁用启动器安装包自更新。"
   };
   return snapshotLauncherInstallerUpdateState();
 }

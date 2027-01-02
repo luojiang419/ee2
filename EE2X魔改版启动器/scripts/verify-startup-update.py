@@ -72,11 +72,44 @@ def verify(browser, url, edition, pending, retry=False):
     page.close()
 
 
+def verify_installer(browser, url, mode):
+    page = browser.new_page()
+    page.route(re.compile(r"^https?://(?!127\.0\.0\.1:)"), lambda route: route.abort())
+    page.add_init_script(make_bridge(ROOT, "") + f"const mode='{mode}';" + """
+        config.edition = 'mod';
+        const invoke = window.__TAURI_INTERNALS__.invoke;
+        window.installerSteps = [];
+        window.__TAURI_INTERNALS__.invoke = async (cmd, args) => {
+            if (cmd === 'bootstrap_state')
+                return {...await invoke(cmd,args), bundled:true, libraryInstall:mode==='library'};
+            if (cmd === 'is_isolated_environment') return mode === 'isolated';
+            if (cmd.startsWith('plugin:updater|')) {
+                installerSteps.push(cmd.split('|')[1]);
+                if (cmd.endsWith('|check')) return {rid:41,currentVersion:'2.2.4',version:'2.2.8'};
+                if (cmd.endsWith('|download')) return 42;
+                if (cmd.endsWith('|install')) return new Promise(() => {});
+            }
+            return invoke(cmd,args);
+        };
+    """)
+    page.goto(url)
+    expected = ['check', 'download', 'install'] if mode == 'paths' else []
+    if expected:
+        page.wait_for_function("installerSteps.includes('install')", timeout=8000)
+    else:
+        page.wait_for_function("__unifiedTest.calls.includes('fetch_online_players')", timeout=8000)
+    assert page.evaluate("installerSteps") == expected
+    print(mode, expected)
+    page.close()
+
+
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(ROOT / "dist"))) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True)
         url = f"http://127.0.0.1:{server.server_port}"
+        for mode in ("paths", "library", "isolated"):
+            verify_installer(browser, url, mode)
         verify(browser, url, "mod", False)
         verify(browser, url, "mod", True)
         verify(browser, url, "mod", True, retry=True)

@@ -172,6 +172,7 @@ export interface GamePathStatus {
 
 export interface BootstrapState {
   bundled?: boolean;
+  libraryInstall?: boolean;
   config: AppConfig;
   user: UserSession | null;
   gamePath: GamePathStatus;
