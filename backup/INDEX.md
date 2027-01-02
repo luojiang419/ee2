@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-02 23:18
+> 最后更新: 2027-01-03 00:02
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -386,3 +386,5 @@
 | 342 | EE2X_db-342-四舰战斧齐射-runtime.zip | runtime | 四舰战斧齐射 | 完整 EE2X_db.zip | 战斧首发与7秒换弹 | 已核验 | 2027-01-02 23:13 |
 | 343 | EE2X_db-343-文明版308首页-pre.zip | pre | 文明版3.0.8 | 两份 dbtext_fe_widgets.utf8 | 首页修改前 | 已核验 | 2027-01-02 23:18 |
 | 344 | EE2X_db-344-文明版308首页-runtime.zip | runtime | 文明版3.0.8 | 完整 EE2X_db.zip | 首页版本同步 | 已核验 | 2027-01-02 23:18 |
+| 345 | EE2X_db-345-重炮和近岸炮击舰-pre.zip | pre | 第14纪元炮击 | dbcombat.csv、dbcombat_unittypeadjust.csv、epoch14_upgrades.ddf、dbtext_unittypetips.utf8、Yuanhang_Tao_13naval_units.ddf | 修改前 | 已核验 | 2027-01-03 00:02 |
+| 346 | EE2X_db-346-重炮和近岸炮击舰-runtime.zip | runtime | 第14纪元炮击 | 完整 EE2X_db.zip | 10款重炮、四舰对位、齐射说明 | 已核验 | 2027-01-03 00:02 |

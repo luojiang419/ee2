@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-02 23:12
+> 最后更新: 2027-01-03 00:03
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -18,7 +18,7 @@
 | Ch055 | [中国/14时代/海军/Ch055.md](中国/14时代/海军/Ch055.md) | 5 | 2027-01-01 |
 | ChinaCarrier | [中国/14时代/海军/ChinaCarrier/](中国/14时代/海军/ChinaCarrier/) | 1 | 2026-05-18 |
 | Type039B | [中国/14时代/海军/Type039B.md](中国/14时代/海军/Type039B.md) | 4 | 2027-01-02 |
-| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 12 | 2027-01-02 |
+| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 13 | 2027-01-03 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -53,7 +53,7 @@
 | Ticonderoga | [美国/14时代/海军/Ticonderoga.md](美国/14时代/海军/Ticonderoga.md) | 5 | 2027-01-01 |
 | AircraftCarrier | [美国/14时代/海军/AircraftCarrier/](美国/14时代/海军/AircraftCarrier/) | 1 | 2026-05-18 |
 | VirginiaSubmarine | [美国/14时代/海军/VirginiaSubmarine.md](美国/14时代/海军/VirginiaSubmarine.md) | 4 | 2027-01-02 |
-| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 12 | 2027-01-02 |
+| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 13 | 2027-01-03 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -141,7 +141,7 @@
 |:-----|:-----|:--------|:--------|
 | AsagiriDestroyer | [日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md](日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md) | 5 | 2027-01-02 |
 | DestroyerTakanami | [日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md](日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md) | 4 | 2027-01-01 |
-| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 11 | 2027-01-02 |
+| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 12 | 2027-01-03 |
 | HarushioSubmarine | [日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md](日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md) | 5 | 2027-01-02 |
 | Zuikaku | [日本/14时代/海军/Zuikaku/](日本/14时代/海军/Zuikaku/) | 2 | 2026-07-14 |
 
@@ -271,14 +271,14 @@
 #### 自行榴弹炮
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
-| HeavyArtillery | [通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md](通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md) | 2 | 2026-12-29 |
-| Plz45 | [中国/14时代/火炮/Plz45/Plz45.md](中国/14时代/火炮/Plz45/Plz45.md) | 6 | 2027-01-02 |
-| M109A6 | [美国/14时代/火炮/M109A6/M109A6.md](美国/14时代/火炮/M109A6/M109A6.md) | 6 | 2027-01-02 |
-| Rus_2s19 | [俄罗斯/14时代/火炮/Rus_2s19](俄罗斯/14时代/火炮/Rus_2s19) | 6 | 2027-01-02 |
-| As90 | [英国/14时代/火炮/As90/As90.md](英国/14时代/火炮/As90/As90.md) | 6 | 2027-01-02 |
-| AUF1 | [法国/14时代/火炮/AUF1/AUF1.md](法国/14时代/火炮/AUF1/AUF1.md) | 6 | 2027-01-02 |
-| Pzh2000 | [德国/14时代/火炮/Pzh2000/Pzh2000.md](德国/14时代/火炮/Pzh2000/Pzh2000.md) | 6 | 2027-01-02 |
-| Type75_155m | [日本/14时代/火炮/Type75_155m/Type75_155m.md](日本/14时代/火炮/Type75_155m/Type75_155m.md) | 7 | 2027-01-02 |
+| HeavyArtillery | [通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md](通用/14时代/火炮/HeavyArtillery/HeavyArtillery.md) | 3 | 2027-01-03 |
+| Plz45 | [中国/14时代/火炮/Plz45/Plz45.md](中国/14时代/火炮/Plz45/Plz45.md) | 7 | 2027-01-03 |
+| M109A6 | [美国/14时代/火炮/M109A6/M109A6.md](美国/14时代/火炮/M109A6/M109A6.md) | 7 | 2027-01-03 |
+| Rus_2s19 | [俄罗斯/14时代/火炮/Rus_2s19](俄罗斯/14时代/火炮/Rus_2s19) | 7 | 2027-01-03 |
+| As90 | [英国/14时代/火炮/As90/As90.md](英国/14时代/火炮/As90/As90.md) | 7 | 2027-01-03 |
+| AUF1 | [法国/14时代/火炮/AUF1/AUF1.md](法国/14时代/火炮/AUF1/AUF1.md) | 7 | 2027-01-03 |
+| Pzh2000 | [德国/14时代/火炮/Pzh2000/Pzh2000.md](德国/14时代/火炮/Pzh2000/Pzh2000.md) | 7 | 2027-01-03 |
+| Type75_155m | [日本/14时代/火炮/Type75_155m/Type75_155m.md](日本/14时代/火炮/Type75_155m/Type75_155m.md) | 8 | 2027-01-03 |
 
 #### 防御阵地
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -504,7 +504,7 @@ _暂无记录_
 
 | 单位 | 日志 | 修改次数 | 最近修改 |
 |---|---|---:|---|
-| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 9 | 2027-01-02 |
+| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 10 | 2027-01-03 |
 | Cruiser_Eng | [英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md](英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md) | 3 | 2027-01-01 |
 | Cruiser_Ger | [德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md](德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md) | 3 | 2027-01-01 |
 | DestroyerHorizon | [法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md](法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md) | 3 | 2027-01-01 |
@@ -888,9 +888,19 @@ _暂无记录_
 | MarRepair4 | [英国/14时代/海军/MarRepair4/MarRepair4.md](英国/14时代/海军/MarRepair4/MarRepair4.md) | 3 | 2027-01-02 |
 | MarRepair5 | [法国/14时代/海军/MarRepair5/MarRepair5.md](法国/14时代/海军/MarRepair5/MarRepair5.md) | 3 | 2027-01-02 |
 | MarRepair6 | [日本/14时代/海军/MarRepair6/MarRepair6.md](日本/14时代/海军/MarRepair6/MarRepair6.md) | 3 | 2027-01-02 |
-| BB14Iowa | [美国/14时代/海军/BB14Iowa/BB14Iowa.md](美国/14时代/海军/BB14Iowa/BB14Iowa.md) | 1 | 2027-01-02 |
-| BB14Bismark | [德国/14时代/海军/BB14Bismark/BB14Bismark.md](德国/14时代/海军/BB14Bismark/BB14Bismark.md) | 1 | 2027-01-02 |
-| BB14vanguard | [英国/14时代/海军/BB14vanguard/BB14vanguard.md](英国/14时代/海军/BB14vanguard/BB14vanguard.md) | 1 | 2027-01-02 |
-| BB14Yamato | [日本/14时代/海军/BB14Yamato/BB14Yamato.md](日本/14时代/海军/BB14Yamato/BB14Yamato.md) | 1 | 2027-01-02 |
+| BB14Iowa | [美国/14时代/海军/BB14Iowa/BB14Iowa.md](美国/14时代/海军/BB14Iowa/BB14Iowa.md) | 2 | 2027-01-03 |
+| BB14Bismark | [德国/14时代/海军/BB14Bismark/BB14Bismark.md](德国/14时代/海军/BB14Bismark/BB14Bismark.md) | 2 | 2027-01-03 |
+| BB14vanguard | [英国/14时代/海军/BB14vanguard/BB14vanguard.md](英国/14时代/海军/BB14vanguard/BB14vanguard.md) | 2 | 2027-01-03 |
+| BB14Yamato | [日本/14时代/海军/BB14Yamato/BB14Yamato.md](日本/14时代/海军/BB14Yamato/BB14Yamato.md) | 2 | 2027-01-03 |
 | Tavern | [通用/1时代/建筑/Tavern/Tavern.md](通用/1时代/建筑/Tavern/Tavern.md) | 1 | 2027-01-02 |
 | Quarry | [通用/4时代/建筑/Quarry/Quarry.md](通用/4时代/建筑/Quarry/Quarry.md) | 1 | 2027-01-02 |
+
+## 韩国
+
+### 14时代
+
+#### 火炮
+| 单位 | 相对路径 | 修改次数 | 最后修改 |
+|:-----|:-----|:--------|:--------|
+| K9 | [韩国/14时代/火炮/K9/K9.md](韩国/14时代/火炮/K9/K9.md) | 1 | 2027-01-03 |
+| Paermaliya155mm | [韩国/14时代/火炮/Paermaliya155mm/Paermaliya155mm.md](韩国/14时代/火炮/Paermaliya155mm/Paermaliya155mm.md) | 1 | 2027-01-03 |

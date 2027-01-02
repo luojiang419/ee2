@@ -122,6 +122,79 @@ UpgradeObsoleteTech W14Off_chrysler { tech = chrysler }
 UpgradeObsoleteTech W14Off_hartford { tech = hartford }
 UpgradeObsoleteTech W14Off_johnhancockcenter { tech = johnhancockcenter }
 UpgradeObsoleteTech W14Off_apolloprogram { tech = apolloprogram }
+UpgradeUnitTypeUpgrade Bld14_0 { UnitType = "Fire"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_1 { UnitType = "Alchemy"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_2 { UnitType = "Autofactory"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_3 { UnitType = "Chemistry"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_4 { UnitType = "SaltPeterFactory"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_5 { UnitType = "Oilref"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_6 { UnitType = "Ironref"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_7 { UnitType = "Vineyard"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_8 { UnitType = "NavalAcademy"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_9 { UnitType = "poj_popBuild"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_10 { UnitType = "Bridge"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_11 { UnitType = "Palisade"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_12 { UnitType = "Palisade_Connector"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_13 { UnitType = "Palisade_Gate"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_14 { UnitType = "Winery"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_15 { UnitType = "MachineGunNest12"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_16 { UnitType = "Missile_Silo"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_17 { UnitType = "NuclearMissile"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_18 { UnitType = "NuclearMissile_ch"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_19 { UnitType = "NuclearMissile_Rus"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_20 { UnitType = "NuclearMissile_Eng"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_21 { UnitType = "NuclearMissile_fre"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_22 { UnitType = "AIMissile_Silo"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_23 { UnitType = "UraniumMine"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_24 { UnitType = "EgyptHorusMonument"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_25 { UnitType = "EgyptKhnumMonument"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_26 { UnitType = "EgyptOsirisMonument"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_27 { UnitType = "EgyptPyramidMonument"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_28 { UnitType = "EgyptSobekMonument"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_29 { UnitType = "MaasaiResourceHarvester"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_30 { UnitType = "S14_2_0"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_31 { UnitType = "S14_2_1"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_32 { UnitType = "S14_2_2"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_33 { UnitType = "S14_2_3"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_34 { UnitType = "S14_2_4"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_35 { UnitType = "S14_2_5"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_36 { UnitType = "S14_2_6"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_37 { UnitType = "W14_GreatWall"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_38 { UnitType = "W14_WonderAfrican_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_39 { UnitType = "W14_WonderAfrican_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_40 { UnitType = "W14_WonderAfrican_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_41 { UnitType = "W14_WonderFarEast_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_42 { UnitType = "W14_WonderFarEast_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_43 { UnitType = "W14_WonderFarEast_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_44 { UnitType = "W14_WonderMesoAmerican_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_45 { UnitType = "W14_WonderMesoAmerican_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_46 { UnitType = "W14_WonderMesoAmerican_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_47 { UnitType = "W14_WonderMiddleEast_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_48 { UnitType = "W14_WonderMiddleEast_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_49 { UnitType = "W14_WonderMiddleEast_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_50 { UnitType = "W14_WonderWestern_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_51 { UnitType = "W14_WonderWestern_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_52 { UnitType = "W14_WonderWestern_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_53 { UnitType = "W14_bigben"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_54 { UnitType = "W14_eiffeltower"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_55 { UnitType = "W14_motherland"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_56 { UnitType = "W14_osaka"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_57 { UnitType = "W14_statueofliberty"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_58 { UnitType = "WonderAfrican_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_59 { UnitType = "WonderAfrican_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_60 { UnitType = "WonderAfrican_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_61 { UnitType = "WonderFarEast_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_62 { UnitType = "WonderFarEast_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_63 { UnitType = "WonderFarEast_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_64 { UnitType = "WonderMesoAmerican_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_65 { UnitType = "WonderMesoAmerican_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_66 { UnitType = "WonderMesoAmerican_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_67 { UnitType = "WonderMiddleEast_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_68 { UnitType = "WonderMiddleEast_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_69 { UnitType = "WonderMiddleEast_11"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_70 { UnitType = "WonderWestern_01"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_71 { UnitType = "WonderWestern_06"; UpgradeRefs = [] }
+UpgradeUnitTypeUpgrade Bld14_72 { UnitType = "WonderWestern_11"; UpgradeRefs = [] }
 UpgradeRefSet MainEpoch14 {
 	upgrades = [
 		AdvanceEpoch14
@@ -262,6 +335,79 @@ UpgradeRefSet MainEpoch14 {
 		H14Tag_DF41
 		H14Tag_Dingo
 		H14Tag_Farm
+		Bld14_0
+		Bld14_1
+		Bld14_2
+		Bld14_3
+		Bld14_4
+		Bld14_5
+		Bld14_6
+		Bld14_7
+		Bld14_8
+		Bld14_9
+		Bld14_10
+		Bld14_11
+		Bld14_12
+		Bld14_13
+		Bld14_14
+		Bld14_15
+		Bld14_16
+		Bld14_17
+		Bld14_18
+		Bld14_19
+		Bld14_20
+		Bld14_21
+		Bld14_22
+		Bld14_23
+		Bld14_24
+		Bld14_25
+		Bld14_26
+		Bld14_27
+		Bld14_28
+		Bld14_29
+		Bld14_30
+		Bld14_31
+		Bld14_32
+		Bld14_33
+		Bld14_34
+		Bld14_35
+		Bld14_36
+		Bld14_37
+		Bld14_38
+		Bld14_39
+		Bld14_40
+		Bld14_41
+		Bld14_42
+		Bld14_43
+		Bld14_44
+		Bld14_45
+		Bld14_46
+		Bld14_47
+		Bld14_48
+		Bld14_49
+		Bld14_50
+		Bld14_51
+		Bld14_52
+		Bld14_53
+		Bld14_54
+		Bld14_55
+		Bld14_56
+		Bld14_57
+		Bld14_58
+		Bld14_59
+		Bld14_60
+		Bld14_61
+		Bld14_62
+		Bld14_63
+		Bld14_64
+		Bld14_65
+		Bld14_66
+		Bld14_67
+		Bld14_68
+		Bld14_69
+		Bld14_70
+		Bld14_71
+		Bld14_72
 		H14Tag_HQ22
 		H14Tag_Humvee2
 		H14Tag_MRLS_American

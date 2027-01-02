@@ -114,4 +114,28 @@ for row in plan:
     if row[1].startswith("G14_"):
         assert pairs["ChinaWZ10UpgradeEpoch14", key] == (150 if index < 3 else 155)
 assert pairs["Guns14_28", "AircraftCarrierUpgradeEpoch14"] == 130
-print("通过七国六类、42 项属性及生产节点、13 项技能、6766 条伤害修正、纪元引用和运行包一致性检查")
+# 比较本轮实际运行表，旧版矩阵检查仍由 legacy 负责。
+with ZipFile(next((root / "backup").glob("EE2X_db-345-*.zip"))) as pre:
+    before = pre.read(combat)
+
+def adjustments(raw):
+    return {(a, b.strip("[]")): int(v) for row in csv.reader(raw.decode("latin1").splitlines())
+            if len(row) == 4 and row[3].isdigit() for _, a, b, v in [row]}
+
+old_pairs = adjustments(before)
+new_pairs = adjustments(live[combat])
+artillery = {r[-1] for r in plan[:7]} | {"HeavyArtilleryUpgradeEpoch14", "K9UpgradeEpoch14",
+                                        "PaermaliyaUpgradeEpoch14"}
+buildings = {b for a, b in new_pairs if a == "K9UpgradeEpoch14"} - {
+    b for a, b in old_pairs if a == "K9UpgradeEpoch14"}
+assert len(buildings) == 119 and "AntishipMisUpgradeEpoch14" not in buildings
+assert {"DockUpgradeEpoch13", "FortressUpgradeEpoch14", "CoastalDefenseUpgradeEpoch14",
+        "AICoastalDefenseUpgradeEpoch14", "CityCenterUpgradeEpoch13"} <= buildings
+for a in artillery:
+    for b in buildings:
+        assert new_pairs[a, b] == (3 * old_pairs.get((a, b), 100) + 1) // 2, (a, b)
+for a, b in old_pairs.keys() | new_pairs.keys():
+    if a.startswith("TagBB14") or (a in artillery and b in buildings):
+        continue
+    assert old_pairs.get((a, b)) == new_pairs.get((a, b)), (a, b)
+print("七国六类、10款重炮对119项建筑修正及其余火力不变检查通过")

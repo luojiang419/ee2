@@ -20,8 +20,26 @@ with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) a
         for e,ref in [(14,u[0]),(15,'Stop'+x)]:
             assert ref in read(f'TechTree/epoch{e}_upgrades.ddf').split(f'UpgradeRefSet MainEpoch{e}')[1].split(']')[0].split()
         assert '生命'+u[4]+'  成本'+str(sum(map(int,n[14:23])))+'  建造'+u[9]+'秒' in read(TIP)
-        for target in ('CoastalDefense','Fortress'):
-            assert u[0]+',['+target+'UpgradeEpoch14],'+dict(BB14Iowa='145',BB14Bismark='145',BB14vanguard='150',BB14Yamato='155')[x] in read(ADJ)
+        assert 'rps = UP16RPS2' in read(NAV).replace('\r','').split('UnitType '+x+'\n')[1].split('\n}')[0]
+        coast = dict(BB14Iowa=218, BB14Bismark=218, BB14vanguard=225, BB14Yamato=233)[x]
+        actual = {row[2]: int(row[3]) for row in (line.split(',') for line in read(ADJ).splitlines())
+                  if len(row)==4 and row[1]==u[0]}
+        assert actual == {'[DockUpgradeEpoch13]':150, '[CoastalDefenseUpgradeEpoch14]':coast,
+                          '[AICoastalDefenseUpgradeEpoch14]':coast}
+    matrix = [line.split(',') for line in read('Simulation/dbcombat.csv').splitlines()[2:]]
+    col = matrix[0].index('UP16RPS2')
+    assert len(matrix)==46 and all(len(row)==46 for row in matrix)
+    for i, row in enumerate(matrix[1:],1):
+        assert row[0]==matrix[0][i]
+        if 16<=i<=21:
+            assert row[col]=='0', row[0]
+        elif 22<=i<=32 or i==col:
+            assert row[col]=='50', row[0]
+        elif 2<=i<=36:
+            assert row[col]=='100', row[0]
+    for j in range(1,46):
+        if j!=col:
+            assert matrix[col][j]==matrix[matrix[0].index('Battleship')][j]
     # 以战列舰交付包核对原始改动，后续发布仅允许首页版本行变化。
     with ZipFile(next((ROOT/'backup').glob('*-300-*.zip'))) as delivered:
         assert set(game.namelist()) == set(delivered.namelist()) == set(base.namelist())
