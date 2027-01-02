@@ -76,11 +76,13 @@ def main():
     entries = {}
     for entry in built['files']:
         key = entry['path']
+        if Path(key).as_posix().lower() == 'resources/offline-plugins/recording.zip':
+            raise ValueError('旧版启动器依赖内置录制包，请先重新构建支持按需下载的启动器')
         path = (args.launcher / key).resolve(strict=True)
         if not path.is_relative_to(args.launcher.resolve()) or sha(path) != entry['sha256']:
             raise ValueError(key)
         entries['launcher/' + path.relative_to(args.launcher.resolve()).as_posix()] = path
-    for name in ['ee2x_mod_launcher.exe', *['resources/offline-plugins/'+i+'.zip' for i in ('models','sandbox','recording')]]:
+    for name in ['ee2x_mod_launcher.exe', *['resources/offline-plugins/'+i+'.zip' for i in ('models','sandbox')]]:
         if 'launcher/' + name not in entries:
             raise ValueError(name)
     if (GAME / '远航版启动界面').exists() or (GAME / '魔改版启动界面/launcher-pid-v1').read_bytes() != b'1':

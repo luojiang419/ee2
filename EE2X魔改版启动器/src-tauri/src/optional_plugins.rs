@@ -71,7 +71,7 @@ async fn install_at<F: Fn(Value) + Send + Sync>(data:&Path,id:&str,emit:F) -> Re
     let archive_path = stage.join("download.zip");
     let result: Result<()> = async {
         let offline = install_dir()?.join("resources/offline-plugins").join(format!("{id}.zip"));
-        if offline.is_file() {
+        if id != "recording" && offline.is_file() {
             let source = offline.clone();
             let sha = tauri::async_runtime::spawn_blocking(move || sha256_file(&source)).await??;
             anyhow::ensure!(sha == spec["sha256"].as_str().unwrap_or_default(), "本地插件损坏，请修复启动器：{id}");
