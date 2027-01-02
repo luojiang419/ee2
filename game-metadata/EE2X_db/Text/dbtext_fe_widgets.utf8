@@ -395,7 +395,7 @@ tx_fe_main_editor,"""地图编辑器"""
 tx_fe_main_tools,"""工具"""
 tx_fe_main_quit,"""离开"""
 tx_fe_main_title,"""主画面"""
-tx_fe_main_version,"""版本：文明版3.0.6"""
+tx_fe_main_version,"""版本：文明版3.0.7"""
 
 // Single Player Screen,
 tx_fe_sp_playcampaign,"""战役模式"""
@@ -889,7 +889,7 @@ tx_fe_progress_sk_stenv_wind_d,"""气流：关闭"""
 // selected MAP settings
 tx_fe_progress_sk_st_map,"""地图设定"""
 tx_fe_progress_sk_stmap_map,"""选择地图：%MAP%"""
-tx_fe_progress_sk_stmap_size,"""地图规模按建图时所选宽高生成"""
+tx_fe_progress_sk_stmap_size,"""地图规模：%SIZE%"""
 tx_fe_progress_sk_stmap_geo,"""地图地理：%GEOGRAPHY%"""
 tx_fe_progress_sk_stmap_clim,"""气候：%CLIMATE%"""
 tx_fe_progress_sk_stmap_elev,"""地势：%ELEVATION%"""

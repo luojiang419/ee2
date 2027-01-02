@@ -375,3 +375,8 @@
 | 331 | EE2X_db-331-全领土补树-runtime.zip | runtime | 随机地图 | EE2X_db.zip 完整 | 出生区与中立领土分别补树 | 已打包 | 2027-01-02 17:41 |
 | 332 | config_EE2X-332-附加岛屿半径-pre.zip | pre | 随机地图 | config_EE2X.cfg | 保留原大地块配置 | 已核验 | 2027-01-02 17:47 |
 | 333 | config_EE2X-333-附加岛屿半径-runtime.zip | runtime | 随机地图 | config_EE2X.cfg | 附加岛屿半径 16 | 已核验 | 2027-01-02 17:47 |
+| 334 | EE2X_db-334-地图恢复-pre.zip | pre | 原地图 | EE2X_db | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |
+| 335 | EE2X_db_155-335-地图恢复-pre.zip | pre | 原地图 | EE2X_db_155 | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |
+| 336 | config_EE2X-336-地图恢复-runtime.zip | runtime | 原地图 | config_EE2X | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |
+| 337 | EE2X_db_155-337-地图恢复-runtime.zip | runtime | 原地图 | EE2X_db_155 | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |
+| 338 | EE2X_db-338-地图恢复-runtime.zip | runtime | 原地图 | EE2X_db | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |

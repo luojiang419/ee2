@@ -403,15 +403,17 @@ DbClimateInfo Temperate
 	ToDSettingsNight = ClimateToD_Temperate_Nght
 
 	// Animals
-	domesticatedAnimals [
-		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryOak }
+	domesticatedAnimals [ 
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow }
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
-	predators [
-		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryOak }
+	predators [ 
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Deer }
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar }
 	]
 	birds
 	[
@@ -519,15 +521,16 @@ DbClimateInfo Arid
 	ToDSettingsNight = ClimateToD_Arid_Nght
 
 	// Animals
-	domesticatedAnimals [
-		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryPalm }
+	domesticatedAnimals [ 
+		{minGroupSize = 6; maxGroupSize = 6; unitType = LLama} 
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow} 
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Camel} 
 	]
-	predators [
-		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryPalm }
+	predators [ 
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Camel} 
 	]
 	birds
 	[
@@ -635,15 +638,17 @@ DbClimateInfo Tropical
 	ToDSettingsNight = ClimateToD_Tropical_Nght
 
 	// Animals
-	domesticatedAnimals [
-		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryPalm }
+	domesticatedAnimals [ 
+		{minGroupSize = 6; maxGroupSize = 6; unitType = LLama} 
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat}
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar} 
 	]
-	predators [
-		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryPalm }
+	predators 
+	[ 
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar} 
 	]
 	birds
 	[
@@ -751,15 +756,18 @@ DbClimateInfo Tundra
 	ToDSettingsNight = ClimateToD_Tundra_Nght
 
 	// Animals
-	domesticatedAnimals [
-		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryFir }
+	domesticatedAnimals [ 
+	//	{minGroupSize = 6; maxGroupSize = 8; unitType = TundraRabbit }
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow }
+		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
-	predators [
-		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryFir }
+	predators [ 
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Deer }
+		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar }
 	]
 	
 	birds
