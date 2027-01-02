@@ -33486,9 +33486,9 @@ UnitType Tavern
 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
 
-			numOfSlots = 25;
+			numOfSlots = 5;
 
-			gatherRate = 0.8;	
+			gatherRate = 4.0;
 
 			gatherType = Gold;
 
@@ -33859,6 +33859,14 @@ UnitType Lumber
 		LOS { range = 13 }
 
 		ResourceDropoff { type = kResourceType_Wood; }
+		Garrison {
+			garrisonType = UniWarehouseOilDerrickCityCenter;
+			numOfSlots = 5;
+			gatherRate = 4.0;
+			gatherType = Wood;
+			rightClickToGarrison = 1;
+			GarrisonFlagModelName = "GarrisonFlag"
+		}
 
 	    AreaEffect {
 
@@ -33956,9 +33964,9 @@ UnitType Quarry
 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
 
-			numOfSlots = 25;
+			numOfSlots = 5;
 
-			gatherRate = 0.8;	
+			gatherRate = 4.0;
 
 			gatherType = Stone;
 
@@ -35252,9 +35260,9 @@ UnitType Oilref
 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
 
-			numOfSlots = 25;
+			numOfSlots = 5;
 
-			gatherRate = 0.8;	
+			gatherRate = 4.0;
 
 			gatherType = Oil;
 
@@ -35819,9 +35827,9 @@ UnitType Chemistry
 
 			garrisonType = UniWarehouseOilDerrickCityCenter; 
 
-			numOfSlots = 25;
+			numOfSlots = 5;
 
-			gatherRate = 0.8;	
+			gatherRate = 4.0;
 
 			gatherType = Uranium;
 

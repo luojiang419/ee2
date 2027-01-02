@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-02 13:39
+> 最后更新: 2027-01-02 22:55
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -295,8 +295,8 @@ _暂无记录_
 #### 资源生产建筑
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
-| Oilref | [通用/14时代/建筑/Oilref/](通用/14时代/建筑/Oilref/) | 2 | 2026-05-20 |
-| Chemistry | [通用/14时代/建筑/Chemistry/](通用/14时代/建筑/Chemistry/) | 2 | 2026-05-20 |
+| Oilref | [通用/14时代/建筑/Oilref/Oilref.md](通用/14时代/建筑/Oilref/Oilref.md) | 3 | 2027-01-02 |
+| Chemistry | [通用/14时代/建筑/Chemistry/Chemistry.md](通用/14时代/建筑/Chemistry/Chemistry.md) | 3 | 2027-01-02 |
 
 ### 12时代
 
@@ -319,7 +319,7 @@ _暂无记录_
 #### 资源建筑
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
 |:-----|:-----|:--------|:--------|
-| Lumber | [通用/4时代/建筑/Lumber/](通用/4时代/建筑/Lumber/) | 1 | 2026-08-15 |
+| Lumber | [通用/4时代/建筑/Lumber/Lumber.md](通用/4时代/建筑/Lumber/Lumber.md) | 2 | 2027-01-02 |
 
 ### 1时代
 
@@ -892,3 +892,5 @@ _暂无记录_
 | BB14Bismark | [德国/14时代/海军/BB14Bismark/BB14Bismark.md](德国/14时代/海军/BB14Bismark/BB14Bismark.md) | 1 | 2027-01-02 |
 | BB14vanguard | [英国/14时代/海军/BB14vanguard/BB14vanguard.md](英国/14时代/海军/BB14vanguard/BB14vanguard.md) | 1 | 2027-01-02 |
 | BB14Yamato | [日本/14时代/海军/BB14Yamato/BB14Yamato.md](日本/14时代/海军/BB14Yamato/BB14Yamato.md) | 1 | 2027-01-02 |
+| Tavern | [通用/1时代/建筑/Tavern/Tavern.md](通用/1时代/建筑/Tavern/Tavern.md) | 1 | 2027-01-02 |
+| Quarry | [通用/4时代/建筑/Quarry/Quarry.md](通用/4时代/建筑/Quarry/Quarry.md) | 1 | 2027-01-02 |
