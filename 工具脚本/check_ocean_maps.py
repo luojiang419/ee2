@@ -90,30 +90,56 @@ with ZipFile(backup(317)) as old, ZipFile(live / "EE2X_db_155.zip") as z:
     assert z.testzip() is None and changed(old, z) == {key}
     assert z.read(key) == old.read(key).replace(b"min=32 max=500 ", b"min=32 max=800 ").replace(
         b"enum=eMapSize ", b"enum=eMapSize useNumbers omitText ")
-with ZipFile(backup(327)) as old, ZipFile(backup(328)) as pre, ZipFile(live / "EE2X_db.zip") as z:
+with ZipFile(backup(327)) as old, ZipFile(backup(328)) as pre, ZipFile(backup(329)) as z:
     files = {"Units/resources.ddf", "Terrain/dbclimate.ddf", "Simulation/dbresourcedistribution.ddf"}
     assert set(pre.namelist()) == files
     assert z.testzip() is None and changed(old, z) == {"EE2X_db/" + k for k in files}
     for k in files:
         assert pre.read(k) == old.read("EE2X_db/" + k)
-        assert z.read("EE2X_db/" + k) == (db / k).read_bytes()
-    distribution = (db / "Simulation/dbresourcedistribution.ddf").read_bytes()
+    distribution = z.read("EE2X_db/Simulation/dbresourcedistribution.ddf")
     assert distribution.count(b"numPredatorsPerTerritory = 2.0") == 5
-    climate = (db / "Terrain/dbclimate.ddf").read_text(encoding="utf8")
+    climate = z.read("EE2X_db/Terrain/dbclimate.ddf").decode()
     assert re.findall(r"predators\s*\[.*?unitType = (\w+)", climate, re.S) == [
         "TerritoryOak", "TerritoryPalm", "TerritoryPalm", "TerritoryFir"]
     assert distribution.count(b"numWildHerdsPerTerritory = 0.2") == 5
     assert climate.count("minGroupSize = 8; maxGroupSize = 12; unitType = Territory") == 4
     units = (db / "Units/resources.ddf").read_bytes()
+    assert units == z.read("EE2X_db/Units/resources.ddf")
     assert units.startswith(pre.read("Units/resources.ddf"))
     extra = units[len(pre.read("Units/resources.ddf")):]
     assert b"Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000;" in extra
     assert b"speed = 0.0001;" in extra
     for name in (b"TerritoryOak", b"TerritoryPalm", b"TerritoryFir"):
         assert extra.count(b"UnitType " + name) == 1
-for n, k in [(329, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
+with ZipFile(backup(329)) as old, ZipFile(backup(330)) as pre, ZipFile(live / "EE2X_db.zip") as z:
+    files = {"Terrain/dbclimate.ddf", "Simulation/dbresourcedistribution.ddf"}
+    assert set(pre.namelist()) == files
+    assert z.testzip() is None and changed(old, z) == {"EE2X_db/" + k for k in files}
+    for k in files:
+        assert pre.read(k) == old.read("EE2X_db/" + k)
+        assert z.read("EE2X_db/" + k) == (db / k).read_bytes()
+    distribution = z.read("EE2X_db/Simulation/dbresourcedistribution.ddf")
+    assert distribution == pre.read("Simulation/dbresourcedistribution.ddf").replace(
+        b"numPredatorsPerTerritory = 2.0", b"numPredatorsPerTerritory = 3.0")
+    assert distribution.count(b"numDomesticHerdsPerStartLoc = 1") == 5
+    climate = z.read("EE2X_db/Terrain/dbclimate.ddf").decode()
+    species = {"Temperate": "Oak", "Arid": "Palm", "Tropical": "Palm", "Tundra": "Fir"}
+    for name, tree in species.items():
+        block = climate.split("DbClimateInfo " + name, 1)[1].split("DbClimateInfo", 1)[0]
+        for slot, low, high in [("domesticatedAnimals", 6, 6), ("predators", 3, 4)]:
+            group = block.split(slot, 1)[1].split("]", 1)[0].strip()
+            assert group.split() == (
+                f"[ {{minGroupSize = {low}; maxGroupSize = {high}; unitType = Territory{tree} }}"
+            ).split(), (name, slot)
+for n, k in [(331, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
     assert backup(n).read_bytes() == (live / k).read_bytes()
 cfg = (live.parent / "config_EE2X.cfg").read_bytes()
 assert cfg.lower().count(b"s_territorytilesperterritory") == 1
 assert b"s_TerritoryTilesPerTerritory=2000" in cfg.splitlines()
+assert cfg.lower().count(b"g_bonusislandradius") == 1
+with ZipFile(backup(332)) as pre, ZipFile(backup(333)) as live_cfg:
+    key = "Empire Earth II/config_EE2X.cfg"
+    assert cfg == live_cfg.read(key)
+    assert cfg.startswith(pre.read(key))
+    assert cfg[len(pre.read(key)):].strip() == b"g_BonusIslandRadius=16"
 print("远洋地图 2 档 × 5 地形、三四大陆预设及运行包核验通过")

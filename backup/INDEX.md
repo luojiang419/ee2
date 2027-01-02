@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-02 17:22
+> 最后更新: 2027-01-02 17:47
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -371,3 +371,7 @@
 | 327 | EE2X_db-327-十套远洋地图-runtime.zip | runtime | 600/800 远洋地图 | EE2X_db.zip 完整 | 调整六套、新增小岛和大陆各两档 | 已打包 | 2027-01-02 16:13 |
 | 328 | EE2X_db-328-领土补树-pre.zip | pre | 随机地图 | resources.ddf, dbclimate.ddf, dbresourcedistribution.ddf | 保留原气候、资源分布和资源单位 | — | 2027-01-02 17:22 |
 | 329 | EE2X_db-329-领土补树-runtime.zip | runtime | 随机地图 | EE2X_db.zip 完整 | 按领土补树群 | 已打包 | 2027-01-02 17:22 |
+| 330 | EE2X_db-330-全领土补树-pre.zip | pre | 随机地图 | dbclimate.ddf, dbresourcedistribution.ddf | 保留原补树配置 | — | 2027-01-02 17:41 |
+| 331 | EE2X_db-331-全领土补树-runtime.zip | runtime | 随机地图 | EE2X_db.zip 完整 | 出生区与中立领土分别补树 | 已打包 | 2027-01-02 17:41 |
+| 332 | config_EE2X-332-附加岛屿半径-pre.zip | pre | 随机地图 | config_EE2X.cfg | 保留原大地块配置 | 已核验 | 2027-01-02 17:47 |
+| 333 | config_EE2X-333-附加岛屿半径-runtime.zip | runtime | 随机地图 | config_EE2X.cfg | 附加岛屿半径 16 | 已核验 | 2027-01-02 17:47 |

@@ -403,16 +403,15 @@ DbClimateInfo Temperate
 	ToDSettingsNight = ClimateToD_Temperate_Nght
 
 	// Animals
-	domesticatedAnimals [ 
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow }
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat }
+	domesticatedAnimals [
+		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryOak }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
 	predators [
-		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryOak }
+		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryOak }
 	]
 	birds
 	[
@@ -520,16 +519,15 @@ DbClimateInfo Arid
 	ToDSettingsNight = ClimateToD_Arid_Nght
 
 	// Animals
-	domesticatedAnimals [ 
-		{minGroupSize = 6; maxGroupSize = 6; unitType = LLama} 
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow} 
+	domesticatedAnimals [
+		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryPalm }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Camel} 
 	]
 	predators [
-		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryPalm }
+		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryPalm }
 	]
 	birds
 	[
@@ -637,16 +635,15 @@ DbClimateInfo Tropical
 	ToDSettingsNight = ClimateToD_Tropical_Nght
 
 	// Animals
-	domesticatedAnimals [ 
-		{minGroupSize = 6; maxGroupSize = 6; unitType = LLama} 
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat}
+	domesticatedAnimals [
+		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryPalm }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar} 
 	]
 	predators [
-		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryPalm }
+		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryPalm }
 	]
 	birds
 	[
@@ -754,17 +751,15 @@ DbClimateInfo Tundra
 	ToDSettingsNight = ClimateToD_Tundra_Nght
 
 	// Animals
-	domesticatedAnimals [ 
-	//	{minGroupSize = 6; maxGroupSize = 8; unitType = TundraRabbit }
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Cow }
-		{minGroupSize = 6; maxGroupSize = 6; unitType = Goat }
+	domesticatedAnimals [
+		{minGroupSize = 6; maxGroupSize = 6; unitType = TerritoryFir }
 	]
 	wildAnimals [ 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
 	predators [
-		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryFir }
+		{minGroupSize = 3; maxGroupSize = 4; unitType = TerritoryFir }
 	]
 	
 	birds
