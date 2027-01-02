@@ -40,6 +40,8 @@ tx_mapsize_medium,"""中"""
 tx_mapsize_large,"""大"""
 tx_mapsize_huge,"""庞大"""
 tx_mapsize_gigantic,"""巨大"""
+tx_mapsize_naval600,"""600×600"""
+tx_mapsize_naval800,"""800×800"""
 
 
 // GAME INFO CHANGE MESSAGES

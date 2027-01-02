@@ -889,7 +889,7 @@ tx_fe_progress_sk_stenv_wind_d,"""气流：关闭"""
 // selected MAP settings
 tx_fe_progress_sk_st_map,"""地图设定"""
 tx_fe_progress_sk_stmap_map,"""选择地图：%MAP%"""
-tx_fe_progress_sk_stmap_size,"""地图规模：%SIZE%"""
+tx_fe_progress_sk_stmap_size,"""地图规模按建图时所选宽高生成"""
 tx_fe_progress_sk_stmap_geo,"""地图地理：%GEOGRAPHY%"""
 tx_fe_progress_sk_stmap_clim,"""气候：%CLIMATE%"""
 tx_fe_progress_sk_stmap_elev,"""地势：%ELEVATION%"""

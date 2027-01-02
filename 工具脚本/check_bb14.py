@@ -30,7 +30,7 @@ with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) a
                 import re
                 pattern = rb'(?m)^tx_fe_main_version,.*$'
                 assert len(re.findall(pattern, game.read(k))) == 1
-                assert re.sub(pattern,b'',game.read(k)) == re.sub(pattern,b'',delivered.read(k))
+                assert re.sub(pattern,b'',before_balance(k[8:],game.read(k))) == re.sub(pattern,b'',delivered.read(k))
             else:
                 assert before_balance(k[8:],game.read(k)) == delivered.read(k), k
         for k in base.namelist():

@@ -135,6 +135,12 @@ tx_enum_eGeography_2,"""大陆块"""
 tx_enum_eGeography_3,"""平原"""
 tx_enum_eGeography_4,"""地中海"""
 tx_enum_eGeography_5,"""大陆"""
+tx_enum_eGeography_6,"""6档 600 · 大岛"""
+tx_enum_eGeography_7,"""6档 600 · 大陆块"""
+tx_enum_eGeography_8,"""6档 600 · 地中海"""
+tx_enum_eGeography_9,"""7档 800 · 大岛"""
+tx_enum_eGeography_10,"""7档 800 · 大陆块"""
+tx_enum_eGeography_11,"""7档 800 · 地中海"""
 
 // Forestation,
 tx_enum_eForestation_0,"""轻"""
@@ -546,6 +552,8 @@ tx_enum_eMapSize_2,"""中"""
 tx_enum_eMapSize_3,"""大"""
 tx_enum_eMapSize_4,"""庞大"""
 tx_enum_eMapSize_5,"""巨大"""
+tx_enum_eMapSize_6,"""600×600"""
+tx_enum_eMapSize_7,"""800×800"""
 
 // Resource types
 // These entries need to be in the same order as eResourceType in DbResourceDefs.h

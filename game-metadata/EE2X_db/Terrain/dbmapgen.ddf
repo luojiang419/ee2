@@ -170,7 +170,7 @@ MapGeography Pangea
 RandomMapGeography Any
 {
 	name = tx_fe_mapset_geo_rand_any
-	AllowedGeographies = [ "Any" ]
+	AllowedGeographies = [ "SmallIslands", "LargeIslands", "Continents", "Plains", "Mediterranean", "Pangea" ]
 }
 
 RandomMapGeography NotIslands
@@ -251,3 +251,129 @@ MapSize Gigantic
 	maxContinents = 4
 }
 
+
+MapSize Naval600
+{
+	name = tx_mapsize_naval600
+	width = 600
+	height = 600
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 2
+	maxContinents = 4
+}
+
+MapGeography OceanLargeIslands600
+{
+	landScaleFrac = 0.1
+	minLandScale = 40
+	maxLandDist = 1
+	maxWaterDist = 3
+	startLocLandRadius = 46
+	landMassMaxRadius = 80
+	startLocFlattenRadius   = 20
+	border = Any
+	mapType = Islands
+}
+
+MapGeography OceanContinents600
+{
+	continentMinRadiusMult = 0.435
+	continentMaxRadiusMult = 0.53
+	continentSpecialLocForcedWaterRadiusMult = 0.4
+	continentStartLocRadiusMult = 0.34
+	continentSpacingRadiusMult = 0.72
+	continentSpacingArcRandomness = 0.07
+	continentSpacingRadialRandomness = 0.04
+	continentStartLocArcRandomness = 0.2
+	continentStartLocRadialRandomness = 0.15
+	continentMaxEccentricity = 1.4
+	landScaleFrac = 0
+	minLandScale = 10
+	maxLandDist = -1
+	maxWaterDist = -1
+	startLocLandRadius = 18
+	startLocFlattenRadius   = 20
+	landMassMaxRadius   = 15
+	border = Any
+	mapType = Continents
+}
+
+MapGeography OceanMediterranean600
+{
+	landScaleFrac = 0.2
+	minLandScale = 30
+	maxLandDist = 0.5
+	maxWaterDist = -1
+	startLocLandRadius      = 30
+	startLocFlattenRadius   = 20
+	forcedWater [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.465 minRadius = 25}
+	]
+	border = Land
+	borderWidth = 15
+	mapType = OneLandMass
+}
+
+MapSize Naval800
+{
+	name = tx_mapsize_naval800
+	width = 800
+	height = 800
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 2
+	maxContinents = 4
+}
+
+MapGeography OceanLargeIslands800
+{
+	landScaleFrac = 0.1
+	minLandScale = 40
+	maxLandDist = 1
+	maxWaterDist = 3
+	startLocLandRadius = 40
+	landMassMaxRadius = 70
+	startLocFlattenRadius   = 20
+	border = Any
+	mapType = Islands
+}
+
+MapGeography OceanContinents800
+{
+	continentMinRadiusMult = 0.34
+	continentMaxRadiusMult = 0.46
+	continentSpecialLocForcedWaterRadiusMult = 0.4
+	continentStartLocRadiusMult = 0.34
+	continentSpacingRadiusMult = 0.72
+	continentSpacingArcRandomness = 0.07
+	continentSpacingRadialRandomness = 0.04
+	continentStartLocArcRandomness = 0.2
+	continentStartLocRadialRandomness = 0.15
+	continentMaxEccentricity = 1.4
+	landScaleFrac = 0
+	minLandScale = 10
+	maxLandDist = -1
+	maxWaterDist = -1
+	startLocLandRadius = 18
+	startLocFlattenRadius   = 20
+	landMassMaxRadius   = 15
+	border = Any
+	mapType = Continents
+}
+
+MapGeography OceanMediterranean800
+{
+	landScaleFrac = 0.2
+	minLandScale = 30
+	maxLandDist = 0.5
+	maxWaterDist = -1
+	startLocLandRadius      = 30
+	startLocFlattenRadius   = 20
+	forcedWater [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.48 minRadius = 25}
+	]
+	border = Land
+	borderWidth = 12
+	mapType = OneLandMass
+}
