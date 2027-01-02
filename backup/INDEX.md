@@ -364,3 +364,6 @@
 | 320 | EE2X_db-320-远洋领土-runtime.zip | runtime | 远洋地图 | EE2X_db.zip 完整 | 中央三岛 | 回读核验 | 2027-01-02 14:31 |
 | 321 | EE2X_db-321-文明版3.0.5-pre.zip | pre | 文明版3.0.5 | 两份 dbtext_fe_widgets.utf8 | 首页版本 | 3.0.4 → 3.0.5 | 2027-01-02 14:45 |
 | 322 | EE2X_db-322-文明版3.0.5-runtime.zip | runtime | 文明版3.0.5 | EE2X_db.zip 完整 | 首页版本 | 3.0.4 → 3.0.5 | 2027-01-02 14:46 |
+| 323 | EE2X_db-323-文明版3.0.6-pre.zip | pre | 文明版3.0.6 | 两份首页及 config_EE2X.cfg | 全局大地块 | 3.0.5 → 3.0.6 | 2027-01-02 15:05 |
+| 324 | EE2X_db-324-文明版3.0.6-runtime.zip | runtime | 文明版3.0.6 | EE2X_db.zip 完整 | 全局大地块 | 3.0.5 → 3.0.6 | 2027-01-02 15:05 |
+| 325 | config_EE2X-325-全局大地块-runtime.zip | runtime | 文明版3.0.6 | config_EE2X.cfg | 全局大地块 | 2000 | 2027-01-02 15:07 |
