@@ -1583,9 +1583,13 @@ export default function App() {
       setUpdateInfo(null);
       setUpdateEvents([]);
       setUpdateResult(null);
-      await refreshBootstrap();
+      const next = await refreshBootstrap();
       setEditionOpen(false);
       setActivePage("home");
+      startupUpdateCheckedRef.current = false;
+      if (!resolveFirstRunWizardStep(next, next.user)) {
+        await enforceStartupUpdate(next);
+      }
     } catch (error) {
       setEditionError(String(error));
     } finally {
@@ -1750,7 +1754,7 @@ export default function App() {
       return true;
     }
 
-    if (currentBoot.bundled || TEMPORARY_SKIP_FORCED_STARTUP_UPDATES) {
+    if (TEMPORARY_SKIP_FORCED_STARTUP_UPDATES) {
       startupUpdateCheckedRef.current = true;
       setStartupUpdateError("");
       setStartupUpdateState(null);
@@ -2218,6 +2222,12 @@ export default function App() {
   }, [profileOpen]);
 
   useEffect(() => {
+    // 首次选版可能先进入登录向导，完成后补做当前版本的启动检查。
+    if (boot?.bundled && firstRunWizardStep === null && !startupUpdateState &&
+        !startupUpdateCheckedRef.current && boot.gamePath.valid) {
+      void enforceStartupUpdate(boot);
+      return;
+    }
     if (launcherInstallerBootstrapStartedRef.current || !boot) {
       return;
     }
