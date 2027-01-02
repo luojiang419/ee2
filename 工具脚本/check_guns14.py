@@ -13,6 +13,7 @@ with ZipFile(root / "Empire Earth II/zips_ee2x/EE2X_db.zip") as archive:
     for name, raw in data.items():
         assert raw == (source / name).read_bytes(), name
 from check_navy14 import legacy
+live = data
 data = legacy(data)
 
 with ZipFile(next((root / "backup").glob("EE2X_db-264-*.zip"))) as archive:
@@ -61,6 +62,8 @@ for j, row in enumerate(plan):
     host, = [r for r in tech if len(r) > 24 and r[10:12] == ["Mill", x]]
     assert host[24] == civs[country] and "".join(host[8:10]) == ["11","20","30","03","02","01"][j//7]
     item, = [r for r in up if r[0:2] == [ref, x]]
+    if j < 7:
+        item, = [r for r in csv.reader(live[unit].decode('latin1').splitlines()) if r and r[0] == ref]
     assert item[3:10] == ["14", hp, los, hit, reach, delay, build]
     assert sum(map(int, item[10:19])) == int(price)
     assert data["Text/dbtext_unittypetips.utf8"].count((item[27] + ",").encode()) == 1
@@ -73,11 +76,26 @@ for j, row in enumerate(plan):
         assert host[13:23] == item[9:19]
         assert f"UnitType {x}\n" in ddf and f"UnitModel {x}\n" in ddf
     block = ddf.split(f"UpgradeAbilities GunAb14_{j}\n")[1].split("\n}")[0]
+    if j < 7:
+        block=live['Units/Yuanhang_Tao_740_units.ddf'].decode('latin1').replace('\r','').split(f'UpgradeAbilities GunAb14_{j}\n')[1].split('\n}')[0]
     for key, value in dict(damage=hit, range=reach, reloadTime=delay, areaDamageRadius=radius,
                            minRangeMobile=minimum, minRangeImmobile=minimum, speed=speed).items():
         assert re.search(r"\b"+key+r"\s*=\s*([\d.]+)", block, re.I)[1] == value, (x,key)
     assert int(minimum) < int(reach)
-    if j < 21 and j != 18:
+    if j < 7:
+        live14=live['TechTree/epoch14_upgrades.ddf'].decode('latin1').split()
+        assert f'GP14_{j}' not in live14
+        marker = 'UnitType ' + x + '\n'
+        bodies = []
+        for path, raw in live.items():
+            if path.startswith('Units/') and x.encode() in raw:
+                source_text = raw.decode('latin1').replace('\r', '')
+                if marker in source_text:
+                    bodies.append(source_text.split(marker)[1].split('\n}')[0])
+        assert len(bodies)==1 and 'PowerReserve' not in bodies[0] and 'SpecialPower' not in bodies[0]
+        assert 8 <= float(delay) <= 12 and minimum=='12' and 4 <= float(radius) <= 6
+        assert 34 <= int(reach) <= 38
+    if 7 <= j < 21 and j != 18:
         assert all(f"GP{e}_{j}" in main[e] for e in (14,15))
         button, = [r for r in buttons if r and r[0] == f"unit_power_GunPower{j}"]
         assert button[15].strip('"') == f"UIUnitCommand_SpecialPower GunPower{j}"
@@ -96,4 +114,4 @@ for row in plan:
     if row[1].startswith("G14_"):
         assert pairs["ChinaWZ10UpgradeEpoch14", key] == (150 if index < 3 else 155)
 assert pairs["Guns14_28", "AircraftCarrierUpgradeEpoch14"] == 130
-print("通过七国六类、42 项属性及生产节点、20 项技能、6766 条伤害修正、纪元引用和运行包一致性检查")
+print("通过七国六类、42 项属性及生产节点、13 项技能、6766 条伤害修正、纪元引用和运行包一致性检查")

@@ -1,5 +1,5 @@
 """核对船坞第二页独立按钮、模型、伤害和停产。"""
-from check_navy14 import ROOT, GAME, NAV, NODE, TAB, ADJ, TIP
+from check_navy14 import before_balance, ROOT, GAME, NAV, NODE, TAB, ADJ, TIP
 from zipfile import ZipFile
 
 with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) as base:
@@ -32,7 +32,7 @@ with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) a
                 assert len(re.findall(pattern, game.read(k))) == 1
                 assert re.sub(pattern,b'',game.read(k)) == re.sub(pattern,b'',delivered.read(k))
             else:
-                assert game.read(k) == delivered.read(k), k
+                assert before_balance(k[8:],game.read(k)) == delivered.read(k), k
         for k in base.namelist():
             if delivered.read(k)!=base.read(k):
                 assert k[8:] in (NAV,NODE,TAB,ADJ,TIP,'Text/dbtext_unittypenames.utf8','TechTree/epoch14_upgrades.ddf','TechTree/epoch15_upgrades.ddf')

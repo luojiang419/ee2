@@ -501,13 +501,6 @@ UpgradeRefSet MainEpoch15 {
 		Mirage4000UpgradeEpoch15
 		Mirage4UpgradeEpoch15
 		// GunsBegin
-		GP15_0
-		GP15_1
-		GP15_2
-		GP15_3
-		GP15_4
-		GP15_5
-		GP15_6
 		GP15_7
 		RetireG14_1_1
 		Guns15_8
@@ -1094,6 +1087,9 @@ UpgradeRefSet MainEpoch15 {
 		Mar15_BadenWurttemberg
 		Mar15_Fregatten_Formidable
 		Mar15_AsagiriDestroyer
+		EscortJP15
+		FxEscortJP15
+		StopEscortJP
 		MarTag15_Type092
 		MarTag15_SSBN
 		MarTag15_Oscar2

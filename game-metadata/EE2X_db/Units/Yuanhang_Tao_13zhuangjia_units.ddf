@@ -3659,8 +3659,6 @@ UnitType As90
 	     Attack { damage = 700; range = 25; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
             Garrisonable { garrisonTypes = [ Fortress NavalTransport AirTransport] }
 		LOS { range = 20 }
-		PowerReserve { timeToRecharge = 90 }
-		SpecialPower { effects = [ ] }
 		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
 	]
 	Attributes = [ 
@@ -3850,8 +3848,6 @@ UnitType AUF1
 	     Attack { damage = 700; range = 22; angularRange = 360; reloadTime = 4.0; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
             Garrisonable { garrisonTypes = [ Fortress NavalTransport AirTransport] }
 		LOS { range = 20 }
-		PowerReserve { timeToRecharge = 65 }
-		SpecialPower { effects = [ ] }
 		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
 	]
 	Attributes = [ 
@@ -4040,8 +4036,6 @@ UnitType Pzh2000
 	     Attack {  damage = 1500; range = 40; angularRange = 360; reloadTime = 3.0; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3.5; areaDamageFriendlyRatio = 0.5; throwUnits = true }
             Garrisonable { garrisonTypes = [ Fortress NavalTransport AirTransport ] }
 		LOS { range = 20 }
-		PowerReserve { timeToRecharge = 100 }
-		SpecialPower { effects = [ ] }
 		VehicleMove {speed = 0.72; angSpeed = 50; followTerrainSlope = 1 }
 	]
 	Attributes = [ 
@@ -4584,8 +4578,6 @@ UnitType Type75_155m
 	     Attack { damage = 700; range = 19; angularRange = 360; reloadTime = 8; applyDamageTime = 0.5; missileName = "TankShellB";packTime = 2.0;unpackTime = 2.0; ignoreBlocking = 1;minRangeMobile = 5; minRangeImmobile = 5; turretControllerName = MRocketLauncherTurret; areaDamageRadius = 3; areaDamageFriendlyRatio = 0.5; throwUnits = true }
             Garrisonable { garrisonTypes = [ Fortress NavalTransport AirTransport] }
 		LOS { range = 20 }
-		PowerReserve { timeToRecharge = 85 }
-		SpecialPower { effects = [ ] }
 		VehicleMove {speed = 0.8; angSpeed = 50; followTerrainSlope = 1 }
 	]
 	Attributes = [ 

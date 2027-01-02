@@ -292,6 +292,7 @@ FregattenFFG,text_Destroyer_11_name,,11,0,,,0,2,2,Dock,FregattenFFG,FregattenFFG
 DestroyerAtago,text_Battleship_11_name,,11,0,,,0,2,1,Dock,DestroyerAtago,DestroyerAtagoUpgradeEpoch11,110,0,750,0,750,0,0,0,750,750,100,Japanese,[],(None)
 DestroyerAkitsuki,text_Battleship_11_name,,11,0,,,0,0,3,Dock,DestroyerAkitsuki,DestroyerAkitsukiUpgradeEpoch11,100,0,500,0,500,0,0,0,500,0,10,Japanese,[],(None)
 DestroyerTakanami,text_Destroyer_11_name,,11,0,,,0,0,2,Dock,DestroyerTakanami,DestroyerTakanamiUpgradeEpoch11,100,0,1000,0,1000,0,0,0,1000,1000,5,Japanese,[],(None)
+MarEscortJP,text_Destroyer_11_name,,14,0,,,0,2,2,Dock,MarEscortJP,,34,0,256,0,256,0,0,0,256,257,2,Japanese,[],(None)
 AsagiriDestroyer,text_Destroyer_11_name,,11,0,,,0,2,2,Dock,AsagiriDestroyer,AsagiriDestroyerUpgradeEpoch11,80,400,400,800,400,0,0,0,0,0,2,Japanese,[],(None)
 
 France_Fremm,text_Destroyer_11_name,,11,0,,,0,0,2,Dock,France_Fremm,France_FremmUpgradeEpoch11,100,0,1000,0,1000,0,0,0,1000,1000,5,French,[],(None)

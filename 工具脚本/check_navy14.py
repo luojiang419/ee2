@@ -17,8 +17,19 @@ ADJ = 'Simulation/dbcombat_unittypeadjust.csv'
 
 
 @lru_cache(None)
+def before_balance(k, raw):
+    with ZipFile(next((ROOT/'backup').glob('*-303-*.zip'))) as pre:
+        if k not in pre.namelist():
+            return raw
+        with ZipFile(next((ROOT/'backup').glob('*-304-*.zip'))) as live:
+            assert live.read('EE2X_db/'+k) == raw, k
+        return pre.read(k)
+
+
+@lru_cache(None)
 def previous(k, raw):
     """仅对与海军发布基线完全一致的文件还原旧断言的输入。"""
+    raw = before_balance(k, raw)
     with ZipFile(next((ROOT/'backup').glob('*-299-*.zip'))) as pre:
         if k in pre.namelist():
             with ZipFile(next((ROOT/'backup').glob('*-300-*.zip'))) as current:
@@ -101,7 +112,7 @@ def main():
         assert f'【{c}·{g}】生命{h}  成本{cost}  建造{b}秒' in tips
         if g in ('轻型警戒舰','反潜护航舰'):
             assert all(f'Mar{e}_{x}' in refs[e] for e in [14,15])
-            assert 'radius = '+skill.split()[-1]+';' in block(txt[FX],'DbAreaEffectInfo MarFx_'+x)
+            assert 'radius = '+skill.split()[1]+';' in block(txt[FX],'DbAreaEffectInfo MarFx_'+x)
     assert 'MarShips14' not in txt[FX]
     pairs={(x[1],x[2]):int(x[3]) for x in table(ADJ) if len(x)==4 and x[3].isdigit()}
     for x,c,g,*tail in units:
@@ -116,6 +127,26 @@ def main():
                 if g in ('攻击潜艇','反舰主力舰'):val=int(tail[-1].split()[-1][:-1])
             if val:
                 assert pairs[ups[x][0],'['+ups[y][0]+']']==val
+    escort = nodes['MarEscortJP']
+    assert escort[3]=='14' and escort[7:11]==nodes['AsagiriDestroyer'][7:11]
+    assert escort[24]=='Japanese' and escort[13:23]==ups['AsagiriDestroyer'][9:19]
+    assert 'StopEscortJP' in refs[15] and 'EscortJP14' in refs[14] and 'EscortJP15' in refs[15]
+    assert ups['MarEscortJP'][4:19]==ups['AsagiriDestroyer'][4:19]
+    with ZipFile(next((ROOT/'backup').glob('*-303-*.zip'))) as pre:
+        prior = {r[1]:r for r in csv.reader(pre.read(TAB).decode('latin1').splitlines()) if len(r)==34 and r[3]=='14'}
+        for x,c,g,h,cost,d,r,t,b,skill in units:
+            if g=='攻击潜艇':
+                assert int(h)*5==int(prior[x][4]) and int(d)==2*int(prior[x][6])
+            if g=='补给维修舰':
+                previous_ship=block(pre.read(NAV).decode('latin1').replace('\r',''),'UnitType '+x)
+                rate=int(re.search(r'healRate\s*=\s*(\d+)',previous_ship)[1])
+                assert '维修速率'+str(rate*5) in skill
+            if g=='轻型警戒舰':
+                assert int(cost)*2==sum(map(int,prior[x][10:19]))
+                assert (d,r,t)==('500','20','0.5')
+                assert 'speed = '+('2.52' if x=='AsagiriDestroyer' else '2.38') in block(nav,'UpgradeAbilities MarFire_'+x)
+                actual='MarEscortJP' if x=='AsagiriDestroyer' else x
+                assert 'rps = Destroyer' in block(nav,'UnitType '+actual)
     print('海军61项、七国探潜、补给维修、伤害系数、四舰齐射原值与512文件一致性检查通过')
 
 

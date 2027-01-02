@@ -16,7 +16,7 @@ if __name__ == "__main__":
          ZipFile(next((root/"backup").glob("*-290-*.zip"))) as prev, \
          ZipFile(next((root/"backup").glob("*-292-*.zip"))) as game:
         raw = game.read("EE2X_db/"+key)
-        from check_navy14 import previous
+        from check_navy14 import previous, before_balance
         live_tips = (root/"game-metadata/EE2X_db"/key).read_bytes()
         assert raw == previous(key,live_tips)
         assert live_tips.count(r"\n用法　".encode()) == 329
@@ -44,7 +44,9 @@ if __name__ == "__main__":
         for k in changed:
             assert k.startswith(("vtt_Mar","vtt_S14_4_"))
             assert current[k].endswith(r"\n用法　"+use[k]+'"""')
-        updated = tips(live_tips)
+        updated = tips(before_balance(key,live_tips))
+        assert without_intro(live_tips).count(b"vtt_g14_") >= 7
+        assert {k:v.split(r"\n用法")[-1] for k,v in updated.items()} == {k:v.split(r"\n用法")[-1] for k,v in tips(live_tips).items()}
         assert len(updated)==329 and current.items() <= updated.items()
         for k in updated.keys()-current.keys():
             assert k.startswith("vtt_BB14") and updated[k].endswith(r"\n用法　"+use[k]+'"""')

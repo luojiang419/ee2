@@ -177,13 +177,6 @@ UpgradeRefSet MainEpoch14 {
 		Guns14_39
 		Guns14_40
 		Guns14_41
-		GP14_0
-		GP14_1
-		GP14_2
-		GP14_3
-		GP14_4
-		GP14_5
-		GP14_6
 		GP14_7
 		GP14_8
 		GP14_9
@@ -761,6 +754,8 @@ UpgradeRefSet MainEpoch14 {
 		Mar14_BadenWurttemberg
 		Mar14_Fregatten_Formidable
 		Mar14_AsagiriDestroyer
+		EscortJP14
+		FxEscortJP14
 		MarTag14_Type092
 		MarTag14_SSBN
 		MarTag14_Oscar2
