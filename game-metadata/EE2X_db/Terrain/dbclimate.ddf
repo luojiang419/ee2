@@ -411,9 +411,8 @@ DbClimateInfo Temperate
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
-	predators [ 
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Deer }
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar }
+	predators [
+		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryOak }
 	]
 	birds
 	[
@@ -529,8 +528,8 @@ DbClimateInfo Arid
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Camel} 
 	]
-	predators [ 
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Camel} 
+	predators [
+		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryPalm }
 	]
 	birds
 	[
@@ -646,9 +645,8 @@ DbClimateInfo Tropical
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Elephant} 
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar} 
 	]
-	predators 
-	[ 
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar} 
+	predators [
+		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryPalm }
 	]
 	birds
 	[
@@ -765,9 +763,8 @@ DbClimateInfo Tundra
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Deer }
 		{minGroupSize = 6; maxGroupSize = 10; unitType = Boar }
 	]
-	predators [ 
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Deer }
-		{minGroupSize = 4; maxGroupSize = 8; unitType = Boar }
+	predators [
+		{minGroupSize = 8; maxGroupSize = 12; unitType = TerritoryFir }
 	]
 	
 	birds

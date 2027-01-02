@@ -17,7 +17,7 @@ def changed(a, b):
     return {k for k in a.namelist() if a.read(k) != b.read(k)}
 
 
-with ZipFile(backup(315)) as pre, ZipFile(backup(314)) as old, ZipFile(live / "EE2X_db.zip") as z:
+with ZipFile(backup(315)) as pre, ZipFile(backup(314)) as old, ZipFile(backup(327)) as z:
     assert z.testzip() is None
     assert changed(old, z) == {"EE2X_db/" + k for k in pre.namelist()}
     for k in pre.namelist():
@@ -90,7 +90,28 @@ with ZipFile(backup(317)) as old, ZipFile(live / "EE2X_db_155.zip") as z:
     assert z.testzip() is None and changed(old, z) == {key}
     assert z.read(key) == old.read(key).replace(b"min=32 max=500 ", b"min=32 max=800 ").replace(
         b"enum=eMapSize ", b"enum=eMapSize useNumbers omitText ")
-for n, k in [(327, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
+with ZipFile(backup(327)) as old, ZipFile(backup(328)) as pre, ZipFile(live / "EE2X_db.zip") as z:
+    files = {"Units/resources.ddf", "Terrain/dbclimate.ddf", "Simulation/dbresourcedistribution.ddf"}
+    assert set(pre.namelist()) == files
+    assert z.testzip() is None and changed(old, z) == {"EE2X_db/" + k for k in files}
+    for k in files:
+        assert pre.read(k) == old.read("EE2X_db/" + k)
+        assert z.read("EE2X_db/" + k) == (db / k).read_bytes()
+    distribution = (db / "Simulation/dbresourcedistribution.ddf").read_bytes()
+    assert distribution.count(b"numPredatorsPerTerritory = 2.0") == 5
+    climate = (db / "Terrain/dbclimate.ddf").read_text(encoding="utf8")
+    assert re.findall(r"predators\s*\[.*?unitType = (\w+)", climate, re.S) == [
+        "TerritoryOak", "TerritoryPalm", "TerritoryPalm", "TerritoryFir"]
+    assert distribution.count(b"numWildHerdsPerTerritory = 0.2") == 5
+    assert climate.count("minGroupSize = 8; maxGroupSize = 12; unitType = Territory") == 4
+    units = (db / "Units/resources.ddf").read_bytes()
+    assert units.startswith(pre.read("Units/resources.ddf"))
+    extra = units[len(pre.read("Units/resources.ddf")):]
+    assert b"Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000;" in extra
+    assert b"speed = 0.0001;" in extra
+    for name in (b"TerritoryOak", b"TerritoryPalm", b"TerritoryFir"):
+        assert extra.count(b"UnitType " + name) == 1
+for n, k in [(329, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
     assert backup(n).read_bytes() == (live / k).read_bytes()
 cfg = (live.parent / "config_EE2X.cfg").read_bytes()
 assert cfg.lower().count(b"s_territorytilesperterritory") == 1

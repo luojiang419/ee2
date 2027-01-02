@@ -2257,3 +2257,36 @@ UnitModel UraniumMine
 	
 		 ]
 }
+
+
+UnitType TerritoryOak
+{
+    parent = LandAnimal
+    VisualName = TRE_OAK
+    properties {
+        displayName = tx_utn_TreeOak_name
+        verboseTooltip = vtt_unit_Tree
+        hitpoints = 1000
+        mmColor = [0,64,0,255]
+    }
+    abilities = [
+        Move { mustMoveToTurn = 0; speed = 0.0001; angSpeed = 720 }
+        LOS { range = 1 }
+        Resource { type = kResourceType_Wood; alwaysExhaustible = 1; amount = 5000; maxNumOfWorkers = 12}
+    ]
+    fullMapOverlay { sprite = spr_fullmap_tree scale = 2.0 ignoreOrientation = 1 }
+}
+
+UnitType TerritoryPalm
+{
+    parent = TerritoryOak
+    VisualName = TRE_PALM
+    properties { displayName = tx_utn_TreePalm_name }
+}
+
+UnitType TerritoryFir
+{
+    parent = TerritoryOak
+    VisualName = TRE_FIR
+    properties { displayName = tx_utn_TreeFir_name }
+}
