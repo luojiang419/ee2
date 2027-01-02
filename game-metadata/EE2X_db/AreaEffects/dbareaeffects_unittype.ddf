@@ -5135,3 +5135,34 @@ DbAreaEffectInfo MarFx_AsagiriDestroyer
   EffectGiveLOS { range = RadiusFromUnit; radius = 24; player = Enemies; mask = Track14Air }
  ]
 }
+
+DbAreaEffectInfo AutoChg
+{
+ duration = 180
+ selectionType = None
+ effects = [ EffectRepeat { range = RadiusFromUnit; radius = 2; updateOnce = 1; player = Self; mask = FFlag14; effectName = "AutoLock" } ]
+}
+DbAreaEffectInfo AutoLock
+{
+ selectionType = None
+ duration = 180
+ effects = [ EffectAttackReplaceAmmo { range = Unit; player = Self; NewAmmo = "A054Rocket" } ]
+}
+DbAreaEffectInfo AutoShot
+{
+ duration = 7
+ selectionType = None
+ effects = [
+  EffectRepeat { range = RadiusFromUnit; radius = 2; updateOnce = 1; player = Self; mask = FFlag14; effectName = "AutoFire" }
+ ]
+}
+DbAreaEffectInfo AutoFire
+{
+ selectionType = None
+ duration = 7
+ effects = [
+  EffectRange { range = Unit; player = Self; scale = 2.0 }
+  EffectAttackSpeed { range = Unit; player = Self; scale = 0.15 }
+
+ ]
+}

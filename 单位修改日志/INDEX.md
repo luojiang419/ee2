@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-02 11:54
+> 最后更新: 2027-01-02 13:35
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -18,7 +18,7 @@
 | Ch055 | [中国/14时代/海军/Ch055.md](中国/14时代/海军/Ch055.md) | 5 | 2027-01-01 |
 | ChinaCarrier | [中国/14时代/海军/ChinaCarrier/](中国/14时代/海军/ChinaCarrier/) | 1 | 2026-05-18 |
 | Type039B | [中国/14时代/海军/Type039B.md](中国/14时代/海军/Type039B.md) | 4 | 2027-01-02 |
-| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 10 | 2027-01-01 |
+| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 11 | 2027-01-02 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -53,7 +53,7 @@
 | Ticonderoga | [美国/14时代/海军/Ticonderoga.md](美国/14时代/海军/Ticonderoga.md) | 5 | 2027-01-01 |
 | AircraftCarrier | [美国/14时代/海军/AircraftCarrier/](美国/14时代/海军/AircraftCarrier/) | 1 | 2026-05-18 |
 | VirginiaSubmarine | [美国/14时代/海军/VirginiaSubmarine.md](美国/14时代/海军/VirginiaSubmarine.md) | 4 | 2027-01-02 |
-| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 10 | 2027-01-01 |
+| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 11 | 2027-01-02 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -141,7 +141,7 @@
 |:-----|:-----|:--------|:--------|
 | AsagiriDestroyer | [日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md](日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md) | 5 | 2027-01-02 |
 | DestroyerTakanami | [日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md](日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md) | 4 | 2027-01-01 |
-| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 9 | 2027-01-01 |
+| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 10 | 2027-01-02 |
 | HarushioSubmarine | [日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md](日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md) | 5 | 2027-01-02 |
 | Zuikaku | [日本/14时代/海军/Zuikaku/](日本/14时代/海军/Zuikaku/) | 2 | 2026-07-14 |
 
@@ -504,7 +504,7 @@ _暂无记录_
 
 | 单位 | 日志 | 修改次数 | 最近修改 |
 |---|---|---:|---|
-| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 7 | 2027-01-01 |
+| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 8 | 2027-01-02 |
 | Cruiser_Eng | [英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md](英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md) | 3 | 2027-01-01 |
 | Cruiser_Ger | [德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md](德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md) | 3 | 2027-01-01 |
 | DestroyerHorizon | [法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md](法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md) | 3 | 2027-01-01 |
@@ -607,7 +607,7 @@ _暂无记录_
 | W14_osaka | [日本 · 建筑](日本/14时代/建筑/W14_osaka/W14_osaka.md) | 3 | 2026-12-31 |
 | W14_WonderMesoAmerican_01 | [日本 · 建筑](日本/14时代/建筑/W14_WonderMesoAmerican_01/W14_WonderMesoAmerican_01.md) | 2 | 2026-12-31 |
 | W14_WonderFarEast_11 | [日本 · 建筑](日本/14时代/建筑/W14_WonderFarEast_11/W14_WonderFarEast_11.md) | 2 | 2026-12-31 |
-| SalvoBattery14 | [详情](通用/14时代/海军/SalvoBattery14/SalvoBattery14.md) | 4 | 2026-12-31 |
+| SalvoBattery14 | [详情](通用/14时代/海军/SalvoBattery14/SalvoBattery14.md) | 5 | 2027-01-02 |
 | Dock | [详情](通用/14时代/建筑/Dock/Dock.md) | 1 | 2026-12-31 |
 | MarderATGM | [德国/14时代/陆军/MarderATGM/MarderATGM.md](德国/14时代/陆军/MarderATGM/MarderATGM.md) | 3 | 2027-01-01 |
 | 苏-24电子战机 (Su24) | [详情](通用/13时代/空军/苏-24电子战机/苏-24电子战机.md) | 1 | 2026-12-31 |
@@ -644,7 +644,8 @@ _暂无记录_
 | tu160 | [俄罗斯/14时代/空军/tu160/](俄罗斯/14时代/空军/tu160/) | 2 | 2027-01-01 |
 | vulcan | [英国/14时代/空军/vulcan/](英国/14时代/空军/vulcan/) | 2 | 2027-01-01 |
 | Mirage4 | [法国/14时代/空军/Mirage4/](法国/14时代/空军/Mirage4/) | 2 | 2027-01-01 |
-| Su24 | [通用/14时代/空军/Su24/](通用/14时代/空军/Su24/) | 2 | 2027-01-01 |
+| Su24 | [通用/14时代/空军/Su24/](通用/14时代/空军/Su24/) | 4 | 2027-01-02 |
+| Su24M14 | [详情](通用/14时代/空军/Su24/Su24M14.md) | 1 | 2027-01-02 |
 | yun20 | [中国/14时代/空军/yun20/](中国/14时代/空军/yun20/) | 1 | 2027-01-01 |
 | IL78 | [俄罗斯/14时代/空军/IL78/](俄罗斯/14时代/空军/IL78/) | 1 | 2027-01-01 |
 | NonCombatAir2 | [通用/14时代/空军/NonCombatAir2/](通用/14时代/空军/NonCombatAir2/) | 2 | 2027-01-01 |

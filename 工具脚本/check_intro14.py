@@ -43,10 +43,15 @@ if __name__ == "__main__":
         assert len(current)==325 and len(changed)==61 and set(old)<=set(current)
         for k in changed:
             assert k.startswith(("vtt_Mar","vtt_S14_4_"))
-            assert current[k].endswith(r"\n用法　"+use[k]+'"""')
+            assert tips(live_tips)[k].endswith(r"\n用法　"+use[k]+'"""')
         updated = tips(before_balance(key,live_tips))
         assert without_intro(live_tips).count(b"vtt_g14_") >= 7
-        assert {k:v.split(r"\n用法")[-1] for k,v in updated.items()} == {k:v.split(r"\n用法")[-1] for k,v in tips(live_tips).items()}
+        latest = tips(live_tips)
+        revised = {"vtt_air14_Su24", "vtt_Mar_Ch055A", "vtt_Mar_DDG1001", "vtt_Mar_DestroyerAtago", "vtt_Mar_DestroyerLeader"}
+        assert set(updated) == set(latest)
+        assert {k for k in updated if updated[k].split(r"\n用法")[-1] != latest[k].split(r"\n用法")[-1]} == revised
+        for k in revised:
+            assert latest[k].endswith(r"\n用法　"+use[k]+'"""')
         assert len(updated)==329 and current.items() <= updated.items()
         for k in updated.keys()-current.keys():
             assert k.startswith("vtt_BB14") and updated[k].endswith(r"\n用法　"+use[k]+'"""')

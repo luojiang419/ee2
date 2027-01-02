@@ -25,3 +25,7 @@
 ## 第4次修改 — 2026-12-31 16:43
 
 快照 182，备份 242 / 243。Units/Yuanhang_Tao_13naval_units.ddf 第 1934、4007、6680、10376 行四舰 Produce 启用 NoRallyFlag。19059 行起 SalvoBattery14 移除 NavalDeep、NavalMove 和移动攻击，改为固定 HoldPosition 炮位，简化模型与死亡表现。AreaEffects/dbareaeffects_unittype.ddf 第 3395 行起施放时定身 7 秒，生成间隔 10 秒防止重复生成。Text/dbtext_areaeffects.utf8 与 dbtext_powertips.utf8 同步说明。
+
+## 第5次修改 — 2027-01-02 13:17
+
+第14纪元解除旧技能挂接，保留历史定义，新齐射不再生成隐藏炮位。备份309、310。

@@ -1250,3 +1250,19 @@ UpgradeAbilities A15Back_FighterBomber
 		Attack { damage = 290; range = 15; reloadTime = 0.2; angularRange = 60; applyDamageTime = 0; missileName = "J7Rocket"; ignoreBlocking = 1; attackOnTheMove = 1; ordnance = 16; areaDamageRadius = 1.5; areaDamageFriendlyRatio = 0.5;throwUnits = true }
 	]
 }
+
+UpgradeAbilities A14Atk_Su24
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 9; angSpeed = 360; accel = 45; CanHover = 1; mustMoveToTurn = 0; CruisingHeight = 9.0; ElevChangeRate = 0.5}
+		Attack { damage = 0; range = 32; reloadTime = 1.0;  applyDamageTime = 0; missileName = "EW24Pulse";  angularRange = 120; ignoreBlocking = 1; attackOnTheMove = 0; ordnance = 1; areaDamageRadius = 16; areaDamageFriendlyRatio = 0 }
+	]
+}
+
+UpgradeAbilities A15Back_Su24
+{
+	upgradedAbilities = [
+		AircraftMove {speed = 9; angSpeed = 110; CruisingHeight = 9.0; ElevChangeRate = 0.5}
+		Attack { damage = 0; range = 32; reloadTime = 1.0;  applyDamageTime = 0; missileName = "EW24Pulse";  attackOnTheMove = 1; ordnance = 1; areaDamageRadius = 16; areaDamageFriendlyRatio = 0 }
+	]
+}

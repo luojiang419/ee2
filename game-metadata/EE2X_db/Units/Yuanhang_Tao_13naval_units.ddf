@@ -24652,7 +24652,7 @@ UpgradeAbilities MarFire_Ch055A
 
 	upgradedAbilities = [
 
-		Attack { damage = 2950; range = 41; angularRange = 360; reloadTime = 2.1; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true }
+		Attack { damage = 2950; range = 41; angularRange = 360; reloadTime = 2.1; applyDamageTime = 0.1; missileName = "AutoSalvo"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true }
 
 	        NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
 
@@ -24666,7 +24666,7 @@ UpgradeAbilities MarFire_DDG1001
 
 	upgradedAbilities = [
 
-		Attack { damage = 2850; range = 45; angularRange = 360; reloadTime = 2.2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
+		Attack { damage = 2850; range = 45; angularRange = 360; reloadTime = 2.2; applyDamageTime = 0.1; missileName = "AutoSalvo"; ignoreBlocking = 1; areaDamageRadius = 2;throwUnits = true } //turretControllerName = sensordestroyerTurret;
 
         NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
 
@@ -24680,7 +24680,7 @@ UpgradeAbilities MarFire_DestroyerLeader
 
 	upgradedAbilities = [
 
-		Attack { damage = 3200; range = 40; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
+		Attack { damage = 3200; range = 40; angularRange = 360; reloadTime = 2.5; applyDamageTime = 0.1; missileName = "AutoSalvo"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true } //turretControllerName = sensordestroyerTurret;
 
             NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
 
@@ -24692,7 +24692,7 @@ UpgradeAbilities MarFire_DestroyerAtago
 
 {
 	upgradedAbilities = [
-		Attack { damage = 2550; range = 38; angularRange = 360; reloadTime = 2; applyDamageTime = 0.1; missileName = "A054Rocket"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true }
+		Attack { damage = 2550; range = 38; angularRange = 360; reloadTime = 2; applyDamageTime = 0.1; missileName = "AutoSalvo"; ignoreBlocking = 1; areaDamageRadius = 2; throwUnits = true }
 			NavalMove {speed = 1.7; accel = 1; angSpeed = 60}
 	]
 }

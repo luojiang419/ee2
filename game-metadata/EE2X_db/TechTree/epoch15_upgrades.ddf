@@ -574,6 +574,8 @@ UpgradeRefSet MainEpoch15 {
 		AirOff15_PC3
 		AirOff15_tu160
 		AirOff15_Su24
+		EWJet15
+		StopSu24M14
 		AirOff15_yun20
 		AirOff15_C130
 		AirOff15_IL78
@@ -594,11 +596,7 @@ UpgradeRefSet MainEpoch15 {
 		AirOff15_X47
 		AirOff15_KJ2000
 		AirOff15_A100
-		Salvo15_Ch055A
 		HTGunUpgradeEpoch15
-		Salvo15_DDG1001
-		Salvo15_DestroyerLeader
-		Salvo15_DestroyerAtago
 		TradeCartUpgradeEpoch15
 		LightInfantryUpgradeEpoch15
 		HeavyInfantry1UpgradeEpoch15

@@ -28,6 +28,8 @@ def audit(path):
 
         units = read("Units/Yuanhang_Tao_13naval_units.ddf")
         power = read("AreaEffects/dbareaeffects_unittype.ddf")
+        ammo = read("Visuals/ammo.ddf")
+        masks = read("Simulation/dbunittypeattributes.ddf")
         tech = read("TechTree/dbtechtreenode.csv")
         buttons = list(csv.reader(read("UI/dbuiunitactions.csv").splitlines()))
         epochs = {n: read(f"TechTree/epoch{n}_upgrades.ddf") for n in (13, 14, 15)}
@@ -38,25 +40,25 @@ def audit(path):
         if ("timeToRecharge = 180" not in base or "SpecialPower" not in base or
                 "Produce { NoRallyFlag = 1 }" not in base or "Change_Miss" in base or "SuperSalvo14" in base):
             errors.append(ship + " 基础能力异常")
-        for n, verb in [(14, "Add"), (15, "Remove")]:
-            name = f"Salvo{n}_{ship}"
-            ref = block(units, "UpgradePowers " + name)
-            if (not re.search(rf"unitType\s*=\s*{ship}\b", ref) or
-                    f"effectsTo{verb} = [ SuperSalvo14 ]" not in ref or
-                    block(epochs[n], f"UpgradeRefSet MainEpoch{n}").split().count(name) != 1):
-                errors.append(name + " 引用错误")
+        for n in (13, 14, 15):
+            if re.search(rf"\bSalvo(?:14|15)_{ship}\b", epochs[n]):
+                errors.append(ship + " 旧齐射仍挂接")
+        attack = block(units, "UpgradeAbilities MarFire_" + ship)
+        radius = dict(Ch055A=41, DDG1001=45, DestroyerLeader=40, DestroyerAtago=38)[ship]
+        if 'missileName = "AutoSalvo"' not in attack or f"range = {radius};" not in attack:
+            errors.append(ship + " 首发弹或射程异常")
         if re.search(rf"^{ship},{ship},", quick, re.M):
             errors.append(ship + " 残留测试开局")
-    battery = block(units, "UnitType SalvoBattery14")
-    if re.search(r"\b(?:parent|NavalMove|AircraftMove|attackOnTheMove)\b", battery):
-        errors.append("齐射炮位不能继承舰船或自行移动")
-    if "Salvo14_" in epochs[13]:
-        errors.append("E13 提前开放")
+    if set(block(masks, "UnitTypeAttribute FFlag14").split("[")[1].split("]")[0].split()) != set(SHIPS):
+        errors.append("触发舰型错误")
+    if units.count('"AutoSalvo"') != 4:
+        errors.append("首发弹挂接数量错误")
     for source, key, tokens in [
-        (units, "UnitType SalvoBattery14", ["damage = 3000;", "ordnance = 20;", "reloadTime = 0.2;",
-                                          "areaDamageRadius = 3.0;", 'missileName = "VLSMissile"', "stance = HoldPosition", "NotSelectable"]),
-        (power, "DbAreaEffectInfo SuperSalvo14", ["disableDuringCeasefire = true", "EffectSpawn",
-                                                 '"SalvoBattery14"', "maxCount = 1", "duration = 7", "delay = 10", "EffectImmobilize { range = Unit; player = Self }"]),
+        (ammo, "UnitType AutoSalvo", ["GuidedMissile", "AntiNavalRocket5 AutoShot AutoChg"]),
+        (power, "DbAreaEffectInfo AutoShot", ["duration = 7", "mask = FFlag14", 'effectName = "AutoFire"']),
+        (power, "DbAreaEffectInfo AutoFire", ["EffectRange", "scale = 2.0", "EffectAttackSpeed", "scale = 0.15"]),
+        (power, "DbAreaEffectInfo AutoChg", ["duration = 180", "mask = FFlag14", 'effectName = "AutoLock"']),
+        (power, "DbAreaEffectInfo AutoLock", ["duration = 180", 'NewAmmo = "A054Rocket"']),
         (epochs[14], "UpgradeRefSet upVLSTechSlot1_14", ["AtagoTechTreeUpgradeEpoch14"]),
         (units, "UpgradePowers AtagoTechTreeUpgradeEpoch14", ["Change_Miss"]),
     ]:
@@ -77,5 +79,5 @@ if __name__ == "__main__":
     parser.add_argument("zip", nargs="?", type=Path,
                         default=Path(__file__).resolve().parents[1] / "Empire Earth II/zips_ee2x/EE2X_db.zip")
     problems = audit(parser.parse_args().zip)
-    print("\n".join(problems) or "四舰、时代开关、独立按钮和垂直发射研究链检查通过")
+    print("\n".join(problems) or "四舰自动齐射、射程、冷却、旧技能解绑和独立垂发检查通过")
     raise SystemExit(int(bool(problems)))

@@ -18,6 +18,12 @@ ADJ = 'Simulation/dbcombat_unittypeadjust.csv'
 
 @lru_cache(None)
 def before_balance(k, raw):
+    for pre_id, live_id in [(311, 312), (309, 310)]:
+        with ZipFile(next((ROOT/'backup').glob(f'*-{pre_id}-*.zip'))) as old:
+            if k in old.namelist():
+                with ZipFile(next((ROOT/'backup').glob(f'*-{live_id}-*.zip'))) as after:
+                    assert after.read('EE2X_db/'+k) == raw, k
+                raw = old.read(k)
     with ZipFile(next((ROOT/'backup').glob('*-303-*.zip'))) as pre:
         if k not in pre.namelist():
             return raw
@@ -78,8 +84,8 @@ def main():
     assert len(units)==len(set(x[0] for x in units))==61
     fleets = {'Ch055A':'72750','DDG1001':'74250','DestroyerLeader':'82500','DestroyerAtago':'66000'}
     assert {x:h for x,c,g,h,*_ in units if g=='齐射旗舰'}==fleets
-    for token,k in [('UnitType SalvoBattery14',NAV),('DbAreaEffectInfo SuperSalvo14',FX)]:
-        assert block(txt[k],token)==block(old[k],token)
+    from check_salvo14 import audit
+    assert not audit(GAME)
     for x in fleets:
         assert block(nav,'UnitType '+x)==block(old[NAV],'UnitType '+x)
     for x,c,g,h,cost,d,r,t,b,skill in units:
@@ -147,7 +153,7 @@ def main():
                 assert 'speed = '+('2.52' if x=='AsagiriDestroyer' else '2.38') in block(nav,'UpgradeAbilities MarFire_'+x)
                 actual='MarEscortJP' if x=='AsagiriDestroyer' else x
                 assert 'rps = Destroyer' in block(nav,'UnitType '+actual)
-    print('海军61项、七国探潜、补给维修、伤害系数、四舰齐射原值与512文件一致性检查通过')
+    print('海军61项、七国探潜、补给维修、伤害系数、四舰齐射与512文件一致性检查通过')
 
 
 if __name__=='__main__':

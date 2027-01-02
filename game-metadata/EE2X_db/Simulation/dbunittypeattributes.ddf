@@ -4883,6 +4883,7 @@ UnitTypeAttribute Eye14Air {
   C130
   PC3
   Su24
+  Su24M14
   yun20
   il76
   IL78
@@ -5274,3 +5275,5 @@ UnitTypeAttribute MarSubs14 {
   Triomphant
  ]
 }
+
+UnitTypeAttribute FFlag14 { UnitTypeFamilies = [ Ch055A DDG1001 DestroyerLeader DestroyerAtago ] }

@@ -45505,3 +45505,57 @@ UnitModel W14_WonderFarEast_11
 {
 	parent = WonderFarEast_11
 }
+
+UnitType Su24M14
+
+{
+
+	visualName = Su24
+	parent = Aircraft
+
+	properties {
+
+		rps = CloseAirSupport
+
+		SizeX = 1
+
+		SizeY = 1
+
+		mass = 0
+
+		HitPoints = 3200
+
+		popCount = 3
+
+		displayName = tx_utn_Su24_name
+
+		verboseTooltip = vtt_air14_Su24
+
+	}
+
+	sounds = {
+
+	}
+
+	abilities = [
+
+		AircraftMove {speed = 9; angSpeed = 360; accel = 45; CanHover = 1; mustMoveToTurn = 0; CruisingHeight = 9.0; ElevChangeRate = 0.5}
+
+		Attack { damage = 0; range = 32; reloadTime = 1.0;  applyDamageTime = 0; missileName = "EW24Pulse";  angularRange = 120; ignoreBlocking = 1; attackOnTheMove = 0; ordnance = 1; areaDamageRadius = 16; areaDamageFriendlyRatio = 0 }
+
+        LOS { range = 38 }
+        AreaEffect { effects = [ Su24_Jammer ] }
+
+	]
+
+attributes [
+
+		GoesOnAirMissions
+
+	]
+
+	icon = icon_unit_Su24
+
+}
+
+UpgradeObsoleteTech StopSu24M14 { tech = Su24M14 }

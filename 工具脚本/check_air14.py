@@ -1,4 +1,4 @@
-"""只读验收七国 E14 机场固定翼第一阶段。默认检查本机运行包，也可指定 255 备份。"""
+"""只读验收七国 E14 机场固定翼第一阶段。默认检查本机运行包。"""
 import argparse
 import csv
 import re
@@ -65,6 +65,38 @@ def audit(path):
         nodes = list(csv.reader(z.read("EE2X_db/TechTree/dbtechtreenode.csv").decode("latin1").splitlines()))
         ew = z.read("EE2X_db/Units/Yuanhang_720_units.ddf").decode("latin1")
 
+        modifiers = z.read("EE2X_db/Simulation/dbcombat_unittypeadjust.csv").splitlines()
+    def targets(name):
+        return sorted(line.split(b",", 1)[1].replace(name, b"JET") for line in modifiers if name in line)
+    expected = targets(b"[Air14_Su24]")
+    check(len(expected) == 29 and targets(b"[EWJet14]") == expected, "苏24受击倍率不一致")
+    live = data["Units/fighter.ddf"].decode("latin1").replace("\r", "")
+    upgrades = list(csv.reader(data[CSVS[0]].decode("latin1").splitlines()))
+    base_su = ew.split("UnitType Su24")[1].split("icon =")[0]
+    jet = next(r for r in nodes if r and r[0] == "Su24M14")
+    original_jet = next(r for r in nodes if r and r[0] == "Su24")
+    check(nodes.index(jet) < nodes.index(original_jet) and jet[3] == "14" and
+          jet[6:11] == original_jet[6:11], "苏24机场按钮优先级异常")
+    check("UpgradeObsoleteTech StopSu24M14 { tech = Su24M14 }" in ew and
+          data["TechTree/epoch15_upgrades.ddf"].split().count(b"StopSu24M14") == 1, "苏24未按时停产")
+    for epoch, prefix, key in [(14, "Air14", "A14Atk_Su24"), (15, "AirOff15", "A15Back_Su24")]:
+        row, = [r for r in upgrades if r and r[0] == "EWJet" + str(epoch)]
+        old_row, = [r for r in upgrades if r and r[0] == prefix + "_Su24"]
+        check(row[1] == "Su24M14" and row[2:32] == old_row[2:32] and row[32] == "[" + key + "]", "苏24升级错误")
+        check(data[f"TechTree/epoch{epoch}_upgrades.ddf"].split().count(row[0].encode()) == 1, "苏24升级未挂接")
+        weapon(live, key, row, 1)
+        unit = live.split("UpgradeAbilities " + key + "\n")[1].split("\n}")[0]
+        check("EW24Pulse" in unit and row[7] == "32", "Su24 脉冲或射程错误")
+        if epoch == 14:
+            weapon(ew, "Su24M14", row, 1)
+            model = ew.split("UnitType Su24M14")[1].split("icon =")[0]
+            check(all(line.strip() in model for line in unit.splitlines()
+                      if line.strip().startswith(("AircraftMove ", "Attack "))), "苏24初始能力与升级不一致")
+            flags = ["CanHover = 1", "mustMoveToTurn = 0", "attackOnTheMove = 0", "angSpeed = 360"]
+            check(all(t in unit for t in flags), "Su24 脱离参数错误")
+        else:
+            pattern = r"(?:AircraftMove|Attack) \{[^}]+\}"
+            check(re.findall(pattern, unit) == re.findall(pattern, base_su), "Su24 退出未还原")
     from check_navy14 import legacy
     data = legacy(data)
     for key in ("Units/fighter.ddf", "Text/dbtext_unittypetips.utf8"):
