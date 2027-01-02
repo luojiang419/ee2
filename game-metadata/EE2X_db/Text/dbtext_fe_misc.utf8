@@ -42,6 +42,10 @@ tx_mapsize_huge,"""庞大"""
 tx_mapsize_gigantic,"""巨大"""
 tx_mapsize_naval600,"""600×600"""
 tx_mapsize_naval800,"""800×800"""
+tx_mapsize_naval600c3,"""599×599 · 3块大陆"""
+tx_mapsize_naval800c3,"""799×799 · 3块大陆"""
+tx_mapsize_naval600c4,"""598×598 · 4块大陆"""
+tx_mapsize_naval800c4,"""798×798 · 4块大陆"""
 
 
 // GAME INFO CHANGE MESSAGES

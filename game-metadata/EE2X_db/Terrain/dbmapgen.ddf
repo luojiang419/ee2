@@ -267,68 +267,65 @@ MapGeography OceanLargeIslands600
 {
 	landScaleFrac = 0.1
 	minLandScale = 40
-	maxLandDist = 1
+	maxLandDist = 0.12
 	maxWaterDist = -1
-	startLocLandRadius = 56
-	landMassMaxRadius = 80
+	startLocLandRadius = 42
+	landMassMaxRadius = 50
 	startLocFlattenRadius   = 20
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.73 minRadius = 20} ]
 	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.07 minRadius = 20}
+		{xLoc = 0.33 yLoc = 0.58 radiusFraction = 0.044 minRadius = 20}
+		{xLoc = 0.67 yLoc = 0.42 radiusFraction = 0.044 minRadius = 20}
 	]
-	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.425 minRadius = 25} ]
 	border = Any
 	mapType = Islands
 }
 
 MapGeography OceanContinents600
 {
-	continentMinRadiusMult = 0.245
-	continentMaxRadiusMult = 0.30
+	continentMinRadiusMult = 0.241
+	continentMaxRadiusMult = 0.29
 	continentSpecialLocForcedWaterRadiusMult = 0.4
-	continentStartLocRadiusMult = 0.34
+	continentStartLocRadiusMult = 0.36
 	continentSpacingRadiusMult = 0.72
-	continentSpacingArcRandomness = 0.07
-	continentSpacingRadialRandomness = 0.04
-	continentStartLocArcRandomness = 0.2
-	continentStartLocRadialRandomness = 0.15
+	continentSpacingArcRandomness = 0.025
+	continentSpacingRadialRandomness = 0.02
+	continentStartLocArcRandomness = 0.08
+	continentStartLocRadialRandomness = 0.06
 	continentMaxEccentricity = 1.25
 	landScaleFrac = 0
 	minLandScale = 10
 	maxLandDist = -1
 	maxWaterDist = -1
-	startLocLandRadius = 40
+	startLocLandRadius = 43
 	startLocFlattenRadius   = 20
-	landMassMaxRadius   = 59
-	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.39 minRadius = 25} ]
-	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
-	]
+	landMassMaxRadius = 53
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.39 minRadius = 20} ]
 	border = Any
 	mapType = Continents
 }
 
 MapGeography OceanMediterranean600
 {
-	landScaleFrac = 0.2
-	minLandScale = 30
-	maxLandDist = 0.5
+	landScaleFrac = 0.04
+	minLandScale = 12
+	maxLandDist = 0.04
 	maxWaterDist = -1
-	startLocLandRadius      = 48
+	startLocLandRadius = 35
 	startLocFlattenRadius   = 20
 	forcedWater [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.535 minRadius = 25}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.46 minRadius = 20}
+		{xLoc = 0.29 yLoc = 0.29 radiusFraction = 0.253 minRadius = 20}
+		{xLoc = 0.29 yLoc = 0.71 radiusFraction = 0.253 minRadius = 20}
+		{xLoc = 0.71 yLoc = 0.29 radiusFraction = 0.253 minRadius = 20}
+		{xLoc = 0.71 yLoc = 0.71 radiusFraction = 0.253 minRadius = 20}
 	]
 	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
-		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.06 minRadius = 20}
 	]
 	border = Land
-	borderWidth = 10
+	borderWidth = 29
 	mapType = OneLandMass
 }
 
@@ -347,16 +344,16 @@ MapGeography OceanLargeIslands800
 {
 	landScaleFrac = 0.1
 	minLandScale = 40
-	maxLandDist = 0.16
+	maxLandDist = 0.12
 	maxWaterDist = -1
-	startLocLandRadius = 51
-	landMassMaxRadius = 70
+	startLocLandRadius = 48
+	landMassMaxRadius = 57
 	startLocFlattenRadius   = 20
-	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.76 minRadius = 25} ]
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.73 minRadius = 20} ]
 	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.063 minRadius = 20}
+		{xLoc = 0.33 yLoc = 0.58 radiusFraction = 0.035 minRadius = 20}
+		{xLoc = 0.67 yLoc = 0.42 radiusFraction = 0.035 minRadius = 20}
 	]
 	border = Any
 	mapType = Islands
@@ -364,50 +361,167 @@ MapGeography OceanLargeIslands800
 
 MapGeography OceanContinents800
 {
-	continentMinRadiusMult = 0.125
-	continentMaxRadiusMult = 0.16
+	continentMinRadiusMult = 0.18
+	continentMaxRadiusMult = 0.222
 	continentSpecialLocForcedWaterRadiusMult = 0.4
-	continentStartLocRadiusMult = 0.22
+	continentStartLocRadiusMult = 0.36
 	continentSpacingRadiusMult = 0.72
-	continentSpacingArcRandomness = 0.07
-	continentSpacingRadialRandomness = 0.04
-	continentStartLocArcRandomness = 0.2
-	continentStartLocRadialRandomness = 0.15
+	continentSpacingArcRandomness = 0.025
+	continentSpacingRadialRandomness = 0.02
+	continentStartLocArcRandomness = 0.08
+	continentStartLocRadialRandomness = 0.06
 	continentMaxEccentricity = 1.18
 	landScaleFrac = 0
 	minLandScale = 10
 	maxLandDist = -1
 	maxWaterDist = -1
-	startLocLandRadius = 41
+	startLocLandRadius = 49
 	startLocFlattenRadius   = 20
-	landMassMaxRadius   = 50
-	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.76 minRadius = 25} ]
-	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
-	]
+	landMassMaxRadius = 59
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.52 minRadius = 20} ]
 	border = Any
 	mapType = Continents
 }
 
 MapGeography OceanMediterranean800
 {
-	landScaleFrac = 0.2
-	minLandScale = 30
-	maxLandDist = 0.5
+	landScaleFrac = 0.04
+	minLandScale = 12
+	maxLandDist = 0.04
 	maxWaterDist = -1
-	startLocLandRadius      = 49
+	startLocLandRadius = 39
 	startLocFlattenRadius   = 20
 	forcedWater [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.66 minRadius = 25}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.48 minRadius = 20}
+		{xLoc = 0.29 yLoc = 0.29 radiusFraction = 0.265 minRadius = 20}
+		{xLoc = 0.29 yLoc = 0.71 radiusFraction = 0.265 minRadius = 20}
+		{xLoc = 0.71 yLoc = 0.29 radiusFraction = 0.265 minRadius = 20}
+		{xLoc = 0.71 yLoc = 0.71 radiusFraction = 0.265 minRadius = 20}
 	]
 	forcedLand [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
-		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.055 minRadius = 20}
 	]
 	border = Land
-	borderWidth = 5
+	borderWidth = 32
 	mapType = OneLandMass
+}
+
+MapGeography OceanSmallIslands600
+{
+	landScaleFrac = 0
+	minLandScale = 7
+	maxLandDist = 0.1
+	maxWaterDist = -1
+	startLocLandRadius = 35
+	landMassMaxRadius = 40
+	startLocFlattenRadius   = 20
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.78 minRadius = 20} ]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.34 radiusFraction = 0.04 minRadius = 20}
+		{xLoc = 0.5 yLoc = 0.66 radiusFraction = 0.04 minRadius = 20}
+		{xLoc = 0.34 yLoc = 0.5 radiusFraction = 0.04 minRadius = 20}
+		{xLoc = 0.66 yLoc = 0.5 radiusFraction = 0.04 minRadius = 20}
+	]
+	border = Any
+	mapType = Islands
+}
+
+MapGeography OceanPangea600
+{
+	landScaleFrac = 0.045
+	minLandScale = 23
+	maxLandDist = 0.05
+	maxWaterDist = -1
+	startLocLandRadius = 41
+	borderWidth = 100
+	startLocFlattenRadius   = 20
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.337 minRadius = 20}
+	]
+	border = Water
+	mapType = OneLandMass
+}
+
+MapGeography OceanSmallIslands800
+{
+	landScaleFrac = 0
+	minLandScale = 7
+	maxLandDist = 0.1
+	maxWaterDist = -1
+	startLocLandRadius = 35
+	landMassMaxRadius = 42
+	startLocFlattenRadius   = 20
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.78 minRadius = 20} ]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.34 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.5 yLoc = 0.66 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.34 yLoc = 0.5 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.66 yLoc = 0.5 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.37 yLoc = 0.37 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.63 yLoc = 0.63 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.37 yLoc = 0.63 radiusFraction = 0.029 minRadius = 20}
+		{xLoc = 0.63 yLoc = 0.37 radiusFraction = 0.029 minRadius = 20}
+	]
+	border = Any
+	mapType = Islands
+}
+
+MapGeography OceanPangea800
+{
+	landScaleFrac = 0.045
+	minLandScale = 23
+	maxLandDist = 0.05
+	maxWaterDist = -1
+	startLocLandRadius = 51
+	borderWidth = 152
+	startLocFlattenRadius   = 20
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.32 minRadius = 20}
+	]
+	border = Water
+	mapType = OneLandMass
+}
+
+MapSize Naval600C3
+{
+	name = tx_mapsize_naval600c3
+	width = 599
+	height = 599
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 3
+	maxContinents = 3
+}
+
+MapSize Naval800C3
+{
+	name = tx_mapsize_naval800c3
+	width = 799
+	height = 799
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 3
+	maxContinents = 3
+}
+
+MapSize Naval600C4
+{
+	name = tx_mapsize_naval600c4
+	width = 598
+	height = 598
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 4
+	maxContinents = 4
+}
+
+MapSize Naval800C4
+{
+	name = tx_mapsize_naval800c4
+	width = 798
+	height = 798
+	maxPlayers = 10
+	maxPlayersWithTribes = 15
+	minContinents = 4
+	maxContinents = 4
 }

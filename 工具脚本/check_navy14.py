@@ -23,7 +23,7 @@ def before_balance(k, raw):
             assert raw == live.read('EE2X_db/'+k)
         with ZipFile(next((ROOT/'backup').glob('*-321-*.zip'))) as pre:
             raw = pre.read('game-metadata/EE2X_db/'+k)
-    for pre_id, live_id in [(319, 320), (315, 316), (313, 314), (311, 312), (309, 310)]:
+    for pre_id, live_id in [(326, 327), (319, 320), (315, 316), (313, 314), (311, 312), (309, 310)]:
         with ZipFile(next((ROOT/'backup').glob(f'*-{pre_id}-*.zip'))) as old:
             if k in old.namelist():
                 with ZipFile(next((ROOT/'backup').glob(f'*-{live_id}-*.zip'))) as after:
