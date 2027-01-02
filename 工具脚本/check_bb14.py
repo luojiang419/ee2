@@ -22,8 +22,19 @@ with ZipFile(GAME) as game, ZipFile(next((ROOT/'backup').glob('*-298-*.zip'))) a
         assert '生命'+u[4]+'  成本'+str(sum(map(int,n[14:23])))+'  建造'+u[9]+'秒' in read(TIP)
         for target in ('CoastalDefense','Fortress'):
             assert u[0]+',['+target+'UpgradeEpoch14],'+dict(BB14Iowa='145',BB14Bismark='145',BB14vanguard='150',BB14Yamato='155')[x] in read(ADJ)
-    for k in base.namelist():
-        if game.read(k)!=base.read(k):
-            assert k[8:] in (NAV,NODE,TAB,ADJ,TIP,'Text/dbtext_unittypenames.utf8','TechTree/epoch14_upgrades.ddf','TechTree/epoch15_upgrades.ddf')
-            assert [l for l in game.read(k).splitlines() if b'BB14' not in l][:len(base.read(k).splitlines())]==base.read(k).splitlines()
+    # 以战列舰交付包核对原始改动，后续发布仅允许首页版本行变化。
+    with ZipFile(next((ROOT/'backup').glob('*-300-*.zip'))) as delivered:
+        assert set(game.namelist()) == set(delivered.namelist()) == set(base.namelist())
+        for k in delivered.namelist():
+            if k == 'EE2X_db/Text/dbtext_fe_widgets.utf8':
+                import re
+                pattern = rb'(?m)^tx_fe_main_version,.*$'
+                assert len(re.findall(pattern, game.read(k))) == 1
+                assert re.sub(pattern,b'',game.read(k)) == re.sub(pattern,b'',delivered.read(k))
+            else:
+                assert game.read(k) == delivered.read(k), k
+        for k in base.namelist():
+            if delivered.read(k)!=base.read(k):
+                assert k[8:] in (NAV,NODE,TAB,ADJ,TIP,'Text/dbtext_unittypenames.utf8','TechTree/epoch14_upgrades.ddf','TechTree/epoch15_upgrades.ddf')
+                assert [l for l in delivered.read(k).splitlines() if b'BB14' not in l][:len(base.read(k).splitlines())]==base.read(k).splitlines()
 print('战列舰四国按钮、属性、岸防倍率、模型和纪元开关通过')

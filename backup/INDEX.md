@@ -342,3 +342,5 @@
 | 298 | EE2X_db-298-海军简介-runtime.zip | runtime | 海军简介 | EE2X_db.zip 完整 | 61项 | 文本核验 | 2027-01-01 23:56 |
 | 299 | EE2X_db-299-战列舰-pre.zip | pre | 独立战列舰 | Units/Yuanhang_Tao_13naval_units.ddf, TechTree/dbtechtreenode.csv, TechTree/upgrade_unittypes.csv, Simulation/dbcombat_unittypeadjust.csv, TechTree/epoch14_upgrades.ddf, TechTree/epoch15_upgrades.ddf, Text/dbtext_unittypetips.utf8, Text/dbtext_unittypenames.utf8 | 修改前 | — | 2027-01-02 00:03 |
 | 300 | EE2X_db-300-战列舰-runtime.zip | runtime | 独立战列舰 | EE2X_db.zip 完整 | 4项 | 船坞测试 | 2027-01-02 00:03 |
+| 301 | EE2X_db-301-文明版3.0.3-pre.zip | pre | 首页版本 | 两份dbtext_fe_widgets.utf8 | 发布前 | — | 2027-01-02 11:24 |
+| 302 | EE2X_db-302-文明版3.0.3-runtime.zip | runtime | 首页版本 | EE2X_db.zip 完整 | 3.0.3 | 13组检查、魔塔五索引与匿名下载校验通过 | 2027-01-02 11:24 |
