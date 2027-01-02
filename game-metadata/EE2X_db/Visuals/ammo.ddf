@@ -4092,8 +4092,8 @@ StateDatabase Ewpair_EMP_States
 CompositeModel EW24Pulse
 {
 	ScaleType 		= kScaleAmmo
-	StateDatabaseName 	= Ewpair_EMP_States
-	ChildNames 		= [ TheWaterSplash ExplSelectorEmp01 ]
+	StateDatabaseName 	= GuidedMissileStates
+	ChildNames 		= [ TheWaterSplash ExplSelectorEmp01 SmokeTrailGuidedMissile RocketPuff1 RocketFlames3 ]
 }
 
 UnitType EW24Pulse

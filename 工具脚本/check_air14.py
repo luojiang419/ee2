@@ -65,6 +65,12 @@ def audit(path):
         nodes = list(csv.reader(z.read("EE2X_db/TechTree/dbtechtreenode.csv").decode("latin1").splitlines()))
         ew = z.read("EE2X_db/Units/Yuanhang_720_units.ddf").decode("latin1")
 
+        ammo = z.read("EE2X_db/Visuals/ammo.ddf").decode("latin1")
+        pulse = ammo.split("CompositeModel EW24Pulse", 1)[1].split("UnitType EW24Pulse", 1)[0]
+        parts = ["GuidedMissileStates", "SmokeTrailGuidedMissile", "RocketPuff1", "RocketFlames3", "ExplSelectorEmp01"]
+        check(all(part in pulse for part in parts), "苏24脉冲弹缺少导弹轨迹或命中特效")
+        payload = ammo.split("UnitType EW24Pulse", 1)[1].split("CompositeModel", 1)[0]
+        check("RegularProjectile; speed = 80" in payload and "Su24_EMP_Blast" in payload, "脉冲弹弹速或压制错误")
         modifiers = z.read("EE2X_db/Simulation/dbcombat_unittypeadjust.csv").splitlines()
     def targets(name):
         return sorted(line.split(b",", 1)[1].replace(name, b"JET") for line in modifiers if name in line)

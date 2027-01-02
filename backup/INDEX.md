@@ -354,3 +354,5 @@
 | 310 | EE2X_db-310-脉冲与齐射-runtime.zip | runtime | 苏24和四旗舰 | EE2X_db.zip 完整 | 第14纪元 | 自动齐射、脉冲脱离 | 2027-01-02 13:18 |
 | 311 | EE2X_db-311-苏24机型-pre.zip | pre | 第14纪元苏24独立型号 | 7份源文件 | 修改前 | 升级覆盖不足 | 2027-01-02 13:33 |
 | 312 | EE2X_db-312-苏24机型-runtime.zip | runtime | 苏24和四旗舰 | EE2X_db.zip 完整 | 第14纪元 | 机场实测 | 2027-01-02 13:33 |
+| 313 | EE2X_db-313-脉冲弹尾迹-pre.zip | pre | EW24Pulse | Visuals/ammo.ddf | 修改前 | 312 | 2027-01-02 13:37 |
+| 314 | EE2X_db-314-脉冲弹尾迹-runtime.zip | runtime | EW24Pulse | EE2X_db.zip 完整 | 导弹尾迹 | 回读核验 | 2027-01-02 13:37 |
