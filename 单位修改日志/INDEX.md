@@ -1,6 +1,6 @@
 # 单位修改日志索引
 
-> 最后更新: 2027-01-02 22:55
+> 最后更新: 2027-01-02 23:12
 > 规则: 每个单位一个子目录，所有修改追加在同一文件中（单文件制度）
 > 目录结构: `{文明}/{时代}/{兵种}/{单位名}/{单位名}.md`
 
@@ -18,7 +18,7 @@
 | Ch055 | [中国/14时代/海军/Ch055.md](中国/14时代/海军/Ch055.md) | 5 | 2027-01-01 |
 | ChinaCarrier | [中国/14时代/海军/ChinaCarrier/](中国/14时代/海军/ChinaCarrier/) | 1 | 2026-05-18 |
 | Type039B | [中国/14时代/海军/Type039B.md](中国/14时代/海军/Type039B.md) | 4 | 2027-01-02 |
-| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 11 | 2027-01-02 |
+| Ch055A | [中国/14时代/海军/Ch055A/Ch055A.md](中国/14时代/海军/Ch055A/Ch055A.md) | 12 | 2027-01-02 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -53,7 +53,7 @@
 | Ticonderoga | [美国/14时代/海军/Ticonderoga.md](美国/14时代/海军/Ticonderoga.md) | 5 | 2027-01-01 |
 | AircraftCarrier | [美国/14时代/海军/AircraftCarrier/](美国/14时代/海军/AircraftCarrier/) | 1 | 2026-05-18 |
 | VirginiaSubmarine | [美国/14时代/海军/VirginiaSubmarine.md](美国/14时代/海军/VirginiaSubmarine.md) | 4 | 2027-01-02 |
-| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 11 | 2027-01-02 |
+| DDG1001 | [美国/14时代/海军/DDG1001/DDG1001.md](美国/14时代/海军/DDG1001/DDG1001.md) | 12 | 2027-01-02 |
 
 #### 陆军
 | 单位 | 相对路径 | 修改次数 | 最后修改 |
@@ -141,7 +141,7 @@
 |:-----|:-----|:--------|:--------|
 | AsagiriDestroyer | [日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md](日本/14时代/海军/AsagiriDestroyer/AsagiriDestroyer.md) | 5 | 2027-01-02 |
 | DestroyerTakanami | [日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md](日本/14时代/海军/DestroyerTakanami/DestroyerTakanami.md) | 4 | 2027-01-01 |
-| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 10 | 2027-01-02 |
+| DestroyerAtago | [日本/14时代/海军/DestroyerAtago/DestroyerAtago.md](日本/14时代/海军/DestroyerAtago/DestroyerAtago.md) | 11 | 2027-01-02 |
 | HarushioSubmarine | [日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md](日本/14时代/海军/HarushioSubmarine/HarushioSubmarine.md) | 5 | 2027-01-02 |
 | Zuikaku | [日本/14时代/海军/Zuikaku/](日本/14时代/海军/Zuikaku/) | 2 | 2026-07-14 |
 
@@ -504,7 +504,7 @@ _暂无记录_
 
 | 单位 | 日志 | 修改次数 | 最近修改 |
 |---|---|---:|---|
-| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 8 | 2027-01-02 |
+| DestroyerLeader | [俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md](俄罗斯/14时代/海军/DestroyerLeader/DestroyerLeader.md) | 9 | 2027-01-02 |
 | Cruiser_Eng | [英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md](英国/14时代/海军/Cruiser_Eng/Cruiser_Eng.md) | 3 | 2027-01-01 |
 | Cruiser_Ger | [德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md](德国/14时代/海军/Cruiser_Ger/Cruiser_Ger.md) | 3 | 2027-01-01 |
 | DestroyerHorizon | [法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md](法国/14时代/海军/DestroyerHorizon/DestroyerHorizon.md) | 3 | 2027-01-01 |

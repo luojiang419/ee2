@@ -1,6 +1,6 @@
 # 备份索引
 
-> 最后更新: 2027-01-02 22:58
+> 最后更新: 2027-01-02 23:13
 > 格式 v3: 8 列（类型 + 运行状态），备份文件名使用中文描述
 
 ---
@@ -382,3 +382,5 @@
 | 338 | EE2X_db-338-地图恢复-runtime.zip | runtime | 原地图 | EE2X_db | 文明版3.0.7 地图恢复 | 已核验 | 2027-01-02 18:01 |
 | 339 | EE2X_db-339-经济建筑五人进驻-pre.zip | pre | 五座经济建筑 | Yuanhang_720_units.ddf、dbtext_unittypetips.utf8 | 四座缩至5人并等产，伐木场新增进驻 | 已核验 | 2027-01-02 22:55 |
 | 340 | EE2X_db-340-经济建筑五人进驻-runtime.zip | runtime | 五座经济建筑 | 完整 EE2X_db.zip | 四座缩至5人并等产，伐木场新增进驻 | 已核验 | 2027-01-02 22:58 |
+| 341 | EE2X_db-341-四舰战斧齐射-pre.zip | pre | 四舰战斧齐射 | Visuals/ammo.ddf、AreaEffects/dbareaeffects_unittype.ddf | 修改前 | 已核验 | 2027-01-02 23:13 |
+| 342 | EE2X_db-342-四舰战斧齐射-runtime.zip | runtime | 四舰战斧齐射 | 完整 EE2X_db.zip | 战斧首发与7秒换弹 | 已核验 | 2027-01-02 23:13 |

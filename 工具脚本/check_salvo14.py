@@ -53,10 +53,16 @@ def audit(path):
         errors.append("触发舰型错误")
     if units.count('"AutoSalvo"') != 4:
         errors.append("首发弹挂接数量错误")
+    for kind in ("CompositeModel", "UnitType"):
+        first = block(ammo, kind + " AutoSalvo")
+        normal = block(ammo, kind + " TomahawkMissile2")
+        first = first.replace("AreaEffect { effects = [ AutoChg AutoShot ] }", "")
+        if first.split() != normal.split():
+            errors.append("首发与战斧定义不一致 " + kind)
     for source, key, tokens in [
-        (ammo, "UnitType AutoSalvo", ["GuidedMissile", "AntiNavalRocket5 AutoShot AutoChg"]),
+        (ammo, "UnitType AutoSalvo", ["type = ICBM", "speed = 10;", "AutoChg AutoShot"]),
         (power, "DbAreaEffectInfo AutoShot", ["duration = 7", "mask = FFlag14", 'effectName = "AutoFire"']),
-        (power, "DbAreaEffectInfo AutoFire", ["EffectRange", "scale = 2.0", "EffectAttackSpeed", "scale = 0.15"]),
+        (power, "DbAreaEffectInfo AutoFire", ["EffectRange", 'NewAmmo = "TomahawkMissile2"', "scale = 2.0", "EffectAttackSpeed", "scale = 0.15"]),
         (power, "DbAreaEffectInfo AutoChg", ["duration = 180", "mask = FFlag14", 'effectName = "AutoLock"']),
         (power, "DbAreaEffectInfo AutoLock", ["duration = 180", 'NewAmmo = "A054Rocket"']),
         (epochs[14], "UpgradeRefSet upVLSTechSlot1_14", ["AtagoTechTreeUpgradeEpoch14"]),

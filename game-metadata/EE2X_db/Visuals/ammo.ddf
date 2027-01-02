@@ -4672,29 +4672,24 @@ StateDatabase A054RocketStates
 CompositeModel AutoSalvo
 {
 	ScaleType 			= kScaleAmmo
-	ForceScale = 0.1
-      StateDatabaseName 	= A054RocketStates
-	ChildNames 		= [ExplSelectorMissile1  SmokeTrailGuidedMissile  RocketPuff1  RocketFlames3 ] //FX_GuidedMissile_Trail_1
+	ForceScale = 0.22
+	StateDatabaseName 	= TomahawkMissile2States
+	ChildNames = [  SmokeTrailGuidedMissile  RocketPuff1  RocketFlames3   ExplSelectorBigWeapon TheWaterSplash  ExplSelectorBomb02  ]
 }
 
 UnitType AutoSalvo
 {
 	Parent = Ammo
 	properties {
-		SizeX = 0.35
-		SizeY = 0.35
+		SizeX = 0.05
+		SizeY = 0.05
 		mass = 0
 		hitpoints = 1
 	}
 	abilities [
-	AreaEffect {
-			effects = [
-            AntiNavalRocket5 AutoShot AutoChg
-			]
-		}
-		ProjectileMissileMove { type = GuidedMissile; speed = 20; accel = 15; angSpeed = 180 }
-		LOS { range = 5 }
-		PayloadAttack { weaponType = Missile; damageEffects = [ TankShellB_fallout ] }
+		AreaEffect { effects = [ AutoChg AutoShot ] }
+		ProjectileMissileMove { type = ICBM; speed = 10; accel = 12; angSpeed = 720 }
+		PayloadAttack { weaponType = Missile }
 	]
 }
 CompositeModel A054Rocket

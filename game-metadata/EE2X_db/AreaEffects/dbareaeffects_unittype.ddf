@@ -5161,6 +5161,7 @@ DbAreaEffectInfo AutoFire
  selectionType = None
  duration = 7
  effects = [
+  EffectAttackReplaceAmmo { range = Unit; player = Self; NewAmmo = "TomahawkMissile2" }
   EffectRange { range = Unit; player = Self; scale = 2.0 }
   EffectAttackSpeed { range = Unit; player = Self; scale = 0.15 }
 
