@@ -362,3 +362,5 @@
 | 318 | EE2X_db_155-318-远洋地图-runtime.zip | runtime | 建图面板 | 155完整 | 800上限及数字档 | 回读核验 | 2027-01-02 14:09 |
 | 319 | EE2X_db-319-远洋领土-pre.zip | pre | 远洋地图 | Terrain/dbmapgen.ddf | 修改前 | 316 | 2027-01-02 14:31 |
 | 320 | EE2X_db-320-远洋领土-runtime.zip | runtime | 远洋地图 | EE2X_db.zip 完整 | 中央三岛 | 回读核验 | 2027-01-02 14:31 |
+| 321 | EE2X_db-321-文明版3.0.5-pre.zip | pre | 文明版3.0.5 | 两份 dbtext_fe_widgets.utf8 | 首页版本 | 3.0.4 → 3.0.5 | 2027-01-02 14:45 |
+| 322 | EE2X_db-322-文明版3.0.5-runtime.zip | runtime | 文明版3.0.5 | EE2X_db.zip 完整 | 首页版本 | 3.0.4 → 3.0.5 | 2027-01-02 14:46 |

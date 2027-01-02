@@ -18,6 +18,11 @@ ADJ = 'Simulation/dbcombat_unittypeadjust.csv'
 
 @lru_cache(None)
 def before_balance(k, raw):
+    if k == "Text/dbtext_fe_widgets.utf8":
+        with ZipFile(next((ROOT/'backup').glob('*-322-*.zip'))) as live:
+            assert raw == live.read('EE2X_db/'+k)
+        with ZipFile(next((ROOT/'backup').glob('*-321-*.zip'))) as pre:
+            raw = pre.read('game-metadata/EE2X_db/'+k)
     for pre_id, live_id in [(319, 320), (315, 316), (313, 314), (311, 312), (309, 310)]:
         with ZipFile(next((ROOT/'backup').glob(f'*-{pre_id}-*.zip'))) as old:
             if k in old.namelist():

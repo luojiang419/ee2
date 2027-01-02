@@ -27,7 +27,9 @@ with ZipFile(backup(315)) as pre, ZipFile(backup(314)) as old, ZipFile(live / "E
     orig = pre.read(key).decode().replace("\r\n", "\n")
     assert src.startswith(orig.replace('[ "Any" ]', '[ "SmallIslands", "LargeIslands", "Continents", "Plains", "Mediterranean", "Pangea" ]'))
     with ZipFile(backup(316)) as prior, ZipFile(backup(319)) as snapshot:
-        assert changed(prior, z) == {"EE2X_db/" + key}
+        widget = "EE2X_db/Text/dbtext_fe_widgets.utf8"
+        assert changed(prior, z) == {"EE2X_db/" + key, widget}
+        assert prior.read(widget).replace("文明版3.0.4".encode(), "文明版3.0.5".encode()) == z.read(widget)
         assert snapshot.read(key) == prior.read("EE2X_db/" + key)
         assert src.split("MapSize Naval600")[0] == snapshot.read(key).decode().replace("\r\n", "\n").split("MapSize Naval600")[0]
     for n in (600, 800):
@@ -45,6 +47,6 @@ with ZipFile(backup(317)) as old, ZipFile(live / "EE2X_db_155.zip") as z:
     assert z.testzip() is None and changed(old, z) == {key}
     assert z.read(key) == old.read(key).replace(b"min=32 max=500 ", b"min=32 max=800 ").replace(
         b"enum=eMapSize ", b"enum=eMapSize useNumbers omitText ")
-for n, k in [(320, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
+for n, k in [(322, "EE2X_db.zip"), (318, "EE2X_db_155.zip")]:
     assert backup(n).read_bytes() == (live / k).read_bytes()
 print("远洋地图 2 档 × 3 地形及运行包核验通过")
