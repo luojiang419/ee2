@@ -260,7 +260,7 @@ MapSize Naval600
 	maxPlayers = 10
 	maxPlayersWithTribes = 15
 	minContinents = 2
-	maxContinents = 4
+	maxContinents = 2
 }
 
 MapGeography OceanLargeIslands600
@@ -268,18 +268,24 @@ MapGeography OceanLargeIslands600
 	landScaleFrac = 0.1
 	minLandScale = 40
 	maxLandDist = 1
-	maxWaterDist = 3
-	startLocLandRadius = 46
+	maxWaterDist = -1
+	startLocLandRadius = 56
 	landMassMaxRadius = 80
 	startLocFlattenRadius   = 20
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
+	]
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.425 minRadius = 25} ]
 	border = Any
 	mapType = Islands
 }
 
 MapGeography OceanContinents600
 {
-	continentMinRadiusMult = 0.435
-	continentMaxRadiusMult = 0.53
+	continentMinRadiusMult = 0.245
+	continentMaxRadiusMult = 0.30
 	continentSpecialLocForcedWaterRadiusMult = 0.4
 	continentStartLocRadiusMult = 0.34
 	continentSpacingRadiusMult = 0.72
@@ -287,14 +293,20 @@ MapGeography OceanContinents600
 	continentSpacingRadialRandomness = 0.04
 	continentStartLocArcRandomness = 0.2
 	continentStartLocRadialRandomness = 0.15
-	continentMaxEccentricity = 1.4
+	continentMaxEccentricity = 1.25
 	landScaleFrac = 0
 	minLandScale = 10
 	maxLandDist = -1
 	maxWaterDist = -1
-	startLocLandRadius = 18
+	startLocLandRadius = 40
 	startLocFlattenRadius   = 20
-	landMassMaxRadius   = 15
+	landMassMaxRadius   = 59
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.39 minRadius = 25} ]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
+	]
 	border = Any
 	mapType = Continents
 }
@@ -305,13 +317,18 @@ MapGeography OceanMediterranean600
 	minLandScale = 30
 	maxLandDist = 0.5
 	maxWaterDist = -1
-	startLocLandRadius      = 30
+	startLocLandRadius      = 48
 	startLocFlattenRadius   = 20
 	forcedWater [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.465 minRadius = 25}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.535 minRadius = 25}
+	]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.32 yLoc = 0.48 radiusFraction = 0.076 minRadius = 30}
+		{xLoc = 0.68 yLoc = 0.52 radiusFraction = 0.076 minRadius = 30}
 	]
 	border = Land
-	borderWidth = 15
+	borderWidth = 10
 	mapType = OneLandMass
 }
 
@@ -323,41 +340,53 @@ MapSize Naval800
 	maxPlayers = 10
 	maxPlayersWithTribes = 15
 	minContinents = 2
-	maxContinents = 4
+	maxContinents = 2
 }
 
 MapGeography OceanLargeIslands800
 {
 	landScaleFrac = 0.1
 	minLandScale = 40
-	maxLandDist = 1
-	maxWaterDist = 3
-	startLocLandRadius = 40
+	maxLandDist = 0.16
+	maxWaterDist = -1
+	startLocLandRadius = 51
 	landMassMaxRadius = 70
 	startLocFlattenRadius   = 20
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.76 minRadius = 25} ]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
+	]
 	border = Any
 	mapType = Islands
 }
 
 MapGeography OceanContinents800
 {
-	continentMinRadiusMult = 0.34
-	continentMaxRadiusMult = 0.46
+	continentMinRadiusMult = 0.125
+	continentMaxRadiusMult = 0.16
 	continentSpecialLocForcedWaterRadiusMult = 0.4
-	continentStartLocRadiusMult = 0.34
+	continentStartLocRadiusMult = 0.22
 	continentSpacingRadiusMult = 0.72
 	continentSpacingArcRandomness = 0.07
 	continentSpacingRadialRandomness = 0.04
 	continentStartLocArcRandomness = 0.2
 	continentStartLocRadialRandomness = 0.15
-	continentMaxEccentricity = 1.4
+	continentMaxEccentricity = 1.18
 	landScaleFrac = 0
 	minLandScale = 10
 	maxLandDist = -1
 	maxWaterDist = -1
-	startLocLandRadius = 18
+	startLocLandRadius = 41
 	startLocFlattenRadius   = 20
-	landMassMaxRadius   = 15
+	landMassMaxRadius   = 50
+	forcedWater [ {xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.76 minRadius = 25} ]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
+	]
 	border = Any
 	mapType = Continents
 }
@@ -368,12 +397,17 @@ MapGeography OceanMediterranean800
 	minLandScale = 30
 	maxLandDist = 0.5
 	maxWaterDist = -1
-	startLocLandRadius      = 30
+	startLocLandRadius      = 49
 	startLocFlattenRadius   = 20
 	forcedWater [
-		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.48 minRadius = 25}
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.66 minRadius = 25}
+	]
+	forcedLand [
+		{xLoc = 0.5 yLoc = 0.5 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.355 yLoc = 0.48 radiusFraction = 0.060 minRadius = 30}
+		{xLoc = 0.645 yLoc = 0.52 radiusFraction = 0.060 minRadius = 30}
 	]
 	border = Land
-	borderWidth = 12
+	borderWidth = 5
 	mapType = OneLandMass
 }

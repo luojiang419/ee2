@@ -18,7 +18,7 @@ ADJ = 'Simulation/dbcombat_unittypeadjust.csv'
 
 @lru_cache(None)
 def before_balance(k, raw):
-    for pre_id, live_id in [(315, 316), (313, 314), (311, 312), (309, 310)]:
+    for pre_id, live_id in [(319, 320), (315, 316), (313, 314), (311, 312), (309, 310)]:
         with ZipFile(next((ROOT/'backup').glob(f'*-{pre_id}-*.zip'))) as old:
             if k in old.namelist():
                 with ZipFile(next((ROOT/'backup').glob(f'*-{live_id}-*.zip'))) as after:
